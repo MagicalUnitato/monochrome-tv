@@ -57,6 +57,9 @@ final class PlayerEngine {
     @ObservationIgnored private var nextSeq = 1_000_000
     @ObservationIgnored private var nowPlayingArtworkURL: String?
     @ObservationIgnored private var nowPlayingArtwork: MPMediaItemArtwork?
+    @ObservationIgnored var connectEvent: ((Bool) -> Void)?
+    @ObservationIgnored var connectRoute: ((String) -> Bool)?
+    @ObservationIgnored var connectVolume: Double = 1 { didSet { applyVolume() } }
     let audio = PlaybackAudio()
 
     init(data: MonoData, library: LibraryStore, downloads: DownloadStore) {
@@ -175,6 +178,7 @@ final class PlayerEngine {
     }
 
     func toggle() {
+        if connectRoute?("toggle") == true { return }
         guard active else { return }
         if error != nil {
             error = nil
@@ -194,6 +198,7 @@ final class PlayerEngine {
         Audio.activate()
         if player.currentItem == nil { startCurrent(at: positionMs(), play: true) } else { player.play() }
         updateNowPlaying()
+        connectEvent?(true)
     }
 
     func pause() {
@@ -202,14 +207,17 @@ final class PlayerEngine {
         player.pause()
         setAnchor(positionMs(), rate: 0)
         updateNowPlaying()
+        connectEvent?(false)
     }
 
     func next() {
+        if connectRoute?("next") == true { return }
         guard let n = nextIndex else { return }
         jump(to: n)
     }
 
     func previous() {
+        if connectRoute?("previous") == true { return }
         if positionMs() > 3000 || previousIndex == nil { seek(to: 0) } else { jump(to: previousIndex!) }
     }
 
@@ -239,6 +247,22 @@ final class PlayerEngine {
             Task { @MainActor in self?.syncTime() }
         }
         updateNowPlaying()
+        connectEvent?(false)
+    }
+
+    func load(_ tracks: [Track], at i: Int, ms: Double, play: Bool, shuffle: Bool, repeat r: RepeatMode) {
+        guard !tracks.isEmpty else { return }
+        items = tracks.enumerated().map { QueueItem(track: $0.element, source: .context, from: nil, seq: $0.offset) }
+        index = min(max(0, i), items.count - 1)
+        self.shuffle = shuffle
+        repeatMode = r
+        autoFailedFor = nil
+        autoTask?.cancel()
+        autoTask = nil
+        radioLoading = false
+        radio = nil
+        startCurrent(at: ms, play: play)
+        topUp()
     }
 
     func remove(_ i: Int) {
@@ -322,6 +346,7 @@ final class PlayerEngine {
         library.recordPlay(item.track)
         updateNowPlaying()
         if play { Audio.activate() }
+        connectEvent?(play)
         prepareTask = Task { [weak self] in
             guard let self else { return }
             do {
@@ -584,6 +609,7 @@ final class PlayerEngine {
         library.recordPlay(item.track)
         refreshGain()
         updateNowPlaying()
+        connectEvent?(false)
         if let info = stream, !info.isLocal {
             Task {
                 let p = await data.probe(info, trackId: item.track.id)
@@ -761,11 +787,11 @@ extension PlayerEngine {
     @discardableResult private func applyVolume() -> Double {
         let sleep = audio.sleep.fade
         guard let f = audio.fade else {
-            player.volume = Float(min(1, audio.gain * sleep))
+            player.volume = Float(min(1, audio.gain * sleep * connectVolume))
             return 1
         }
         let t = f.progress
-        player.volume = Float(min(1, audio.gain * sleep * sin(t * .pi / 2)))
+        player.volume = Float(min(1, audio.gain * sleep * connectVolume * sin(t * .pi / 2)))
         f.old.volume = Float(min(1, f.gain * sleep * cos(t * .pi / 2)))
         return t
     }

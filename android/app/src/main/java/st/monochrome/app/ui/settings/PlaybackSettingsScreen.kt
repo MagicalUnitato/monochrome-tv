@@ -29,9 +29,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Switch
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,6 +46,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.delay
 import st.monochrome.app.playback.PlaybackSettings
 import st.monochrome.app.playback.ReplayGainMode
 import st.monochrome.app.ui.LocalMono
@@ -116,6 +120,38 @@ fun PlaybackSettingsScreen(contentPadding: PaddingValues) {
             style = MaterialTheme.typography.bodySmall,
             color = Mono.Faint,
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
+        )
+        Line()
+        Title("Devices")
+        val connect = mono.container.connect
+        val syncOn by connect.enabled.collectAsStateWithLifecycle()
+        val savedName by connect.name.collectAsStateWithLifecycle()
+        var name by remember { mutableStateOf(savedName) }
+        LaunchedEffect(name) {
+            delay(800)
+            connect.setName(name)
+        }
+        Option(
+            "Sync Across Devices",
+            "See and control playback on your other signed-in devices",
+            onClick = { connect.setEnabled(!syncOn) },
+        ) {
+            Switch(syncOn, connect::setEnabled, colors = monoSwitchColors())
+        }
+        OutlinedTextField(
+            value = name,
+            onValueChange = { name = it.take(64) },
+            label = { Text("Device Name") },
+            singleLine = true,
+            enabled = syncOn,
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = Mono.Text,
+                unfocusedBorderColor = Mono.Line,
+                focusedLabelColor = Mono.Text,
+                unfocusedLabelColor = Mono.Muted,
+                cursorColor = Mono.Text,
+            ),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
         )
         Spacer(Modifier.height(24.dp))
     }

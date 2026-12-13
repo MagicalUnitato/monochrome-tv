@@ -5,6 +5,7 @@ mod audio;
 mod blocking;
 mod appearance;
 mod catalog;
+mod connect;
 mod data;
 mod downloads;
 mod dsp;
@@ -116,6 +117,7 @@ pub struct MonoCore {
     sync: Arc<CloudSync>,
     home: Arc<Home>,
     downloads: Arc<Downloads>,
+    connect: Arc<connect::Connect>,
 }
 
 #[uniffi::export]
@@ -140,7 +142,8 @@ impl MonoCore {
         let sync = CloudSync::new(&ctx, account.clone(), library.clone(), playlists.clone(), listener.clone());
         let home = Arc::new(Home::new(recommendations.clone(), library.clone(), playlists.clone(), listener.clone()));
         let downloads = Downloads::new(ctx.clone(), session.clone(), streams.clone(), library.clone(), index, listener.clone());
-        Arc::new(MonoCore { ctx, settings, listener, catalog, session, streams, lyrics, library, playlists, recommendations, account, sync, home, downloads })
+        let connect = connect::Connect::new(account.clone());
+        Arc::new(MonoCore { ctx, settings, listener, catalog, session, streams, lyrics, library, playlists, recommendations, account, sync, home, downloads, connect })
     }
 
     pub fn catalog(&self) -> Arc<Catalog> {
@@ -185,6 +188,10 @@ impl MonoCore {
 
     pub fn downloads(&self) -> Arc<Downloads> {
         self.downloads.clone()
+    }
+
+    pub fn connect(&self) -> Arc<connect::Connect> {
+        self.connect.clone()
     }
 
     pub fn api_root(&self) -> String {

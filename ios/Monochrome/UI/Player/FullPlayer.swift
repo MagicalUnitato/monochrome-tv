@@ -57,6 +57,7 @@ final class ArtSwipe {
 
 struct FullPlayer: View {
     @Environment(PlayerEngine.self) private var player
+    @Environment(DeviceConnect.self) private var devices
     @Environment(Router.self) private var router
     @Environment(\.accent) private var accent
     @Namespace private var ns
@@ -66,7 +67,7 @@ struct FullPlayer: View {
     @State private var artScale: CGFloat = 1
 
     var body: some View {
-        if let track = player.currentTrack {
+        if let track = devices.remoteTrack ?? player.currentTrack {
             GeometryReader { geo in
                 ZStack {
                     Color.black
@@ -75,14 +76,21 @@ struct FullPlayer: View {
                         TopBar(track: track)
                         panels(track)
                             .frame(maxHeight: .infinity)
-                        SeekBar()
+                        if let remote = devices.remote {
+                            RemoteCard(remote: remote)
+                        } else {
+                            SeekBar()
+                        }
                         Controls()
                         HStack {
                             ToggleIcon(icon: "quote.bubble", active: router.panel == .lyrics) { switchPanel(.lyrics) }
                             Spacer()
                             PlaybackQuickControls()
                             Spacer()
-                            ToggleIcon(icon: "list.bullet", active: router.panel == .queue) { switchPanel(.queue) }
+                            HStack(spacing: 0) {
+                                DevicesButton()
+                                ToggleIcon(icon: "list.bullet", active: router.panel == .queue) { switchPanel(.queue) }
+                            }
                         }
                         .padding(.horizontal, 20)
                         .padding(.vertical, 8)
@@ -420,6 +428,7 @@ struct ToggleIcon: View {
 
 private struct Controls: View {
     @Environment(PlayerEngine.self) private var player
+    @Environment(DeviceConnect.self) private var devices
     @State private var pressed = false
 
     var body: some View {
@@ -436,10 +445,10 @@ private struct Controls: View {
                 Spacer()
                 Button { player.next() } label: {
                     Image(systemName: "forward.fill").font(.system(size: 30))
-                        .foregroundStyle(.white.opacity(player.hasNext ? 1 : 0.3)).frame(width: 60, height: 60)
+                        .foregroundStyle(.white.opacity(player.hasNext || devices.remote != nil ? 1 : 0.3)).frame(width: 60, height: 60)
                 }
                 .buttonStyle(PressStyle(scale: 0.86))
-                .disabled(!player.hasNext)
+                .disabled(!player.hasNext && devices.remote == nil)
                 Spacer()
                 ToggleIcon(icon: player.repeatMode == .one ? "repeat.1" : "repeat", active: player.repeatMode != .off) { player.cycleRepeat() }
             }
@@ -458,8 +467,10 @@ private struct Controls: View {
 
 private struct PlayButton: View {
     @Environment(PlayerEngine.self) private var player
+    @Environment(DeviceConnect.self) private var devices
 
     var body: some View {
+        let playing = devices.remote?.playing ?? player.playWhenReady
         Button { player.toggle() } label: {
             ZStack {
                 Circle().fill(.white)
@@ -467,7 +478,7 @@ private struct PlayButton: View {
                     .frame(width: 70, height: 70)
                     .opacity(player.buffering && player.playWhenReady ? 1 : 0)
                     .animation(.easeInOut(duration: 0.25), value: player.buffering && player.playWhenReady)
-                PlayPauseIcon(playing: player.playWhenReady, color: .black, size: 38)
+                PlayPauseIcon(playing: playing, color: .black, size: 38)
             }
             .frame(width: 76, height: 76)
         }

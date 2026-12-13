@@ -38,6 +38,7 @@ import st.monochrome.app.data.Profiles
 import st.monochrome.app.data.Recommendations
 import st.monochrome.app.data.StreamResolver
 import st.monochrome.app.data.createCore
+import st.monochrome.app.playback.DeviceConnect
 import st.monochrome.app.playback.DownloadService
 
 class AppContainer(private val context: Context) {
@@ -75,6 +76,7 @@ class AppContainer(private val context: Context) {
     val offline = Offline(context, downloads)
     val exporter = Exporter(context, core)
     val downloadFolder = DownloadFolder(context, core, downloads)
+    val connect = DeviceConnect(context, core.connect())
 
     init {
         CoroutineScope(SupervisorJob() + Dispatchers.Main).launch {

@@ -234,6 +234,9 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
     LaunchedEffect(container.account) {
         container.account.messages.collect { actions.toast(it) }
     }
+    LaunchedEffect(container.connect) {
+        container.connect.messages.collect { actions.toast(it) }
+    }
     LaunchedEffect(container.account) {
         container.account.events.collect { e ->
             val here = nav.currentDestination

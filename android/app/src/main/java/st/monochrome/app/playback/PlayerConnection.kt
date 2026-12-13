@@ -13,16 +13,19 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.guava.await
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.stateIn
 import st.monochrome.app.MonoApp
 import st.monochrome.app.data.Library
 import st.monochrome.app.data.RadioSession
 import st.monochrome.app.data.StreamQuality
 import st.monochrome.app.data.Track
+import st.monochrome.core.ConnectPlayback
 
 data class QueueEntry(val index: Int, val uid: String, val track: Track, val source: QueueSource, val from: String?)
 
@@ -53,9 +56,14 @@ class PlayerConnection(context: Context, private val library: Library) {
     private val pending = ArrayList<(MediaController) -> Unit>()
     private val radio = (context.applicationContext as MonoApp).container.radio
     private val offline by lazy { (context.applicationContext as MonoApp).container.offline }
+    val connect = (context.applicationContext as MonoApp).container.connect
 
     private val _state = MutableStateFlow(PlayerState())
-    val state: StateFlow<PlayerState> = _state.asStateFlow()
+    val state: StateFlow<PlayerState> = combine(_state, connect.status) { local, s ->
+        s.remote?.takeIf { it.track != null }?.let(::remoteState) ?: local
+    }.stateIn(scope, SharingStarted.Eagerly, PlayerState())
+
+    val remote: Boolean get() = connect.status.value.remote?.track != null
 
     init {
         val token = SessionToken(context, ComponentName(context, PlaybackService::class.java))
@@ -70,6 +78,39 @@ class PlayerConnection(context: Context, private val library: Library) {
             pending.clear()
         }
     }
+
+    private fun remoteState(p: ConnectPlayback): PlayerState {
+        val index = p.index.toInt().coerceIn(0, (p.queue.size - 1).coerceAtLeast(0))
+        val queue = p.queue.ifEmpty { listOfNotNull(p.track) }
+        return PlayerState(
+            current = p.track,
+            isPlaying = p.playing,
+            playWhenReady = p.playing,
+            shuffle = p.shuffle,
+            repeat = when (p.repeat) {
+                1 -> Player.REPEAT_MODE_ALL
+                2 -> Player.REPEAT_MODE_ONE
+                else -> Player.REPEAT_MODE_OFF
+            },
+            queue = queue,
+            index = index,
+            durationMs = (p.duration * 1000).toLong().takeIf { it > 0 } ?: p.track?.durationMs ?: 0,
+            hasNext = index < queue.size - 1,
+            upcoming = queue.drop(index + 1).mapIndexed { i, t -> QueueEntry(index + 1 + i, "remote_${index + 1 + i}", t, QueueSource.Context, null) },
+            previous = queue.getOrNull(index - 1),
+            next = queue.getOrNull(index + 1),
+        )
+    }
+
+    private fun routed(action: String, value: Double? = null): Boolean {
+        if (!remote) return false
+        connect.command(action, value)
+        return true
+    }
+
+    fun playHere() = connect.transfer(connect.deviceId)
+
+    fun transferTo(id: String) = connect.transfer(id)
 
     private fun withController(block: (MediaController) -> Unit) {
         controller?.let(block) ?: pending.add(block)
@@ -108,12 +149,19 @@ class PlayerConnection(context: Context, private val library: Library) {
 
     val position = flow {
         while (true) {
-            emit(controller?.currentPosition ?: 0L)
-            delay(if (_state.value.isPlaying) 200 else 600)
+            emit(positionNow())
+            delay(if (state.value.isPlaying) 200 else 600)
         }
     }.distinctUntilChanged()
 
-    fun positionNow(): Long = controller?.currentPosition ?: 0
+    fun positionNow(): Long {
+        val s = connect.status.value
+        val r = s.remote?.takeIf { it.track != null } ?: return controller?.currentPosition ?: 0
+        val elapsed = if (r.playing) (System.currentTimeMillis() - s.remoteAtMs).coerceAtLeast(0) else 0
+        val ms = (r.position * 1000).toLong() + elapsed
+        val dur = (r.duration * 1000).toLong()
+        return if (dur > 0) ms.coerceAtMost(dur) else ms
+    }
 
     fun bufferedNow(): Long = controller?.bufferedPosition ?: 0
 
@@ -198,7 +246,11 @@ class PlayerConnection(context: Context, private val library: Library) {
         }
     }
 
-    fun toggle() = withController { c ->
+    fun toggle() {
+        if (!routed("toggle")) toggleLocal()
+    }
+
+    private fun toggleLocal() = withController { c ->
         if (c.playerError != null) {
             c.prepare()
             c.play()
@@ -208,30 +260,42 @@ class PlayerConnection(context: Context, private val library: Library) {
         }
     }
 
-    fun next() = withController { it.seekToNext() }
+    fun next() {
+        if (!routed("next")) withController { it.seekToNext() }
+    }
 
-    fun previous() = withController { c ->
+    fun previous() {
+        if (!routed("previous")) previousLocal()
+    }
+
+    private fun previousLocal() = withController { c ->
         if (c.currentPosition > 3000 || !c.hasPreviousMediaItem()) c.seekTo(0) else c.seekToPreviousMediaItem()
     }
 
-    fun seekTo(ms: Long) = withController { it.seekTo(ms) }
+    fun seekTo(ms: Long) {
+        if (!routed("seek", ms / 1000.0)) withController { it.seekTo(ms) }
+    }
 
-    fun skipNextItem() = withController { if (it.hasNextMediaItem()) it.seekToNextMediaItem() }
+    fun skipNextItem() {
+        if (!routed("next")) withController { if (it.hasNextMediaItem()) it.seekToNextMediaItem() }
+    }
 
-    fun skipPreviousItem() = withController { if (it.hasPreviousMediaItem()) it.seekToPreviousMediaItem() }
+    fun skipPreviousItem() {
+        if (!routed("previous")) withController { if (it.hasPreviousMediaItem()) it.seekToPreviousMediaItem() }
+    }
 
-    fun skipTo(index: Int) = withController { c ->
+    fun skipTo(index: Int) = if (remote) Unit else withController { c ->
         c.seekTo(index, 0)
         c.play()
     }
 
-    fun remove(index: Int) = withController { it.removeMediaItem(index) }
+    fun remove(index: Int) = if (remote) Unit else withController { it.removeMediaItem(index) }
 
-    fun move(from: Int, to: Int) = withController { it.moveMediaItem(from, to) }
+    fun move(from: Int, to: Int) = if (remote) Unit else withController { it.moveMediaItem(from, to) }
 
-    fun toggleShuffle() = withController { it.shuffleModeEnabled = !it.shuffleModeEnabled }
+    fun toggleShuffle() = if (remote) Unit else withController { it.shuffleModeEnabled = !it.shuffleModeEnabled }
 
-    fun cycleRepeat() = withController { c ->
+    fun cycleRepeat() = if (remote) Unit else withController { c ->
         c.repeatMode = when (c.repeatMode) {
             Player.REPEAT_MODE_OFF -> Player.REPEAT_MODE_ALL
             Player.REPEAT_MODE_ALL -> Player.REPEAT_MODE_ONE

@@ -55,6 +55,7 @@ import st.monochrome.app.ui.theme.darken
 fun MiniPlayer(onExpand: () -> Unit, modifier: Modifier = Modifier) {
     val mono = LocalMono.current
     val state by mono.player.state.collectAsStateWithLifecycle()
+    val connect by mono.player.connect.status.collectAsStateWithLifecycle()
     val position by mono.player.position.collectAsStateWithLifecycle(0L)
     val track = state.current ?: return
     val accent = LocalAccent.current
@@ -94,15 +95,17 @@ fun MiniPlayer(onExpand: () -> Unit, modifier: Modifier = Modifier) {
             ) { t ->
                 Column {
                     Text(t.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    val on = connect.remote?.let { connect.activeName ?: "another device" }
                     Text(
-                        state.error ?: t.artistLine,
+                        state.error ?: on?.let { "Playing on $it" } ?: t.artistLine,
                         style = MaterialTheme.typography.bodySmall,
-                        color = if (state.error != null) MaterialTheme.colorScheme.error else Color.White.copy(alpha = 0.7f),
+                        color = if (state.error != null) MaterialTheme.colorScheme.error else Color.White.copy(alpha = if (on != null) 0.9f else 0.7f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
+            if (connect.remote != null || connect.devices.size > 1) DevicesButton()
             Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
                 if (state.buffering && state.playWhenReady) CircularProgressIndicator(
                     color = Color.White.copy(alpha = 0.5f),

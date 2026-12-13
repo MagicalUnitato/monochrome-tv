@@ -228,6 +228,7 @@ fun FullPlayer(onCollapse: () -> Unit) {
                     }
                 }
             }
+            RemoteBanner()
             Progress()
             Controls()
             Row(
@@ -240,6 +241,7 @@ fun FullPlayer(onCollapse: () -> Unit) {
                 Spacer(Modifier.weight(1f))
                 PlaybackQuickControls()
                 Spacer(Modifier.weight(1f))
+                DevicesButton()
                 ToggleIcon(Icons.AutoMirrored.Rounded.QueueMusic, "Queue", panel == Panel.Queue) {
                     panel = if (panel == Panel.Queue) Panel.Art else Panel.Queue
                 }

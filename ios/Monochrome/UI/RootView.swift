@@ -4,6 +4,8 @@ struct RootView: View {
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
     @Environment(PlayerEngine.self) private var player
+    @Environment(DeviceConnect.self) private var devices
+    private var shown: Bool { player.active || devices.remote != nil }
 
     var body: some View {
         @Bindable var router = router
@@ -22,8 +24,8 @@ struct RootView: View {
             AddToPlaylistSheet(tracks: batch.tracks)
         }
         .exportHost()
-        .onChange(of: player.active) { _, active in if !active { router.playerExpanded = false } }
-        .task(id: player.currentTrack?.artwork) { await model.updateAccent(for: player.currentTrack?.artwork) }
+        .onChange(of: shown) { _, active in if !active { router.playerExpanded = false } }
+        .task(id: (devices.remoteTrack ?? player.currentTrack)?.artwork) { await model.updateAccent(for: (devices.remoteTrack ?? player.currentTrack)?.artwork) }
 
     }
 
@@ -49,7 +51,7 @@ struct RootView: View {
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                     }
                     VStack(spacing: 0) {
-                        if player.active {
+                        if shown {
                             MiniPlayer()
                                 .padding(.top, 8)
                                 .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -67,7 +69,7 @@ struct RootView: View {
                 .frame(maxHeight: .infinity, alignment: .bottom)
                 .ignoresSafeArea(.keyboard)
 
-                if router.playerExpanded, player.active {
+                if router.playerExpanded, shown {
                     FullPlayer()
                         .transition(.asymmetric(
                             insertion: .move(edge: .bottom).combined(with: .opacity).animation(.spring(ratio: 0.9, stiffness: 300)),
@@ -77,11 +79,11 @@ struct RootView: View {
                 }
 
                 ChallengeHost()
-                    .padding(.bottom, router.playerExpanded && player.active ? 140 : 64 + (player.active ? 76 : 24) + 8)
+                    .padding(.bottom, router.playerExpanded && shown ? 140 : 64 + (shown ? 76 : 24) + 8)
                     .zIndex(3)
             }
             .background(Mono.black)
-            .animation(.spring(ratio: 0.86, stiffness: 340), value: player.active)
+            .animation(.spring(ratio: 0.86, stiffness: 340), value: shown)
     }
 }
 
@@ -89,6 +91,8 @@ struct RootView: View {
 private struct GlassRoot: View {
     @Environment(Router.self) private var router
     @Environment(PlayerEngine.self) private var player
+    @Environment(DeviceConnect.self) private var devices
+    private var shown: Bool { player.active || devices.remote != nil }
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -100,10 +104,10 @@ private struct GlassRoot: View {
                 }
             }
             .tabBarMinimizeBehavior(.onScrollDown)
-            .tabViewBottomAccessory(isEnabled: player.active) { AccessoryPlayer() }
+            .tabViewBottomAccessory(isEnabled: shown) { AccessoryPlayer() }
             .environment(\.glassChrome, true)
 
-            if router.playerExpanded, player.active {
+            if router.playerExpanded, shown {
                 FullPlayer()
                     .transition(.asymmetric(
                         insertion: .move(edge: .bottom).combined(with: .opacity).animation(.spring(ratio: 0.9, stiffness: 300)),
@@ -113,11 +117,11 @@ private struct GlassRoot: View {
             }
 
             ChallengeHost()
-                .padding(.bottom, router.playerExpanded && player.active ? 140 : (player.active ? 120 : 64))
+                .padding(.bottom, router.playerExpanded && shown ? 140 : (shown ? 120 : 64))
                 .zIndex(3)
         }
         .background(Mono.black)
-        .animation(.spring(ratio: 0.86, stiffness: 340), value: player.active)
+        .animation(.spring(ratio: 0.86, stiffness: 340), value: shown)
     }
 }
 
@@ -232,11 +236,13 @@ extension UINavigationController: @retroactive UIGestureRecognizerDelegate {
 
 private struct BottomBarInset: ViewModifier {
     @Environment(PlayerEngine.self) private var player
+    @Environment(DeviceConnect.self) private var devices
+    private var shown: Bool { player.active || devices.remote != nil }
     @Environment(\.glassChrome) private var glass
 
     func body(content: Content) -> some View {
         content.safeAreaInset(edge: .bottom, spacing: 0) {
-            Color.clear.frame(height: glass ? 16 : 64 + (player.active ? 76 : 24))
+            Color.clear.frame(height: glass ? 16 : 64 + (shown ? 76 : 24))
         }
     }
 }

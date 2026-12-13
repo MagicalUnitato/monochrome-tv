@@ -35,6 +35,7 @@ class PlaybackService : MediaLibraryService() {
     private lateinit var player: ExoPlayer
     private var audio: PlaybackAudio? = null
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private var sync: ConnectSync? = null
     private val retries = HashMap<String, Int>()
     private val reported = HashSet<String>()
     private var autoJob: Job? = null
@@ -156,6 +157,7 @@ class PlaybackService : MediaLibraryService() {
             }
         }
         session = MediaLibrarySession.Builder(this, player, AutoLibrary(packageName, container, scope)).setSessionActivity(intent).build()
+        sync = ConnectSync(player, container, scope).also { it.attach() }
     }
 
     private fun remaining(): Int {
@@ -223,6 +225,8 @@ class PlaybackService : MediaLibraryService() {
     }
 
     override fun onDestroy() {
+        sync?.detach()
+        sync = null
         audio?.release()
         scope.cancel()
         session?.run {

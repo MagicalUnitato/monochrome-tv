@@ -283,6 +283,10 @@ impl Account {
         self.inner.lock().unwrap().token.clone()
     }
 
+    pub(crate) fn bearer(&self) -> Option<String> {
+        self.token()
+    }
+
     pub(crate) async fn request(&self, method: &str, path: &str, body: Option<Value>, auth: bool) -> Result<Option<Value>> {
         let m = reqwest::Method::from_bytes(method.as_bytes()).map_err(|e| CoreError::Internal(e.to_string()))?;
         let mut req = self

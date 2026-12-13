@@ -54,6 +54,7 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         vm.container.sync.refreshIfStale()
+        vm.container.connect.reconnect()
     }
 
     private fun handle(intent: Intent?) {

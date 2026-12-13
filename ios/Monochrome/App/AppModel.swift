@@ -127,6 +127,7 @@ final class AppModel {
     let downloads: DownloadStore
     let player: PlayerEngine
     let router = Router()
+    let devices: DeviceConnect
     var accent: Color = Mono.defaultAccent
 
     init(data: MonoData) {
@@ -137,6 +138,7 @@ final class AppModel {
         account = AccountStore(data: data)
         downloads = DownloadStore(data: data)
         player = PlayerEngine(data: data, library: library, downloads: downloads)
+        devices = DeviceConnect(data: data, player: player, router: router)
         MenuStore.shared.attach(data)
         data.connect { [weak self] in self?.handle($0) }
         library.load()

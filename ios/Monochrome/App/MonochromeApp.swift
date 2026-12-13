@@ -16,6 +16,7 @@ struct MonochromeApp: App {
                 .environment(model.account)
                 .environment(model.session)
                 .environment(model.downloads)
+                .environment(model.devices)
                 .monoAppearance()
                 .task { await model.start() }
                 .onOpenURL { url in
@@ -26,7 +27,7 @@ struct MonochromeApp: App {
                 .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { a in
                     if let url = a.webpageURL { _ = model.router.openLink(url.absoluteString) }
                 }
-                .onChange(of: phase) { _, p in if p == .active { model.account.refreshIfStale() } }
+                .onChange(of: phase) { _, p in if p == .active { model.account.refreshIfStale(); model.devices.reconnect() } }
         }
     }
 }

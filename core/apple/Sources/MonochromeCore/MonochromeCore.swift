@@ -1772,6 +1772,554 @@ public func FfiConverterTypeCloudSync_lift(_ handle: UInt64) throws -> CloudSync
 
 
 
+public protocol ConnectProtocol: AnyObject, Sendable {
+    
+    func command(action: String, value: Double?) 
+    
+    func currentStatus()  -> ConnectStatus
+    
+    func isActive()  -> Bool
+    
+    func reconnect() 
+    
+    func remoteActive()  -> Bool
+    
+    func rename(name: String) 
+    
+    func report(playback: ConnectPlayback, claim: Bool) 
+    
+    func setListener(listener: ConnectListener) 
+    
+    func start(deviceId: String, name: String, kind: String) 
+    
+    func stop() 
+    
+    func transfer(to: String, current: ConnectPlayback?) 
+    
+}
+open class Connect: ConnectProtocol, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_mono_core_fn_clone_connect(self.handle, $0) }
+    }
+    // No primary constructor declared for this class.
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_mono_core_fn_free_connect(handle, $0) }
+    }
+
+    
+
+    
+open func command(action: String, value: Double?)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_connect_command(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(action),
+        FfiConverterOptionDouble.lower(value),uniffiCallStatus
+    )
+}
+}
+    
+open func currentStatus() -> ConnectStatus  {
+    return try!  FfiConverterTypeConnectStatus_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_connect_current_status(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func isActive() -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_connect_is_active(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func reconnect()  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_connect_reconnect(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+    
+open func remoteActive() -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_connect_remote_active(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func rename(name: String)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_connect_rename(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(name),uniffiCallStatus
+    )
+}
+}
+    
+open func report(playback: ConnectPlayback, claim: Bool)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_connect_report(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeConnectPlayback_lower(playback),
+        FfiConverterBool.lower(claim),uniffiCallStatus
+    )
+}
+}
+    
+open func setListener(listener: ConnectListener)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_connect_set_listener(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeConnectListener_lower(listener),uniffiCallStatus
+    )
+}
+}
+    
+open func start(deviceId: String, name: String, kind: String)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_connect_start(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(deviceId),
+        FfiConverterString.lower(name),
+        FfiConverterString.lower(kind),uniffiCallStatus
+    )
+}
+}
+    
+open func stop()  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_connect_stop(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+    
+open func transfer(to: String, current: ConnectPlayback?)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_connect_transfer(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(to),
+        FfiConverterOptionTypeConnectPlayback.lower(current),uniffiCallStatus
+    )
+}
+}
+    
+
+    
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeConnect: FfiConverter {
+    typealias FfiType = UInt64
+    typealias SwiftType = Connect
+
+    public static func lift(_ handle: UInt64) throws -> Connect {
+        return Connect(unsafeFromHandle: handle)
+    }
+
+    public static func lower(_ value: Connect) -> UInt64 {
+        return value.uniffiCloneHandle()
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> Connect {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: Connect, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeConnect_lift(_ handle: UInt64) throws -> Connect {
+    return try FfiConverterTypeConnect.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeConnect_lower(_ value: Connect) -> UInt64 {
+    return FfiConverterTypeConnect.lower(value)
+}
+
+
+
+
+
+
+public protocol ConnectListener: AnyObject, Sendable {
+    
+    func onStatus(status: ConnectStatus) 
+    
+    func onTakeover(playback: ConnectPlayback, play: Bool) 
+    
+    func onRelease(byName: String?) 
+    
+    func onCommand(action: String, value: Double?) 
+    
+}
+open class ConnectListenerImpl: ConnectListener, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_mono_core_fn_clone_connectlistener(self.handle, $0) }
+    }
+    // No primary constructor declared for this class.
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_mono_core_fn_free_connectlistener(handle, $0) }
+    }
+
+    
+
+    
+open func onStatus(status: ConnectStatus)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_connectlistener_on_status(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeConnectStatus_lower(status),uniffiCallStatus
+    )
+}
+}
+    
+open func onTakeover(playback: ConnectPlayback, play: Bool)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_connectlistener_on_takeover(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeConnectPlayback_lower(playback),
+        FfiConverterBool.lower(play),uniffiCallStatus
+    )
+}
+}
+    
+open func onRelease(byName: String?)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_connectlistener_on_release(
+            self.uniffiCloneHandle(),
+        FfiConverterOptionString.lower(byName),uniffiCallStatus
+    )
+}
+}
+    
+open func onCommand(action: String, value: Double?)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_connectlistener_on_command(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(action),
+        FfiConverterOptionDouble.lower(value),uniffiCallStatus
+    )
+}
+}
+    
+
+    
+}
+
+
+
+// Put the implementation in a struct so we don't pollute the top-level namespace
+fileprivate struct UniffiCallbackInterfaceConnectListener {
+
+    // Create the VTable using a series of closures.
+    // Swift automatically converts these into C callback functions.
+    //
+    // Store the vtable directly.
+    static let vtable: UniffiVTableCallbackInterfaceConnectListener = UniffiVTableCallbackInterfaceConnectListener(
+        uniffiFree: { (uniffiHandle: UInt64) -> () in
+            do {
+                try FfiConverterTypeConnectListener.handleMap.remove(handle: uniffiHandle)
+            } catch {
+                print("Uniffi callback interface ConnectListener: handle missing in uniffiFree")
+            }
+        },
+        uniffiClone: { (uniffiHandle: UInt64) -> UInt64 in
+            do {
+                return try FfiConverterTypeConnectListener.handleMap.clone(handle: uniffiHandle)
+            } catch {
+                fatalError("Uniffi callback interface ConnectListener: handle missing in uniffiClone")
+            }
+        },
+        onStatus: { (
+            uniffiHandle: UInt64,
+            status: RustBuffer,
+            uniffiOutReturn: UnsafeMutableRawPointer,
+            uniffiCallStatus: UnsafeMutablePointer<RustCallStatus>
+        ) in
+            nonisolated(unsafe) let status = status
+
+            let makeCall: @Sendable () throws -> () = {
+                () throws -> () in
+                guard let uniffiObj = try? FfiConverterTypeConnectListener.handleMap.get(handle: uniffiHandle) else {
+                    throw UniffiInternalError.unexpectedStaleHandle
+                }
+                return uniffiObj.onStatus(
+                     status: try FfiConverterTypeConnectStatus_lift(status)
+                )
+            }
+
+            
+            let writeReturn = { () }
+            uniffiTraitInterfaceCall(
+                callStatus: uniffiCallStatus,
+                makeCall: makeCall,
+                writeReturn: writeReturn
+            )
+        },
+        onTakeover: { (
+            uniffiHandle: UInt64,
+            playback: RustBuffer,
+            play: Int8,
+            uniffiOutReturn: UnsafeMutableRawPointer,
+            uniffiCallStatus: UnsafeMutablePointer<RustCallStatus>
+        ) in
+            nonisolated(unsafe) let playback = playback
+
+            let makeCall: @Sendable () throws -> () = {
+                () throws -> () in
+                guard let uniffiObj = try? FfiConverterTypeConnectListener.handleMap.get(handle: uniffiHandle) else {
+                    throw UniffiInternalError.unexpectedStaleHandle
+                }
+                return uniffiObj.onTakeover(
+                     playback: try FfiConverterTypeConnectPlayback_lift(playback),
+                     play: try FfiConverterBool.lift(play)
+                )
+            }
+
+            
+            let writeReturn = { () }
+            uniffiTraitInterfaceCall(
+                callStatus: uniffiCallStatus,
+                makeCall: makeCall,
+                writeReturn: writeReturn
+            )
+        },
+        onRelease: { (
+            uniffiHandle: UInt64,
+            byName: RustBuffer,
+            uniffiOutReturn: UnsafeMutableRawPointer,
+            uniffiCallStatus: UnsafeMutablePointer<RustCallStatus>
+        ) in
+            nonisolated(unsafe) let byName = byName
+
+            let makeCall: @Sendable () throws -> () = {
+                () throws -> () in
+                guard let uniffiObj = try? FfiConverterTypeConnectListener.handleMap.get(handle: uniffiHandle) else {
+                    throw UniffiInternalError.unexpectedStaleHandle
+                }
+                return uniffiObj.onRelease(
+                     byName: try FfiConverterOptionString.lift(byName)
+                )
+            }
+
+            
+            let writeReturn = { () }
+            uniffiTraitInterfaceCall(
+                callStatus: uniffiCallStatus,
+                makeCall: makeCall,
+                writeReturn: writeReturn
+            )
+        },
+        onCommand: { (
+            uniffiHandle: UInt64,
+            action: RustBuffer,
+            value: RustBuffer,
+            uniffiOutReturn: UnsafeMutableRawPointer,
+            uniffiCallStatus: UnsafeMutablePointer<RustCallStatus>
+        ) in
+            nonisolated(unsafe) let action = action
+            nonisolated(unsafe) let value = value
+
+            let makeCall: @Sendable () throws -> () = {
+                () throws -> () in
+                guard let uniffiObj = try? FfiConverterTypeConnectListener.handleMap.get(handle: uniffiHandle) else {
+                    throw UniffiInternalError.unexpectedStaleHandle
+                }
+                return uniffiObj.onCommand(
+                     action: try FfiConverterString.lift(action),
+                     value: try FfiConverterOptionDouble.lift(value)
+                )
+            }
+
+            
+            let writeReturn = { () }
+            uniffiTraitInterfaceCall(
+                callStatus: uniffiCallStatus,
+                makeCall: makeCall,
+                writeReturn: writeReturn
+            )
+        }
+    )
+
+    // Rust stores this pointer for future callback invocations, so it must live
+    // for the process lifetime (not just for the init function call).
+    //
+    // `nonisolated(unsafe)` is needed under Swift 6 strict concurrency.
+    // This is safe because the pointee is initialized once during static init
+    // and never mutated by either side of the FFI.  Its fields are C function pointers.
+    nonisolated(unsafe) static let vtablePtr: UnsafePointer<UniffiVTableCallbackInterfaceConnectListener> = {
+        let ptr = UnsafeMutablePointer<UniffiVTableCallbackInterfaceConnectListener>.allocate(capacity: 1)
+        ptr.initialize(to: vtable)
+        return UnsafePointer(ptr)
+    }()
+}
+
+private func uniffiCallbackInitConnectListener() {
+    uniffi_mono_core_fn_init_callback_vtable_connectlistener(UniffiCallbackInterfaceConnectListener.vtablePtr)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeConnectListener: FfiConverter {
+    fileprivate static let handleMap = UniffiHandleMap<ConnectListener>()
+
+    typealias FfiType = UInt64
+    typealias SwiftType = ConnectListener
+
+    public static func lift(_ handle: UInt64) throws -> ConnectListener {
+        if ((handle & 1) == 0) {
+            // Rust-generated handle, construct a new class that uses the handle to implement the
+            // interface
+            return ConnectListenerImpl(unsafeFromHandle: handle)
+        } else {
+            // Swift-generated handle, get the object from the handle map
+            return try handleMap.remove(handle: handle)
+        }
+    }
+
+    public static func lower(_ value: ConnectListener) -> UInt64 {
+         if let rustImpl = value as? ConnectListenerImpl {
+             // Rust-implemented object.  Clone the handle and return it
+            return rustImpl.uniffiCloneHandle()
+         } else {
+            // Swift object, generate a new vtable handle and return that.
+            return handleMap.insert(obj: value)
+         }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ConnectListener {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: ConnectListener, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeConnectListener_lift(_ handle: UInt64) throws -> ConnectListener {
+    return try FfiConverterTypeConnectListener.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeConnectListener_lower(_ value: ConnectListener) -> UInt64 {
+    return FfiConverterTypeConnectListener.lower(value)
+}
+
+
+
+
+
+
 public protocol CoreListener: AnyObject, Sendable {
     
     func onLibrary(state: LibraryState, revision: UInt64) 
@@ -3870,6 +4418,8 @@ public protocol MonoCoreProtocol: AnyObject, Sendable {
     
     func catalog()  -> Catalog
     
+    func connect()  -> Connect
+    
     func downloads()  -> Downloads
     
     func fetch(url: String, range: String?) async throws  -> HttpResponse
@@ -4060,6 +4610,15 @@ open func catalog() -> Catalog  {
     return try!  FfiConverterTypeCatalog_lift(try! rustCall() {
         uniffiCallStatus in
     uniffi_mono_core_fn_method_monocore_catalog(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func connect() -> Connect  {
+    return try!  FfiConverterTypeConnect_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_monocore_connect(
             self.uniffiCloneHandle(),uniffiCallStatus
     )
 })
@@ -7801,6 +8360,224 @@ public func FfiConverterTypeCatalogPlaylist_lift(_ buf: RustBuffer) throws -> Ca
 #endif
 @Sendable public func FfiConverterTypeCatalogPlaylist_lower(_ value: CatalogPlaylist) -> RustBuffer {
     return FfiConverterTypeCatalogPlaylist.lower(value)
+}
+
+
+public struct ConnectDevice: Equatable, Hashable {
+    public var id: String
+    public var name: String
+    public var kind: String
+    public var active: Bool
+    public var isSelf: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, name: String, kind: String, active: Bool, isSelf: Bool) {
+        self.id = id
+        self.name = name
+        self.kind = kind
+        self.active = active
+        self.isSelf = isSelf
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension ConnectDevice: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeConnectDevice: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ConnectDevice {
+        return
+            try ConnectDevice(
+                id: FfiConverterString.read(from: &buf), 
+                name: FfiConverterString.read(from: &buf), 
+                kind: FfiConverterString.read(from: &buf), 
+                active: FfiConverterBool.read(from: &buf), 
+                isSelf: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ConnectDevice, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterString.write(value.kind, into: &buf)
+        FfiConverterBool.write(value.active, into: &buf)
+        FfiConverterBool.write(value.isSelf, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeConnectDevice_lift(_ buf: RustBuffer) throws -> ConnectDevice {
+    return try FfiConverterTypeConnectDevice.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeConnectDevice_lower(_ value: ConnectDevice) -> RustBuffer {
+    return FfiConverterTypeConnectDevice.lower(value)
+}
+
+
+public struct ConnectPlayback: Equatable, Hashable {
+    public var track: Track?
+    public var queue: [Track]
+    public var index: UInt32
+    public var position: Double
+    public var duration: Double
+    public var playing: Bool
+    public var volume: Double
+    public var shuffle: Bool
+    public var `repeat`: Int32
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(track: Track?, queue: [Track], index: UInt32, position: Double, duration: Double, playing: Bool, volume: Double, shuffle: Bool, `repeat`: Int32) {
+        self.track = track
+        self.queue = queue
+        self.index = index
+        self.position = position
+        self.duration = duration
+        self.playing = playing
+        self.volume = volume
+        self.shuffle = shuffle
+        self.`repeat` = `repeat`
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension ConnectPlayback: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeConnectPlayback: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ConnectPlayback {
+        return
+            try ConnectPlayback(
+                track: FfiConverterOptionTypeTrack.read(from: &buf), 
+                queue: FfiConverterSequenceTypeTrack.read(from: &buf), 
+                index: FfiConverterUInt32.read(from: &buf), 
+                position: FfiConverterDouble.read(from: &buf), 
+                duration: FfiConverterDouble.read(from: &buf), 
+                playing: FfiConverterBool.read(from: &buf), 
+                volume: FfiConverterDouble.read(from: &buf), 
+                shuffle: FfiConverterBool.read(from: &buf), 
+                repeat: FfiConverterInt32.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ConnectPlayback, into buf: inout [UInt8]) {
+        FfiConverterOptionTypeTrack.write(value.track, into: &buf)
+        FfiConverterSequenceTypeTrack.write(value.queue, into: &buf)
+        FfiConverterUInt32.write(value.index, into: &buf)
+        FfiConverterDouble.write(value.position, into: &buf)
+        FfiConverterDouble.write(value.duration, into: &buf)
+        FfiConverterBool.write(value.playing, into: &buf)
+        FfiConverterDouble.write(value.volume, into: &buf)
+        FfiConverterBool.write(value.shuffle, into: &buf)
+        FfiConverterInt32.write(value.`repeat`, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeConnectPlayback_lift(_ buf: RustBuffer) throws -> ConnectPlayback {
+    return try FfiConverterTypeConnectPlayback.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeConnectPlayback_lower(_ value: ConnectPlayback) -> RustBuffer {
+    return FfiConverterTypeConnectPlayback.lower(value)
+}
+
+
+public struct ConnectStatus: Equatable, Hashable {
+    public var connected: Bool
+    public var devices: [ConnectDevice]
+    public var active: String?
+    public var activeName: String?
+    public var remote: ConnectPlayback?
+    public var remoteAtMs: Int64
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(connected: Bool, devices: [ConnectDevice], active: String?, activeName: String?, remote: ConnectPlayback?, remoteAtMs: Int64) {
+        self.connected = connected
+        self.devices = devices
+        self.active = active
+        self.activeName = activeName
+        self.remote = remote
+        self.remoteAtMs = remoteAtMs
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension ConnectStatus: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeConnectStatus: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ConnectStatus {
+        return
+            try ConnectStatus(
+                connected: FfiConverterBool.read(from: &buf), 
+                devices: FfiConverterSequenceTypeConnectDevice.read(from: &buf), 
+                active: FfiConverterOptionString.read(from: &buf), 
+                activeName: FfiConverterOptionString.read(from: &buf), 
+                remote: FfiConverterOptionTypeConnectPlayback.read(from: &buf), 
+                remoteAtMs: FfiConverterInt64.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ConnectStatus, into buf: inout [UInt8]) {
+        FfiConverterBool.write(value.connected, into: &buf)
+        FfiConverterSequenceTypeConnectDevice.write(value.devices, into: &buf)
+        FfiConverterOptionString.write(value.active, into: &buf)
+        FfiConverterOptionString.write(value.activeName, into: &buf)
+        FfiConverterOptionTypeConnectPlayback.write(value.remote, into: &buf)
+        FfiConverterInt64.write(value.remoteAtMs, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeConnectStatus_lift(_ buf: RustBuffer) throws -> ConnectStatus {
+    return try FfiConverterTypeConnectStatus.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeConnectStatus_lower(_ value: ConnectStatus) -> RustBuffer {
+    return FfiConverterTypeConnectStatus.lower(value)
 }
 
 
@@ -13566,6 +14343,30 @@ fileprivate struct FfiConverterOptionTypeAlbumPage: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionTypeConnectPlayback: FfiConverterRustBuffer {
+    typealias SwiftType = ConnectPlayback?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeConnectPlayback.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeConnectPlayback.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterOptionTypeDownloadItem: FfiConverterRustBuffer {
     typealias SwiftType = DownloadItem?
 
@@ -14265,6 +15066,31 @@ fileprivate struct FfiConverterSequenceTypeCatalogPlaylist: FfiConverterRustBuff
         seq.reserveCapacity(Int(len))
         for _ in 0 ..< len {
             seq.append(try FfiConverterTypeCatalogPlaylist.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeConnectDevice: FfiConverterRustBuffer {
+    typealias SwiftType = [ConnectDevice]
+
+    public static func write(_ value: [ConnectDevice], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeConnectDevice.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [ConnectDevice] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [ConnectDevice]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeConnectDevice.read(from: &buf))
         }
         return seq
     }
@@ -15555,6 +16381,9 @@ private let initializationResult: InitializationResult = {
     if (uniffi_mono_core_checksum_method_monocore_catalog() != 43002) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_mono_core_checksum_method_monocore_connect() != 55285) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_mono_core_checksum_method_monocore_downloads() != 13725) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -15790,6 +16619,51 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_catalog_search() != 46581) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_connect_command() != 62288) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_connect_current_status() != 20663) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_connect_is_active() != 3430) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_connect_reconnect() != 59136) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_connect_remote_active() != 20721) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_connect_rename() != 39767) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_connect_report() != 28410) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_connect_set_listener() != 24671) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_connect_start() != 52978) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_connect_stop() != 63973) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_connect_transfer() != 55366) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_connectlistener_on_status() != 5589) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_connectlistener_on_takeover() != 19092) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_connectlistener_on_release() != 26796) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_connectlistener_on_command() != 35356) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_downloads_cancel() != 53732) {
@@ -16235,6 +17109,7 @@ private let initializationResult: InitializationResult = {
     }
 
     uniffiCallbackInitChallengeHandler()
+    uniffiCallbackInitConnectListener()
     uniffiCallbackInitCoreListener()
     uniffiCallbackInitImportProgressListener()
     uniffiCallbackInitSecureStorage()

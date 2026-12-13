@@ -60,9 +60,11 @@ struct SettingsScreen: View {
     @Environment(DownloadStore.self) private var downloads
     @Environment(PlayerEngine.self) private var player
     @Environment(AccountStore.self) private var account
+    @Environment(DeviceConnect.self) private var devices
     @Environment(Router.self) private var router
     @Environment(\.openURL) private var openURL
     @State private var cacheBytes = -1
+    @State private var renaming = false
     @State private var editingAPI = false
     @State private var removingDownloads = false
     @State private var scrobbling = false
@@ -114,6 +116,13 @@ struct SettingsScreen: View {
                 SettingRow(title: "Offline mode", subtitle: "Only play downloaded songs", action: { downloads.setOffline(!downloads.offlineMode) }) {
                     Toggle("", isOn: Binding(get: { downloads.offlineMode }, set: { downloads.setOffline($0) }))
                         .labelsHidden().toggleStyle(MonoToggleStyle())
+                }
+                SettingRow(title: "Sync Across Devices", subtitle: "Control and switch playback between your signed-in devices", action: { devices.setEnabled(!devices.enabled) }) {
+                    Toggle("", isOn: Binding(get: { devices.enabled }, set: { devices.setEnabled($0) }))
+                        .labelsHidden().toggleStyle(MonoToggleStyle())
+                }
+                if devices.enabled {
+                    SettingRow(title: "Device Name", subtitle: devices.name) { renaming = true }
                 }
                 NavigationLink { PlaybackSettingsScreen().bottomBarInset() } label: {
                     SettingRow(title: "Speed, crossfade & volume", subtitle: "Playback speed, gapless, crossfade and ReplayGain") {
@@ -183,6 +192,7 @@ struct SettingsScreen: View {
         .nativeNav("Settings")
         .task { cacheBytes = await ImagePipeline.shared.diskUsage }
         .sheet(isPresented: $editingAPI) { APIEditor() }
+        .sheet(isPresented: $renaming) { DeviceNameEditor() }
         .navigationDestination(isPresented: $scrobbling) { ScrobblingScreen() }
         .alert("Remove all downloads?", isPresented: $removingDownloads) {
             Button("Cancel", role: .cancel) {}
@@ -263,6 +273,25 @@ private struct APIEditor: View {
                 error = "Couldn't reach a compatible API at that URL"
             }
         }
+    }
+}
+
+private struct DeviceNameEditor: View {
+    @Environment(DeviceConnect.self) private var devices
+    @Environment(\.dismiss) private var dismiss
+    @State private var text = ""
+
+    var body: some View {
+        let valid = !text.trimmingCharacters(in: .whitespaces).isEmpty
+        EditorScaffold(title: "Device Name", confirm: "Save", canSave: valid) {
+            devices.setName(text)
+            dismiss()
+        } content: {
+            Text("Shown to your other devices when switching where music plays.")
+                .mono(.bodyMedium).foregroundStyle(Mono.muted)
+            EditorField(label: "Name", text: $text)
+        }
+        .onAppear { text = devices.name }
     }
 }
 
