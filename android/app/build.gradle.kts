@@ -19,8 +19,8 @@ android {
         applicationId = "st.monochrome.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2009
-        versionName = "0.2.9"
+        versionCode = 2010
+        versionName = "0.2.10"
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
     }
 
@@ -52,6 +52,11 @@ android {
 
     lint {
         disable += "UnsafeOptInUsageError"
+    }
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
     }
 
     buildFeatures {
