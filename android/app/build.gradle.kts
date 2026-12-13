@@ -19,8 +19,8 @@ android {
         applicationId = "st.monochrome.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = System.getenv("VERSION_CODE")?.toIntOrNull() ?: 1
-        versionName = System.getenv("VERSION_NAME") ?: "0.1.0"
+        versionCode = 2008
+        versionName = "0.2.8"
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
     }
 
@@ -41,7 +41,7 @@ android {
             isShrinkResources = true
             vcsInfo.include = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release")
         }
     }
 

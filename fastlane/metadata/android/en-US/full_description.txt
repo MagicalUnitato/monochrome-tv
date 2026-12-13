@@ -1,0 +1,16 @@
+Monochrome is a free, open-source music player for streaming in lossless and hi-res quality.
+
+<b>Features</b>
+<ul>
+<li>Lossless and hi-res streaming, with no account required</li>
+<li>Search albums, artists, tracks and playlists</li>
+<li>Synced lyrics</li>
+<li>Your library: liked tracks, albums, artists and your own playlists</li>
+<li>Optional sign-in to sync your library, plus playback sync and handoff between your devices</li>
+<li>Offline downloads</li>
+<li>Equalizer with AutoEq headphone presets</li>
+<li>Sleep timer, Android Auto and media notification controls</li>
+<li>Last.fm scrobbling</li>
+</ul>
+
+Monochrome is also available on the web at monochrome.st.

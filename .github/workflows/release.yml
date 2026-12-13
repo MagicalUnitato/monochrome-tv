@@ -84,6 +84,11 @@ jobs:
           printf '%s' "$KEYSTORE_PASSWORD" > "$HOME/.monochrome-signing/release.pass"
           chmod 600 "$HOME/.monochrome-signing/"*
 
+      - name: Check version in source
+        run: |
+          grep -q "versionCode = $VERSION_CODE$" android/app/build.gradle.kts || { echo "::error::Set versionCode = $VERSION_CODE in android/app/build.gradle.kts"; exit 1; }
+          grep -q "versionName = \"$VERSION_NAME\"$" android/app/build.gradle.kts || { echo "::error::Set versionName = \"$VERSION_NAME\" in android/app/build.gradle.kts"; exit 1; }
+
       - name: Build APK
         working-directory: android
         run: ./gradlew assembleRelease --no-daemon --stacktrace

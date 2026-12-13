@@ -1,0 +1,1 @@
+Sync playback across your signed-in devices and switch which device is playing. Can be turned off in settings.
