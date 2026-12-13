@@ -1,0 +1,1 @@
+Prepares the app for F-Droid. No changes to features.
