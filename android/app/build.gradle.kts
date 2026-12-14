@@ -19,8 +19,8 @@ android {
         applicationId = "st.monochrome.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2010
-        versionName = "0.2.10"
+        versionCode = 2011
+        versionName = "0.2.11"
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
     }
 

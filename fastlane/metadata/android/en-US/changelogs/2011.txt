@@ -1,0 +1,1 @@
+App available in 21 languages, with a language picker in Settings. Like all tracks on an album at once. Fixes for older album links.
