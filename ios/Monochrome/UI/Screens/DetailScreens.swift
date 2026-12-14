@@ -135,7 +135,8 @@ private struct AlbumContent: View {
                 DetailActions(tracks: page.tracks, from: album.title, leading: AnyView(HStack(spacing: 0) {
                     Button {
                         library.toggleAlbum(album)
-                        router.showToast(saved ? "Removed from Library" : "Saved to Library")
+                        let liked = !saved && UserDefaults.standard.bool(forKey: HomePrefs.likeAlbumTracks) ? library.likeAll(page.tracks) : 0
+                        router.showToast(saved ? "Removed from Library" : liked > 0 ? "Saved to Library and liked \(liked) \(liked == 1 ? "song" : "songs")" : "Saved to Library")
                     } label: {
                         Image(systemName: saved ? "checkmark.circle.fill" : "plus.circle")
                             .font(.system(size: 26))

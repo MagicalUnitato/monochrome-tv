@@ -14,6 +14,13 @@ class Library internal constructor(private val core: CoreLibrary, val state: Sta
 
     fun toggleAlbum(album: Album) = core.toggleAlbum(album)
 
+    fun likeAll(tracks: List<Track>): Int {
+        val liked = state.value.likedIds
+        val fresh = tracks.distinctBy { it.id }.filter { it.id !in liked }
+        fresh.forEach(core::toggleLike)
+        return fresh.size
+    }
+
     fun toggleArtist(artist: Artist) = core.toggleArtist(artist)
 
     fun recordPlay(track: Track) = core.recordPlay(track)

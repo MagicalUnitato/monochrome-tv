@@ -9,7 +9,7 @@ class HomePrefs(context: Context) {
     private val prefs = context.getSharedPreferences("home", Context.MODE_PRIVATE)
     private val flows = ConcurrentHashMap<String, MutableStateFlow<Boolean>>()
 
-    private fun state(key: String) = flows.getOrPut(key) { MutableStateFlow(prefs.getBoolean(key, true)) }
+    private fun state(key: String) = flows.getOrPut(key) { MutableStateFlow(prefs.getBoolean(key, key != LIKE_ALBUM_TRACKS)) }
 
     fun flow(key: String): StateFlow<Boolean> = state(key)
 
@@ -25,5 +25,6 @@ class HomePrefs(context: Context) {
         const val JUMP = "home-show-jump-back-in"
         const val PICKS = "home-show-editors-picks"
         const val SHUFFLE = "home-shuffle-editors-picks"
+        const val LIKE_ALBUM_TRACKS = "like-album-tracks"
     }
 }

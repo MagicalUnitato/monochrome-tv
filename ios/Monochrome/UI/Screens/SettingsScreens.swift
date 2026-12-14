@@ -65,6 +65,7 @@ struct SettingsScreen: View {
     @Environment(\.openURL) private var openURL
     @State private var cacheBytes = -1
     @State private var renaming = false
+    @AppStorage(HomePrefs.likeAlbumTracks) private var likeAlbumTracks = false
     @State private var editingAPI = false
     @State private var removingDownloads = false
     @State private var scrobbling = false
@@ -111,6 +112,10 @@ struct SettingsScreen: View {
                 GroupTitle(title: "Playback")
                 SettingRow(title: "Autoplay", subtitle: "Keep playing similar songs when your queue ends", action: { player.setAutoplay(!library.state.autoplay) }) {
                     Toggle("", isOn: Binding(get: { library.state.autoplay }, set: { player.setAutoplay($0) }))
+                        .labelsHidden().toggleStyle(MonoToggleStyle())
+                }
+                SettingRow(title: "Like album tracks", subtitle: "Add every song to Liked Songs when you save an album", action: { likeAlbumTracks.toggle() }) {
+                    Toggle("", isOn: $likeAlbumTracks)
                         .labelsHidden().toggleStyle(MonoToggleStyle())
                 }
                 SettingRow(title: "Offline mode", subtitle: "Only play downloaded songs", action: { downloads.setOffline(!downloads.offlineMode) }) {

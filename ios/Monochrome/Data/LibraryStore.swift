@@ -72,6 +72,14 @@ final class LibraryStore {
         run(.toggleLike(track))
     }
     func toggleAlbum(_ album: Album) { run(.toggleAlbum(album)) }
+    @discardableResult
+    func likeAll(_ tracks: [Track]) -> Int {
+        let liked = likedIds
+        var seen = Set<String>()
+        let fresh = tracks.filter { !liked.contains($0.id) && seen.insert($0.id).inserted }
+        fresh.forEach { run(.toggleLike($0)) }
+        return fresh.count
+    }
     func toggleArtist(_ artist: Artist) { run(.toggleArtist(artist)) }
     func recordPlay(_ track: Track) { run(.recordPlay(track)) }
     func recordSearch(_ q: String) { run(.recordSearch(q.trimmingCharacters(in: .whitespacesAndNewlines))) }

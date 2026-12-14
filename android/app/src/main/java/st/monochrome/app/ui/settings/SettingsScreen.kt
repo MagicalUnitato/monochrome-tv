@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.settings
 
+import st.monochrome.app.data.HomePrefs
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.clickable
@@ -151,6 +152,23 @@ fun SettingsScreen(contentPadding: PaddingValues) {
             Switch(
                 checked = lib.autoplay,
                 onCheckedChange = mono.player::setAutoplay,
+                colors = monoSwitchColors(),
+            )
+        }
+        val likeAlbumTracks by mono.container.homePrefs.flow(HomePrefs.LIKE_ALBUM_TRACKS).collectAsStateWithLifecycle()
+        Row(
+            Modifier.fillMaxWidth()
+                .clickable { mono.container.homePrefs.set(HomePrefs.LIKE_ALBUM_TRACKS, !likeAlbumTracks) }
+                .padding(horizontal = 20.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text("Like album tracks", style = MaterialTheme.typography.titleMedium)
+                Text("Add every song to Liked Songs when you save an album", style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
+            }
+            Switch(
+                checked = likeAlbumTracks,
+                onCheckedChange = { mono.container.homePrefs.set(HomePrefs.LIKE_ALBUM_TRACKS, it) },
                 colors = monoSwitchColors(),
             )
         }

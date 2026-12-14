@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.album
 
+import st.monochrome.app.data.HomePrefs
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -190,7 +191,16 @@ private fun AlbumContent(page: AlbumPage, contentPadding: PaddingValues) {
                     ) {
                         IconButton(onClick = {
                             mono.library.toggleAlbum(album)
-                            mono.toast(if (saved) "Removed from Library" else "Saved to Library")
+                            val likedCount = if (!saved && mono.container.homePrefs.flow(HomePrefs.LIKE_ALBUM_TRACKS).value) {
+                                mono.library.likeAll(page.tracks)
+                            } else 0
+                            mono.toast(
+                                when {
+                                    saved -> "Removed from Library"
+                                    likedCount > 0 -> "Saved to Library and liked $likedCount ${if (likedCount == 1) "song" else "songs"}"
+                                    else -> "Saved to Library"
+                                }
+                            )
                         }) {
                             Icon(
                                 if (saved) Icons.Rounded.CheckCircle else Icons.Rounded.AddCircleOutline,

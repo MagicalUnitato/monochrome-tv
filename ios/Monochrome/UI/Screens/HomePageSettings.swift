@@ -7,6 +7,7 @@ enum HomePrefs {
     static let jump = "home-show-jump-back-in"
     static let picks = "home-show-editors-picks"
     static let shuffle = "home-shuffle-editors-picks"
+    static let likeAlbumTracks = "like-album-tracks"
 }
 
 struct HomePageSettings: View {
