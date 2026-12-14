@@ -38,6 +38,21 @@ pub fn norm(s: &str) -> String {
     s.to_lowercase().split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
+pub fn loose(s: &str) -> String {
+    let mut out = String::new();
+    let mut depth = 0u32;
+    for c in s.to_lowercase().chars() {
+        match c {
+            '(' | '[' => depth += 1,
+            ')' | ']' => depth = depth.saturating_sub(1),
+            'º' | '°' | 'ª' => {}
+            c if depth == 0 && c.is_alphanumeric() => out.push(c),
+            _ => {}
+        }
+    }
+    out
+}
+
 pub fn duration_secs(v: &serde_json::Value) -> f64 {
     match v {
         serde_json::Value::Number(n) => n.as_f64().filter(|d| d.is_finite() && *d > 0.0).unwrap_or(0.0),
@@ -109,5 +124,12 @@ mod tests {
         assert!(is_legacy_id("17953419"));
         assert!(!is_legacy_id("158480925994713088"));
         assert!(!is_legacy_id("x:abc"));
+    }
+
+    #[test]
+    fn loose_titles() {
+        assert_eq!(loose("7800 Fahrenheit"), loose("7800º Fahrenheit"));
+        assert_eq!(loose("Chariots Of Fire (Original Motion Picture Soundtrack)"), loose("Chariots of Fire (Original Motion Picture Score) [2019 Remaster]"));
+        assert_ne!(loose("Abbey Road"), loose("Let It Be"));
     }
 }

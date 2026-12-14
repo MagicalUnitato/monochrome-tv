@@ -87,17 +87,19 @@ impl Catalog {
     }
 
     async fn legacy_album(&self, id: &str) -> Option<String> {
-        use crate::legacy::{album_hint, is_legacy_id, norm};
+        use crate::legacy::{album_hint, is_legacy_id, loose, norm};
         if !is_legacy_id(id) {
             return None;
         }
         let (title, artist) = album_hint(id)?;
         let root = self.get(&format!("/search/releases?q={}&limit=10", enc(format!("{artist} {title}").trim()))).await.ok()?;
         let (t, a) = (norm(&title), norm(&artist));
-        let hit = objects(arr_of(root.as_object()?, "releases"))
-            .filter_map(parse_album)
-            .find(|al| norm(&al.title) == t && (a.is_empty() || al.artists.iter().any(|r| norm(&r.name) == a)));
-        hit.map(|al| al.id)
+        let albums: Vec<_> = objects(arr_of(root.as_object()?, "releases")).filter_map(parse_album).collect();
+        let (lt, la) = (loose(&title), loose(&artist));
+        let hit = albums.iter().find(|al| norm(&al.title) == t && (a.is_empty() || al.artists.iter().any(|r| norm(&r.name) == a))).or_else(|| {
+            albums.iter().find(|al| !lt.is_empty() && loose(&al.title) == lt && (la.is_empty() || al.artists.iter().any(|r| loose(&r.name) == la)))
+        });
+        hit.map(|al| al.id.clone())
     }
 
     async fn legacy_artist(&self, id: &str) -> Option<String> {
@@ -151,7 +153,7 @@ impl Catalog {
             match self.ctx.http.get(&url).header("Accept", "application/json").send().await {
                 Ok(res) => {
                     let code = res.status().as_u16();
-                    if (502..=504).contains(&code) && attempt < 2 {
+                    if (code == 429 || (502..=504).contains(&code)) && attempt < 2 {
                         last = Some(CoreError::api(code, "Server busy"));
                     } else if !res.status().is_success() {
                         return Err(CoreError::api(code, format!("Request failed ({code})")));
@@ -164,7 +166,8 @@ impl Catalog {
                 }
                 Err(e) => last = Some(e.into()),
             }
-            tokio::time::sleep(Duration::from_millis(250 * (attempt + 1))).await;
+            let wait = if matches!(&last, Some(CoreError::Api { code: 429, .. })) { 1500 } else { 250 };
+            tokio::time::sleep(Duration::from_millis(wait * (attempt + 1))).await;
         }
         Err(last.unwrap_or_else(|| CoreError::msg("Request failed")))
     }
