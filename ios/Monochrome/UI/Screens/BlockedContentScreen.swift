@@ -11,12 +11,12 @@ struct BlockedContentScreen: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
                     if !menu.hasBlocked {
-                        MessageState(icon: "nosign", title: "No blocked content", message: "Blocked artists, albums and tracks are hidden from search, recommendations and your queue.")
+                        MessageState(icon: "nosign", title: String(localized: "No blocked content"), message: String(localized: "Blocked artists, albums and tracks are hidden from search, recommendations and your queue."))
                             .padding(.top, 80)
                     }
-                    section("Artists", menu.artists) { menu.unblock(artist: $0.id) }
-                    section("Albums", menu.albums) { menu.unblock(album: $0.id) }
-                    section("Tracks", menu.tracks) { menu.unblock(track: $0.id) }
+                    section(String(localized: "Artists"), menu.artists) { menu.unblock(artist: $0.id) }
+                    section(String(localized: "Albums"), menu.albums) { menu.unblock(album: $0.id) }
+                    section(String(localized: "Tracks"), menu.tracks) { menu.unblock(track: $0.id) }
                     Color.clear.frame(height: 24)
                 }
             }
@@ -35,7 +35,7 @@ struct BlockedContentScreen: View {
             Button("Cancel", role: .cancel) {}
             Button("Unblock all", role: .destructive) {
                 menu.unblockAll()
-                router.showToast("All content unblocked")
+                router.showToast(String(localized: "All content unblocked"))
             }
         } message: {
             Text("Are you sure you want to unblock all artists, albums, and tracks?")
@@ -45,7 +45,8 @@ struct BlockedContentScreen: View {
     @ViewBuilder
     private func section(_ title: String, _ items: [BlockedItem], unblock: @escaping (BlockedItem) -> Void) -> some View {
         if !items.isEmpty {
-            Text("\(title.uppercased()) (\(items.count))")
+            Text(verbatim: "\(title) (\(items.count.formatted()))")
+                .textCase(.uppercase)
                 .mono(.labelSmall)
                 .tracking(0.8)
                 .foregroundStyle(Mono.muted)
@@ -62,7 +63,7 @@ struct BlockedContentScreen: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     Button("Unblock") {
                         withAnimation(.easeOut(duration: 0.2)) { unblock(item) }
-                        router.showToast("Unblocked \(item.title)")
+                        router.showToast(String(localized: "Unblocked \(item.title)"))
                     }
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(Mono.text)

@@ -1,5 +1,6 @@
 use crate::account::{Account, Profile};
 use crate::error::{CoreError, Result};
+use crate::messages::CoreMessage;
 use crate::http::enc_component;
 use crate::json::{as_long, bool_opt, content_of, int_of, obj_of, objects, str_of, Obj};
 use crate::models::{join_names, Album, Track};
@@ -389,7 +390,7 @@ impl MonoCore {
 impl Account {
     async fn save_profile_inner(&self, profile: Profile) -> Result<()> {
         if clean(&profile.username).is_none() {
-            return Err(CoreError::msg("Username cannot be empty"));
+            return Err(CoreError::msg(CoreMessage::UsernameEmpty));
         }
         self.request("PATCH", "/api/me/profile", Some(profile_body(&profile)), true).await?;
         self.set_profile_inner(Some(normalized(profile)));

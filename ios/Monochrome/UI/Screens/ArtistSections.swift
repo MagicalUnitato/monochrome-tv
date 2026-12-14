@@ -57,9 +57,9 @@ struct ArtistAbout: View {
                     Menu {
                         ForEach(rest, id: \.first!.service) { g in
                             if g.count == 1 {
-                                Button { open(g[0].url) } label: { Label(g[0].service == "web" ? "Websites" : g[0].label, systemImage: icon(g[0].service)) }
+                                Button { open(g[0].url) } label: { Label(g[0].service == "web" ? String(localized: "Websites") : g[0].label, systemImage: icon(g[0].service)) }
                             } else {
-                                Menu(g[0].service == "web" ? "Websites" : g[0].label) { ForEach(g, id: \.url) { l in Button(l.text) { open(l.url) } } }
+                                Menu(g[0].service == "web" ? String(localized: "Websites") : g[0].label) { ForEach(g, id: \.url) { l in Button(l.text) { open(l.url) } } }
                             }
                         }
                     } label: {
@@ -112,7 +112,7 @@ private struct LinkChip: View {
         HStack(spacing: 6) {
             Image(systemName: icon(link.service)).font(.system(size: 12, weight: .semibold))
             Text(link.label).mono(.labelLarge).lineLimit(1)
-            if count > 1 { Text("\(count)").mono(.labelSmall).foregroundStyle(Mono.muted) }
+            if count > 1 { Text(verbatim: "\(count)").mono(.labelSmall).foregroundStyle(Mono.muted) }
         }
         .foregroundStyle(Mono.text)
         .padding(.horizontal, 12)
@@ -170,14 +170,14 @@ struct PopularTracks: View {
     var body: some View {
         if !tracks.isEmpty {
             let artist = page.artist
-            SectionHeader(title: "Popular")
+            SectionHeader(title: String(localized: "Popular"))
             let shown = Array(tracks.prefix(count))
             ForEach(Array(shown.enumerated()), id: \.element.id) { i, t in
                 TrackRow(track: t, lead: .number(i + 1)) { player.play(tracks, start: i, from: artist.name) }
             }
             HStack(spacing: 4) {
                 if tracks.count > count || hasMore {
-                    Button(count < 10 ? "Show more" : "Load more") { more() }
+                    Button(count < 10 ? String(localized: "Show more") : String(localized: "Load more")) { more() }
                         .disabled(loading)
                 }
                 if count > 5 {
@@ -229,7 +229,7 @@ struct InLibrarySection: View {
             Button { withAnimation(.spring(ratio: 0.9, stiffness: 400)) { open.toggle() } } label: {
                 HStack {
                     Text("In your library").mono(.titleLarge).foregroundStyle(Mono.text)
-                    Text("\(albums.count + tracks.count)").mono(.labelLarge).foregroundStyle(Mono.muted)
+                    Text(verbatim: "\(albums.count + tracks.count)").mono(.labelLarge).foregroundStyle(Mono.muted)
                     Spacer()
                     Image(systemName: "chevron.down")
                         .font(.system(size: 14, weight: .semibold))
@@ -243,7 +243,7 @@ struct InLibrarySection: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityValue(open ? "Expanded" : "Collapsed")
+            .accessibilityValue(open ? String(localized: "Expanded") : String(localized: "Collapsed"))
             if open {
                 if !albums.isEmpty {
                     HScroller { ForEach(albums) { AlbumCard(album: $0, showArtist: false, width: 130) } }
@@ -269,7 +269,7 @@ struct SimilarArtistsSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             if !artists.isEmpty {
-                SectionHeader(title: "Similar artists")
+                SectionHeader(title: String(localized: "Similar artists"))
                 HScroller { ForEach(artists) { ArtistCard(artist: $0) } }
             }
         }
@@ -285,7 +285,7 @@ struct DiscographyButton: View {
     @State private var showing = false
 
     var body: some View {
-        PillButton(title: "Download discography", icon: "arrow.down.circle") { showing = true }
+        PillButton(title: String(localized: "Download discography"), icon: "arrow.down.circle") { showing = true }
             .padding(.horizontal, 20)
             .padding(.top, 28)
             .sheet(isPresented: $showing) { DiscographySheet(artist: artist) }
@@ -326,10 +326,10 @@ private struct DiscographySheet: View {
             }
             Spacer(minLength: 12)
             HStack(spacing: 12) {
-                PillButton(title: "Cancel") { dismiss() }
+                PillButton(title: String(localized: "Cancel")) { dismiss() }
                 Spacer()
                 if working { ProgressView().tint(Mono.text) }
-                PillButton(title: "Download", icon: "arrow.down", filled: true) { start() }
+                PillButton(title: String(localized: "Download"), icon: "arrow.down", filled: true) { start() }
                     .disabled(disco == nil || working)
                     .opacity(disco == nil ? 0.5 : 1)
             }
@@ -347,7 +347,7 @@ private struct DiscographySheet: View {
     private func start() {
         guard let d = disco, let pages = model.pages else { return }
         guard albums || eps || singles else {
-            router.showToast("Please select at least one type of release to download.")
+            router.showToast(String(localized: "Please select at least one type of release to download."))
             return
         }
         let picked = (albums ? d.albums : []) + (eps ? d.eps : []) + (singles ? d.singles : [])
@@ -357,14 +357,14 @@ private struct DiscographySheet: View {
             let tracks = await pages.releaseTracks(picked)
             working = false
             downloads.download(tracks)
-            router.showToast(tracks.isEmpty ? "Nothing to download" : "Downloading \(plural(tracks.count, "song"))")
+            router.showToast(tracks.isEmpty ? String(localized: "Nothing to download") : String(localized: "Downloading \(tracks.count) songs"))
             dismiss()
         }
     }
 }
 
 private struct CheckRow: View {
-    let title: String
+    let title: LocalizedStringKey
     let count: Int
     @Binding var on: Bool
 
@@ -375,7 +375,7 @@ private struct CheckRow: View {
                     .font(.system(size: 22))
                     .foregroundStyle(on ? Mono.text : Mono.muted)
                 Text(title).mono(.titleMedium).foregroundStyle(Mono.text)
-                Text("\(count)").mono(.bodyMedium).foregroundStyle(Mono.muted)
+                Text(verbatim: "\(count)").mono(.bodyMedium).foregroundStyle(Mono.muted)
                 Spacer()
             }
             .padding(.vertical, 10)

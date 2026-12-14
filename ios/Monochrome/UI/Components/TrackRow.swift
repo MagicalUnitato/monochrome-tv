@@ -35,7 +35,7 @@ struct TrackRow: View {
                     if current {
                         EqualizerBars(playing: player.isPlaying, color: accent)
                     } else {
-                        Text("\(n)").mono(.bodyMedium).foregroundStyle(Mono.muted).monospacedDigit()
+                        Text(verbatim: "\(n)").mono(.bodyMedium).foregroundStyle(Mono.muted).monospacedDigit()
                     }
                 }
                 .frame(width: 28)

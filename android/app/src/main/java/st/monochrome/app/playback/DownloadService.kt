@@ -23,7 +23,9 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.launch
 import st.monochrome.app.MainActivity
 import st.monochrome.app.MonoApp
+import st.monochrome.app.R
 import st.monochrome.app.data.DownloadsState
+import st.monochrome.app.i18n.localized
 import st.monochrome.core.DownloadProgress
 import st.monochrome.core.DownloadState
 
@@ -37,7 +39,7 @@ class DownloadService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val downloads = (application as MonoApp).container.downloads
         val manager = getSystemService(NotificationManager::class.java)
-        manager.createNotificationChannel(NotificationChannel(CHANNEL, "Downloads", NotificationManager.IMPORTANCE_LOW))
+        manager.createNotificationChannel(NotificationChannel(CHANNEL, localized().getString(R.string.notification_channel_downloads), NotificationManager.IMPORTANCE_LOW))
         val first = build(downloads.state.value, emptyMap())
         try {
             ServiceCompat.startForeground(this, ID, first, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
@@ -69,10 +71,11 @@ class DownloadService : Service() {
             this, 1, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
+        val res = localized().resources
         return NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(android.R.drawable.stat_sys_download)
-            .setContentTitle(if (state.pending == 1) "Downloading 1 song" else "Downloading ${state.pending} songs")
-            .setContentText(running?.track?.title ?: "Waiting")
+            .setContentTitle(res.getQuantityString(R.plurals.notification_downloading_songs, state.pending, state.pending))
+            .setContentText(running?.track?.title ?: res.getString(R.string.notification_download_waiting))
             .setProgress(
                 if (p != null && p.total > 0) 1000 else total.coerceAtLeast(1),
                 if (p != null && p.total > 0) (p.bytes * 1000 / p.total).toInt() else state.completed,

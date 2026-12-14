@@ -146,13 +146,13 @@ struct PlaylistTracks: View {
     private func remove(_ index: Int) {
         guard index < playlist.tracks.count else { return }
         library.removeAt(playlist.id, index)
-        router.showToast("Removed from playlist")
+        router.showToast(String(localized: "Removed from playlist"))
     }
 
     private func add(_ track: Track) {
         let added = library.addTracks(playlist.id, [track])
         withAnimation { suggestions.removeAll { $0.id == track.id } }
-        router.showToast(added > 0 ? "Added \"\(track.title)\" to playlist" : "Already in playlist")
+        router.showToast(added > 0 ? String(localized: "Added \"\(track.title)\" to playlist") : String(localized: "Already in playlist"))
     }
 
     private func loadSuggestions() async {
@@ -194,7 +194,7 @@ struct PlaylistExportButton: View {
     private func export(json: Bool) {
         guard let io = model.data.playlistIO else { return }
         busy = true
-        if playlist.tracks.contains(where: { $0.track.albumId != nil }) { router.showToast("Fetching track details for export…") }
+        if playlist.tracks.contains(where: { $0.track.albumId != nil }) { router.showToast(String(localized: "Fetching track details for export…")) }
         let p = playlist
         Task {
             defer { busy = false }
@@ -204,7 +204,7 @@ struct PlaylistExportButton: View {
                 try content.write(to: url, atomically: true, encoding: .utf8)
                 file = url
             } catch {
-                router.showToast("Failed to export playlist.")
+                router.showToast(String(localized: "Failed to export playlist."))
             }
         }
     }

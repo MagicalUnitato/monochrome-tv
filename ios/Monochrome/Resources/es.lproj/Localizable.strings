@@ -1,0 +1,2538 @@
+/* Tab bar item / filter chip: home screen. Short. Used in AppModel, HomeScreen. */
+"Home" = "Inicio";
+
+/* Tab bar item and screen title; also shown as the playback source ('Next from Search'). Short. Used in AppModel, SearchScreen. */
+"Search" = "Buscar";
+
+/* Tab bar item and screen title: the user's music library. Short. Used in AppModel, LibraryScreen. */
+"Library" = "Biblioteca";
+
+/* Toast after signing in; %@ is the user's display name. Used in AppModel. */
+"Signed in as %@" = "Sesión iniciada como %@";
+
+/* Toast after signing in. Used in AppModel. */
+"Signed in" = "Sesión iniciada";
+
+/* Toast after signing out. Used in AppModel. */
+"Signed out" = "Sesión cerrada";
+
+/* Error shown when the sign-in page could not be opened. Used in CoreData. */
+"Couldn't start sign-in" = "No se pudo iniciar el inicio de sesión";
+
+/* VoiceOver label / error: the download failed. Used in CoreData, Downloads. */
+"Download failed" = "Falló la descarga";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Original file · .flac" = "Archivo original · .flac";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Lossless · .m4a" = "Sin pérdida · .m4a";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Lossy · .m4a" = "Con pérdida · .m4a";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Lossy · .opus" = "Con pérdida · .opus";
+
+/* Fallback album title when an offline track has no album name. Short. Used in DataTools, HomeScreen, Models, TrackMenuExtras. */
+"Album" = "Álbum";
+
+/* Toast; %@ is the track title. Used in MenuStore. */
+"Unblocked track: %@" = "Canción desbloqueada: %@";
+
+/* Toast; %@ is the track title. Used in MenuStore. */
+"Blocked track: %@" = "Canción bloqueada: %@";
+
+/* Toast; %@ is the album title. Used in MenuStore. */
+"Unblocked album: %@" = "Álbum desbloqueado: %@";
+
+/* Toast; %@ is the album title. Used in MenuStore. */
+"Blocked album: %@" = "Álbum bloqueado: %@";
+
+/* Toast; %@ is the artist name. Used in MenuStore. */
+"Unblocked artist: %@" = "Artista desbloqueado: %@";
+
+/* Toast; %@ is the artist name. Used in MenuStore. */
+"Blocked artist: %@" = "Artista bloqueado: %@";
+
+/* Fallback when a track or album has no artist name. Used in Models. */
+"Unknown artist" = "Artista desconocido";
+
+/* Release type label: a single. Short. Used in Models. */
+"Single" = "Sencillo";
+
+/* Release type label: an EP (extended play). Short. Used in Models. */
+"EP" = "EP";
+
+/* Release type label: a compilation album. Short. Used in Models. */
+"Compilation" = "Recopilatorio";
+
+/* Streaming quality option name. Short. Used in Models. */
+"Lossless" = "Sin pérdida";
+
+/* Streaming quality option name (lowest bitrate). Short. Used in Models. */
+"Data saver" = "Ahorro de datos";
+
+/* Description of the Lossless streaming quality. Used in Models. */
+"FLAC, up to 24-bit" = "FLAC, hasta 24 bits";
+
+/* Description of the High streaming quality. Used in Models. */
+"Compressed, about 320 kbps" = "Comprimida, unos 320 kbps";
+
+/* Description of the Data saver streaming quality. Used in Models. */
+"Compressed, lower bitrate" = "Comprimida, menor tasa de bits";
+
+/* Error shown when the network request failed. Used in Models. */
+"Connection problem" = "Problema de conexión";
+
+/* Error shown when the requested item does not exist. Used in Models. */
+"Not found" = "No se encontró";
+
+/* Error shown when the track cannot be streamed. Used in Models. */
+"Stream unavailable" = "Transmisión no disponible";
+
+/* Error shown when the playback session expired. Used in Models. */
+"Playback session expired" = "La sesión de reproducción caducó";
+
+/* Error shown in offline mode when a track is not downloaded. Used in Models. */
+"Not downloaded" = "No descargada";
+
+/* Sort option: the playlist's own order. Used in PlaylistIO. */
+"Playlist Order" = "Orden de la playlist";
+
+/* Sort option. Used in PlaylistIO. */
+"Date Added (Newest)" = "Fecha de adición (recientes)";
+
+/* Sort option. Used in PlaylistIO. */
+"Date Added (Oldest)" = "Fecha de adición (antiguas)";
+
+/* Sort option. Used in PlaylistIO. */
+"Title (A-Z)" = "Título (A-Z)";
+
+/* Sort option. Used in PlaylistIO. */
+"Artist (A-Z)" = "Artista (A-Z)";
+
+/* Sort option. Used in PlaylistIO. */
+"Album (A-Z)" = "Álbum (A-Z)";
+
+/* Total length of an album or playlist, hours and minutes. Short. Used in LocalizedFormat. */
+"%lld hr %lld min" = "%lld h %lld min";
+
+/* Total length of an album or playlist in minutes. Short. Used in LocalizedFormat, PlaybackAudio. */
+"%lld min" = "%lld min";
+
+/* Number of songs, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld songs" = "%lld canciones";
+
+/* Number of tracks, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld tracks" = "%lld canciones";
+
+/* Number of albums, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld albums" = "%lld álbumes";
+
+/* Number of playlists, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld playlists" = "%lld playlists";
+
+/* How many times a track was played (scrobble count). Short. Used in LocalizedFormat. */
+"%lld plays" = "%lld reproducciones";
+
+/* Duration in whole hours (sleep timer). Used in PlaybackAudio. */
+"%lld hours" = "%lld horas";
+
+/* Sleep timer preset (90 minutes). Short. Used in PlaybackAudio. */
+"1.5 hours" = "1,5 horas";
+
+/* Sleep timer badge next to the moon icon meaning playback stops at the end of the song. Very short (≤4 chars ideally). Used in PlaybackAudio. */
+"END" = "FIN";
+
+/* Sleep timer status: playback stops after the current song. Used in PlaybackAudio. */
+"After this track" = "Al terminar esta canción";
+
+/* Duration in minutes (sleep timer toast). Used in PlaybackAudio. */
+"%lld minutes" = "%lld minutos";
+
+/* Compact duration, hours and minutes, e.g. "1h 30m". Very short. Used in PlaybackAudio. */
+"%lldh %lldm" = "%lld h %lld min";
+
+/* Title of the playback verification banner when the check failed. Used in ChallengeHost. */
+"Couldn't verify playback" = "No se pudo verificar la reproducción";
+
+/* Title of the banner shown while a short anti-abuse check runs before playback. Used in ChallengeHost. */
+"Quick check before playback" = "Comprobación rápida antes de reproducir";
+
+/* Message shown when the playback verification check failed. Used in ChallengeHost. */
+"The check didn't complete. Try again in a moment." = "La comprobación no se completó. Vuelve a intentarlo en un momento.";
+
+/* Button: hide the verification banner. Short. Used in ChallengeHost. */
+"Dismiss" = "Descartar";
+
+/* Button: retry the verification check. Short. Used in ChallengeHost. */
+"Try again" = "Reintentar";
+
+/* Explicit-content badge shown next to a track. One letter. Short. Used in Components. */
+"E" = "E";
+
+/* Noun: subtitle marking an item as an artist. Short. Used in Components, DetailScreens, HomeScreen, SearchScreen, TrackMenuExtras. */
+"Artist" = "Artista";
+
+/* Button state: all songs are downloaded. Short. Used in Downloads, LibraryScreen, LikedTracksList. */
+"Downloaded" = "Descargado";
+
+/* Status / toast / section header: download in progress. Short. Used in Downloads, LibraryScreen, Sheets. */
+"Downloading" = "Descargando";
+
+/* VoiceOver label: track is queued for download. Used in Downloads. */
+"Waiting to download" = "Pendiente de descarga";
+
+/* Alert title: confirm removing downloaded files. Used in Downloads. */
+"Remove download?" = "¿Quitar la descarga?";
+
+/* Button: export downloaded audio files to the iOS Files app. Short. Used in Downloads, Sheets. */
+"Export to Files" = "Exportar a Archivos";
+
+/* Toast after deleting a downloaded file. Used in Downloads, Sheets. */
+"Download removed" = "Se quitó la descarga";
+
+/* Message of the 'Remove download?' alert. Used in Downloads. */
+"These songs won't be available offline anymore." = "Estas canciones ya no estarán disponibles sin conexión.";
+
+/* VoiceOver label of the download button when some songs are downloaded. %1$lld = downloaded count, %2$lld = total. Used in Downloads. */
+"Download remaining, %lld of %lld downloaded" = "Descargar las restantes, %1$lld de %2$lld descargadas";
+
+/* VoiceOver label of the download button while downloading; %lld is the percentage. Used in Downloads. */
+"Downloading, %lld percent. Tap to cancel" = "Descargando, %lld por ciento. Toca para cancelar";
+
+/* Banner at the top when offline mode is on. Used in Downloads. */
+"Offline mode · only downloads play" = "Modo sin conexión · solo se reproducen las descargas";
+
+/* Banner at the top when there is no internet connection. Used in Downloads. */
+"No connection · only downloads play" = "Sin conexión · solo se reproducen las descargas";
+
+/* Accessibility label for the like button when liked. Used in Sheets, TrackScreen. */
+"Remove from Liked Songs" = "Quitar de Me gusta";
+
+/* Accessibility label for the like button. Used in Sheets, TrackScreen. */
+"Add to Liked Songs" = "Añadir a Me gusta";
+
+/* Menu action: opens the add-to-playlist sheet. Short. Used in Sheets. */
+"Add to playlist…" = "Añadir a playlist…";
+
+/* Menu action: retry a failed download. Short. Used in Sheets. */
+"Retry download" = "Reintentar descarga";
+
+/* Menu action: delete the downloaded file. Short. Used in Sheets. */
+"Remove download" = "Quitar descarga";
+
+/* Menu action placeholder while the album loads. Short. Used in Sheets. */
+"Loading album…" = "Cargando álbum…";
+
+/* Menu action: add the whole album to a playlist. Short. Used in Sheets. */
+"Add album to playlist…" = "Añadir álbum a playlist…";
+
+/* Toast when the album could not be loaded. Used in Sheets. */
+"Couldn't load album" = "No se pudo cargar el álbum";
+
+/* Menu action: play this track right after the current one. Short. Used in Sheets. */
+"Play next" = "Reproducir a continuación";
+
+/* Toast after choosing 'Play next'. Used in Sheets. */
+"Playing next" = "A continuación";
+
+/* Menu/bar action: add to the end of the play queue. Short. Used in Sheets, TrackSelection. */
+"Add to queue" = "Añadir a la cola";
+
+/* Toast after adding a track to the queue. Used in Sheets. */
+"Added to queue" = "Se añadió a la cola";
+
+/* Menu action: start endless radio based on this item. Short. Used in Sheets. */
+"Start radio" = "Iniciar radio";
+
+/* Menu action: open an auto-generated mix based on this track. Short. Used in Sheets. */
+"Start mix" = "Iniciar mix";
+
+/* Menu action. Short. Used in Sheets. */
+"Go to album" = "Ir al álbum";
+
+/* Menu action. Short. Used in Sheets. */
+"Go to artist" = "Ir al artista";
+
+/* Accessibility label for the share button. Short. Used in Sheets, TrackMenuExtras, TrackScreen. */
+"Share" = "Compartir";
+
+/* Menu action: stop the running download. Short. Used in Sheets. */
+"Cancel download" = "Cancelar descarga";
+
+/* Menu action with progress; %@ is a percentage like 45%. Used in Sheets. */
+"Cancel download · %@" = "Cancelar descarga · %@";
+
+/* Title of the add-to-playlist sheet. The singular form omits the number (one song is being added). Used in Sheets. */
+"Add %lld songs to playlist" = "Añadir %lld canciones a una playlist";
+
+/* Shown next to a playlist that already contains the song. Short. Used in Sheets. */
+"Already added" = "Ya está en la playlist";
+
+/* Empty state in the add-to-playlist sheet. Used in Sheets. */
+"You don't have any playlists yet." = "Aún no tienes playlists.";
+
+/* Toast; %@ is the playlist name. Used in Sheets. */
+"Added to %@" = "Se añadió a %@";
+
+/* Toast when the songs were already in the playlist; %@ is the playlist name. Used in Sheets. */
+"Already in %@" = "Ya está en %@";
+
+/* Toast after adding songs to a playlist. %1$lld = number of songs, %2$@ = playlist name. The singular form omits the number. Used in Sheets. */
+"Added %lld songs to %@" = "Se añadieron %1$lld canciones a %2$@";
+
+/* Sheet title. Short. Used in Sheets. */
+"Edit playlist" = "Editar playlist";
+
+/* Button: create the new playlist or folder. Short. Used in Sheets. */
+"Create" = "Crear";
+
+/* Form field label: web address of a cover image. Used in Sheets. */
+"Cover image URL" = "URL de la portada";
+
+/* Hint under the playlist cover URL field. Used in Sheets. */
+"Leave empty to use album covers" = "Déjalo vacío para usar las portadas de los álbumes";
+
+/* Description of the 'Public' toggle. Used in Sheets. */
+"Anyone with the link can view it" = "Cualquiera con el enlace puede verla";
+
+/* Sheet title. Short. Used in Sheets. */
+"Edit folder" = "Editar carpeta";
+
+/* Hint under an optional form field. Short. Used in Sheets. */
+"Optional" = "Opcional";
+
+/* Subtitle: the playlist is in the folder named %@. Short. Used in Sheets. */
+"In %@" = "En %@";
+
+/* Menu action: unpin the item from the Library. Short. Used in Sheets, TrackMenuExtras. */
+"Unpin" = "Desfijar";
+
+/* Menu action: pin the playlist to the top of the Library. Short. Used in Sheets. */
+"Pin to top" = "Fijar arriba";
+
+/* Menu action / section header. Short. Used in Sheets. */
+"Move to folder" = "Mover a una carpeta";
+
+/* Menu action. Short. Used in Sheets. */
+"Move to another folder" = "Mover a otra carpeta";
+
+/* Menu action; %@ is the folder name. Used in Sheets. */
+"Remove from %@" = "Quitar de %@";
+
+/* Toast; %@ is the folder name. Used in Sheets. */
+"Removed from %@" = "Se quitó de %@";
+
+/* Toast; %@ is the folder name. Used in Sheets. */
+"Moved to %@" = "Se movió a %@";
+
+/* Sheet title; %@ is the folder name. Used in Sheets. */
+"Add to %@" = "Añadir a %@";
+
+/* Button: add the selected playlists to the folder. Short. Used in Sheets. */
+"Add" = "Añadir";
+
+/* Empty state of the add-to-folder sheet. Used in Sheets. */
+"All your playlists are already in this folder." = "Todas tus playlists ya están en esta carpeta.";
+
+/* Menu action: copy a share link. Short. Used in TrackMenuExtras. */
+"Copy link" = "Copiar enlace";
+
+/* Toast after copying a share link. Used in TrackMenuExtras. */
+"Link copied to clipboard!" = "¡Enlace copiado al portapapeles!";
+
+/* Menu action: show track details. Short. Used in TrackMenuExtras. */
+"Track info" = "Información de la canción";
+
+/* Menu action: stop hiding this track. Short. Used in TrackMenuExtras. */
+"Unblock track" = "Desbloquear canción";
+
+/* Menu action: hide this track everywhere. Short. Used in TrackMenuExtras. */
+"Block track" = "Bloquear canción";
+
+/* Menu action: stop hiding this album. Short. Used in TrackMenuExtras. */
+"Unblock album" = "Desbloquear álbum";
+
+/* Menu action: hide this album everywhere. Short. Used in TrackMenuExtras. */
+"Block album" = "Bloquear álbum";
+
+/* Fallback when a track has no album title. Used in TrackMenuExtras. */
+"Unknown Album" = "Álbum desconocido";
+
+/* Menu action: stop hiding this artist. Short. Used in TrackMenuExtras. */
+"Unblock artist" = "Desbloquear artista";
+
+/* Menu action: hide this artist everywhere. Short. Used in TrackMenuExtras. */
+"Block artist" = "Bloquear artista";
+
+/* Track info field label: track title. Short. Used in TrackMenuExtras. */
+"Title" = "Título";
+
+/* Fallback value in the track info sheet when a field is missing. Short. Used in TrackMenuExtras. */
+"Unknown" = "Desconocido";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Album Artist" = "Artista del álbum";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Track Number" = "Número de pista";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Disc Number" = "Número de disco";
+
+/* Track info field label: track length. Short. Used in TrackMenuExtras. */
+"Duration" = "Duración";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Release Date" = "Fecha de lanzamiento";
+
+/* Track info value for 'Explicit'. Short. Used in TrackMenuExtras. */
+"Yes" = "Sí";
+
+/* Track info value for 'Explicit'. Short. Used in TrackMenuExtras. */
+"No" = "No";
+
+/* Track info field label: whether the track has explicit lyrics. Short. Used in TrackMenuExtras. */
+"Explicit" = "Explícito";
+
+/* Track info field label: audio quality. Short. Used in TrackMenuExtras. */
+"Quality" = "Calidad";
+
+/* Track info field label: internal identifier. Short. Used in TrackMenuExtras. */
+"Track ID" = "ID de la canción";
+
+/* Track info field label: internal identifier. Short. Used in TrackMenuExtras. */
+"Album ID" = "ID del álbum";
+
+/* Audio bitrate in kilobits per second. Short. Used in TrackMenuExtras. */
+"%lld kbps" = "%lld kbps";
+
+/* VoiceOver label of the '…' menu button. Used in TrackMenuExtras. */
+"More options" = "Más opciones";
+
+/* Menu action: pin the item to the top of the Library. Short. Used in TrackMenuExtras. */
+"Pin" = "Fijar";
+
+/* Toast after pinning an item. Used in TrackMenuExtras. */
+"Pinned to Library" = "Se fijó en la biblioteca";
+
+/* Toast after unpinning an item. Used in TrackMenuExtras. */
+"Unpinned from Library" = "Se desfijó de la biblioteca";
+
+/* Section header: pinned items in the Library. Short. Used in TrackMenuExtras. */
+"Pinned" = "Fijados";
+
+/* Header of the multi-select bar: number of selected tracks. Short. Used in TrackSelection. */
+"%lld selected" = "%lld seleccionadas";
+
+/* Toast after adding the selected tracks to the play queue. Used in TrackSelection. */
+"Added %lld tracks to queue" = "Se añadieron %lld canciones a la cola";
+
+/* Toast after starting downloads of the selected tracks. Used in TrackSelection. */
+"Downloading %lld tracks" = "Descargando %lld canciones";
+
+/* Bar action: remove selected tracks from Liked Songs. Short. Used in TrackSelection. */
+"Unlike" = "Quitar de Me gusta";
+
+/* Bar action (verb): add selected tracks to Liked Songs. Short. Used in TrackSelection. */
+"Like" = "Me gusta";
+
+/* Toast. 'Liked Songs' is the name of the user's liked-tracks collection. Used in TrackSelection. */
+"Removed from Liked Songs" = "Se quitó de Me gusta";
+
+/* Toast. 'Liked Songs' is the name of the user's liked-tracks collection. Used in TrackSelection. */
+"Added to Liked Songs" = "Se añadió a Me gusta";
+
+/* Sheet title: list of devices (phones, computers, speakers) the user can play music on. Short. Used in DevicesSheet. */
+"Devices" = "Dispositivos";
+
+/* Devices sheet hint when cross-device sync is off. "Sync Across Devices" is the name of a setting. Used in DevicesSheet. */
+"Turn on Sync Across Devices in Settings to control playback on your other devices." = "Activa “Sincronizar entre dispositivos” en Configuración para controlar la reproducción en tus otros dispositivos.";
+
+/* Devices sheet hint while not connected/signed in. Used in DevicesSheet. */
+"Sign in to see your other devices. Connecting…" = "Inicia sesión para ver tus otros dispositivos. Conectando…";
+
+/* Devices sheet hint when only this device is available. Used in DevicesSheet. */
+"Open Monochrome on another device signed in to the same account." = "Abre Monochrome en otro dispositivo con la misma cuenta.";
+
+/* Device list row; %@ is the device name (e.g. iPhone). Marks the device the user is holding. Used in DevicesSheet. */
+"%@ (this device)" = "%@ (este dispositivo)";
+
+/* Device list: status under the device that is currently playing. Short. Used in DevicesSheet. */
+"Playing" = "Reproduciendo";
+
+/* Shown while music plays on another device; %@ is the device name or "another device". Used in DevicesSheet, MiniPlayer. */
+"Playing on %@" = "Reproduciendo en %@";
+
+/* Fallback device name used in "Playing on %@" when the name is unknown. Used in DevicesSheet, MiniPlayer. */
+"another device" = "otro dispositivo";
+
+/* Button: move playback from the remote device to this device. Short. Used in DevicesSheet. */
+"Play here" = "Reproducir aquí";
+
+/* Full player header label above the album/playlist name the music comes from. All caps in English. Short. Used in FullPlayer. */
+"PLAYING FROM" = "REPRODUCIENDO DESDE";
+
+/* Settings toggle: keep playing similar songs when the queue ends. Short. Used in FullPlayer, QueuePanel, SettingsScreens. */
+"Autoplay" = "Reproducción automática";
+
+/* Full player header: music is playing from the user's manual queue. Short. Used in FullPlayer. */
+"Your queue" = "Tu cola";
+
+/* Playback error line in the full player; %@ is the error message. Used in FullPlayer. */
+"%@ · tap play to retry" = "%@ · toca reproducir para reintentar";
+
+/* Credit under lyrics; %@ is the lyrics provider name (e.g. LRCLIB). Used in LyricsPanel. */
+"Lyrics from %@" = "Letra de %@";
+
+/* Lyrics panel: the song has no vocals. Short. Used in LyricsPanel. */
+"Instrumental" = "Instrumental";
+
+/* Lyrics panel message for instrumental songs. Used in LyricsPanel. */
+"Sit back and enjoy." = "Relájate y disfruta.";
+
+/* Lyrics panel empty state title. Used in LyricsPanel. */
+"No lyrics for this song" = "No hay letra para esta canción";
+
+/* Lyrics panel empty state; lrc.red and LRCLIB are lyrics provider names, do not translate them. Used in LyricsPanel. */
+"lrc.red and LRCLIB don't have this one yet." = "lrc.red y LRCLIB aún no la tienen.";
+
+/* Lyrics chip: show romanized (Latin-script) lines. Short. Used in LyricsPanel. */
+"Romanization" = "Romanización";
+
+/* Lyrics chip: show English translation of lyric lines. Short. Used in LyricsPanel. */
+"Translate to English" = "Traducir al inglés";
+
+/* Lyrics menu section title; %@ is a signed offset like +0.5s. Used in LyricsPanel. */
+"Sync offset %@" = "Desfase de sincronización: %@";
+
+/* Lyrics menu: shift lyric timing earlier by half a second. Used in LyricsPanel. */
+"Lyrics earlier (−0.5s)" = "Adelantar letra (−0,5 s)";
+
+/* Lyrics menu: shift lyric timing later by half a second. Used in LyricsPanel. */
+"Lyrics later (+0.5s)" = "Retrasar letra (+0,5 s)";
+
+/* Lyrics menu: reset lyric timing shift to zero. Used in LyricsPanel. */
+"Reset offset" = "Restablecer desfase";
+
+/* Lyrics menu toggle: show Japanese lyrics in romaji (Latin letters). Used in LyricsPanel. */
+"Romaji lyrics" = "Letra en romaji";
+
+/* Lyrics menu: share synced lyrics as an .lrc file. LRC is a file format, keep it. Used in LyricsPanel. */
+"Share LRC" = "Compartir LRC";
+
+/* Lyrics menu: share lyrics as plain text. Used in LyricsPanel. */
+"Share text" = "Compartir texto";
+
+/* Accessibility label for the lyrics "more" menu button. Used in LyricsPanel. */
+"Lyrics options" = "Opciones de la letra";
+
+/* Playback settings section header (shown uppercase). Short. Used in PlaybackControls, PlaybackSettingsScreen. */
+"Speed" = "Velocidad";
+
+/* Toggle in the playback speed menu: keep pitch unchanged when speed changes. Used in PlaybackControls. */
+"Preserve pitch" = "Mantener el tono";
+
+/* Accessibility label for the playback speed button. Used in PlaybackControls. */
+"Playback speed" = "Velocidad de reproducción";
+
+/* Title of the sleep timer sheet and accessibility label of its button. Short. Used in PlaybackControls. */
+"Sleep timer" = "Temporizador";
+
+/* Sleep timer status; %@ is a countdown like 12:30. Used in PlaybackControls. */
+"%@ remaining" = "Quedan %@";
+
+/* Sleep timer option: stop playback when the current song ends. Used in PlaybackControls. */
+"End of current track" = "Al terminar la canción";
+
+/* Toast after choosing "End of current track". Used in PlaybackControls. */
+"Playback will stop after this track" = "La reproducción se detendrá al terminar esta canción";
+
+/* Placeholder of a number field for a custom sleep timer length in minutes. Used in PlaybackControls. */
+"Custom minutes" = "Minutos personalizados";
+
+/* Button: apply the custom sleep timer minutes. Short. Used in PlaybackControls. */
+"Set" = "Iniciar";
+
+/* Sleep timer button: extend the timer by this many minutes. Short. Used in PlaybackControls. */
+"+%lld min" = "+%lld min";
+
+/* Button: cancel the sleep timer. Short. Used in PlaybackControls. */
+"Turn off" = "Desactivar";
+
+/* Toast after cancelling the sleep timer. Used in PlaybackControls. */
+"Sleep timer turned off" = "Temporizador desactivado";
+
+/* Toast; %@ is a duration like "30 minutes", "2 hours" or "1h 30m". Used in PlaybackControls. */
+"Sleep timer set for %@" = "Temporizador configurado para %@";
+
+/* Bar action: add selected tracks to a playlist. Short. Used in QueueActions, TrackSelection. */
+"Add to playlist" = "Añadir a playlist";
+
+/* Queue action chip: like every song in the queue. Short. Used in QueueActions. */
+"Like all" = "Añadir todo a Me gusta";
+
+/* Toast after clearing the queue. Used in QueueActions. */
+"Queue cleared" = "Se vació la cola";
+
+/* Toast. Used in QueueActions. */
+"All tracks in queue are already liked" = "Ya te gustan todas las canciones de la cola";
+
+/* Toast after liking all songs in the queue. Used in QueueActions. */
+"Added %lld tracks to Liked" = "Se añadieron %lld canciones a Me gusta";
+
+/* Toast. Used in QueueActions. */
+"Queue is already downloaded" = "La cola ya está descargada";
+
+/* Hint under the Autoplay toggle in the queue. Used in QueuePanel. */
+"Turn on to keep the music going with similar songs when your queue ends." = "Actívala para que la música siga con canciones similares cuando termine tu cola.";
+
+/* Queue section header: songs the user queued manually. Short. Used in QueuePanel. */
+"Next in queue" = "Siguiente en la cola";
+
+/* Queue section header; %@ is the album, playlist or other source name. Used in QueuePanel. */
+"Next from %@" = "Siguiente de: %@";
+
+/* Queue section header when shuffle is on. Short. Used in QueuePanel. */
+"Up next · Shuffling" = "A continuación · Aleatorio";
+
+/* Queue section header. Short. Used in QueuePanel. */
+"Up next" = "A continuación";
+
+/* Subtitle under the Autoplay queue section. Used in QueuePanel. */
+"Similar to what you're playing" = "Similares a lo que estás escuchando";
+
+/* Subtitle under the queue section when a radio station is playing. Short. Used in QueuePanel. */
+"Infinite radio" = "Radio infinita";
+
+/* Audio quality popover row label: where the stream comes from. Short. Used in SeekBar. */
+"Source" = "Fuente";
+
+/* Audio quality popover value: source chosen automatically. Short. Used in SeekBar. */
+"Auto" = "Auto";
+
+/* Audio quality popover row label: audio codec/format. Short. Used in SeekBar. */
+"Format" = "Formato";
+
+/* Section title; %@ is an artist name. Used in AlbumSections. */
+"More from %@" = "Más de %@";
+
+/* Section title; %@ is an artist name. Used in AlbumSections. */
+"EPs & Singles from %@" = "EP y sencillos de %@";
+
+/* Section title. Short. Used in AlbumSections, ArtistSections. */
+"Similar artists" = "Artistas similares";
+
+/* Section title. Short. Used in AlbumSections. */
+"Similar albums" = "Álbumes similares";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Theme" = "Tema";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Colors" = "Colores";
+
+/* Appearance toggle: tint UI with artwork colors. Short. Used in AppearanceScreen. */
+"Dynamic colors" = "Colores dinámicos";
+
+/* Subtitle of Dynamic colors. Used in AppearanceScreen. */
+"Tint the player and pages with colors from the artwork" = "Tiñe el reproductor y las páginas con los colores de la portada";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Text size" = "Tamaño del texto";
+
+/* Label / accessibility label of the font size slider. Short. Used in AppearanceScreen. */
+"Font size" = "Tamaño de fuente";
+
+/* Sample letter shown at both ends of the font size slider (small and large). Use a typical letter of your script. Short. Used in AppearanceScreen. */
+"A" = "A";
+
+/* Font size preview text. Used in AppearanceScreen. */
+"Songs, albums and playlists will look like this." = "Las canciones, los álbumes y las playlists se verán así.";
+
+/* Button: reset font size to the default. Used in AppearanceScreen. */
+"Reset to 100%" = "Restablecer al 100 %";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Player" = "Reproductor";
+
+/* Appearance toggle. Short. Used in AppearanceScreen. */
+"Square album cover" = "Portada cuadrada";
+
+/* Subtitle of Square album cover. Used in AppearanceScreen. */
+"Show the cover without rounded corners in the full player" = "Muestra la portada sin esquinas redondeadas en el reproductor completo";
+
+/* Settings row and screen title: theme, colors, text size. Short. Used in AppearanceScreen, SettingsScreens. */
+"Appearance" = "Apariencia";
+
+/* Appearance setting: highlight color. Short. Used in AppearanceScreen. */
+"Accent color" = "Color de acento";
+
+/* Accent color explanation when dynamic colors are on. Used in AppearanceScreen. */
+"Used when there's no artwork. Turn off dynamic colors to use it everywhere." = "Se usa cuando no hay portada. Desactiva los colores dinámicos para usarlo en todas partes.";
+
+/* Accent color explanation when dynamic colors are off. Used in AppearanceScreen. */
+"Used for the player, playing songs and highlights" = "Se usa en el reproductor, las canciones en reproducción y los resaltados";
+
+/* Accessibility label: use the theme's own accent color. Used in AppearanceScreen. */
+"Theme default" = "Predeterminado del tema";
+
+/* Accessibility label of the custom color picker. Used in AppearanceScreen. */
+"Custom accent color" = "Color de acento personalizado";
+
+/* Sample text in theme preview tiles. Use a typical sample of your script. Short. Used in AppearanceScreen. */
+"Aa" = "Aa";
+
+/* Artist popularity percentage, e.g. "73% Popularity". Short. Used in ArtistSections. */
+"%lld%% Popularity" = "Popularidad: %lld %%";
+
+/* Button: opens the full artist biography. Short. Used in ArtistSections. */
+"Read more" = "Leer más";
+
+/* Menu label grouping an artist's website links. Short. Used in ArtistSections. */
+"Websites" = "Sitios web";
+
+/* Accessibility label for the menu with more artist links. Used in ArtistSections. */
+"More links" = "Más enlaces";
+
+/* Sheet title. Used in ArtistSections. */
+"Artist Biography" = "Biografía del artista";
+
+/* Credit under an artist biography; %@ is the source name (e.g. Wikipedia). Used in ArtistSections. */
+"Source: %@" = "Fuente: %@";
+
+/* Section title: the artist's most popular tracks. Short. Used in ArtistSections. */
+"Popular" = "Populares";
+
+/* Button: shows more tracks. Short. Used in ArtistSections. */
+"Show more" = "Ver más";
+
+/* Button: loads more tracks. Short. Used in ArtistSections, SearchScreen. */
+"Load more" = "Cargar más";
+
+/* Button: shows fewer tracks. Short. Used in ArtistSections. */
+"Show less" = "Ver menos";
+
+/* Section title on an artist page: their music in your library. Used in ArtistSections. */
+"In your library" = "En tu biblioteca";
+
+/* Accessibility value of a collapsible section. Short. Used in ArtistSections. */
+"Expanded" = "Expandida";
+
+/* Accessibility value of a collapsible section. Short. Used in ArtistSections. */
+"Collapsed" = "Contraída";
+
+/* Button: opens the sheet to download all of an artist's releases. Used in ArtistSections. */
+"Download discography" = "Descargar discografía";
+
+/* Sheet title. Used in ArtistSections. */
+"Download Discography" = "Descargar discografía";
+
+/* %@ is an artist name. Used in ArtistSections. */
+"Select which releases to download for %@:" = "Elige qué lanzamientos descargar de %@:";
+
+/* Section header (shown uppercase). Short. Used in ArtistSections, BlockedContentScreen, DetailScreens, LibraryScreen, SearchScreen. */
+"Albums" = "Álbumes";
+
+/* Checkbox label: release type. Short. Used in ArtistSections. */
+"EPs" = "EP";
+
+/* Checkbox label: release type. Short. Used in ArtistSections. */
+"Singles" = "Sencillos";
+
+/* Error in the discography sheet. Used in ArtistSections. */
+"Couldn't load releases." = "No se pudieron cargar los lanzamientos.";
+
+/* Button. Short. Used in ArtistSections, AudioEffectsScreen, BlockedContentScreen, DataScreen, DetailScreens, Downloads, LibraryScreen, PlaylistImport, ScrobblingScreen, SettingsScreens, Sheets. */
+"Cancel" = "Cancelar";
+
+/* Button: starts downloading. Short. Used in ArtistSections, Downloads, LyricsPanel, QueueActions, Sheets, TrackSelection. */
+"Download" = "Descargar";
+
+/* Toast. Used in ArtistSections. */
+"Please select at least one type of release to download." = "Elige al menos un tipo de lanzamiento para descargar.";
+
+/* Toast. Used in ArtistSections. */
+"Nothing to download" = "No hay nada que descargar";
+
+/* Toast after starting downloads. Used in ArtistSections, Downloads, LikedTracksList, QueueActions. */
+"Downloading %lld songs" = "Descargando %lld canciones";
+
+/* EQ band frequency; %@ is a number like "1k" or "250". Short. Used in AudioEffectsScreen. */
+"%@ Hz" = "%@ Hz";
+
+/* EQ band slider label. Short. Used in AudioEffectsScreen. */
+"Frequency" = "Frecuencia";
+
+/* EQ band slider label: Q factor (filter width). Usually kept as "Q". Very short. Used in AudioEffectsScreen. */
+"Q" = "Q";
+
+/* Button. Short. Used in AudioEffectsScreen. */
+"Disable band" = "Desactivar banda";
+
+/* Button. Short. Used in AudioEffectsScreen. */
+"Enable band" = "Activar banda";
+
+/* Button. Short. Used in AudioEffectsScreen, Downloads, QueuePanel. */
+"Remove" = "Quitar";
+
+/* Abbreviation of "Peaking" EQ filter type. Very short (2-3 letters). Used in AudioEffectsScreen. */
+"PK" = "PK";
+
+/* Abbreviation of "Low shelf" EQ filter type. Very short (2-3 letters). Used in AudioEffectsScreen. */
+"LS" = "LS";
+
+/* Abbreviation of "High shelf" EQ filter type. Very short (2-3 letters). Used in AudioEffectsScreen. */
+"HS" = "HS";
+
+/* EQ filter type. Short. Used in AudioEffectsScreen. */
+"Peaking" = "Pico";
+
+/* EQ filter type. Short. Used in AudioEffectsScreen. */
+"Low shelf" = "Estante graves";
+
+/* EQ filter type. Short. Used in AudioEffectsScreen. */
+"High shelf" = "Estante agudos";
+
+/* Audio effects section header and toggle. Short. Used in AudioEffectsScreen. */
+"Equalizer" = "Ecualizador";
+
+/* Subtitle of the Equalizer toggle. AutoEQ is a product name. Used in AudioEffectsScreen. */
+"Graphic and parametric EQ with presets and AutoEQ" = "EQ gráfico y paramétrico con preajustes y AutoEQ";
+
+/* Equalizer toggle: automatically lower volume. Short. Used in AudioEffectsScreen. */
+"Auto preamp" = "Preamplificación automática";
+
+/* Subtitle of Auto preamp. Used in AudioEffectsScreen. */
+"Lower the volume to leave headroom for boosts" = "Baja el volumen para dejar margen a los realces";
+
+/* Equalizer slider: gain before the EQ. Short. Used in AudioEffectsScreen. */
+"Preamp" = "Preamp.";
+
+/* Equalizer: number of EQ frequency bands. Short. Used in AudioEffectsScreen. */
+"Bands" = "Bandas";
+
+/* Button: add an EQ band. Short. Used in AudioEffectsScreen. */
+"Add band" = "Añadir banda";
+
+/* Button: reset to default. Short. Used in AudioEffectsScreen, DataScreen, PlaybackSettingsScreen. */
+"Reset" = "Restablecer";
+
+/* Section header for saved EQ profiles (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Saved profiles" = "Perfiles guardados";
+
+/* Saved EQ profile subtitle; %@ is a gain like "-3.5 dB". Used in AudioEffectsScreen. */
+"%lld bands · %@ preamp" = "%1$lld bandas · preamp. %2$@";
+
+/* Button: save the current EQ as a named profile. Used in AudioEffectsScreen. */
+"Save current as profile" = "Guardar actual como perfil";
+
+/* Audio effects section header (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Channels" = "Canales";
+
+/* Audio effects toggle. Short. Used in AudioEffectsScreen. */
+"Mono audio" = "Audio mono";
+
+/* Subtitle of Mono audio. Used in AudioEffectsScreen. */
+"Combine left and right channels" = "Combina los canales izquierdo y derecho";
+
+/* Audio effects section header (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Spatial" = "Espacial";
+
+/* Audio effects toggle for headphone spatial processing. Short. Used in AudioEffectsScreen. */
+"Spatial DSP" = "DSP espacial";
+
+/* Subtitle of Spatial DSP. Used in AudioEffectsScreen. */
+"Crossfeed and stereo width for headphones" = "Crossfeed y amplitud estéreo para auriculares";
+
+/* Audio effects toggle: blend left and right channels like speakers. Short. Used in AudioEffectsScreen. */
+"Crossfeed" = "Crossfeed";
+
+/* Subtitle of Crossfeed. Used in AudioEffectsScreen. */
+"Simulate speaker presentation on headphones" = "Simula la escucha con altavoces en auriculares";
+
+/* Streaming quality option (about 320 kbps). Short. */
+"High" = "Alta";
+
+/* Audio effects toggle. Short. Used in AudioEffectsScreen. */
+"Stereo width" = "Amplitud estéreo";
+
+/* Subtitle of Stereo width. Used in AudioEffectsScreen. */
+"Adjust spatial width (0 = mono, 1 = neutral, 2 = wide)" = "Ajusta la amplitud espacial (0 = mono, 1 = neutra, 2 = amplia)";
+
+/* Slider label for stereo width. Short. Used in AudioEffectsScreen. */
+"Width amount" = "Amplitud";
+
+/* Settings row / screen title for equalizer and DSP. Short. Used in AudioEffectsScreen, SettingsScreens. */
+"Audio effects" = "Efectos de audio";
+
+/* Alert title: name a new EQ profile. Used in AudioEffectsScreen. */
+"Save profile" = "Guardar perfil";
+
+/* Text field placeholder. Short. Used in AudioEffectsScreen. */
+"Profile name" = "Nombre del perfil";
+
+/* Button: save changes. Short. Used in AudioEffectsScreen, ProfileEditor, ScrobblingScreen, SettingsScreens, Sheets. */
+"Save" = "Guardar";
+
+/* Toast after saving an EQ profile. Used in AudioEffectsScreen, ProfileEditor. */
+"Profile saved" = "Perfil guardado";
+
+/* AutoEQ section explanation. AutoEq is a product name. Used in AudioEffectsScreen. */
+"Correct your headphones' frequency response to a target curve using AutoEq measurements." = "Corrige la respuesta en frecuencia de tus auriculares hacia una curva objetivo con las mediciones de AutoEq.";
+
+/* Headphone type (earbuds/IEMs). Short. Used in AudioEffectsScreen. */
+"In-ear" = "In-ear";
+
+/* Headphone type. Short. Used in AudioEffectsScreen. */
+"Over-ear" = "Over-ear";
+
+/* Button: apply the AutoEQ correction again. Short. Used in AudioEffectsScreen. */
+"Re-apply" = "Volver a aplicar";
+
+/* AutoEQ option: target frequency curve (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Target" = "Objetivo";
+
+/* AutoEQ option: number of filters (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Filter bands" = "Bandas de filtro";
+
+/* AutoEQ option: highest corrected frequency (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Max Hz" = "Hz máx.";
+
+/* AutoEQ option (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Sample rate" = "Frecuencia de muestreo";
+
+/* Search field placeholder. Used in AudioEffectsScreen. */
+"Search headphone model" = "Buscar modelo de auriculares";
+
+/* Filter chip: show all headphone types. Short. Used in AudioEffectsScreen, HomeScreen, SearchScreen. */
+"All" = "Todo";
+
+/* List header for popular headphones (already uppercase). Short. Used in AudioEffectsScreen. */
+"POPULAR" = "POPULARES";
+
+/* AutoEQ status; %@ is the headphone model. Used in AudioEffectsScreen. */
+"Loading %@…" = "Cargando %@…";
+
+/* AutoEQ status after applying a headphone correction; %@ is the headphone model. Used in AudioEffectsScreen. */
+"Applied %lld bands for %@" = "Se aplicaron %1$lld bandas para %2$@";
+
+/* AutoEQ status. Used in AudioEffectsScreen. */
+"No correction needed" = "No hace falta corrección";
+
+/* AutoEQ error; %@ is the headphone model. Used in AudioEffectsScreen. */
+"Couldn't load measurements for %@" = "No se pudieron cargar las mediciones de %@";
+
+/* Empty state title. Used in BlockedContentScreen. */
+"No blocked content" = "No hay contenido bloqueado";
+
+/* Empty state message on the blocked content screen. Used in BlockedContentScreen. */
+"Blocked artists, albums and tracks are hidden from search, recommendations and your queue." = "Los artistas, álbumes y canciones bloqueados no aparecen en la búsqueda, las recomendaciones ni tu cola.";
+
+/* Section header (shown uppercase). Short. Used in BlockedContentScreen, LibraryScreen, SearchScreen. */
+"Artists" = "Artistas";
+
+/* Section header (shown uppercase). Short. Used in BlockedContentScreen. */
+"Tracks" = "Canciones";
+
+/* Settings row / screen title: artists, albums and tracks the user blocked. Short. Used in BlockedContentScreen, SettingsScreens. */
+"Blocked content" = "Contenido bloqueado";
+
+/* Toolbar button: unblock everything. Short. Used in BlockedContentScreen. */
+"Clear all" = "Borrar todo";
+
+/* Alert title. Used in BlockedContentScreen. */
+"Clear all blocked content?" = "¿Borrar todo el contenido bloqueado?";
+
+/* Destructive alert button. Short. Used in BlockedContentScreen. */
+"Unblock all" = "Desbloquear todo";
+
+/* Toast. Used in BlockedContentScreen. */
+"All content unblocked" = "Se desbloqueó todo el contenido";
+
+/* Alert message. Used in BlockedContentScreen. */
+"Are you sure you want to unblock all artists, albums, and tracks?" = "¿Seguro que quieres desbloquear todos los artistas, álbumes y canciones?";
+
+/* Button: unblock one item. Short. Used in BlockedContentScreen. */
+"Unblock" = "Desbloquear";
+
+/* Toast; %@ is the name of an artist, album or track. Used in BlockedContentScreen. */
+"Unblocked %@" = "Se desbloqueó %@";
+
+/* Data screen section header (shown uppercase). Short. Used in DataScreen. */
+"Backups" = "Copias de seguridad";
+
+/* Data screen row. Short. Used in DataScreen. */
+"Library Backup" = "Copia de seguridad de la biblioteca";
+
+/* Subtitle of Library Backup. Used in DataScreen. */
+"Export or import your library and history as JSON" = "Exporta o importa tu biblioteca y tu historial en JSON";
+
+/* Button. Short. Used in DataScreen, LibraryScreen. */
+"Export" = "Exportar";
+
+/* Button. Short. Used in DataScreen, PlaylistImport. */
+"Import" = "Importar";
+
+/* Data screen row. Short. Used in DataScreen. */
+"Settings Backup" = "Copia de seguridad de la configuración";
+
+/* Subtitle of Settings Backup. Used in DataScreen. */
+"Export or import all app settings as JSON" = "Exporta o importa toda la configuración de la app en JSON";
+
+/* Data screen section header (shown uppercase). Short. Used in DataScreen. */
+"Exported files" = "Archivos exportados";
+
+/* Hint below export formats. Used in DataScreen. */
+"Lossless downloads are converted when you export them. Other downloads keep their format." = "Las descargas sin pérdida se convierten al exportarlas. Las demás descargas conservan su formato.";
+
+/* Data screen row / picker: size of artwork embedded in exported files. Short. Used in DataScreen. */
+"Cover Art Size" = "Tamaño de la portada";
+
+/* Subtitle; the numbers are width and height in pixels. Used in DataScreen. */
+"%dx%d · Size of embedded cover art" = "%dx%d · Tamaño de la portada incrustada";
+
+/* Data screen row. Used in DataScreen. */
+"Export all downloads" = "Exportar todas las descargas";
+
+/* Subtitle when there are no downloads. Used in DataScreen. */
+"No downloaded songs yet" = "Aún no hay canciones descargadas";
+
+/* Data settings row subtitle: export every downloaded song to the Files app. Used in DataScreen. */
+"Save %lld songs to Files, one folder per album" = "Guarda %lld canciones en Archivos, con una carpeta por álbum";
+
+/* Settings section header (shown uppercase). Short. Used in DataScreen, SettingsScreens. */
+"Storage" = "Almacenamiento";
+
+/* Data screen row. Short. Used in DataScreen. */
+"Cache" = "Caché";
+
+/* Cache row subtitle while measuring. Used in DataScreen. */
+"Artwork and audio · Calculating…" = "Portadas y audio · Calculando…";
+
+/* Cache row subtitle; %@ is a size like "12 MB". Used in DataScreen. */
+"Artwork and audio · %@" = "Portadas y audio · %@";
+
+/* Button. Short. Used in DataScreen. */
+"Clear Cache" = "Borrar caché";
+
+/* Data screen row (destructive). Used in DataScreen. */
+"Reset local data" = "Restablecer datos locales";
+
+/* Subtitle of Reset local data. Used in DataScreen. */
+"Clear settings, cache, downloads and library on this device. Cloud-synced data will not be affected." = "Borra la configuración, la caché, las descargas y la biblioteca de este dispositivo. Los datos sincronizados en la nube no se verán afectados.";
+
+/* Settings row / screen title: backups, export and local data. Short. Used in DataScreen, SettingsScreens. */
+"Data" = "Datos";
+
+/* Alert title. Used in DataScreen. */
+"Reset Local Data" = "Restablecer datos locales";
+
+/* Alert message. Used in DataScreen. */
+"This will clear all local data including settings, cache, and library. Cloud-synced data will not be affected.\n\nAre you sure you want to continue?" = "Se borrarán todos los datos locales, incluidas la configuración, la caché y la biblioteca. Los datos sincronizados en la nube no se verán afectados.\n\n¿Seguro que quieres continuar?";
+
+/* Toast. Used in DataScreen. */
+"Library exported" = "Biblioteca exportada";
+
+/* Toast. Used in DataScreen. */
+"Settings exported" = "Configuración exportada";
+
+/* Toast. Used in DataScreen. */
+"Couldn't create the backup" = "No se pudo crear la copia de seguridad";
+
+/* Toast. Used in DataScreen. */
+"Library imported successfully!" = "¡Biblioteca importada correctamente!";
+
+/* Toast. Used in DataScreen. */
+"Failed to import library. Please check the file format." = "No se pudo importar la biblioteca. Revisa el formato del archivo.";
+
+/* Toast. Used in DataScreen. */
+"Settings imported successfully!" = "¡Configuración importada correctamente!";
+
+/* Toast. Used in DataScreen. */
+"Failed to import settings. Please check the file format." = "No se pudo importar la configuración. Revisa el formato del archivo.";
+
+/* Toast after clearing a cache. Used in DataScreen, SettingsScreens. */
+"Cache cleared" = "Se borró la caché";
+
+/* Toast. Used in DataScreen. */
+"Local data reset" = "Se restablecieron los datos locales";
+
+/* Export progress pill; %@ is a percentage like "40%". Used in DataScreen. */
+"Preparing export · %@" = "Preparando la exportación · %@";
+
+/* Toast after exporting downloaded songs to Files. The singular form intentionally has no number. Used in DataScreen. */
+"Exported %lld songs" = "Se exportaron %lld canciones";
+
+/* Toast. Used in DataScreen. */
+"Couldn't export downloads" = "No se pudieron exportar las descargas";
+
+/* Message shown under a load error. Used in DetailScreens, ProfileScreen, SearchScreen, TrackScreen. */
+"Check your connection and try again." = "Revisa tu conexión y vuelve a intentarlo.";
+
+/* Button. Short. Used in DetailScreens, HomeExtras, LibraryScreen, MixScreen, ProfileScreen, ScrobblingScreen, SearchScreen, TrackScreen. */
+"Retry" = "Reintentar";
+
+/* Error title when an album page fails to load. Used in DetailScreens. */
+"Couldn't load this album" = "No se pudo cargar este álbum";
+
+/* Toast after removing an item from the library. Used in DetailScreens, LibraryScreen, MixScreen. */
+"Removed from Library" = "Se quitó de la biblioteca";
+
+/* Toast after saving an album and also liking its songs. Used in DetailScreens. */
+"Saved to Library and liked %lld songs" = "Se guardó en la biblioteca y se añadieron %lld canciones a Me gusta";
+
+/* Toast after saving an item to the library. Used in DetailScreens, MixScreen. */
+"Saved to Library" = "Se guardó en la biblioteca";
+
+/* Accessibility label for the saved-album button. Used in DetailScreens. */
+"Remove album from Library" = "Quitar álbum de la biblioteca";
+
+/* Accessibility label for the save-album button. Used in DetailScreens. */
+"Save album to Library" = "Guardar álbum en la biblioteca";
+
+/* Header above the tracks of one disc of a multi-disc album. Short. Used in DetailScreens. */
+"Disc %lld" = "Disco %lld";
+
+/* Album page footer; %@ is a year. Used in DetailScreens. */
+"Originally released %@" = "Lanzado originalmente en %@";
+
+/* Error title when an artist page fails to load. Used in DetailScreens. */
+"Couldn't load this artist" = "No se pudo cargar este artista";
+
+/* Button state: you follow this artist. Short. Used in DetailScreens. */
+"Following" = "Siguiendo";
+
+/* Button: follow this artist. Short. Used in DetailScreens. */
+"Follow" = "Seguir";
+
+/* Section title on an artist page. Short. Used in DetailScreens. */
+"Singles & EPs" = "Sencillos y EP";
+
+/* Section title on an artist page. Short. Used in DetailScreens. */
+"Compilations" = "Recopilatorios";
+
+/* Title of the collection of songs the user liked. Used in DetailScreens, HomeScreen. */
+"Liked Songs" = "Canciones que te gustan";
+
+/* Title of the listening-history collection. Used in DetailScreens. */
+"Recently played" = "Escuchado recientemente";
+
+/* Button: clear the cache. Short. Used in DetailScreens, QueueActions, QueuePanel, SearchScreen, SettingsScreens, TrackSelection. */
+"Clear" = "Borrar";
+
+/* Empty state title for liked songs. Used in DetailScreens. */
+"Songs you like will appear here" = "Las canciones que te gusten aparecerán aquí";
+
+/* Empty state hint for liked songs. Used in DetailScreens. */
+"Tap the heart in the player to save a song." = "Toca el corazón en el reproductor para guardar una canción.";
+
+/* Empty state title for listening history. Used in DetailScreens. */
+"Nothing played yet" = "Aún no has escuchado nada";
+
+/* Empty state message for listening history. Used in DetailScreens. */
+"Your listening history stays on this device." = "Tu historial de escucha se queda en este dispositivo.";
+
+/* Error title when a playlist fails to load. Used in DetailScreens. */
+"Couldn't load playlist" = "No se pudo cargar la playlist";
+
+/* Error title. Used in DetailScreens. */
+"Playlist not found" = "No se encontró la playlist";
+
+/* Explains why a playlist was not found. Used in DetailScreens. */
+"It may be private or deleted." = "Puede que sea privada o que se haya eliminado.";
+
+/* Button: navigates back. Short. Used in DetailScreens, ProfileScreen. */
+"Go back" = "Volver";
+
+/* Empty state title. Used in DetailScreens. */
+"This playlist is empty" = "Esta playlist está vacía";
+
+/* "Add to playlist" is the name of a song menu action; translate it the same way. Used in DetailScreens. */
+"Long-press any song and choose Add to playlist." = "Mantén pulsada una canción y elige “Añadir a playlist”.";
+
+/* Noun: subtitle marking an item as a playlist. Short. Used in DetailScreens, HomeScreen, SearchScreen, Sheets. */
+"Playlist" = "Playlist";
+
+/* Button: deletes the playlist. Short. Used in DetailScreens, LibraryScreen. */
+"Delete" = "Eliminar";
+
+/* Toast. Used in DetailScreens. */
+"Playlist deleted" = "Playlist eliminada";
+
+/* Button: makes the playlist public. Short. Used in DetailScreens. */
+"Make public" = "Hacer pública";
+
+/* Button / title: sign in to a Monochrome account. Short. Used in DetailScreens, SettingsScreens. */
+"Sign in" = "Iniciar sesión";
+
+/* Delete-playlist alert message; %@ is the playlist name. Used in DetailScreens. */
+"\"%@\" will be removed from all your devices." = "“%@” se eliminará de todos tus dispositivos.";
+
+/* Alert message before sharing a private playlist. Used in DetailScreens. */
+"Only public playlists can be opened from a link. Anyone with the link will be able to view it." = "Solo las playlists públicas se pueden abrir desde un enlace. Cualquiera con el enlace podrá verla.";
+
+/* Alert message when sharing while signed out. Used in DetailScreens. */
+"Playlists are shared from your Monochrome account. Sign in so the link works for others." = "Las playlists se comparten desde tu cuenta de Monochrome. Inicia sesión para que el enlace funcione para los demás.";
+
+/* Alert title. Used in DetailScreens. */
+"Delete playlist?" = "¿Eliminar la playlist?";
+
+/* Alert title. Used in DetailScreens. */
+"Make playlist public?" = "¿Hacer pública la playlist?";
+
+/* Alert title. Used in DetailScreens. */
+"Sign in to share" = "Inicia sesión para compartir";
+
+/* Playlist visibility: anyone can view it. Short. Used in DetailScreens, PlaylistImport, Sheets. */
+"Public" = "Pública";
+
+/* Playlist visibility: only you can view it. Short. Used in DetailScreens. */
+"Private" = "Privada";
+
+/* Accessibility label for the saved-playlist button. Used in DetailScreens, LibraryScreen. */
+"Remove from Library" = "Quitar de la biblioteca";
+
+/* Accessibility label for the save-playlist button. Used in DetailScreens. */
+"Save to Library" = "Guardar en la biblioteca";
+
+/* Toast after copying someone else's playlist into your playlists. Used in DetailScreens. */
+"Saved to your playlists" = "Se guardó en tus playlists";
+
+/* Button: finishes reordering tracks. Short. Used in DetailScreens. */
+"Done" = "Listo";
+
+/* Home section / filter chip with curated albums. Short. Used in HomeExtras, HomeScreen. */
+"Editor's picks" = "Selección del editor";
+
+/* Empty state of the Editor's picks section. Used in HomeExtras. */
+"No editor's picks available." = "La selección del editor no está disponible.";
+
+/* Error state of the Editor's picks section. Used in HomeExtras. */
+"Failed to load editor's picks." = "No se pudo cargar la selección del editor.";
+
+/* Toast when an editor's pick could not be resolved. Used in HomeExtras. */
+"Couldn't find this in the catalog" = "No se encontró en el catálogo";
+
+/* Error state of a genre page. Used in HomeExtras. */
+"Failed to load genre content." = "No se pudo cargar el contenido del género.";
+
+/* Empty state of a genre page. Used in HomeExtras. */
+"No content available for this genre." = "No hay contenido disponible para este género.";
+
+/* Home/genre section title: new releases. Short. Used in HomeExtras, HomeScreen. */
+"New & Noteworthy" = "Nuevo y destacado";
+
+/* Empty state of the New & Noteworthy section. Used in HomeExtras, HomeScreen. */
+"No new releases found." = "No se encontraron novedades.";
+
+/* Error state of the New & Noteworthy section. Used in HomeExtras, HomeScreen. */
+"Failed to load new releases." = "No se pudieron cargar las novedades.";
+
+/* Section title; also shown as playback source. Short. Used in HomeExtras, HomeScreen. */
+"Trending Tracks" = "Canciones en tendencia";
+
+/* Empty state. Used in HomeExtras, HomeScreen. */
+"No trending tracks found." = "No se encontraron canciones en tendencia.";
+
+/* Error state. Used in HomeExtras, HomeScreen. */
+"Failed to load trending tracks." = "No se pudieron cargar las canciones en tendencia.";
+
+/* Section title. Short. Used in HomeExtras, HomeScreen. */
+"Trending Albums" = "Álbumes en tendencia";
+
+/* Empty state. Used in HomeExtras, HomeScreen. */
+"No trending albums found." = "No se encontraron álbumes en tendencia.";
+
+/* Error state. Used in HomeExtras, HomeScreen. */
+"Failed to load trending albums." = "No se pudieron cargar los álbumes en tendencia.";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Show Recommended Songs" = "Mostrar canciones recomendadas";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display recommended songs section on home page" = "Muestra la sección de canciones recomendadas en Inicio";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Show Recommended Albums" = "Mostrar álbumes recomendados";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display recommended albums section on home page" = "Muestra la sección de álbumes recomendados en Inicio";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Show Recommended Artists" = "Mostrar artistas recomendados";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display recommended artists section on home page" = "Muestra la sección de artistas recomendados en Inicio";
+
+/* Home page settings toggle. "Jump Back In" is the name of a Home section. Used in HomePageSettings. */
+"Show Jump Back In" = "Mostrar “Vuelve a escuchar”";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display jump back in section on home page" = "Muestra la sección “Vuelve a escuchar” en Inicio";
+
+/* Home page settings toggle. "Editor's Picks" is the name of a Home section. Used in HomePageSettings. */
+"Show Editor's Picks" = "Mostrar “Selección del editor”";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display editor's picks section on home page" = "Muestra la sección “Selección del editor” en Inicio";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Shuffle Editor's Picks" = "Mezclar “Selección del editor”";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Randomize the order of editor's picks" = "Ordena al azar la selección del editor";
+
+/* Settings row / screen title: choose sections shown on the Home tab. Short. Used in HomePageSettings, SettingsScreens. */
+"Home page" = "Página de inicio";
+
+/* Home filter chip: explore genres and charts. Short. Used in HomeScreen. */
+"Explore" = "Explorar";
+
+/* Home greeting (5–11 h). Used in HomeScreen. */
+"Good morning" = "Buenos días";
+
+/* Home greeting (12–17 h). Used in HomeScreen. */
+"Good afternoon" = "Buenas tardes";
+
+/* Home greeting (evening and night). Used in HomeScreen. */
+"Good evening" = "Buenas noches";
+
+/* Home section title: recently played items. Short. Used in HomeScreen. */
+"Jump back in" = "Vuelve a escuchar";
+
+/* Home section title; also shown as playback source. Short. Used in HomeScreen. */
+"Recommended songs" = "Canciones recomendadas";
+
+/* Empty state. Used in HomeScreen. */
+"No song recommendations found." = "No se encontraron canciones recomendadas.";
+
+/* Error state. Used in HomeScreen. */
+"Failed to load song recommendations." = "No se pudieron cargar las canciones recomendadas.";
+
+/* Home section title. Short. Used in HomeScreen. */
+"Recommended albums" = "Álbumes recomendados";
+
+/* Empty state of the Recommended albums section. Used in HomeScreen. */
+"Tell us more about what you like so we can recommend albums!" = "¡Cuéntanos más sobre lo que te gusta para recomendarte álbumes!";
+
+/* Error state. Used in HomeScreen. */
+"Failed to load album recommendations." = "No se pudieron cargar los álbumes recomendados.";
+
+/* Home section title. Short. Used in HomeScreen. */
+"Recommended artists" = "Artistas recomendados";
+
+/* Empty state of the Recommended artists section. Used in HomeScreen. */
+"Listen to more music to get artist recommendations." = "Escucha más música para recibir recomendaciones de artistas.";
+
+/* Error state. Used in HomeScreen. */
+"Failed to load artist recommendations." = "No se pudieron cargar los artistas recomendados.";
+
+/* Noun: an auto-generated mix (header label and accessibility label of the button that opens a mix). Short. Used in HomeScreen, MixScreen. */
+"Mix" = "Mix";
+
+/* Home empty state title. Used in HomeScreen. */
+"Welcome to Monochrome" = "Te damos la bienvenida a Monochrome";
+
+/* Home empty state message. Used in HomeScreen. */
+"You haven't listened to anything yet. Search for your favorite songs to get started!" = "Aún no has escuchado nada. ¡Busca tus canciones favoritas para empezar!";
+
+/* Placeholder of the search field. Used in HomeScreen, SearchScreen. */
+"Artists, songs or albums" = "Artistas, canciones o álbumes";
+
+/* Shown as the source of the playing queue (the liked songs collection). Used in LibraryScreen, LikedTracksList. */
+"Liked Tracks" = "Canciones que te gustan";
+
+/* Library tab. Short. Used in LibraryScreen. */
+"Playlists and Mixes" = "Playlists y mixes";
+
+/* Settings row: downloaded songs on this device. Short. Used in LibraryScreen, SettingsScreens. */
+"Downloads" = "Descargas";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked tracks yet." = "Aún no te gusta ninguna canción.";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Tap the heart on any song to save it here." = "Toca el corazón de cualquier canción para guardarla aquí.";
+
+/* Button: play in random order. Short. Used in LibraryScreen. */
+"Shuffle" = "Aleatorio";
+
+/* Button: start playback. Short. Used in LibraryScreen, TrackSelection. */
+"Play" = "Reproducir";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked albums yet." = "Aún no hay álbumes guardados.";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Save albums to find them here." = "Guarda álbumes para encontrarlos aquí.";
+
+/* Button: open the full list of saved albums. Short. Used in LibraryScreen. */
+"View list" = "Ver lista";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked artists yet." = "Aún no sigues a ningún artista.";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Follow artists to find them here." = "Sigue a artistas para encontrarlos aquí.";
+
+/* Button / sheet title: create a new playlist. Short. Used in LibraryScreen, Sheets. */
+"New playlist" = "Nueva playlist";
+
+/* Button / sheet title: create a playlist folder. Short. Used in LibraryScreen, Sheets. */
+"New folder" = "Nueva carpeta";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked playlists or mixes yet." = "Aún no hay playlists ni mixes.";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Create a playlist or save one to see it here." = "Crea una playlist o guarda una para verla aquí.";
+
+/* Section header in the Library. Short. Used in LibraryScreen. */
+"Saved playlists and mixes" = "Playlists y mixes guardados";
+
+/* Button: delete every downloaded song. Short. Used in LibraryScreen, SettingsScreens. */
+"Remove all" = "Quitar todo";
+
+/* Empty state. Used in LibraryScreen. */
+"No downloads yet." = "Aún no hay descargas.";
+
+/* Empty state hint. 'Download' refers to the menu action of the same name. Used in LibraryScreen. */
+"Tap the download button on an album or playlist, or choose Download from a song's menu." = "Toca el botón de descarga en un álbum o una playlist, o elige “Descargar” en el menú de una canción.";
+
+/* Section header in Downloads: downloads in progress and how many failed. Used in LibraryScreen. */
+"Downloading · %lld failed" = "Descargando · %lld fallidas";
+
+/* Alert title. Used in LibraryScreen, SettingsScreens. */
+"Remove all downloads?" = "¿Quitar todas las descargas?";
+
+/* Toast after deleting all downloads. Used in LibraryScreen, SettingsScreens. */
+"Downloads removed" = "Se quitaron las descargas";
+
+/* Message of the 'Remove all downloads?' confirmation. Used in LibraryScreen. */
+"%lld songs will be removed from this device. Your library isn't affected." = "Se eliminarán %lld canciones de este dispositivo. Tu biblioteca no se verá afectada.";
+
+/* Free storage space; %@ is a size like 12.3 GB. Short. Used in LibraryScreen. */
+"%@ free" = "%@ libres";
+
+/* Subtitle of Offline mode. Used in LibraryScreen, SettingsScreens. */
+"Only play downloaded songs" = "Reproduce solo canciones descargadas";
+
+/* Settings toggle: only play downloaded songs. Short. Used in LibraryScreen, SettingsScreens. */
+"Offline mode" = "Modo sin conexión";
+
+/* VoiceOver value: toggle is on. Short. Used in LibraryScreen. */
+"On" = "Activado";
+
+/* VoiceOver value: toggle is off. Short. Used in LibraryScreen, PlaybackControls. */
+"Off" = "Desactivado";
+
+/* Item type label for a playlist folder. Short. Used in LibraryScreen, Sheets. */
+"Folder" = "Carpeta";
+
+/* Button: add playlists to this folder. Short. Used in LibraryScreen. */
+"Add playlists" = "Añadir playlists";
+
+/* Empty state of a playlist folder. Used in LibraryScreen. */
+"This folder is empty." = "Esta carpeta está vacía.";
+
+/* Empty state hint of a playlist folder. Used in LibraryScreen. */
+"Add playlists here, or use a playlist's menu to move it into this folder." = "Añade playlists aquí o usa el menú de una playlist para moverla a esta carpeta.";
+
+/* Alert title. Used in LibraryScreen. */
+"Delete folder?" = "¿Eliminar la carpeta?";
+
+/* Delete-folder alert message; %@ is the folder name. Used in LibraryScreen. */
+"\"%@\" will be deleted. Its playlists stay in your library." = "Se eliminará “%@”. Sus playlists se quedan en tu biblioteca.";
+
+/* Search field placeholder. Used in LikedTracksList. */
+"Search liked songs" = "Buscar en Me gusta";
+
+/* Accessibility label for the button that clears a search field. Used in LikedTracksList, PlaylistTools, ProfileEditor. */
+"Clear search" = "Borrar búsqueda";
+
+/* Accessibility label: switch to list layout. Short. Used in LikedTracksList. */
+"List view" = "Vista de lista";
+
+/* Accessibility label: switch to card layout. Short. Used in LikedTracksList. */
+"Card view" = "Vista de tarjetas";
+
+/* Shown when filtering a list finds nothing. Used in LikedTracksList, PlaylistTools. */
+"No matching songs" = "No hay canciones que coincidan";
+
+/* Toast. Used in LikedTracksList. */
+"All liked songs are downloaded" = "Ya están descargadas todas las canciones que te gustan";
+
+/* Button state while downloading; tapping cancels. Short. Used in LikedTracksList. */
+"Downloading…" = "Descargando…";
+
+/* Button. Short. Used in LikedTracksList. */
+"Download all" = "Descargar todo";
+
+/* Toast. Used in MixScreen. */
+"Could not start infinite radio: No tracks found" = "No se pudo iniciar la radio infinita: no se encontraron canciones";
+
+/* Toast; %@ is the album title. Used in MixScreen. */
+"Started radio based on album: %@" = "Se inició una radio basada en el álbum: %@";
+
+/* Toast; %@ is the artist name. Used in MixScreen. */
+"Started radio based on artist: %@" = "Se inició una radio basada en el artista: %@";
+
+/* Toast; %@ is the playlist name. Used in MixScreen. */
+"Started radio based on playlist: %@" = "Se inició una radio basada en la playlist: %@";
+
+/* Toast; %@ is the mix title. Used in MixScreen. */
+"Started radio based on mix: %@" = "Se inició una radio basada en el mix: %@";
+
+/* Toast; %@ is the track title. Used in MixScreen. */
+"Started radio based on track: %@" = "Se inició una radio basada en la canción: %@";
+
+/* Toast while a radio station is prepared. Used in MixScreen. */
+"Starting radio…" = "Iniciando radio…";
+
+/* Shown while radio loads more songs. Used in MixScreen. */
+"Finding more songs for you..." = "Buscando más canciones para ti…";
+
+/* Accessibility label of the button that starts a radio station. Short. Used in MixScreen. */
+"Radio" = "Radio";
+
+/* Error title. Used in MixScreen. */
+"Could not load mix details." = "No se pudieron cargar los detalles del mix.";
+
+/* Accessibility label for the saved-mix button. Used in MixScreen. */
+"Remove mix from Library" = "Quitar mix de la biblioteca";
+
+/* Accessibility label for the save-mix button. Used in MixScreen. */
+"Save mix to Library" = "Guardar mix en la biblioteca";
+
+/* Playback speed subtitle; %@ is a speed like "1.5x". Used in PlaybackSettingsScreen. */
+"Currently %@" = "Actualmente: %@";
+
+/* Playback settings row. Short. Used in PlaybackSettingsScreen. */
+"Playback Speed" = "Velocidad de reproducción";
+
+/* Minimum playback speed label. Short. Used in PlaybackSettingsScreen. */
+"0.25x" = "0,25x";
+
+/* Maximum playback speed label. Short. Used in PlaybackSettingsScreen. */
+"4x" = "4x";
+
+/* Subtitle of Preserve Pitch. Used in PlaybackSettingsScreen. */
+"Keep the original pitch when changing speed" = "Conserva el tono original al cambiar la velocidad";
+
+/* Playback settings toggle. Short. Used in PlaybackSettingsScreen. */
+"Preserve Pitch" = "Mantener el tono";
+
+/* Playback settings section header (shown uppercase). Short. Used in PlaybackSettingsScreen. */
+"Transitions" = "Transiciones";
+
+/* Subtitle of Gapless Playback. Used in PlaybackSettingsScreen. */
+"Start the next track with no silence in between" = "Empieza la siguiente canción sin silencio entre medias";
+
+/* Playback settings toggle. Short. Used in PlaybackSettingsScreen. */
+"Gapless Playback" = "Reproducción sin pausas";
+
+/* Subtitle of Crossfade. Used in PlaybackSettingsScreen. */
+"Overlap the end and start of tracks" = "Superpone el final de una canción con el inicio de la siguiente";
+
+/* Playback settings toggle: fade between tracks. Short. Used in PlaybackSettingsScreen. */
+"Crossfade" = "Fundido";
+
+/* Subtitle of Crossfade Duration. Used in PlaybackSettingsScreen. */
+"How long tracks overlap" = "Cuánto tiempo se superponen las canciones";
+
+/* Playback settings row / picker. Short. Used in PlaybackSettingsScreen. */
+"Crossfade Duration" = "Duración del fundido";
+
+/* Playback settings section header (shown uppercase). Short. Used in PlaybackSettingsScreen. */
+"Volume" = "Volumen";
+
+/* Subtitle of ReplayGain Mode. Used in PlaybackSettingsScreen. */
+"Normalize volume across tracks" = "Normaliza el volumen entre canciones";
+
+/* Playback settings row / picker. ReplayGain is a technical name. Short. Used in PlaybackSettingsScreen. */
+"ReplayGain Mode" = "Modo ReplayGain";
+
+/* Subtitle of ReplayGain Pre-Amp. Used in PlaybackSettingsScreen. */
+"Extra gain in dB" = "Ganancia adicional en dB";
+
+/* Playback settings row: extra gain in decibels. Short. Used in PlaybackSettingsScreen. */
+"ReplayGain Pre-Amp" = "Preamplificación de ReplayGain";
+
+/* Hint below the volume settings. Used in PlaybackSettingsScreen. */
+"ReplayGain is applied when the stream provides loudness data." = "ReplayGain se aplica cuando la transmisión incluye datos de sonoridad.";
+
+/* Settings section header / screen title for playback options. Short. Used in PlaybackSettingsScreen, SettingsScreens. */
+"Playback" = "Reproducción";
+
+/* Crossfade duration option. Short. Used in PlaybackSettingsScreen. */
+"%lld seconds" = "%lld segundos";
+
+/* Button / sheet title. Used in PlaylistImport. */
+"Import playlist" = "Importar playlist";
+
+/* Progress text before the first track is processed. Used in PlaylistImport. */
+"Preparing import..." = "Preparando la importación…";
+
+/* Sheet title shown above the list of tracks that could not be imported. Short. Used in PlaylistImport. */
+"Note" = "Nota";
+
+/* Field label: device name. Short. Used in PlaylistImport, SettingsScreens, Sheets. */
+"Name" = "Nombre";
+
+/* Field label: playlist description. Short. Used in PlaylistImport, Sheets. */
+"Description" = "Descripción";
+
+/* Description of the Public toggle. Used in PlaylistImport. */
+"Anyone with the link can view it." = "Cualquiera con el enlace puede verla.";
+
+/* Section heading. Used in PlaylistImport. */
+"Import tracks from a file" = "Importar canciones desde un archivo";
+
+/* Toggle title. Used in PlaylistImport. */
+"Strict album matching" = "Coincidencia estricta de álbum";
+
+/* Toggle description. Used in PlaylistImport. */
+"Only match tracks from the same album." = "Solo busca coincidencias con canciones del mismo álbum.";
+
+/* Button. Short. Used in PlaylistImport. */
+"Choose file" = "Elegir archivo";
+
+/* Button. Short. Used in PlaylistImport. */
+"Change file" = "Cambiar archivo";
+
+/* Hint under the import form. Used in PlaylistImport. */
+"Matching isn't perfect, so check the playlist after importing." = "La búsqueda de coincidencias no es perfecta, así que revisa la playlist después de importarla.";
+
+/* Progress title; %@ is a file format name such as CSV. Used in PlaylistImport. */
+"Importing Tracks from %@" = "Importando canciones desde %@";
+
+/* Progress message. Used in PlaylistImport. */
+"This can take a while depending on your playlist size. Please be patient." = "Puede tardar un rato según el tamaño de tu playlist. Ten paciencia.";
+
+/* Shown after import when some tracks were not found. Used in PlaylistImport. */
+"Unfortunately, some songs weren't able to be added. This could be an issue with our import system - try searching for the song and adding it. It could also be due to Monochrome not having the song :(" = "Lamentablemente, no se pudieron añadir algunas canciones. Puede deberse a un problema con nuestro sistema de importación; prueba a buscar la canción y añadirla. También es posible que Monochrome no tenga la canción :(";
+
+/* Heading above the list of tracks that were not found. Used in PlaylistImport. */
+"Missing Tracks:" = "Canciones que faltan:";
+
+/* Button state after copying. Short. Used in PlaylistImport. */
+"Copied!" = "¡Copiado!";
+
+/* Button. Short. Used in PlaylistImport. */
+"Copy to Clipboard" = "Copiar al portapapeles";
+
+/* Menu item / button. Keep "CSV". Used in PlaylistImport, PlaylistTools. */
+"Export as CSV" = "Exportar como CSV";
+
+/* Toast. Used in PlaylistImport. */
+"Couldn't export file" = "No se pudo exportar el archivo";
+
+/* Button. Short. Used in PlaylistImport. */
+"OK" = "Aceptar";
+
+/* Import hint; keep the URL and ".csv" unchanged. Used in PlaylistImport. */
+"Spotify: Export with Exportify (https://exportify.app/), then pick the .csv." = "Spotify: exporta con Exportify (https://exportify.app/) y elige el archivo .csv.";
+
+/* Import hint; keep the URL and ".csv" unchanged. Used in PlaylistImport. */
+"Apple Music: Export with TuneMyMusic (https://www.tunemymusic.com/transfer/spotify-to-apple-music), then pick the .csv. Apple Music exports match less reliably." = "Apple Music: exporta con TuneMyMusic (https://www.tunemymusic.com/transfer/spotify-to-apple-music) y elige el archivo .csv. Las exportaciones de Apple Music coinciden con menos precisión.";
+
+/* Import hint: column names in the CSV file must be English. Used in PlaylistImport. */
+"CSV headers must be in English." = "Los encabezados del CSV deben estar en inglés.";
+
+/* Import hint for the JSPF format. Used in PlaylistImport. */
+"JSON playlists, including MusicBrainz IDs." = "Playlists en JSON, incluidos los ID de MusicBrainz.";
+
+/* Import hint for the XSPF format (app names). Used in PlaylistImport. */
+"From VLC, Audacious, Clementine and others." = "De VLC, Audacious, Clementine y otros.";
+
+/* Import hint for the XML format. Used in PlaylistImport. */
+"iTunes, Winamp and other XML playlists." = "Playlists XML de iTunes, Winamp y otros.";
+
+/* Import hint for the M3U format. Used in PlaylistImport. */
+"Extended M3U / M3U8 files." = "Archivos M3U / M3U8 extendidos.";
+
+/* Error; %@ is a file format name such as CSV. Used in PlaylistImport. */
+"Failed to parse %@ file! Couldn't read the file." = "No se pudo analizar el archivo %@. No se pudo leer el archivo.";
+
+/* Validation error. Used in PlaylistImport. */
+"Please enter a playlist name." = "Introduce un nombre para la playlist.";
+
+/* Fallback title while importing. Used in PlaylistImport. */
+"Unknown track" = "Canción desconocida";
+
+/* Toast after a successful import. Used in PlaylistImport. */
+"Imported %lld songs" = "Se importaron %lld canciones";
+
+/* Accessibility label / toast. Used in PlaylistTools, TrackMenuExtras. */
+"Remove from playlist" = "Quitar de la playlist";
+
+/* Search field placeholder. Used in PlaylistTools. */
+"Search in playlist" = "Buscar en la playlist";
+
+/* Picker label for the sort order. Short. Used in PlaylistTools. */
+"Sort" = "Ordenar";
+
+/* Accessibility label; %@ is the current sort order. Used in PlaylistTools. */
+"Sort: %@" = "Ordenar: %@";
+
+/* Section title under a playlist. Used in PlaylistTools. */
+"Recommended Songs" = "Canciones recomendadas";
+
+/* Section subtitle. Used in PlaylistTools. */
+"Suggested Songs From Your Playlist" = "Sugerencias basadas en tu playlist";
+
+/* Accessibility label. Used in PlaylistTools. */
+"Refresh Recommendations" = "Actualizar recomendaciones";
+
+/* Empty text. Used in PlaylistTools. */
+"No suggestions right now" = "No hay sugerencias por ahora";
+
+/* Accessibility label of the add button on a suggested song. Used in PlaylistTools. */
+"Add to this playlist" = "Añadir a esta playlist";
+
+/* Toast. Used in PlaylistTools, TrackMenuExtras. */
+"Removed from playlist" = "Se quitó de la playlist";
+
+/* Toast; %@ is a track title. Used in PlaylistTools. */
+"Added \"%@\" to playlist" = "Se añadió “%@” a la playlist";
+
+/* Toast. Used in PlaylistTools. */
+"Already in playlist" = "Ya está en la playlist";
+
+/* Menu item. Keep "JSON". Used in PlaylistTools. */
+"Export as JSON" = "Exportar como JSON";
+
+/* Accessibility label of the export menu. Used in PlaylistTools. */
+"Export playlist" = "Exportar playlist";
+
+/* Toast. Used in PlaylistTools. */
+"Fetching track details for export…" = "Obteniendo los datos de las canciones para exportar…";
+
+/* Toast. Used in PlaylistTools. */
+"Failed to export playlist." = "No se pudo exportar la playlist.";
+
+/* Account row: edit the public profile. Short. Used in ProfileEditor, ProfileScreen, SettingsScreens. */
+"Edit profile" = "Editar perfil";
+
+/* Button state while saving. Short. Used in ProfileEditor. */
+"Saving…" = "Guardando…";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Display name" = "Nombre visible";
+
+/* Field label / placeholder. Short. Used in ProfileEditor, ScrobblingScreen. */
+"Username" = "Nombre de usuario";
+
+/* Field validation hint. Used in ProfileEditor. */
+"Username cannot be empty" = "El nombre de usuario no puede estar vacío";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Avatar image URL" = "URL de la imagen de avatar";
+
+/* Field validation hint; keep "https://" as is. Used in ProfileEditor, Sheets. */
+"Use an https:// image link" = "Usa un enlace de imagen https://";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Banner image URL" = "URL de la imagen del banner";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"About me" = "Sobre mí";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Website" = "Sitio web";
+
+/* Field validation hint; keep "https://" as is. Used in ProfileEditor. */
+"Use an https:// link" = "Usa un enlace https://";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Last.fm username" = "Nombre de usuario de Last.fm";
+
+/* Profile editor section heading. Short. Used in ProfileEditor. */
+"Privacy" = "Privacidad";
+
+/* Section title on a profile page / privacy toggle title. Used in ProfileEditor, ProfileScreen. */
+"Public playlists" = "Playlists públicas";
+
+/* Privacy toggle description. Used in ProfileEditor. */
+"Show your public playlists on your profile" = "Muestra tus playlists públicas en tu perfil";
+
+/* Privacy toggle title. Used in ProfileEditor. */
+"Show Last.fm link & stats" = "Mostrar enlace y estadísticas de Last.fm";
+
+/* Privacy toggle description. Used in ProfileEditor. */
+"Show your scrobbles and top music on your profile" = "Muestra tus scrobbles y tu música más escuchada en tu perfil";
+
+/* Field validation error. Used in ProfileEditor. */
+"Username is already taken" = "Ese nombre de usuario ya está en uso";
+
+/* Profile editor field label: pick the song/album shown as your status. Used in ProfileEditor. */
+"Status (Listening to…)" = "Estado (Escuchando…)";
+
+/* Search field placeholder. Used in ProfileEditor. */
+"Search for a song or album…" = "Busca una canción o un álbum…";
+
+/* Search result subtitle; %@ is the artist name. Used in ProfileEditor. */
+"Song · %@" = "Canción · %@";
+
+/* Search result subtitle; %@ is the artist name. Used in ProfileEditor. */
+"Album · %@" = "Álbum · %@";
+
+/* Shown when a search finds nothing. Short. Used in ProfileEditor. */
+"No results" = "No hay resultados";
+
+/* Accessibility label. Used in ProfileEditor. */
+"Clear status" = "Borrar estado";
+
+/* Profile editor field label; %lld is the maximum number of albums. Used in ProfileEditor. */
+"Favorite albums (max %lld)" = "Álbumes favoritos (máx. %lld)";
+
+/* Accessibility label; %@ is an album title. Used in ProfileEditor. */
+"Remove %@" = "Quitar %@";
+
+/* Text field placeholder for a note about a favorite album. Used in ProfileEditor. */
+"Why is this a favorite?" = "¿Por qué es uno de tus favoritos?";
+
+/* Accessibility label; %@ is an album title. Used in ProfileEditor. */
+"Why is %@ a favorite?" = "¿Por qué %@ es uno de tus favoritos?";
+
+/* Shown when the favorite albums limit is reached. Used in ProfileEditor. */
+"Max %lld albums reached" = "Alcanzaste el máximo de %lld álbumes";
+
+/* Search field placeholder. Used in ProfileEditor. */
+"Search for an album…" = "Busca un álbum…";
+
+/* Shown when an album search finds nothing. Used in ProfileEditor. */
+"No albums found" = "No se encontraron álbumes";
+
+/* Error title on a profile page. Used in ProfileScreen. */
+"User not found" = "No se encontró el usuario";
+
+/* %@ is a username (shown after @). Used in ProfileScreen. */
+"@%@ doesn't exist." = "@%@ no existe.";
+
+/* Error title when a user profile fails to load. Used in ProfileScreen. */
+"Couldn't load this profile" = "No se pudo cargar este perfil";
+
+/* Fallback display name when a profile has no name. Short. Used in ProfileScreen. */
+"User" = "Usuario";
+
+/* Section title on a profile page. Used in ProfileScreen. */
+"Favorite albums" = "Álbumes favoritos";
+
+/* Empty text on a profile page. Used in ProfileScreen. */
+"No public playlists." = "No hay playlists públicas.";
+
+/* Toast when a Last.fm item can't be found in the catalog. Used in ProfileScreen. */
+"Not available on Monochrome" = "No está disponible en Monochrome";
+
+/* Label above the track a user is currently listening to (profile status). Short. Used in ProfileScreen. */
+"Listening to" = "Escuchando";
+
+/* Empty text on a profile page. Used in ProfileScreen. */
+"No Last.fm stats yet." = "Aún no hay estadísticas de Last.fm.";
+
+/* Section title: recently scrobbled tracks. Used in ProfileScreen. */
+"Recent scrobbles" = "Scrobbles recientes";
+
+/* Section title. Short. Used in ProfileScreen. */
+"Top artists" = "Artistas más escuchados";
+
+/* Section title. Short. Used in ProfileScreen. */
+"Top albums" = "Álbumes más escuchados";
+
+/* Section title. Short. Used in ProfileScreen. */
+"Top tracks" = "Canciones más escuchadas";
+
+/* Shown next to the track being scrobbled right now. Short. Used in ProfileScreen. */
+"Scrobbling now" = "Scrobbleando ahora";
+
+/* Screen title. Used in SavedAlbumsScreen. */
+"Saved albums" = "Álbumes guardados";
+
+/* Empty state title. Used in SavedAlbumsScreen. */
+"No saved albums" = "No hay álbumes guardados";
+
+/* Empty state hint. Used in SavedAlbumsScreen. */
+"Tap + on any album to save it." = "Toca + en cualquier álbum para guardarlo.";
+
+/* Scrobbling section header (shown uppercase). Short. Used in ScrobblingScreen. */
+"General" = "General";
+
+/* Scrobbling setting. Short. Used in ScrobblingScreen. */
+"Scrobble threshold" = "Umbral de scrobble";
+
+/* Subtitle of Scrobble threshold. Used in ScrobblingScreen. */
+"How much of a track to play before scrobbling, up to 4 minutes" = "Qué parte de la canción debe reproducirse antes de hacer scrobble, hasta 4 minutos";
+
+/* Scrobbling row: scrobbles queued offline. Short. Used in ScrobblingScreen. */
+"Waiting to send" = "Pendientes de envío";
+
+/* Scrobbling settings: number of scrobbles queued while offline. Used in ScrobblingScreen. */
+"%lld items will be sent when you're online" = "%lld elementos se enviarán cuando tengas conexión";
+
+/* ListenBrainz access token field / row. Short. Used in ScrobblingScreen. */
+"User token" = "Token de usuario";
+
+/* Hint where to find the ListenBrainz token. Used in ScrobblingScreen. */
+"Found on your ListenBrainz profile page" = "Lo encontrarás en la página de tu perfil de ListenBrainz";
+
+/* ListenBrainz status when no user name is known. Used in ScrobblingScreen. */
+"Token saved" = "Token guardado";
+
+/* Toggle. ListenBrainz is a brand name. Short. Used in ScrobblingScreen. */
+"ListenBrainz scrobbling" = "Scrobbling en ListenBrainz";
+
+/* Subtitle of the ListenBrainz toggle. Used in ScrobblingScreen. */
+"Submit listens to ListenBrainz" = "Envía tus escuchas a ListenBrainz";
+
+/* Toggle: mark a track as loved on the service when liked in the app. Short. Used in ScrobblingScreen. */
+"Love on like" = "Love al dar Me gusta";
+
+/* Subtitle of Love on like. Used in ScrobblingScreen. */
+"Love tracks on ListenBrainz when you like them" = "Marca las canciones con Love en ListenBrainz cuando les das Me gusta";
+
+/* Button: disconnect a scrobbling service. Short. Used in ScrobblingScreen. */
+"Disconnect" = "Desconectar";
+
+/* Subtitle of Disconnect. Used in ScrobblingScreen. */
+"Remove your ListenBrainz token from this device" = "Elimina tu token de ListenBrainz de este dispositivo";
+
+/* Maloja server row. Short. Used in ScrobblingScreen. */
+"Server" = "Servidor";
+
+/* Maloja row subtitle when not connected. Used in ScrobblingScreen. */
+"Submit listens to a self-hosted Maloja server" = "Envía tus escuchas a un servidor de Maloja autoalojado";
+
+/* Toggle. Maloja is a brand name. Short. Used in ScrobblingScreen. */
+"Maloja scrobbling" = "Scrobbling en Maloja";
+
+/* Subtitle of the Maloja toggle. Used in ScrobblingScreen. */
+"Submit listens to your Maloja server" = "Envía tus escuchas a tu servidor de Maloja";
+
+/* Subtitle of Disconnect for Maloja. Used in ScrobblingScreen. */
+"Remove your Maloja API key from this device" = "Elimina tu clave de API de Maloja de este dispositivo";
+
+/* Settings row / screen title: sending listening history to Last.fm etc. Short. Used in ScrobblingScreen, SettingsScreens. */
+"Scrobbling" = "Scrobbling";
+
+/* Alert title; %@ is a service name (Last.fm, ListenBrainz, …). Used in ScrobblingScreen. */
+"Disconnect from %@?" = "¿Desconectar de %@?";
+
+/* Alert message. Used in ScrobblingScreen. */
+"Unsent scrobbles for this service will be discarded." = "Se descartarán los scrobbles pendientes de este servicio.";
+
+/* Scrobbling status; %@ is the user name on the service. Used in ScrobblingScreen. */
+"Connected as %@" = "Conectado como %@";
+
+/* Scrobbling status. Short. Used in ScrobblingScreen. */
+"Not connected" = "No conectado";
+
+/* Status subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Scrobbles go to your %@ profile" = "Los scrobbles van a tu perfil de %@";
+
+/* Status subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Connect your %@ account to scrobble tracks" = "Conecta tu cuenta de %@ para hacer scrobble de tus canciones";
+
+/* Button: connect a scrobbling service. Short. Used in ScrobblingScreen. */
+"Connect" = "Conectar";
+
+/* Toggle. Short. Used in ScrobblingScreen. */
+"Enable scrobbling" = "Activar scrobbling";
+
+/* Subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Scrobble played tracks to %@" = "Registra en %@ las canciones que reproduces";
+
+/* Subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Love tracks on %@ when you like them" = "Marca las canciones con Love en %@ cuando les das Me gusta";
+
+/* Last.fm row: sign in with username and password instead of the browser. Used in ScrobblingScreen. */
+"Sign in with password" = "Iniciar sesión con contraseña";
+
+/* Subtitle of Sign in with password. Used in ScrobblingScreen. */
+"Use your Last.fm username and password instead" = "Usa tu nombre de usuario y contraseña de Last.fm";
+
+/* Last.fm row / editor title: use your own API key. Used in ScrobblingScreen. */
+"Custom API credentials" = "Credenciales de API personalizadas";
+
+/* Status subtitle. Used in ScrobblingScreen. */
+"Using your own API key" = "Usando tu propia clave de API";
+
+/* Subtitle / explanation. Used in ScrobblingScreen. */
+"Use your own Last.fm API key and secret" = "Usa tu propia clave y secreto de API de Last.fm";
+
+/* Toast; first %@ is the service name, second the user name. Used in ScrobblingScreen. */
+"Connected to %@ as %@" = "Conectado a %@ como %@";
+
+/* Error: the scrobbling session is no longer valid. Used in ScrobblingScreen. */
+"Session expired" = "La sesión caducó";
+
+/* Button label while signing in. Short. Used in ScrobblingScreen. */
+"Signing in…" = "Iniciando sesión…";
+
+/* Button: sign in to Last.fm. Short. Used in ScrobblingScreen. */
+"Login" = "Iniciar sesión";
+
+/* Last.fm sign-in explanation. Used in ScrobblingScreen. */
+"Enter your Last.fm credentials. Your password is sent only to Last.fm." = "Introduce tus credenciales de Last.fm. Tu contraseña solo se envía a Last.fm.";
+
+/* Text field placeholder / label. Short. Used in ScrobblingScreen, SettingsScreens. */
+"Password" = "Contraseña";
+
+/* Toggle in the Last.fm credentials editor. Used in ScrobblingScreen. */
+"Use custom API credentials" = "Usar credenciales de API personalizadas";
+
+/* Field label / placeholder. Short. Used in ScrobblingScreen. */
+"API key" = "Clave de API";
+
+/* Field label / placeholder. Short. Used in ScrobblingScreen. */
+"API secret" = "Secreto de API";
+
+/* Hint below the API secret field. Used in ScrobblingScreen. */
+"Reconnect after saving" = "Vuelve a conectar después de guardar";
+
+/* Shown while validating a server or token. Short. Used in ScrobblingScreen, SeekBar, SettingsScreens. */
+"Checking…" = "Comprobando…";
+
+/* ListenBrainz editor explanation. Used in ScrobblingScreen. */
+"Submit listens to ListenBrainz. Leave the token empty to disconnect." = "Envía tus escuchas a ListenBrainz. Deja el token vacío para desconectar.";
+
+/* Placeholder. Short. Used in ScrobblingScreen. */
+"Enter token" = "Introduce el token";
+
+/* Editor title / field label: address of a self-hosted API server. Short. Used in ScrobblingScreen, SettingsScreens. */
+"Custom API URL" = "URL de API personalizada";
+
+/* Hint below the custom ListenBrainz URL field. Used in ScrobblingScreen. */
+"Optional; leave empty for the official server" = "Opcional; déjalo vacío para usar el servidor oficial";
+
+/* Maloja editor explanation. Used in ScrobblingScreen. */
+"Submit listens to a self-hosted Maloja server." = "Envía tus escuchas a un servidor de Maloja autoalojado.";
+
+/* Field label. Short. Used in ScrobblingScreen. */
+"Server URL" = "URL del servidor";
+
+/* Hint below the Maloja URL field. Used in ScrobblingScreen. */
+"Your Maloja instance URL" = "La URL de tu instancia de Maloja";
+
+/* Placeholder. Short. Used in ScrobblingScreen. */
+"Enter API key" = "Introduce la clave de API";
+
+/* Hint below the Maloja API key field. Used in ScrobblingScreen. */
+"Found in your Maloja settings" = "La encontrarás en la configuración de Maloja";
+
+/* Search filter chip / section title. Short. Used in SearchScreen. */
+"Songs" = "Canciones";
+
+/* Search filter chip / section title. Short. Used in SearchScreen. */
+"Playlists" = "Playlists";
+
+/* Error when the search request failed. Used in SearchScreen. */
+"Search is unavailable right now" = "La búsqueda no está disponible en este momento";
+
+/* Toast for catalog playlists that the app cannot open. Used in SearchScreen. */
+"This playlist can't be opened in the app" = "Esta playlist no se puede abrir en la app";
+
+/* Toast when a linked track failed to load. Used in SearchScreen. */
+"Couldn't open this track" = "No se pudo abrir esta canción";
+
+/* Search empty state; %@ is the search query. Used in SearchScreen. */
+"No results for “%@”" = "No hay resultados para “%@”";
+
+/* Search empty state hint. Used in SearchScreen. */
+"Try a different spelling or fewer words." = "Prueba con otra ortografía o con menos palabras.";
+
+/* Search screen idle title. Used in SearchScreen. */
+"Find your music" = "Encuentra tu música";
+
+/* Search screen idle message. Used in SearchScreen. */
+"Search millions of songs in lossless quality." = "Busca entre millones de canciones en calidad sin pérdida.";
+
+/* Section header. Short. Used in SearchScreen. */
+"Recent searches" = "Búsquedas recientes";
+
+/* Search empty state for the Playlists filter. Used in SearchScreen. */
+"No playlists found." = "No se encontraron playlists.";
+
+/* Item type label for a track in the top search result. Short. Used in SearchScreen. */
+"Song" = "Canción";
+
+/* Search section title: best match. Short. Used in SearchScreen. */
+"Top result" = "Mejor resultado";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Account" = "Cuenta";
+
+/* Fallback name when the signed-in user has no display name. Used in SettingsScreens. */
+"Your account" = "Tu cuenta";
+
+/* Settings account row subtitle when signed out. Used in SettingsScreens. */
+"Sync your library and playlists with monochrome.st" = "Sincroniza tu biblioteca y tus playlists con monochrome.st";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Display" = "Pantalla";
+
+/* Settings row subtitle for Appearance. Used in SettingsScreens. */
+"Theme, colors and text size" = "Tema, colores y tamaño del texto";
+
+/* Settings row: app language. Opens the system Settings page for the app. Short. Used in SettingsScreens. */
+"Language" = "Idioma";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Streaming quality" = "Calidad de streaming";
+
+/* Hint below the streaming quality options. Used in SettingsScreens. */
+"Applies to songs you start after changing it." = "Se aplica a las canciones que reproduzcas después del cambio.";
+
+/* Subtitle of the Autoplay setting. Used in SettingsScreens. */
+"Keep playing similar songs when your queue ends" = "Sigue reproduciendo canciones similares cuando termine la cola";
+
+/* Settings toggle title. Short. Used in SettingsScreens. */
+"Like album tracks" = "Añadir canciones del álbum a Me gusta";
+
+/* Subtitle of "Like album tracks". "Liked Songs" is the name of the user's liked songs list. Used in SettingsScreens. */
+"Add every song to Liked Songs when you save an album" = "Añade todas las canciones a Me gusta al guardar un álbum";
+
+/* Settings toggle name for remote control between the user's devices. Short. Used in SettingsScreens. */
+"Sync Across Devices" = "Sincronizar entre dispositivos";
+
+/* Subtitle of Sync Across Devices. Used in SettingsScreens. */
+"Control and switch playback between your signed-in devices" = "Controla y cambia la reproducción entre tus dispositivos con sesión iniciada";
+
+/* Settings row / editor title: name of this device shown to other devices. Short. Used in SettingsScreens. */
+"Device Name" = "Nombre del dispositivo";
+
+/* Settings row that opens playback options. Used in SettingsScreens. */
+"Speed, crossfade & volume" = "Velocidad, fundido y volumen";
+
+/* Subtitle of the playback options row. ReplayGain is a technical name; keep it. Used in SettingsScreens. */
+"Playback speed, gapless, crossfade and ReplayGain" = "Velocidad de reproducción, sin pausas, fundido y ReplayGain";
+
+/* Subtitle of Blocked content. Used in SettingsScreens. */
+"Manage blocked artists, albums and tracks" = "Administra artistas, álbumes y canciones bloqueados";
+
+/* Subtitle of Home page settings. Used in SettingsScreens. */
+"Choose what shows on Home" = "Elige qué se muestra en Inicio";
+
+/* Subtitle of Audio effects. AutoEQ is a product name. Used in SettingsScreens. */
+"Equalizer, AutoEQ, mono and spatial audio" = "Ecualizador, AutoEQ, mono y audio espacial";
+
+/* Subtitle of Scrobbling; service names, do not translate them. Used in SettingsScreens. */
+"Last.fm, ListenBrainz, Libre.fm and more" = "Last.fm, ListenBrainz, Libre.fm y más";
+
+/* Settings row / picker: audio quality used for downloads. Short. Used in SettingsScreens. */
+"Download quality" = "Calidad de descarga";
+
+/* Download quality option: use the streaming quality setting. Used in SettingsScreens. */
+"Same as streaming" = "Igual que el streaming";
+
+/* Settings toggle. Short. Used in SettingsScreens. */
+"Download liked songs" = "Descargar canciones que te gustan";
+
+/* Subtitle of "Download liked songs". Used in SettingsScreens. */
+"Keep every liked song available offline" = "Mantén disponibles sin conexión todas las canciones que te gustan";
+
+/* Settings row: disk cache for cover images. Short. Used in SettingsScreens. */
+"Artwork cache" = "Caché de portadas";
+
+/* Shown while computing a storage size. Short. Used in SettingsScreens. */
+"Calculating…" = "Calculando…";
+
+/* Artwork cache usage; %@ is a decimal number of megabytes. Used in SettingsScreens. */
+"%@ MB of 256 MB used" = "%@ MB de 256 MB usados";
+
+/* Subtitle of the Data settings row. Used in SettingsScreens. */
+"Backups, export formats, cache and local data" = "Copias de seguridad, formatos de exportación, caché y datos locales";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Advanced" = "Avanzado";
+
+/* Settings row: custom server address. Short. Used in SettingsScreens. */
+"API URL" = "URL de la API";
+
+/* API URL value when no custom server is set. Short. Used in SettingsScreens. */
+"Default" = "Predeterminada";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"About" = "Acerca de";
+
+/* About row subtitle; %@ is the app version number. Used in SettingsScreens. */
+"Version %@ · monochrome.st" = "Versión %@ · monochrome.st";
+
+/* Settings row that opens the donation page. Used in SettingsScreens. */
+"Support Monochrome" = "Apoya a Monochrome";
+
+/* Subtitle of Support Monochrome. Used in SettingsScreens. */
+"Monochrome is free and runs on donations." = "Monochrome es gratis y se mantiene con donaciones.";
+
+/* Screen title / tab name. Short. Used in SettingsScreens. */
+"Settings" = "Configuración";
+
+/* Alert message when removing all downloads. Used in SettingsScreens. */
+"Downloaded songs will be removed from this device. Your library isn't affected." = "Las canciones descargadas se eliminarán de este dispositivo. Tu biblioteca no se verá afectada.";
+
+/* Custom API editor explanation. Used in SettingsScreens. */
+"Point the app at your own Monochrome-compatible API. Search, albums, artists and streaming will use it." = "Conecta la app a tu propia API compatible con Monochrome. La búsqueda, los álbumes, los artistas y el streaming la usarán.";
+
+/* Button: go back to the default API server. Used in SettingsScreens. */
+"Reset to default" = "Usar la API predeterminada";
+
+/* Toast after resetting the API URL. Used in SettingsScreens. */
+"Using default API" = "Usando la API predeterminada";
+
+/* Validation error for the API URL field. Used in SettingsScreens. */
+"Enter a valid URL" = "Introduce una URL válida";
+
+/* Toast. Used in SettingsScreens. */
+"API URL saved" = "Se guardó la URL de la API";
+
+/* Validation error for the API URL field. Used in SettingsScreens. */
+"Couldn't reach a compatible API at that URL" = "No se encontró una API compatible en esa URL";
+
+/* Device name editor explanation. Used in SettingsScreens. */
+"Shown to your other devices when switching where music plays." = "Se muestra en tus otros dispositivos al cambiar dónde suena la música.";
+
+/* Login screen title / button. Short. Used in SettingsScreens. */
+"Create account" = "Crear cuenta";
+
+/* Login screen title. Short. Used in SettingsScreens. */
+"Reset password" = "Restablecer contraseña";
+
+/* Password reset explanation. Used in SettingsScreens. */
+"Enter your email and we'll send you a link to set a new password." = "Introduce tu correo y te enviaremos un enlace para crear una contraseña nueva.";
+
+/* Login screen explanation. Used in SettingsScreens. */
+"Your liked songs, albums, artists, history and playlists stay in sync with monochrome.st." = "Tus canciones que te gustan, álbumes, artistas, historial y playlists se mantienen sincronizados con monochrome.st.";
+
+/* Sign-in button. Discord is a brand name. Used in SettingsScreens. */
+"Continue with Discord" = "Continuar con Discord";
+
+/* Sign-in button; %@ is a provider brand name (Google, GitHub). Used in SettingsScreens. */
+"Continue with %@" = "Continuar con %@";
+
+/* Divider between social sign-in buttons and the email form. Short. Used in SettingsScreens. */
+"or" = "o";
+
+/* Text field placeholder. Short. Used in SettingsScreens. */
+"Email" = "Correo electrónico";
+
+/* Password requirement hint on sign-up. Used in SettingsScreens. */
+"At least 8 characters" = "Al menos 8 caracteres";
+
+/* Button: send the password reset email. Short. Used in SettingsScreens. */
+"Send reset link" = "Enviar enlace";
+
+/* Link button on the login screen. Used in SettingsScreens. */
+"Forgot password?" = "¿Olvidaste tu contraseña?";
+
+/* Link button on the login screen. Used in SettingsScreens. */
+"New here? Create an account" = "¿No tienes cuenta? Crea una";
+
+/* Link button on the sign-up screen. Used in SettingsScreens. */
+"Already have an account? Sign in" = "¿Ya tienes una cuenta? Inicia sesión";
+
+/* Privacy hint below the login form. Used in SettingsScreens. */
+"Your password is sent only to api.monochrome.st." = "Tu contraseña solo se envía a api.monochrome.st.";
+
+/* Notice after creating an account. Used in SettingsScreens. */
+"Check your inbox to verify your email, then sign in." = "Revisa tu bandeja de entrada para verificar tu correo y luego inicia sesión.";
+
+/* Notice after requesting a password reset. Used in SettingsScreens. */
+"If an account exists for that email, a reset link is on its way." = "Si existe una cuenta con ese correo, te enviaremos un enlace para restablecer la contraseña.";
+
+/* Account screen section header (shown uppercase). Short. Used in SettingsScreens. */
+"Profile" = "Perfil";
+
+/* Subtitle of Edit profile. Used in SettingsScreens. */
+"Name, avatar, banner, status, favorite albums and more" = "Nombre, avatar, banner, estado, álbumes favoritos y más";
+
+/* Account row: open your public profile in the app. Used in SettingsScreens. */
+"View my profile" = "Ver mi perfil";
+
+/* Account row: open your public profile in the browser. Used in SettingsScreens. */
+"View profile on the web" = "Ver perfil en la web";
+
+/* Account screen section header (shown uppercase). Short. Used in SettingsScreens. */
+"Sync" = "Sincronización";
+
+/* Account row: sync library with the server now. Short. Used in SettingsScreens. */
+"Sync now" = "Sincronizar ahora";
+
+/* Account row: delete synced data from the server. Used in SettingsScreens. */
+"Clear cloud data" = "Borrar datos de la nube";
+
+/* Subtitle of Clear cloud data. Used in SettingsScreens. */
+"Remove your synced library, history and playlists from the server" = "Elimina del servidor tu biblioteca, historial y playlists sincronizados";
+
+/* Account screen section header (shown uppercase). Short. Used in SettingsScreens. */
+"Session" = "Sesión";
+
+/* Button / row: sign out of the account. Short. Used in SettingsScreens. */
+"Sign out" = "Cerrar sesión";
+
+/* Subtitle of Sign out. Used in SettingsScreens. */
+"Your library stays on this device" = "Tu biblioteca se queda en este dispositivo";
+
+/* Alert title. Used in SettingsScreens. */
+"Sign out?" = "¿Cerrar sesión?";
+
+/* Sign-out alert message. Used in SettingsScreens. */
+"Your library and playlists stay on this device but stop syncing until you sign in again." = "Tu biblioteca y tus playlists se quedan en este dispositivo, pero dejarán de sincronizarse hasta que vuelvas a iniciar sesión.";
+
+/* Toast. Used in SettingsScreens. */
+"Cloud data cleared" = "Se borraron los datos de la nube";
+
+/* Sync status. Short. Used in SettingsScreens. */
+"Syncing…" = "Sincronizando…";
+
+/* Sync status; %@ is a relative time such as "5 minutes ago". Used in SettingsScreens. */
+"Last synced %@" = "Última sincronización: %@";
+
+/* Sync status when never synced. Used in SettingsScreens. */
+"Library, history and playlists sync automatically" = "La biblioteca, el historial y las playlists se sincronizan automáticamente";
+
+/* Sheet title. Used in SettingsScreens. */
+"Clear cloud data?" = "¿Borrar los datos de la nube?";
+
+/* Clear cloud data warning. Used in SettingsScreens. */
+"This permanently removes your liked songs, albums, artists, history, playlists and folders from your Monochrome account, then signs you out. This can't be undone." = "Se eliminarán de forma permanente tus canciones que te gustan, álbumes, artistas, historial, playlists y carpetas de tu cuenta de Monochrome y se cerrará la sesión. Esta acción no se puede deshacer.";
+
+/* Checkbox: also delete local data. Used in SettingsScreens. */
+"Also clear this device" = "Borrar también este dispositivo";
+
+/* Error title when a track page fails to load. Used in TrackScreen. */
+"Couldn't load this track" = "No se pudo cargar esta canción";
+
+/* Accessibility label for the button that opens lyrics. Short. Used in TrackScreen. */
+"Lyrics" = "Letra";
+
+/* Section title: other tracks of the same album. Used in TrackScreen. */
+"More from album" = "Más del álbum";
+
+/* Section title. Short. Used in TrackScreen. */
+"Similar tracks" = "Canciones similares";
+
+/* Toast when the saved sign-in is no longer valid. Used in CoreText. */
+"Your session expired. Sign in again." = "Tu sesión caducó. Vuelve a iniciar sesión.";
+
+/* Toast when signing in through a browser/provider failed. %@ is the reason returned by the sign-in provider (may be English). Used in CoreText. */
+"Sign in failed: %@" = "No se pudo iniciar sesión: %@";
+
+/* Toast after a successful sign-in when the account details could not be loaded. Used in CoreText. */
+"Signed in, but couldn't load your account. Check your connection." = "Sesión iniciada, pero no se pudo cargar tu cuenta. Revisa tu conexión.";
+
+/* Error when the browser sign-in (Google, GitHub, …) could not be started. Used in CoreText. */
+"Couldn't start sign in. Try again." = "No se pudo iniciar el inicio de sesión. Vuelve a intentarlo.";
+
+/* Sign-in error for a wrong email address or password. Used in CoreText. */
+"Invalid email or password" = "Correo o contraseña incorrectos";
+
+/* Sign-in error when the server rate-limits the user. Used in CoreText. */
+"Too many attempts. Try again in a moment." = "Demasiados intentos. Vuelve a intentarlo en un momento.";
+
+/* Generic account error. %lld is the HTTP status code, e.g. 500. Used in CoreText. */
+"Something went wrong (%lld)" = "Algo salió mal (%lld)";
+
+/* Error when the server answered with data the app could not read. Used in CoreText. */
+"Malformed response" = "Respuesta con formato incorrecto";
+
+/* Error when the server sent unreadable song data. Used in CoreText. */
+"Malformed track" = "Datos de canción no válidos";
+
+/* Error when the server sent unreadable album data. Used in CoreText. */
+"Malformed album" = "Datos de álbum no válidos";
+
+/* Error when the server sent unreadable artist data. Used in CoreText. */
+"Malformed artist" = "Datos de artista no válidos";
+
+/* Error when a network request took too long. Used in CoreText. */
+"Request timed out" = "Se agotó el tiempo de espera de la solicitud";
+
+/* Error when the device could not reach the server. Used in CoreText. */
+"Couldn't connect. Check your connection." = "No se pudo conectar. Revisa tu conexión.";
+
+/* Generic network request error. Used in CoreText. */
+"Request failed" = "Falló la solicitud";
+
+/* Network request error. %lld is the HTTP status code, e.g. 404. Used in CoreText. */
+"Request failed (%lld)" = "Falló la solicitud (%lld)";
+
+/* Error when the playback session could not be set up. %lld is the HTTP status code. Used in CoreText. */
+"Session request failed (%lld)" = "Falló la solicitud de sesión (%lld)";
+
+/* Error when the music server is overloaded. Used in CoreText. */
+"Server busy" = "Servidor ocupado";
+
+/* Sync error when the server returned nothing. Used in CoreText. */
+"Empty response from server" = "Respuesta vacía del servidor";
+
+/* Sync status when the library could not be synced with the account server. Used in CoreText. */
+"Couldn't reach the sync server" = "No se pudo conectar con el servidor de sincronización";
+
+/* Error when the song a mix is based on no longer exists. Used in CoreText. */
+"Track not found" = "No se encontró la canción";
+
+/* Error when an auto-generated mix could not be built. Used in CoreText. */
+"Could not load mix details. No tracks found" = "No se pudieron cargar los detalles del mix. No se encontraron canciones";
+
+/* Error when a saved mix is gone. Used in CoreText. */
+"Could not load mix details. This mix is no longer available" = "No se pudieron cargar los detalles del mix. Este mix ya no está disponible";
+
+/* Error when a song cannot be streamed. %lld is the HTTP status code. Used in CoreText. */
+"No stream available (%lld)" = "No hay transmisión disponible (%lld)";
+
+/* Download error: the download was restarted and this attempt dropped. Used in CoreText. */
+"Download restarted" = "Descarga reiniciada";
+
+/* Download error: the connection dropped while downloading. Used in CoreText. */
+"Download interrupted" = "Descarga interrumpida";
+
+/* Download error. %lld is the HTTP status code. Used in CoreText. */
+"Download failed (%lld)" = "Falló la descarga (%lld)";
+
+/* Download error when the song's stream format cannot be saved. Used in CoreText. */
+"This stream can't be downloaded" = "Esta transmisión no se puede descargar";
+
+/* Playlist import error. The first %@ is the file format (CSV, JSPF, XSPF, XML, M3U), the second a technical detail (English). Used in CoreText. */
+"Failed to parse %@ file! %@" = "No se pudo analizar el archivo %1$@. %2$@";
+
+/* Playlist import error. %@ is the file format (CSV, JSPF, XSPF, XML, M3U). Used in CoreText. */
+"No valid tracks found in the %@ file! Please check the format." = "No se encontraron canciones válidas en el archivo %@. Revisa el formato.";
+
+/* AutoEQ error when headphone measurement data could not be downloaded. %@ is the headphone model name. Used in CoreText. */
+"Failed to fetch data for %@" = "No se pudieron obtener los datos de %@";
+
+/* AutoEQ error when the chosen target curve is unknown. Used in CoreText. */
+"Invalid target curve" = "Curva objetivo no válida";
+
+/* Scrobbling error when the user did not finish authorizing the app in the browser. Used in CoreText. */
+"Authorization was not completed" = "No se completó la autorización";
+
+/* Scrobbling error when the entered ListenBrainz token is rejected. Keep "ListenBrainz". Used in CoreText. */
+"Invalid ListenBrainz token" = "Token de ListenBrainz no válido";
+
+/* Title of an auto-generated mix based on a song or artist. %@ is the song title or artist name. Used in CoreText. */
+"%@ Mix" = "Mix de %@";
+
+/* Separator placed between artist names in a list, e.g. "Artist A, Artist B". Keep the trailing space if your language uses one. Used in CoreText. */
+", " = ", ";
+
+/* Mix description listing some of its artists when there are more. %@ is a list of up to three artist names. Used in CoreText. */
+"%@ and more" = "%@ y más";
+
+/* Part of a saved playlist's subtitle naming its creator, e.g. "Playlist · by Ann · 12 songs". %@ is the user name. Short. Used in CoreText. */
+"by %@" = "de %@";
+
+/* Queue name of a radio station. %@ is the album/artist/song/playlist name it is based on. Used in CoreText. */
+"%@ Radio" = "Radio de %@";
+
+/* First line of the copied list of songs that could not be imported. %@ is the playlist name. Used in CoreText. */
+"Missing songs from %@ import:" = "Canciones que faltan en la importación de %@:";
+
+/* Playback speed, e.g. "1.25x". %@ is a localized number. Short. Used in CoreText. */
+"%@x" = "%@x";
+
+/* Codec name used when the lossy codec is unknown, e.g. in the player quality badge. Short. Used in CoreText. */
+"LOSSY" = "CON PÉRDIDA";
+
+/* Value in the audio quality popup for lossless FLAC audio. FLAC is a format name; do not translate. Used in CoreText. */
+"FLAC (lossless)" = "FLAC (sin pérdida)";
+
+/* Row label in the audio quality popup. Short. Used in CoreText. */
+"Bit depth" = "Profundidad de bits";
+
+/* Bit depth value, e.g. "24-bit". %lld is the number of bits. Short. Used in CoreText. */
+"%lld-bit" = "%lld bits";
+
+/* Sample rate value. %@ is a localized number such as "44.1". Short. Used in CoreText. */
+"%@ kHz" = "%@ kHz";
+
+/* Value in the audio quality popup for compressed audio. %@ is a codec name such as AAC. Used in CoreText. */
+"%@ (lossy)" = "%@ (con pérdida)";
+
+/* Row label in the audio quality popup. Short. Used in CoreText. */
+"Bitrate" = "Tasa de bits";
+
+/* Audio channel layout with two channels. Short. Used in CoreText. */
+"Stereo" = "Estéreo";
+
+/* Audio channel layout with one channel (not the app name). Short. Used in CoreText. */
+"Mono" = "Mono";
+
+/* Audio quality note: playback switched to another stream source after some failed. %lld is how many sources failed. Used in CoreText. */
+"Switched after %lld sources failed" = "Se cambió tras fallar %lld fuentes";
+
+/* Theme name: follows the system light/dark setting. Short. Used in AppearanceScreen. */
+"System" = "Sistema";
+
+/* Theme name: pure black theme. Short. Used in AppearanceScreen. */
+"Black" = "Negro";
+
+/* Theme name. Short. Used in AppearanceScreen. */
+"Dark" = "Oscuro";
+
+/* Theme name: light theme. Short. Used in AppearanceScreen. */
+"White" = "Blanco";
+
+/* Theme name: blue color theme. Short. Used in AppearanceScreen. */
+"Ocean" = "Océano";
+
+/* Theme name: purple color theme. Short. Used in AppearanceScreen. */
+"Purple" = "Morado";
+
+/* Theme name: green color theme. Short. Used in AppearanceScreen. */
+"Forest" = "Bosque";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Red" = "Rojo";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Orange" = "Naranja";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Amber" = "Ámbar";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Lime" = "Lima";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Green" = "Verde";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Teal" = "Verde azulado";
+
+/* Accent color name (light blue). Short. Used in AppearanceScreen. */
+"Sky" = "Celeste";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Blue" = "Azul";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Violet" = "Violeta";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Pink" = "Rosa";
+
+/* Player error: the stream could not be verified (playback session check failed). Used in PlayerEngine. */
+"Verification didn't complete" = "La verificación no se completó";
+
+/* Player error: a downloaded file is missing from the device. Used in PlayerEngine. */
+"Download missing" = "Falta la descarga";
+
+/* Player error for any other playback failure. Used in PlayerEngine. */
+"Playback error" = "Error de reproducción";
+
+/* Sign-in error when the user closed the browser sign-in sheet. Used in AccountStore. */
+"Sign-in was cancelled" = "Se canceló el inicio de sesión";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.low" = "Baja";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.medium" = "Media";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.high" = "Alta";
+

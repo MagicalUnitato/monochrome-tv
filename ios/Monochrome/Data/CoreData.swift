@@ -227,7 +227,7 @@ final class CoreData: MonoData, @unchecked Sendable {
 
     func socialSignInURL(provider: String) async throws -> URL {
         let s = try await mapped { try await self.core.account().socialSignInUrl(provider: provider) }
-        guard let url = URL(string: s) else { throw MonoError.server("Couldn't start sign-in") }
+        guard let url = URL(string: s) else { throw MonoError.server(String(localized: "Couldn't start sign-in")) }
         return url
     }
 
@@ -412,7 +412,7 @@ extension DownloadEntry {
         case .queued: .queued
         case .downloading: .running
         case .completed: .done
-        case .failed: .failed(i.error ?? "Download failed")
+        case .failed: .failed(i.error.map(coreText) ?? String(localized: "Download failed"))
         }
         self.init(track: Track(i.track), state: state, quality: StreamQuality(i.quality), bytes: i.bytes, addedAt: date(i.addedAt))
     }
@@ -559,18 +559,5 @@ extension AudioProbe {
             codec: p.codec, lossless: p.lossless, sampleRate: p.sampleRateHz.map(Int.init), bitDepth: p.bitDepth.map(Int.init),
             channels: p.channels.map(Int.init), bitrate: p.bitrateKbps.map(Int.init)
         )
-    }
-
-    private var core: StreamProbe {
-        StreamProbe(
-            codec: codec, lossless: lossless, sampleRateHz: sampleRate.map(Int32.init), channels: channels.map(Int32.init),
-            bitDepth: bitDepth.map(Int32.init), bitrateKbps: bitrate.map(Int32.init)
-        )
-    }
-
-    var label: String { probeLabel(probe: core) }
-
-    func details(excluded: Int) -> [(String, String)] {
-        probeDetails(probe: core, excluded: Int32(excluded)).map { ($0.name, $0.value) }
     }
 }

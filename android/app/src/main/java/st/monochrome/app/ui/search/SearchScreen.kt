@@ -84,7 +84,6 @@ import st.monochrome.app.data.SearchResults
 import st.monochrome.app.data.Track
 import st.monochrome.app.data.artistLine
 import st.monochrome.app.data.isEmpty
-import st.monochrome.app.data.typeLabel
 import st.monochrome.app.data.year
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.AlbumCard
@@ -99,8 +98,19 @@ import st.monochrome.app.ui.components.SectionHeader
 import st.monochrome.app.ui.components.TrackRow
 import st.monochrome.app.ui.theme.Mono
 import st.monochrome.core.TopResult
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
+import st.monochrome.app.R
+import st.monochrome.app.data.typeLabelRes
 
-enum class Filter(val label: String) { All("All"), Songs("Songs"), Albums("Albums"), Artists("Artists"), Playlists("Playlists") }
+enum class Filter(@StringRes val label: Int) {
+    All(R.string.search_filter_all),
+    Songs(R.string.search_songs),
+    Albums(R.string.search_albums),
+    Artists(R.string.search_artists),
+    Playlists(R.string.search_playlists),
+}
 
 @OptIn(FlowPreview::class)
 class SearchViewModel(private val api: CatalogApi, private val pages: Pages) : ViewModel() {
@@ -131,7 +141,7 @@ class SearchViewModel(private val api: CatalogApi, private val pages: Pages) : V
                 } catch (e: Exception) {
                     if (e is kotlinx.coroutines.CancellationException) throw e
                     android.util.Log.w("MonoSearch", "search failed", e)
-                    Loadable.Failed("Search is unavailable right now")
+                    Loadable.Failed("")
                 }
             }
         }
@@ -199,11 +209,11 @@ fun SearchScreen(initialQuery: String?, contentPadding: PaddingValues) {
             is SearchLink.Album -> mono.openAlbum(link.id)
             is SearchLink.Artist -> mono.openArtist(link.id)
             is SearchLink.Playlist -> mono.openPlaylist(link.id)
-            is SearchLink.CatalogPlaylist -> mono.toast("This playlist can't be opened in the app")
+            is SearchLink.CatalogPlaylist -> mono.toast(mono.str(R.string.toast_playlist_cannot_open))
             is SearchLink.Song -> scope.launch {
                 runCatching { mono.container.pages.track(link.id) }
-                    .onSuccess { mono.player.play(listOf(it), from = "Search") }
-                    .onFailure { mono.toast("Couldn't open this track") }
+                    .onSuccess { mono.player.play(listOf(it), from = mono.str(R.string.search_play_source)) }
+                    .onFailure { mono.toast(mono.str(R.string.search_toast_track_failed)) }
             }
         }
     }
@@ -224,7 +234,7 @@ fun SearchScreen(initialQuery: String?, contentPadding: PaddingValues) {
             },
     ) {
         Column(Modifier.statusBarsPadding().padding(start = 16.dp, end = 16.dp, top = 16.dp)) {
-            Text("Search", style = MaterialTheme.typography.headlineLarge, modifier = Modifier.padding(start = 4.dp, bottom = 14.dp))
+            Text(stringResource(R.string.search_title), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.padding(start = 4.dp, bottom = 14.dp))
             Row(
                 Modifier.fillMaxWidth().height(50.dp).onGloballyPositioned { fieldRect = it.boundsInRoot() }.clip(RoundedCornerShape(12.dp)).background(Mono.Elevated).padding(start = 14.dp, end = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -232,7 +242,7 @@ fun SearchScreen(initialQuery: String?, contentPadding: PaddingValues) {
                 Icon(Icons.Rounded.Search, null, tint = Mono.Muted)
                 Spacer(Modifier.width(10.dp))
                 Box(Modifier.weight(1f)) {
-                    if (query.isEmpty()) Text("Artists, songs or albums", color = Mono.Faint, style = MaterialTheme.typography.bodyLarge)
+                    if (query.isEmpty()) Text(stringResource(R.string.home_search_placeholder), color = Mono.Faint, style = MaterialTheme.typography.bodyLarge)
                     BasicTextField(
                         value = query,
                         onValueChange = { if (it.length > query.length + 1 && mono.container.menu.open(it)) vm.query.value = "" else vm.query.value = it },
@@ -245,7 +255,7 @@ fun SearchScreen(initialQuery: String?, contentPadding: PaddingValues) {
                     )
                 }
                 if (query.isNotEmpty()) IconButton(onClick = { vm.query.value = ""; focus.requestFocus() }) {
-                    Icon(Icons.Rounded.Close, "Clear", tint = Mono.Muted)
+                    Icon(Icons.Rounded.Close, stringResource(R.string.action_clear), tint = Mono.Muted)
                 }
             }
             if (query.isNotBlank()) {
@@ -256,7 +266,7 @@ fun SearchScreen(initialQuery: String?, contentPadding: PaddingValues) {
                     items(Filter.entries) { f ->
                         val selected = f == filter
                         Text(
-                            f.label,
+                            stringResource(f.label),
                             style = MaterialTheme.typography.labelLarge,
                             color = if (selected) Mono.Black else Mono.Text,
                             modifier = Modifier.clip(CircleShape)
@@ -273,10 +283,10 @@ fun SearchScreen(initialQuery: String?, contentPadding: PaddingValues) {
             when (val r = results) {
                 null -> RecentSearches(lib.searches, contentPadding, onPick = { vm.query.value = it }, onRemove = mono.library::removeSearch, onClear = mono.library::clearSearches)
                 Loadable.Loading -> LoadingState()
-                is Loadable.Failed -> MessageState(r.message, "Check your connection and try again.", action = "Retry", onAction = vm::retry)
+                is Loadable.Failed -> MessageState(stringResource(R.string.search_unavailable), stringResource(R.string.error_check_connection), action = stringResource(R.string.action_retry), onAction = vm::retry)
                 is Loadable.Ready -> if (r.value.isEmpty && playlists.isEmpty()) MessageState(
-                    "No results for “${query.trim()}”",
-                    "Try a different spelling or fewer words.",
+                    stringResource(R.string.search_no_results, query.trim()),
+                    stringResource(R.string.search_no_results_hint),
                     icon = Icons.Rounded.SearchOff,
                 ) else Results(r.value, playlists, filter, contentPadding, commit, filter !in exhausted, loadingMore) { vm.loadMore(filter) }
             }
@@ -293,14 +303,14 @@ private fun RecentSearches(
     onClear: () -> Unit,
 ) {
     if (searches.isEmpty()) {
-        MessageState("Find your music", "Search millions of songs in lossless quality.", icon = Icons.Rounded.Search)
+        MessageState(stringResource(R.string.search_empty_title), stringResource(R.string.search_empty_body), icon = Icons.Rounded.Search)
         return
     }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = contentPadding) {
         item {
             Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("Recent searches", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                TextButton(onClick = onClear) { Text("Clear", color = Mono.Muted) }
+                Text(stringResource(R.string.search_recent), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                TextButton(onClick = onClear) { Text(stringResource(R.string.action_clear), color = Mono.Muted) }
             }
         }
         items(searches, key = { it }) { s ->
@@ -311,7 +321,7 @@ private fun RecentSearches(
                 Icon(Icons.Rounded.History, null, tint = Mono.Faint, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(16.dp))
                 Text(s, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                IconButton(onClick = { onRemove(s) }) { Icon(Icons.Rounded.Close, "Remove", tint = Mono.Faint, modifier = Modifier.size(18.dp)) }
+                IconButton(onClick = { onRemove(s) }) { Icon(Icons.Rounded.Close, stringResource(R.string.action_remove), tint = Mono.Faint, modifier = Modifier.size(18.dp)) }
             }
         }
     }
@@ -329,22 +339,23 @@ private fun Results(
     loadMore: () -> Unit,
 ) {
     val mono = LocalMono.current
+    val source = stringResource(R.string.search_play_source)
     LazyColumn(Modifier.fillMaxSize(), contentPadding = contentPadding) {
         when (filter) {
             Filter.All -> {
                 r.top?.let { top -> item { TopResultCard(top, commit) } }
                 if (r.tracks.isNotEmpty()) {
-                    item { SectionHeader("Songs") }
+                    item { SectionHeader(stringResource(R.string.search_songs)) }
                     itemsIndexed(r.tracks.take(5), key = { _, t -> "t" + t.id }) { i, t ->
-                        TrackRow(t, onClick = { commit(); mono.player.play(r.tracks, i, from = "Search") })
+                        TrackRow(t, onClick = { commit(); mono.player.play(r.tracks, i, from = source) })
                     }
                 }
                 if (r.artists.isNotEmpty()) {
-                    item { SectionHeader("Artists") }
+                    item { SectionHeader(stringResource(R.string.search_artists)) }
                     item { ArtistRow(r.artists) { commit(); mono.open(it) } }
                 }
                 if (r.albums.isNotEmpty()) {
-                    item { SectionHeader("Albums") }
+                    item { SectionHeader(stringResource(R.string.search_albums)) }
                     item {
                         LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                             items(r.albums, key = { it.id }) { a -> AlbumCard(a, { commit(); mono.open(a) }) }
@@ -352,31 +363,31 @@ private fun Results(
                     }
                 }
                 if (playlists.isNotEmpty()) {
-                    item { SectionHeader("Playlists") }
+                    item { SectionHeader(stringResource(R.string.search_playlists)) }
                     item {
                         LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                             items(playlists, key = { it.id }) { p ->
-                                MediaCard(p.title, playlistSubtitle(p), p.artwork, { mono.toast("This playlist can't be opened in the app") })
+                                MediaCard(p.title, playlistSubtitle(p), p.artwork, { mono.toast(mono.str(R.string.toast_playlist_cannot_open)) })
                             }
                         }
                     }
                 }
             }
             Filter.Songs -> itemsIndexed(r.tracks, key = { _, t -> t.id }) { i, t ->
-                TrackRow(t, onClick = { commit(); mono.player.play(r.tracks, i, from = "Search") })
+                TrackRow(t, onClick = { commit(); mono.player.play(r.tracks, i, from = source) })
             }
             Filter.Albums -> items(r.albums, key = { it.id }) { a ->
-                ListRow(a.artwork, a.title, listOfNotNull(a.typeLabel, a.artistLine, a.year).joinToString(" · "), explicit = a.explicit) {
+                ListRow(a.artwork, a.title, listOfNotNull(stringResource(a.typeLabelRes), a.artistLine, a.year).joinToString(" · "), explicit = a.explicit) {
                     commit(); mono.open(a)
                 }
             }
             Filter.Artists -> items(r.artists, key = { it.id }) { a ->
-                ListRow(a.avatar, a.name, "Artist", circle = true) { commit(); mono.open(a) }
+                ListRow(a.avatar, a.name, stringResource(R.string.home_kind_artist), circle = true) { commit(); mono.open(a) }
             }
             Filter.Playlists -> if (playlists.isEmpty()) item {
-                Text("No playlists found.", color = Mono.Muted, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(20.dp))
+                Text(stringResource(R.string.search_no_playlists), color = Mono.Muted, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(20.dp))
             } else items(playlists, key = { it.id }) { p ->
-                ListRow(p.artwork, p.title, playlistSubtitle(p)) { mono.toast("This playlist can't be opened in the app") }
+                ListRow(p.artwork, p.title, playlistSubtitle(p)) { mono.toast(mono.str(R.string.toast_playlist_cannot_open)) }
             }
         }
         val count = when (filter) {
@@ -388,7 +399,7 @@ private fun Results(
         if (count > 0 && canLoadMore) item {
             Box(Modifier.fillMaxWidth().padding(top = 8.dp), contentAlignment = Alignment.Center) {
                 if (loadingMore) CircularProgressIndicator(color = Mono.Muted, strokeWidth = 2.dp, modifier = Modifier.size(22.dp))
-                else TextButton(onClick = loadMore) { Text("Load more", color = Mono.Muted, style = MaterialTheme.typography.labelLarge) }
+                else TextButton(onClick = loadMore) { Text(stringResource(R.string.search_load_more), color = Mono.Muted, style = MaterialTheme.typography.labelLarge) }
             }
         }
         item { Spacer(Modifier.height(16.dp)) }
@@ -426,21 +437,22 @@ fun ListRow(
 @Composable
 private fun TopResultCard(top: TopResult, commit: () -> Unit) {
     val mono = LocalMono.current
+    val source = stringResource(R.string.search_play_source)
     val (art, title, sub, circle) = when (top) {
-        is TopResult.OfArtist -> Quad(top.artist.avatar, top.artist.name, "Artist", true)
-        is TopResult.OfAlbum -> Quad(top.album.artwork, top.album.title, "${top.album.typeLabel} · ${top.album.artistLine}", false)
-        is TopResult.OfTrack -> Quad(top.track.artwork, top.track.title, "Song · ${top.track.artistLine}", false)
+        is TopResult.OfArtist -> Quad(top.artist.avatar, top.artist.name, stringResource(R.string.home_kind_artist), true)
+        is TopResult.OfAlbum -> Quad(top.album.artwork, top.album.title, stringResource(R.string.search_top_album_subtitle, stringResource(top.album.typeLabelRes), top.album.artistLine), false)
+        is TopResult.OfTrack -> Quad(top.track.artwork, top.track.title, stringResource(R.string.profile_editor_song_by, top.track.artistLine), false)
     }
     val onClick = {
         commit()
         when (top) {
             is TopResult.OfArtist -> mono.open(top.artist)
             is TopResult.OfAlbum -> mono.open(top.album)
-            is TopResult.OfTrack -> mono.player.play(listOf(top.track), from = "Search")
+            is TopResult.OfTrack -> mono.player.play(listOf(top.track), from = source)
         }
     }
     Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp)) {
-        Text("Top result", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(start = 4.dp, bottom = 12.dp))
+        Text(stringResource(R.string.search_top_result), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(start = 4.dp, bottom = 12.dp))
         Row(
             Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Mono.Raised).clickable(onClick = onClick).padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -461,7 +473,9 @@ private fun TopResultCard(top: TopResult, commit: () -> Unit) {
 
 private data class Quad(val a: String?, val b: String, val c: String, val d: Boolean)
 
-private fun playlistSubtitle(p: CatalogPlaylist) = p.trackCount?.takeIf { it > 0 }?.let { "Playlist · $it tracks" } ?: "Playlist"
+@Composable
+private fun playlistSubtitle(p: CatalogPlaylist): String =
+    p.trackCount?.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.search_playlist_subtitle, it, it) } ?: stringResource(R.string.home_kind_playlist)
 
 private sealed interface SearchLink {
     val id: String

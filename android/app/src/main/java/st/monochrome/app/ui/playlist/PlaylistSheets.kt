@@ -1,5 +1,8 @@
 package st.monochrome.app.ui.playlist
 
+import androidx.compose.ui.res.pluralStringResource
+import st.monochrome.app.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -75,8 +78,9 @@ fun PlaylistCover(playlist: UserPlaylist, modifier: Modifier = Modifier, radius:
     }
 }
 
+@Composable
 fun playlistSubtitle(p: UserPlaylist): String =
-    "Playlist · ${p.tracks.size} ${if (p.tracks.size == 1) "song" else "songs"}"
+    stringResource(R.string.playlist_subtitle, pluralStringResource(R.plurals.common_song_count, p.tracks.size, p.tracks.size))
 
 @Composable
 fun PlaylistListRow(playlist: UserPlaylist, pinned: Boolean = false, onClick: () -> Unit) {
@@ -115,9 +119,9 @@ fun AddToPlaylistSheet(tracks: List<Track>, onDismiss: () -> Unit) {
         val added = mono.playlists.addTracks(p.id, tracks)
         mono.toast(
             when {
-                added == 0 -> "Already in ${p.name}"
-                added == 1 -> "Added to ${p.name}"
-                else -> "Added $added songs to ${p.name}"
+                added == 0 -> mono.str(R.string.playlist_already_in, p.name)
+                added == 1 -> mono.str(R.string.playlist_added_to, p.name)
+                else -> mono.plural(R.plurals.playlist_added_songs_to, added, added, p.name)
             },
         )
         onDismiss()
@@ -126,7 +130,7 @@ fun AddToPlaylistSheet(tracks: List<Track>, onDismiss: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet, containerColor = Mono.Raised, dragHandle = null) {
         Column(Modifier.navigationBarsPadding().padding(bottom = 8.dp)) {
             Text(
-                if (tracks.size == 1) "Add to playlist" else "Add ${tracks.size} songs to playlist",
+                if (tracks.size == 1) stringResource(R.string.action_add_to_playlist) else pluralStringResource(R.plurals.playlist_add_songs_title, tracks.size, tracks.size),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(20.dp),
             )
@@ -139,7 +143,7 @@ fun AddToPlaylistSheet(tracks: List<Track>, onDismiss: () -> Unit) {
                     Icon(Icons.Rounded.Add, null, tint = Mono.Text)
                 }
                 Spacer(Modifier.width(14.dp))
-                Text("New playlist", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.library_new_playlist), style = MaterialTheme.typography.titleMedium)
             }
             LazyColumn(Modifier.heightIn(max = 420.dp)) {
                 items(ordered, key = { it.id }) { p ->
@@ -153,7 +157,7 @@ fun AddToPlaylistSheet(tracks: List<Track>, onDismiss: () -> Unit) {
                         Column(Modifier.weight(1f)) {
                             Text(p.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             Text(
-                                if (contains) "Already added" else "${p.tracks.size} ${if (p.tracks.size == 1) "song" else "songs"}",
+                                if (contains) stringResource(R.string.playlist_already_added) else pluralStringResource(R.plurals.common_song_count, p.tracks.size, p.tracks.size),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = Mono.Muted,
                             )
@@ -164,7 +168,7 @@ fun AddToPlaylistSheet(tracks: List<Track>, onDismiss: () -> Unit) {
             if (ordered.isEmpty()) Row(Modifier.padding(horizontal = 20.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.AutoMirrored.Rounded.QueueMusic, null, tint = Mono.Faint, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(12.dp))
-                Text("You don't have any playlists yet.", style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
+                Text(stringResource(R.string.playlist_none_yet), style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
             }
         }
     }
@@ -174,7 +178,7 @@ fun AddToPlaylistSheet(tracks: List<Track>, onDismiss: () -> Unit) {
         onDismiss = { creating = false },
     ) { name, description, cover, isPublic ->
         val p = mono.playlists.create(name, tracks, description, cover, isPublic)
-        mono.toast("Added to ${p.name}")
+        mono.toast(mono.str(R.string.playlist_added_to, p.name))
         creating = false
         onDismiss()
     }
@@ -197,34 +201,34 @@ fun PlaylistEditorDialog(
         onDismissRequest = onDismiss,
         containerColor = Mono.Raised,
         titleContentColor = Mono.Text,
-        title = { Text(if (initial == null) "New playlist" else "Edit playlist") },
+        title = { Text(if (initial == null) stringResource(R.string.library_new_playlist) else stringResource(R.string.playlist_edit)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 MonoTextField(
-                    name, { name = it.take(100) }, "Name",
+                    name, { name = it.take(100) }, stringResource(R.string.folders_field_name),
                     Modifier.fillMaxWidth(),
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Next),
                 )
                 MonoTextField(
-                    description, { description = it.take(500) }, "Description",
+                    description, { description = it.take(500) }, stringResource(R.string.playlist_field_description),
                     Modifier.fillMaxWidth(),
                     singleLine = false,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                 )
                 MonoTextField(
-                    cover, { cover = it }, "Cover image URL",
+                    cover, { cover = it }, stringResource(R.string.folders_field_cover_url),
                     Modifier.fillMaxWidth(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
                     isError = coverInvalid,
-                    supportingText = if (coverInvalid) "Use an https:// image link" else "Leave empty to use album covers",
+                    supportingText = if (coverInvalid) stringResource(R.string.folders_cover_url_invalid) else stringResource(R.string.playlist_cover_hint),
                 )
                 Row(
                     Modifier.fillMaxWidth().clickable { isPublic = !isPublic }.padding(vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Text("Public", style = MaterialTheme.typography.titleSmall, color = Mono.Text)
-                        Text("Anyone with the link can view it", style = MaterialTheme.typography.bodySmall, color = Mono.Muted)
+                        Text(stringResource(R.string.playlist_public), style = MaterialTheme.typography.titleSmall, color = Mono.Text)
+                        Text(stringResource(R.string.playlist_public_body), style = MaterialTheme.typography.bodySmall, color = Mono.Muted)
                     }
                     Switch(
                         checked = isPublic,
@@ -236,9 +240,9 @@ fun PlaylistEditorDialog(
         },
         confirmButton = {
             TextButton(enabled = canSave, onClick = { onSave(name, description, cover.trim().ifEmpty { null }, isPublic) }) {
-                Text(if (initial == null) "Create" else "Save", color = if (canSave) Mono.Text else Mono.Faint)
+                Text(if (initial == null) stringResource(R.string.folders_create) else stringResource(R.string.action_save), color = if (canSave) Mono.Text else Mono.Faint)
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel", color = Mono.Muted) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel), color = Mono.Muted) } },
     )
 }

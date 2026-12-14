@@ -2,6 +2,16 @@ import SwiftUI
 
 private enum SearchFilter: String, CaseIterable {
     case all = "All", songs = "Songs", albums = "Albums", artists = "Artists", playlists = "Playlists"
+
+    var title: String {
+        switch self {
+        case .all: String(localized: "All")
+        case .songs: String(localized: "Songs")
+        case .albums: String(localized: "Albums")
+        case .artists: String(localized: "Artists")
+        case .playlists: String(localized: "Playlists")
+        }
+    }
 }
 
 private enum SearchState {
@@ -36,7 +46,7 @@ struct SearchScreen: View {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {
                             ForEach(SearchFilter.allCases, id: \.self) { f in
-                                Chip(text: f.rawValue, selected: filter == f) { filter = f }
+                                Chip(text: f.title, selected: filter == f) { filter = f }
                             }
                         }
                     }
@@ -77,7 +87,7 @@ struct SearchScreen: View {
                 }
             } catch {
                 guard !Task.isCancelled else { return }
-                state = .failed("Search is unavailable right now")
+                state = .failed(String(localized: "Search is unavailable right now"))
             }
         }
         .onChange(of: query) { _, q in
@@ -98,11 +108,11 @@ struct SearchScreen: View {
         case .album(let id): router.open(.album(id))
         case .artist(let id): router.open(.artist(id))
         case .playlist(let id): router.open(.playlist(id))
-        case .catalogPlaylist: router.showToast("This playlist can't be opened in the app")
+        case .catalogPlaylist: router.showToast(String(localized: "This playlist can't be opened in the app"))
         case .track(let id):
             guard let pages = model.pages else { return }
             Task {
-                do { player.play([try await pages.track(id)], from: "Search") } catch { router.showToast("Couldn't open this track") }
+                do { player.play([try await pages.track(id)], from: String(localized: "Search")) } catch { router.showToast(String(localized: "Couldn't open this track")) }
             }
         }
     }
@@ -142,11 +152,11 @@ struct SearchScreen: View {
         case .loading:
             LoadingState().frame(maxHeight: .infinity, alignment: .top).padding(.top, 40)
         case let .failed(message):
-            MessageState(icon: "wifi.exclamationmark", title: message, message: "Check your connection and try again.", action: "Retry") { attempt += 1 }
+            MessageState(icon: "wifi.exclamationmark", title: message, message: String(localized: "Check your connection and try again."), action: String(localized: "Retry")) { attempt += 1 }
                 .frame(maxHeight: .infinity)
         case let .ready(r):
             if r.isEmpty && playlists.isEmpty {
-                MessageState(icon: "magnifyingglass", title: "No results for “\(trimmed)”", message: "Try a different spelling or fewer words.")
+                MessageState(icon: "magnifyingglass", title: String(localized: "No results for “\(trimmed)”"), message: String(localized: "Try a different spelling or fewer words."))
                     .frame(maxHeight: .infinity)
             } else {
                 SearchResultsList(query: trimmed, results: r, playlists: playlists, filter: filter) { library.recordSearch(query) }
@@ -163,7 +173,7 @@ private struct RecentSearches: View {
     var body: some View {
         let searches = library.state.searches
         if searches.isEmpty {
-            MessageState(icon: "magnifyingglass", title: "Find your music", message: "Search millions of songs in lossless quality.")
+            MessageState(icon: "magnifyingglass", title: String(localized: "Find your music"), message: String(localized: "Search millions of songs in lossless quality."))
                 .frame(maxHeight: .infinity)
         } else {
             ScrollView {
@@ -220,25 +230,25 @@ private struct SearchResultsList: View {
                 case .all:
                     if let top = results.top { TopResultCard(top: top, commit: commit) }
                     if !results.tracks.isEmpty {
-                        SectionHeader(title: "Songs")
+                        SectionHeader(title: String(localized: "Songs"))
                         ForEach(Array(results.tracks.prefix(5).enumerated()), id: \.element.id) { i, t in
-                            TrackRow(track: t) { commit(); player.play(results.tracks, start: i, from: "Search") }
+                            TrackRow(track: t) { commit(); player.play(results.tracks, start: i, from: String(localized: "Search")) }
                         }
                     }
                     if !results.artists.isEmpty {
-                        SectionHeader(title: "Artists")
+                        SectionHeader(title: String(localized: "Artists"))
                         HScroller {
                             ForEach(results.artists) { a in ArtistCard(artist: a, width: 110).simultaneousGesture(TapGesture().onEnded(commit)) }
                         }
                     }
                     if !results.albums.isEmpty {
-                        SectionHeader(title: "Albums")
+                        SectionHeader(title: String(localized: "Albums"))
                         HScroller {
                             ForEach(results.albums) { a in AlbumCard(album: a).simultaneousGesture(TapGesture().onEnded(commit)) }
                         }
                     }
                     if !playlists.isEmpty {
-                        SectionHeader(title: "Playlists")
+                        SectionHeader(title: String(localized: "Playlists"))
                         HScroller {
                             ForEach(playlists) { p in
                                 Button { openPlaylist() } label: { MediaCard(artwork: p.artwork, title: p.title, subtitle: playlistLine(p)) }
@@ -249,7 +259,7 @@ private struct SearchResultsList: View {
                 case .songs:
                     let list = tracks ?? results.tracks
                     ForEach(Array(list.enumerated()), id: \.element.id) { i, t in
-                        TrackRow(track: t) { commit(); player.play(list, start: i, from: "Search") }
+                        TrackRow(track: t) { commit(); player.play(list, start: i, from: String(localized: "Search")) }
                     }
                     more(.songs, count: list.count)
                 case .albums:
@@ -261,7 +271,7 @@ private struct SearchResultsList: View {
                     more(.albums, count: (albums ?? results.albums).count)
                 case .artists:
                     ForEach(artists ?? results.artists) { a in
-                        ListRow(artwork: a.avatar, title: a.name, subtitle: "Artist", circle: true) { commit(); router.open(.artist(a.id)) }
+                        ListRow(artwork: a.avatar, title: a.name, subtitle: String(localized: "Artist"), circle: true) { commit(); router.open(.artist(a.id)) }
                     }
                     more(.artists, count: (artists ?? results.artists).count)
                 case .playlists:
@@ -286,12 +296,12 @@ private struct SearchResultsList: View {
     }
 
     private func playlistLine(_ p: CatalogPlaylist) -> String {
-        ["Playlist", p.trackCount.map { plural($0, "song") }].compactMap { $0 }.joined(separator: " · ")
+        [String(localized: "Playlist"), p.trackCount.map { songCount($0) }].compactMap { $0 }.joined(separator: " · ")
     }
 
     private func openPlaylist() {
         commit()
-        router.showToast("This playlist can't be opened in the app")
+        router.showToast(String(localized: "This playlist can't be opened in the app"))
     }
 
     @ViewBuilder private func more(_ f: SearchFilter, count: Int) -> some View {
@@ -396,9 +406,9 @@ private struct TopResultCard: View {
 
     var body: some View {
         let (art, title, sub, circle, isTrack): (String?, String, String, Bool, Bool) = switch top {
-        case let .artist(a): (a.avatar, a.name, "Artist", true, false)
-        case let .album(a): (a.artwork, a.title, "\(a.typeLabel) · \(a.artistLine)", false, false)
-        case let .track(t): (t.artwork, t.title, "Song · \(t.artistLine)", false, true)
+        case let .artist(a): (a.avatar, a.name, String(localized: "Artist"), true, false)
+        case let .album(a): (a.artwork, a.title, [a.typeLabel, a.artistLine].joined(separator: " · "), false, false)
+        case let .track(t): (t.artwork, t.title, [String(localized: "Song"), t.artistLine].joined(separator: " · "), false, true)
         }
         VStack(alignment: .leading, spacing: 0) {
             Text("Top result").mono(.titleLarge).foregroundStyle(Mono.text).padding(.leading, 4).padding(.bottom, 12)
@@ -407,7 +417,7 @@ private struct TopResultCard: View {
                 switch top {
                 case let .artist(a): router.open(.artist(a.id))
                 case let .album(a): router.open(.album(a.id))
-                case let .track(t): player.play([t], from: "Search")
+                case let .track(t): player.play([t], from: String(localized: "Search"))
                 }
             } label: {
                 HStack(spacing: 16) {
@@ -418,6 +428,7 @@ private struct TopResultCard: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     Image(systemName: isTrack ? "play.fill" : "arrow.up.right")
+                        .flipsForRightToLeftLayoutDirection(!isTrack)
                         .font(.system(size: 17, weight: .bold))
                         .foregroundStyle(Mono.onText)
                         .frame(width: 44, height: 44)

@@ -1,6 +1,12 @@
 package st.monochrome.app.ui.player
 
+import android.content.res.Resources
 import android.os.SystemClock
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import java.text.NumberFormat
+import st.monochrome.app.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -64,6 +70,35 @@ import st.monochrome.app.ui.components.monoSwitchColors
 import st.monochrome.app.ui.theme.Mono
 
 private val SPEEDS = listOf(0.25f, 0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f, 2.5f, 3f, 4f)
+private val SLEEP_PRESETS = listOf(15, 30, 45, 60, 90, 120)
+
+private fun decimal(v: Double, res: Resources, digits: Int = 2): String =
+    NumberFormat.getNumberInstance(res.configuration.locales[0]).apply {
+        minimumFractionDigits = 0
+        maximumFractionDigits = digits
+    }.format(v)
+
+private fun speedLabel(s: Float, res: Resources): String =
+    res.getString(R.string.player_speed, decimal(Math.round(s * 100) / 100.0, res))
+
+private fun sleepPresetLabel(m: Int, res: Resources): String = when {
+    m < 60 -> res.getQuantityString(R.plurals.player_sleep_preset_minutes, m, m)
+    m % 60 == 0 -> res.getQuantityString(R.plurals.player_sleep_preset_hours, m / 60, m / 60)
+    else -> res.getString(R.string.player_sleep_preset_hours_fraction, decimal(m / 60.0, res, 1))
+}
+
+private fun sleepMinutesLabel(m: Int, res: Resources): String {
+    if (m < 60) return res.getQuantityString(R.plurals.player_sleep_minutes, m, m)
+    val h = m / 60
+    val r = m % 60
+    return if (r == 0) res.getQuantityString(R.plurals.player_sleep_hours, h, h) else res.getString(R.string.player_sleep_hours_minutes, h, r)
+}
+
+private fun sleepRemaining(s: SleepTimer.State, now: Long): String? {
+    if (s.endsAt == null) return null
+    val secs = (s.remainingMs(now) + 999) / 1000
+    return if (secs >= 3600) "%d:%02d".format(secs / 3600, (secs % 3600) / 60) else "%d:%02d".format(secs / 60, secs % 60)
+}
 
 @Composable
 private fun sleepClock(): Pair<SleepTimer.State, Long> {
@@ -83,17 +118,18 @@ fun PlaybackQuickControls() {
     val settings = PlaybackSettings.get(LocalContext.current)
     val c by settings.state.collectAsStateWithLifecycle()
     val (sleep, now) = sleepClock()
+    val res = LocalResources.current
     var speedMenu by remember { mutableStateOf(false) }
     var sleepSheet by remember { mutableStateOf(false) }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box {
             Indicator(c.speed != 1f, Modifier.clickable { speedMenu = true }) {
-                Text(PlaybackSettings.speedLabel(c.speed), style = MaterialTheme.typography.labelLarge, color = tint(c.speed != 1f))
+                Text(speedLabel(c.speed, res), style = MaterialTheme.typography.labelLarge, color = tint(c.speed != 1f))
             }
             DropdownMenu(expanded = speedMenu, onDismissRequest = { speedMenu = false }, containerColor = Mono.Raised) {
                 SPEEDS.forEach { s ->
                     DropdownMenuItem(
-                        text = { Text(PlaybackSettings.speedLabel(s), color = Mono.Text) },
+                        text = { Text(speedLabel(s, res), color = Mono.Text) },
                         trailingIcon = { if (s == c.speed) Icon(Icons.Rounded.Check, null, tint = Mono.Text) },
                         onClick = {
                             speedMenu = false
@@ -103,7 +139,7 @@ fun PlaybackQuickControls() {
                 }
                 HorizontalDivider(color = Mono.Line)
                 DropdownMenuItem(
-                    text = { Text("Preserve pitch", color = Mono.Text) },
+                    text = { Text(stringResource(R.string.player_preserve_pitch), color = Mono.Text) },
                     trailingIcon = {
                         Switch(c.preservePitch, { on -> settings.update { it.copy(preservePitch = on) } }, colors = monoSwitchColors())
                     },
@@ -113,8 +149,8 @@ fun PlaybackQuickControls() {
         }
         Indicator(sleep.active, Modifier.clickable { sleepSheet = true }) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.Bedtime, "Sleep timer", tint = tint(sleep.active), modifier = Modifier.size(22.dp))
-                SleepTimer.label(sleep, now)?.let {
+                Icon(Icons.Rounded.Bedtime, stringResource(R.string.player_sleep_timer), tint = tint(sleep.active), modifier = Modifier.size(22.dp))
+                (if (sleep.atTrackEnd) stringResource(R.string.player_sleep_end_badge) else sleepRemaining(sleep, now))?.let {
                     Spacer(Modifier.width(5.dp))
                     Text(it, style = MaterialTheme.typography.labelMedium, color = tint(true))
                 }
@@ -142,6 +178,7 @@ fun SleepTimerSheet(onDismiss: () -> Unit) {
     val mono = LocalMono.current
     val (sleep, now) = sleepClock()
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val res = LocalResources.current
     var custom by remember { mutableStateOf("") }
     val minutes = custom.trim().toIntOrNull()?.takeIf { it in 1..720 }
 
@@ -152,18 +189,18 @@ fun SleepTimerSheet(onDismiss: () -> Unit) {
 
     fun set(m: Int) {
         SleepTimer.set(m)
-        done("Sleep timer set for ${SleepTimer.minutesLabel(m)}")
+        done(res.getString(R.string.player_sleep_set_for, sleepMinutesLabel(m, res)))
     }
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet, containerColor = Mono.Raised, dragHandle = null) {
         Column(Modifier.navigationBarsPadding().verticalScroll(rememberScrollState()).padding(bottom = 8.dp)) {
             Column(Modifier.padding(20.dp)) {
-                Text("Sleep timer", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.player_sleep_timer), style = MaterialTheme.typography.titleMedium)
                 Text(
                     when {
-                        sleep.atTrackEnd -> "After this track"
-                        sleep.endsAt != null -> "${SleepTimer.label(sleep, now)} remaining"
-                        else -> "Off"
+                        sleep.atTrackEnd -> stringResource(R.string.player_sleep_after_track)
+                        sleep.endsAt != null -> stringResource(R.string.player_sleep_remaining, sleepRemaining(sleep, now).orEmpty())
+                        else -> stringResource(R.string.player_sleep_off)
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     color = Mono.Muted,
@@ -171,32 +208,32 @@ fun SleepTimerSheet(onDismiss: () -> Unit) {
             }
             HorizontalDivider(color = Mono.Line)
             Spacer(Modifier.height(6.dp))
-            SleepTimer.PRESETS.forEach { (m, label) -> Action(Icons.Rounded.Timer, label) { set(m) } }
-            Action(Icons.Rounded.MusicNote, "End of current track") {
+            SLEEP_PRESETS.forEach { m -> Action(Icons.Rounded.Timer, sleepPresetLabel(m, res)) { set(m) } }
+            Action(Icons.Rounded.MusicNote, stringResource(R.string.player_sleep_end_of_track)) {
                 SleepTimer.setTrackEnd()
-                done("Playback will stop after this track")
+                done(res.getString(R.string.player_sleep_stop_after_track))
             }
             Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 MonoTextField(
                     value = custom,
                     onValueChange = { v -> custom = v.filter(Char::isDigit).take(3) },
-                    label = "Custom minutes (1–720)",
+                    label = stringResource(R.string.player_sleep_custom_minutes, 1, 720),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
                     modifier = Modifier.weight(1f),
                 )
                 TextButton(onClick = { minutes?.let(::set) }, enabled = minutes != null) {
-                    Text("Set", color = if (minutes != null) Mono.Text else Mono.Faint)
+                    Text(stringResource(R.string.player_sleep_set), color = if (minutes != null) Mono.Text else Mono.Faint)
                 }
             }
             if (sleep.active) {
                 HorizontalDivider(color = Mono.Line, modifier = Modifier.padding(vertical = 6.dp))
-                if (!sleep.atTrackEnd) Action(Icons.Rounded.AddCircleOutline, "+15 min") {
+                if (!sleep.atTrackEnd) Action(Icons.Rounded.AddCircleOutline, pluralStringResource(R.plurals.player_sleep_extend, 15, 15)) {
                     SleepTimer.extend(15)
                     done(null)
                 }
-                Action(Icons.Rounded.BedtimeOff, "Turn off", MaterialTheme.colorScheme.error) {
+                Action(Icons.Rounded.BedtimeOff, stringResource(R.string.player_sleep_turn_off), MaterialTheme.colorScheme.error) {
                     SleepTimer.cancel()
-                    done("Sleep timer turned off")
+                    done(res.getString(R.string.player_sleep_turned_off))
                 }
             }
         }

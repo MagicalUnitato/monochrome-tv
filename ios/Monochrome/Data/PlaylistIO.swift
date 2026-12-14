@@ -23,7 +23,9 @@ struct PlaylistIO: @unchecked Sendable {
         filterTracks(tracks: tracks.map(MonochromeCore.Track.init), query: query).map(Int.init)
     }
 
-    static func missingText(_ name: String, _ entries: [ImportEntry]) -> String { missingTracksText(name: name, entries: entries) }
+    static func missingText(_ name: String, _ entries: [ImportEntry]) -> String {
+        missingTracksHeader(name) + "\n\n" + entries.map { $0.artist.isEmpty ? $0.title : "\($0.artist) - \($0.title)" }.joined(separator: "\n")
+    }
     static func missingCSV(_ entries: [ImportEntry]) -> String { missingTracksCsv(entries: entries) }
     static func missingFileName(_ name: String) -> String { missingTracksFileName(name: name) }
     static func fileName(_ name: String, ext: String) -> String { exportFileName(name: name, ext: ext) }
@@ -55,12 +57,12 @@ extension PlaylistSort {
 
     var label: String {
         switch self {
-        case .custom: "Playlist Order"
-        case .addedNewest: "Date Added (Newest)"
-        case .addedOldest: "Date Added (Oldest)"
-        case .title: "Title (A-Z)"
-        case .artist: "Artist (A-Z)"
-        case .album: "Album (A-Z)"
+        case .custom: String(localized: "Playlist Order")
+        case .addedNewest: String(localized: "Date Added (Newest)")
+        case .addedOldest: String(localized: "Date Added (Oldest)")
+        case .title: String(localized: "Title (A-Z)")
+        case .artist: String(localized: "Artist (A-Z)")
+        case .album: String(localized: "Album (A-Z)")
         }
     }
 }

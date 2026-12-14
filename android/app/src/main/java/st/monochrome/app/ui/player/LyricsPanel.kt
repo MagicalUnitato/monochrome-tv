@@ -74,7 +74,9 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
@@ -93,7 +95,7 @@ import st.monochrome.app.ui.components.LoadingState
 import st.monochrome.app.ui.components.MessageState
 import st.monochrome.app.ui.theme.Mono
 import st.monochrome.core.LyricsExport
-import java.util.Locale
+import st.monochrome.app.R
 import kotlin.math.abs
 
 private val Dim = Color.White.copy(alpha = 0.34f)
@@ -179,11 +181,11 @@ fun LyricsPanel(track: Track, modifier: Modifier = Modifier) {
                             }
                         }
                         v.source?.let {
-                            Text("Lyrics from $it", style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.4f), modifier = Modifier.padding(top = 14.dp))
+                            Text(stringResource(R.string.lyrics_source, it), style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.4f), modifier = Modifier.padding(top = 14.dp))
                         }
                     }
-                    v.instrumental -> MessageState("Instrumental", "Sit back and enjoy.", icon = Icons.Rounded.Lyrics)
-                    else -> MessageState("No lyrics for this song", "lrc.red and LRCLIB don't have this one yet.", icon = Icons.Rounded.Lyrics)
+                    v.instrumental -> MessageState(stringResource(R.string.lyrics_instrumental_title), stringResource(R.string.lyrics_instrumental_body), icon = Icons.Rounded.Lyrics)
+                    else -> MessageState(stringResource(R.string.lyrics_empty_title), stringResource(R.string.lyrics_empty_body), icon = Icons.Rounded.Lyrics)
                 }
                 if (synced != null || v.plain != null) {
                     val japanese = remember(v, track.id) { Romaji.available && (Romaji.hasJapanese(track.title) || Romaji.hasJapanese(track.artistLine) || v.allLines().any { Romaji.hasJapanese(it.text) }) }
@@ -192,30 +194,30 @@ fun LyricsPanel(track: Track, modifier: Modifier = Modifier) {
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Chip("Romanization", romanize) { romanize = !romanize; setPref("lyrics-romanize", romanize) }
-                        Chip("Translate to English", translate) { translate = !translate; setPref("lyrics-translate", translate) }
+                        Chip(stringResource(R.string.lyrics_romanization), romanize) { romanize = !romanize; setPref("lyrics-romanize", romanize) }
+                        Chip(stringResource(R.string.lyrics_translate_english), translate) { translate = !translate; setPref("lyrics-translate", translate) }
                         Box {
                             var menu by remember { mutableStateOf(false) }
                             Box(
                                 Modifier.size(34.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)).clickable { menu = true },
                                 contentAlignment = Alignment.Center,
-                            ) { Icon(Icons.Rounded.MoreHoriz, "Lyrics options", tint = Color.White.copy(alpha = 0.85f)) }
+                            ) { Icon(Icons.Rounded.MoreHoriz, stringResource(R.string.lyrics_options), tint = Color.White.copy(alpha = 0.85f)) }
                             DropdownMenu(menu, onDismissRequest = { menu = false }, containerColor = Mono.Raised) {
                                 if (synced != null) {
                                     Text(
-                                        "Sync offset ${String.format(Locale.US, "%+.1fs", offset / 1000.0)}",
+                                        stringResource(R.string.lyrics_sync_offset, String.format(LocalConfiguration.current.locales[0], "%+.1f", offset / 1000.0)),
                                         style = MaterialTheme.typography.labelMedium,
                                         color = Mono.Muted,
                                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                                     )
-                                    MenuRow(Icons.Rounded.Remove, "Lyrics earlier (−0.5s)") { setOffset(offset - 500) }
-                                    MenuRow(Icons.Rounded.Add, "Lyrics later (+0.5s)") { setOffset(offset + 500) }
-                                    MenuRow(Icons.Rounded.Refresh, "Reset offset", enabled = offset != 0L) { setOffset(0) }
+                                    MenuRow(Icons.Rounded.Remove, stringResource(R.string.lyrics_earlier)) { setOffset(offset - 500) }
+                                    MenuRow(Icons.Rounded.Add, stringResource(R.string.lyrics_later)) { setOffset(offset + 500) }
+                                    MenuRow(Icons.Rounded.Refresh, stringResource(R.string.lyrics_reset_offset), enabled = offset != 0L) { setOffset(0) }
                                     HorizontalDivider(color = Color.White.copy(alpha = 0.08f))
                                 }
                                 if (japanese) {
                                     DropdownMenuItem(
-                                        text = { Text("Romaji lyrics") },
+                                        text = { Text(stringResource(R.string.lyrics_romaji)) },
                                         leadingIcon = { Icon(Icons.Rounded.Translate, null, tint = Mono.Muted) },
                                         trailingIcon = { Checkbox(romaji, onCheckedChange = null) },
                                         onClick = { romaji = !romaji; setPref("lyricsRomajiMode", romaji) },
@@ -223,11 +225,11 @@ fun LyricsPanel(track: Track, modifier: Modifier = Modifier) {
                                     HorizontalDivider(color = Color.White.copy(alpha = 0.08f))
                                 }
                                 if (synced != null) {
-                                    MenuRow(Icons.Rounded.Share, "Share LRC") { menu = false; export(lrc = true, file = false) }
-                                    MenuRow(Icons.Rounded.Download, "Save LRC file") { menu = false; export(lrc = true, file = true) }
+                                    MenuRow(Icons.Rounded.Share, stringResource(R.string.lyrics_share_lrc)) { menu = false; export(lrc = true, file = false) }
+                                    MenuRow(Icons.Rounded.Download, stringResource(R.string.lyrics_save_lrc)) { menu = false; export(lrc = true, file = true) }
                                 }
-                                MenuRow(Icons.Rounded.Share, "Share text") { menu = false; export(lrc = false, file = false) }
-                                MenuRow(Icons.Rounded.Download, "Save text file") { menu = false; export(lrc = false, file = true) }
+                                MenuRow(Icons.Rounded.Share, stringResource(R.string.lyrics_share_text)) { menu = false; export(lrc = false, file = false) }
+                                MenuRow(Icons.Rounded.Download, stringResource(R.string.lyrics_save_text)) { menu = false; export(lrc = false, file = true) }
                             }
                         }
                     }
@@ -379,7 +381,7 @@ private fun SyncedLyrics(key: String, lines: List<LyricLine>, source: String, of
         }
         item {
             Text(
-                "Lyrics from $source",
+                stringResource(R.string.lyrics_source, source),
                 style = MaterialTheme.typography.labelMedium,
                 color = Color.White.copy(alpha = 0.4f),
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 28.dp),

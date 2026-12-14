@@ -18,6 +18,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -35,20 +38,22 @@ fun SeekBar(position: Long, buffered: Long, duration: Long, onSeek: (Long) -> Un
     val bufferedFraction = if (duration > 0) (buffered.toFloat() / duration).coerceIn(0f, 1f) else 0f
     val trackHeight by animateDpAsState(if (dragging) 7.dp else 4.dp, label = "track")
     val thumb by animateDpAsState(if (dragging) 9.dp else 6.dp, label = "thumb")
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    fun at(x: Float, width: Int): Float = (x / width).coerceIn(0f, 1f).let { if (rtl) 1f - it else it }
 
     Column(modifier) {
         Canvas(
             Modifier.fillMaxWidth().height(28.dp)
-                .pointerInput(duration) {
+                .pointerInput(duration, rtl) {
                     detectTapGestures { o ->
-                        if (duration > 0) onSeek(((o.x / size.width).coerceIn(0f, 1f) * duration).toLong())
+                        if (duration > 0) onSeek((at(o.x, size.width) * duration).toLong())
                     }
                 }
-                .pointerInput(duration) {
+                .pointerInput(duration, rtl) {
                     detectHorizontalDragGestures(
                         onDragStart = { o ->
                             dragging = true
-                            dragFraction = (o.x / size.width).coerceIn(0f, 1f)
+                            dragFraction = at(o.x, size.width)
                         },
                         onDragEnd = {
                             if (duration > 0) onSeek((dragFraction * duration).toLong())
@@ -57,17 +62,19 @@ fun SeekBar(position: Long, buffered: Long, duration: Long, onSeek: (Long) -> Un
                         onDragCancel = { dragging = false },
                     ) { change, _ ->
                         change.consume()
-                        dragFraction = (change.position.x / size.width).coerceIn(0f, 1f)
+                        dragFraction = at(change.position.x, size.width)
                     }
                 },
         ) {
             val h = trackHeight.toPx()
             val y = size.height / 2
             val r = CornerRadius(h / 2, h / 2)
-            drawRoundRect(Color.White.copy(alpha = 0.18f), Offset(0f, y - h / 2), Size(size.width, h), r)
-            drawRoundRect(Color.White.copy(alpha = 0.28f), Offset(0f, y - h / 2), Size(size.width * bufferedFraction, h), r)
-            drawRoundRect(Color.White, Offset(0f, y - h / 2), Size(size.width * fraction, h), r)
-            drawCircle(Color.White, thumb.toPx(), Offset(size.width * fraction, y))
+            scale(if (rtl) -1f else 1f, 1f) {
+                drawRoundRect(Color.White.copy(alpha = 0.18f), Offset(0f, y - h / 2), Size(size.width, h), r)
+                drawRoundRect(Color.White.copy(alpha = 0.28f), Offset(0f, y - h / 2), Size(size.width * bufferedFraction, h), r)
+                drawRoundRect(Color.White, Offset(0f, y - h / 2), Size(size.width * fraction, h), r)
+                drawCircle(Color.White, thumb.toPx(), Offset(size.width * fraction, y))
+            }
         }
         Row(Modifier.fillMaxWidth()) {
             Text(

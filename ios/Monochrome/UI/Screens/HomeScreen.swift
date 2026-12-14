@@ -24,9 +24,9 @@ struct HomeScreen: View {
             VStack(alignment: .leading, spacing: 0) {
                 header
                 HStack(spacing: 8) {
-                    Chip(text: "Home", selected: tab == 0) { tab = 0 }
-                    Chip(text: "Explore", selected: tab == 1) { tab = 1 }
-                    if showPicks { Chip(text: "Editor's picks", selected: tab == 2) { tab = 2 } }
+                    Chip(text: String(localized: "Home"), selected: tab == 0) { tab = 0 }
+                    Chip(text: String(localized: "Explore"), selected: tab == 1) { tab = 1 }
+                    if showPicks { Chip(text: String(localized: "Editor's picks"), selected: tab == 2) { tab = 2 } }
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 4)
@@ -61,9 +61,9 @@ struct HomeScreen: View {
 
     private var greeting: String {
         switch Calendar.current.component(.hour, from: .now) {
-        case 5...11: "Good morning"
-        case 12...17: "Good afternoon"
-        default: "Good evening"
+        case 5...11: String(localized: "Good morning")
+        case 12...17: String(localized: "Good afternoon")
+        default: String(localized: "Good evening")
         }
     }
 
@@ -86,7 +86,7 @@ struct HomeScreen: View {
         } else {
             let jump = jumpItems
             if showJump && !jump.isEmpty {
-                ShelfHeader(title: "Jump back in", icon: library.state.recents.isEmpty ? nil : "trash") { library.clearRecents() }
+                ShelfHeader(title: String(localized: "Jump back in"), icon: library.state.recents.isEmpty ? nil : "trash") { library.clearRecents() }
                 HScroller {
                     ForEach(jump) { j in
                         Button(action: j.action) {
@@ -97,16 +97,16 @@ struct HomeScreen: View {
                 }
             }
             if showSongs {
-                ShelfHeader(title: "Recommended songs", icon: "arrow.clockwise", enabled: !feed.songs.loading) { feed.refreshSongs() }
-                SongsShelf(shelf: feed.songs, empty: "No song recommendations found.", failed: "Failed to load song recommendations.", from: "Recommended songs")
+                ShelfHeader(title: String(localized: "Recommended songs"), icon: "arrow.clockwise", enabled: !feed.songs.loading) { feed.refreshSongs() }
+                SongsShelf(shelf: feed.songs, empty: String(localized: "No song recommendations found."), failed: String(localized: "Failed to load song recommendations."), from: String(localized: "Recommended songs"))
             }
             if showAlbums {
-                ShelfHeader(title: "Recommended albums", icon: "arrow.clockwise", enabled: !feed.albums.loading) { feed.refreshAlbums() }
-                AlbumsShelf(shelf: feed.albums, empty: "Tell us more about what you like so we can recommend albums!", failed: "Failed to load album recommendations.")
+                ShelfHeader(title: String(localized: "Recommended albums"), icon: "arrow.clockwise", enabled: !feed.albums.loading) { feed.refreshAlbums() }
+                AlbumsShelf(shelf: feed.albums, empty: String(localized: "Tell us more about what you like so we can recommend albums!"), failed: String(localized: "Failed to load album recommendations."))
             }
             if showArtists {
-                ShelfHeader(title: "Recommended artists", icon: "arrow.clockwise", enabled: !feed.artists.loading) { feed.refreshArtists() }
-                ArtistsShelf(shelf: feed.artists, empty: "Listen to more music to get artist recommendations.", failed: "Failed to load artist recommendations.")
+                ShelfHeader(title: String(localized: "Recommended artists"), icon: "arrow.clockwise", enabled: !feed.artists.loading) { feed.refreshArtists() }
+                ArtistsShelf(shelf: feed.artists, empty: String(localized: "Listen to more music to get artist recommendations."), failed: String(localized: "Failed to load artist recommendations."))
             }
         }
     }
@@ -115,25 +115,25 @@ struct HomeScreen: View {
         let data = feed.explore[genre] ?? ExploreShelves()
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                Chip(text: "All", selected: genre.isEmpty) { genre = "" }
+                Chip(text: String(localized: "All"), selected: genre.isEmpty) { genre = "" }
                 ForEach(feed.genres) { g in Chip(text: g.name, selected: false) { router.open(.genre(g.id, g.name)) } }
             }
             .padding(.horizontal, 16)
         }
         .padding(.top, 4)
-        ShelfHeader(title: "New & Noteworthy")
-        AlbumsShelf(shelf: data.newAlbums, empty: "No new releases found.", failed: "Failed to load new releases.")
-        ShelfHeader(title: "Trending Tracks")
-        SongsShelf(shelf: data.tracks, empty: "No trending tracks found.", failed: "Failed to load trending tracks.", from: "Trending Tracks")
-        ShelfHeader(title: "Trending Albums")
-        AlbumsShelf(shelf: data.albums, empty: "No trending albums found.", failed: "Failed to load trending albums.")
+        ShelfHeader(title: String(localized: "New & Noteworthy"))
+        AlbumsShelf(shelf: data.newAlbums, empty: String(localized: "No new releases found."), failed: String(localized: "Failed to load new releases."))
+        ShelfHeader(title: String(localized: "Trending Tracks"))
+        SongsShelf(shelf: data.tracks, empty: String(localized: "No trending tracks found."), failed: String(localized: "Failed to load trending tracks."), from: String(localized: "Trending Tracks"))
+        ShelfHeader(title: String(localized: "Trending Albums"))
+        AlbumsShelf(shelf: data.albums, empty: String(localized: "No trending albums found."), failed: String(localized: "Failed to load trending albums."))
     }
 
     private var shortcuts: [Shortcut] {
         let s = library.state
         var out: [Shortcut] = []
         if !s.liked.isEmpty {
-            out.append(Shortcut(id: "liked", title: "Liked Songs", artwork: nil, liked: true) { router.open(.collection(.liked)) })
+            out.append(Shortcut(id: "liked", title: String(localized: "Liked Songs"), artwork: nil, liked: true) { router.open(.collection(.liked)) })
         }
         var seen = Set<String>()
         let recent = s.history.map(\.value).filter { t in t.albumId.map { seen.insert($0).inserted } ?? false }
@@ -150,13 +150,13 @@ struct HomeScreen: View {
         let fromRecents = s.recents.map { r in
             let own = r.kind == .playlist ? library.playlist(r.id) : nil
             let subtitle = switch r.kind {
-            case .album: r.subtitle?.nilIfEmpty ?? "Album"
-            case .artist: "Artist"
-            case .mix: "Mix"
-            case .playlist: "Playlist"
+            case .album: r.subtitle?.nilIfEmpty ?? String(localized: "Album")
+            case .artist: String(localized: "Artist")
+            case .mix: String(localized: "Mix")
+            case .playlist: String(localized: "Playlist")
             }
             return JumpItem(
-                id: "\(r.kind.rawValue):\(r.id)", title: own?.name ?? r.title, subtitle: subtitle,
+                id: "\(r.kind.rawValue):\(r.id)", title: own?.name ?? (r.kind == .mix ? savedMixTitle(id: r.id, title: r.title) : r.title), subtitle: subtitle,
                 artwork: own.map { $0.cover ?? $0.images.first } ?? r.artwork, circle: r.kind == .artist
             ) {
                 switch r.kind {
@@ -169,7 +169,7 @@ struct HomeScreen: View {
         }
         let seen = Set(fromRecents.map(\.id))
         let extra = s.playlists.sorted { $0.updatedAt > $1.updatedAt }.filter { !seen.contains("playlist:\($0.id)") }.map { p in
-            JumpItem(id: "playlist:\(p.id)", title: p.name, subtitle: "Playlist", artwork: p.cover ?? p.images.first, circle: false) {
+            JumpItem(id: "playlist:\(p.id)", title: p.name, subtitle: String(localized: "Playlist"), artwork: p.cover ?? p.images.first, circle: false) {
                 router.open(.playlist(p.id))
             }
         }

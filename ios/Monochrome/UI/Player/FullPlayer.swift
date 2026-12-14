@@ -213,8 +213,8 @@ private struct TopBar: View {
 
     private var source: String {
         switch player.currentSource {
-        case .auto: player.radio?.name ?? "Autoplay"
-        case .queue: "Your queue"
+        case .auto: player.radio?.name ?? String(localized: "Autoplay")
+        case .queue: String(localized: "Your queue")
         case .context: player.currentFrom ?? track.albumTitle ?? track.artistLine
         }
     }
@@ -454,6 +454,7 @@ private struct Controls: View {
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 4)
+            .environment(\.layoutDirection, .leftToRight)
             if let error = player.error {
                 Text("\(error) · tap play to retry")
                     .mono(.bodySmall)

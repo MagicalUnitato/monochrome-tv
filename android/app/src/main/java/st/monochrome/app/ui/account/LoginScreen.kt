@@ -56,6 +56,9 @@ import kotlinx.coroutines.launch
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.MonoTextField
 import st.monochrome.app.ui.theme.Mono
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
+import st.monochrome.app.R
 
 private enum class Mode { SignIn, SignUp, Reset }
 
@@ -91,7 +94,7 @@ fun LoginScreen(contentPadding: PaddingValues) {
             try {
                 block()
             } catch (e: Exception) {
-                error = e.message ?: "Something went wrong"
+                error = e.message?.let(mono::core) ?: mono.str(R.string.error_generic)
             } finally {
                 busy = false
             }
@@ -104,13 +107,13 @@ fun LoginScreen(contentPadding: PaddingValues) {
             Mode.SignIn -> run { account.signIn(email, password) }
             Mode.SignUp -> run {
                 if (!account.signUp(email, password)) {
-                    notice = "Check your inbox to verify your email, then sign in."
+                    notice = mono.str(R.string.login_notice_verify_email)
                     mode = Mode.SignIn
                 }
             }
             Mode.Reset -> run {
                 account.requestPasswordReset(email)
-                notice = "If an account exists for that email, a reset link is on its way."
+                notice = mono.str(R.string.login_notice_reset_sent)
                 mode = Mode.SignIn
             }
         }
@@ -131,38 +134,38 @@ fun LoginScreen(contentPadding: PaddingValues) {
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(contentPadding).imePadding(),
     ) {
         Row(Modifier.statusBarsPadding().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back", tint = Mono.Text) }
+            IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text) }
         }
         Column(Modifier.padding(horizontal = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(
                 when (mode) {
-                    Mode.SignIn -> "Sign in"
-                    Mode.SignUp -> "Create account"
-                    Mode.Reset -> "Reset password"
+                    Mode.SignIn -> stringResource(R.string.action_sign_in)
+                    Mode.SignUp -> stringResource(R.string.login_create_account)
+                    Mode.Reset -> stringResource(R.string.login_reset_password)
                 },
                 style = MaterialTheme.typography.headlineLarge,
             )
             Text(
                 when (mode) {
-                    Mode.Reset -> "Enter your email and we'll send you a link to set a new password."
-                    else -> "Your liked songs, albums, artists, history and playlists stay in sync with monochrome.st."
+                    Mode.Reset -> stringResource(R.string.login_reset_intro)
+                    else -> stringResource(R.string.login_intro)
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 color = Mono.Muted,
             )
             Spacer(Modifier.height(4.dp))
             if (mode != Mode.Reset) {
-                ProviderButton("Continue with Discord", enabled = !busy) { social("discord") }
-                ProviderButton("Continue with Google", enabled = !busy) { social("google") }
-                ProviderButton("Continue with GitHub", enabled = !busy) { social("github") }
+                ProviderButton(stringResource(R.string.login_continue_with, "Discord"), enabled = !busy) { social("discord") }
+                ProviderButton(stringResource(R.string.login_continue_with, "Google"), enabled = !busy) { social("google") }
+                ProviderButton(stringResource(R.string.login_continue_with, "GitHub"), enabled = !busy) { social("github") }
                 Row(Modifier.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     HorizontalDivider(Modifier.weight(1f), color = Mono.Line)
-                    Text("or", style = MaterialTheme.typography.labelMedium, color = Mono.Faint, modifier = Modifier.padding(horizontal = 12.dp))
+                    Text(stringResource(R.string.login_or), style = MaterialTheme.typography.labelMedium, color = Mono.Faint, modifier = Modifier.padding(horizontal = 12.dp))
                     HorizontalDivider(Modifier.weight(1f), color = Mono.Line)
                 }
             }
             MonoTextField(
-                email, { email = it.trim() }, "Email",
+                email, { email = it.trim() }, stringResource(R.string.login_email),
                 Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Email,
@@ -172,16 +175,16 @@ fun LoginScreen(contentPadding: PaddingValues) {
             )
             if (mode != Mode.Reset) Box {
                 MonoTextField(
-                    password, { password = it }, "Password",
+                    password, { password = it }, stringResource(R.string.login_password),
                     Modifier.fillMaxWidth(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done, autoCorrectEnabled = false),
                     visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
-                    supportingText = if (mode == Mode.SignUp) "At least 8 characters" else null,
+                    supportingText = if (mode == Mode.SignUp) pluralStringResource(R.plurals.login_password_min_length, 8, 8) else null,
                 )
                 IconButton(onClick = { showPassword = !showPassword }, modifier = Modifier.align(Alignment.TopEnd).padding(top = 8.dp)) {
                     Icon(
                         if (showPassword) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
-                        if (showPassword) "Hide password" else "Show password",
+                        if (showPassword) stringResource(R.string.login_hide_password) else stringResource(R.string.login_show_password),
                         tint = Mono.Muted,
                     )
                 }
@@ -197,9 +200,9 @@ fun LoginScreen(contentPadding: PaddingValues) {
                 if (busy) CircularProgressIndicator(color = Mono.Muted, strokeWidth = 2.dp, modifier = Modifier.size(22.dp))
                 else Text(
                     when (mode) {
-                        Mode.SignIn -> "Sign in"
-                        Mode.SignUp -> "Create account"
-                        Mode.Reset -> "Send reset link"
+                        Mode.SignIn -> stringResource(R.string.action_sign_in)
+                        Mode.SignUp -> stringResource(R.string.login_create_account)
+                        Mode.Reset -> stringResource(R.string.login_send_reset_link)
                     },
                     style = MaterialTheme.typography.titleSmall,
                     color = if (canSubmit) Mono.OnText else Mono.Faint,
@@ -208,18 +211,18 @@ fun LoginScreen(contentPadding: PaddingValues) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 when (mode) {
                     Mode.SignIn -> {
-                        TextButton(onClick = { mode = Mode.Reset; error = null }) { Text("Forgot password?", color = Mono.Muted) }
+                        TextButton(onClick = { mode = Mode.Reset; error = null }) { Text(stringResource(R.string.login_forgot_password), color = Mono.Muted) }
                         TextButton(onClick = { mode = Mode.SignUp; error = null; notice = null }) {
-                            Text("New here? Create an account", color = Mono.Text)
+                            Text(stringResource(R.string.login_new_here), color = Mono.Text)
                         }
                     }
                     Mode.SignUp, Mode.Reset -> TextButton(onClick = { mode = Mode.SignIn; error = null }) {
-                        Text("Already have an account? Sign in", color = Mono.Text)
+                        Text(stringResource(R.string.login_have_account), color = Mono.Text)
                     }
                 }
             }
             Text(
-                "Your password is sent only to api.monochrome.st.",
+                stringResource(R.string.login_password_privacy),
                 style = MaterialTheme.typography.bodySmall,
                 color = Mono.Faint,
                 textAlign = TextAlign.Center,

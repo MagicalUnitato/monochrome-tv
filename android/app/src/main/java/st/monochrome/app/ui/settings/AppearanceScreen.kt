@@ -59,16 +59,20 @@ import st.monochrome.app.ui.theme.Mono
 import st.monochrome.app.ui.theme.color
 import st.monochrome.core.ThemeOption
 import kotlin.math.roundToInt
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalConfiguration
+import java.text.NumberFormat
+import st.monochrome.app.R
 
 @Composable
 fun AppearanceScreen(contentPadding: PaddingValues) {
     val mono = LocalMono.current
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(contentPadding)) {
         Row(Modifier.statusBarsPadding().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back", tint = Mono.Text) }
-            Text("Appearance", style = MaterialTheme.typography.titleLarge)
+            IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text) }
+            Text(stringResource(R.string.settings_appearance_title), style = MaterialTheme.typography.titleLarge)
         }
-        Heading("Theme")
+        Heading(stringResource(R.string.appearance_group_theme))
         Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Appearance.themes.chunked(3).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -78,18 +82,18 @@ fun AppearanceScreen(contentPadding: PaddingValues) {
             }
         }
         Line()
-        Heading("Colors")
-        Toggle("Dynamic colors", "Tint screens with colors from the album art", Appearance.dynamicColors, Appearance::updateDynamicColors)
+        Heading(stringResource(R.string.appearance_group_colors))
+        Toggle(stringResource(R.string.appearance_dynamic_colors_title), stringResource(R.string.appearance_dynamic_colors_detail), Appearance.dynamicColors, Appearance::updateDynamicColors)
         AccentPicker()
         Line()
-        Heading("Text")
+        Heading(stringResource(R.string.appearance_group_text))
         val percent = (Appearance.fontScale * 100).roundToInt()
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("Font size", style = MaterialTheme.typography.titleMedium)
-                Text("$percent%", style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
+                Text(stringResource(R.string.appearance_font_size), style = MaterialTheme.typography.titleMedium)
+                Text(NumberFormat.getPercentInstance(LocalConfiguration.current.locales[0]).format(percent / 100.0), style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
             }
-            if (percent != 100) TextButton(onClick = { Appearance.updateFontScale(1f) }) { Text("Reset", color = Mono.Muted) }
+            if (percent != 100) TextButton(onClick = { Appearance.updateFontScale(1f) }) { Text(stringResource(R.string.action_reset), color = Mono.Muted) }
         }
         Slider(
             value = Appearance.fontScale,
@@ -100,8 +104,8 @@ fun AppearanceScreen(contentPadding: PaddingValues) {
             modifier = Modifier.padding(horizontal = 20.dp),
         )
         Line()
-        Heading("Player")
-        Toggle("Square album cover", "Use square corners for artwork in the full player", Appearance.squareCover, Appearance::updateSquareCover)
+        Heading(stringResource(R.string.appearance_group_player))
+        Toggle(stringResource(R.string.appearance_square_cover_title), stringResource(R.string.appearance_square_cover_detail), Appearance.squareCover, Appearance::updateSquareCover)
         Spacer(Modifier.height(24.dp))
     }
 }
@@ -122,9 +126,9 @@ private fun AccentPicker() {
     }
     Column(Modifier.fillMaxWidth().padding(top = 10.dp)) {
         Column(Modifier.padding(horizontal = 20.dp)) {
-            Text("Accent color", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.appearance_accent_title), style = MaterialTheme.typography.titleMedium)
             Text(
-                if (Appearance.dynamicColors) "Used when there's no artwork. Turn off dynamic colors to use it everywhere." else "Used for the player, playing songs and highlights",
+                stringResource(if (Appearance.dynamicColors) R.string.appearance_accent_detail_dynamic else R.string.appearance_accent_detail),
                 style = MaterialTheme.typography.bodyMedium,
                 color = Mono.Muted,
             )
@@ -133,23 +137,24 @@ private fun AccentPicker() {
             Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Swatch(Brush.linearGradient(listOf(Appearance.themeAccent(), Appearance.themeAccent())), current.isEmpty(), "Theme default", slashed = true) {
+            Swatch(Brush.linearGradient(listOf(Appearance.themeAccent(), Appearance.themeAccent())), current.isEmpty(), stringResource(R.string.appearance_accent_theme_default), slashed = true) {
                 open = false
                 Appearance.updateAccent("")
             }
             Appearance.accents.forEach { a ->
                 val c = a.color.color()
-                Swatch(Brush.linearGradient(listOf(c, c)), current == a.id, a.name) {
+                Swatch(Brush.linearGradient(listOf(c, c)), current == a.id, accentName(a.id, a.name)) {
                     open = false
                     Appearance.updateAccent(a.id)
                 }
             }
-            Swatch(Brush.sweepGradient((0..6).map { hueColor(it * 60f) }), custom, "Custom color") {
+            Swatch(Brush.sweepGradient((0..6).map { hueColor(it * 60f) }), custom, stringResource(R.string.appearance_accent_custom)) {
                 open = true
                 Appearance.updateAccent(hueColor(hue).hex())
             }
         }
         if (open) {
+            val hueLabel = stringResource(R.string.appearance_accent_hue)
             Box(Modifier.padding(horizontal = 20.dp), contentAlignment = Alignment.Center) {
                 Box(Modifier.fillMaxWidth().padding(horizontal = 10.dp).height(10.dp).clip(CircleShape).background(Brush.horizontalGradient((0..6).map { hueColor(it * 60f) })))
                 Slider(
@@ -158,7 +163,7 @@ private fun AccentPicker() {
                     onValueChangeFinished = { Appearance.updateAccent(hueColor(hue).hex()) },
                     valueRange = 0f..359f,
                     colors = SliderDefaults.colors(thumbColor = hueColor(hue), activeTrackColor = Color.Transparent, inactiveTrackColor = Color.Transparent, activeTickColor = Color.Transparent, inactiveTickColor = Color.Transparent),
-                    modifier = Modifier.semantics { contentDescription = "Custom accent hue" },
+                    modifier = Modifier.semantics { contentDescription = hueLabel },
                 )
             }
         }
@@ -206,7 +211,7 @@ private fun ThemeTile(theme: ThemeOption, selected: Boolean, modifier: Modifier,
             }
         }
         Text(
-            theme.name,
+            themeName(theme.id, theme.name),
             style = MaterialTheme.typography.labelMedium,
             color = if (selected) Mono.Text else Mono.Muted,
             maxLines = 1,
@@ -234,11 +239,38 @@ private fun Toggle(title: String, subtitle: String, checked: Boolean, onChange: 
 @Composable
 private fun Heading(title: String) {
     Text(
-        title.uppercase(),
+        title.uppercase(LocalConfiguration.current.locales[0]),
         style = MaterialTheme.typography.labelSmall,
         color = Mono.Muted,
         modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 8.dp),
     )
+}
+
+@Composable
+private fun themeName(id: String, fallback: String): String = when (id) {
+    "system" -> stringResource(R.string.appearance_theme_system)
+    "monochrome" -> stringResource(R.string.appearance_theme_black)
+    "dark" -> stringResource(R.string.appearance_theme_dark)
+    "white" -> stringResource(R.string.appearance_theme_white)
+    "ocean" -> stringResource(R.string.appearance_theme_ocean)
+    "purple" -> stringResource(R.string.appearance_theme_purple)
+    "forest" -> stringResource(R.string.appearance_theme_forest)
+    else -> fallback
+}
+
+@Composable
+private fun accentName(id: String, fallback: String): String = when (id) {
+    "red" -> stringResource(R.string.appearance_accent_red)
+    "orange" -> stringResource(R.string.appearance_accent_orange)
+    "amber" -> stringResource(R.string.appearance_accent_amber)
+    "lime" -> stringResource(R.string.appearance_accent_lime)
+    "green" -> stringResource(R.string.appearance_accent_green)
+    "teal" -> stringResource(R.string.appearance_accent_teal)
+    "sky" -> stringResource(R.string.appearance_accent_sky)
+    "blue" -> stringResource(R.string.appearance_accent_blue)
+    "violet" -> stringResource(R.string.appearance_accent_violet)
+    "pink" -> stringResource(R.string.appearance_accent_pink)
+    else -> fallback
 }
 
 @Composable

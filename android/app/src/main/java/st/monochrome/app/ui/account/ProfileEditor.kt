@@ -57,6 +57,9 @@ import st.monochrome.app.ui.components.MonoTextField
 import st.monochrome.app.ui.components.monoSwitchColors
 import st.monochrome.app.ui.theme.Mono
 import st.monochrome.core.FavoriteAlbum
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
+import st.monochrome.app.R
 
 private const val MAX_FAVORITES = 5
 
@@ -106,14 +109,14 @@ fun ProfileEditorDialog(profile: Profile?, fallbackName: String?, onDismiss: () 
         scope.launch {
             try {
                 if (newUsername != profile?.username && account.isUsernameTaken(newUsername)) {
-                    usernameError = "Username is already taken"
+                    usernameError = mono.str(R.string.profile_editor_username_taken)
                     return@launch
                 }
                 mono.container.profiles.save(next)
-                mono.toast("Profile saved")
+                mono.toast(mono.str(R.string.profile_editor_toast_saved))
                 onDismiss()
             } catch (e: Exception) {
-                error = e.message ?: "Couldn't save profile"
+                error = e.message?.let(mono::core) ?: mono.str(R.string.profile_editor_save_failed)
             } finally {
                 busy = false
             }
@@ -126,39 +129,39 @@ fun ProfileEditorDialog(profile: Profile?, fallbackName: String?, onDismiss: () 
     ) {
         Column(Modifier.fillMaxSize().background(Mono.Raised).statusBarsPadding().navigationBarsPadding().imePadding()) {
             Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(enabled = !busy, onClick = onDismiss) { Icon(Icons.Rounded.Close, "Cancel", tint = Mono.Text) }
-                Text("Edit profile", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                IconButton(enabled = !busy, onClick = onDismiss) { Icon(Icons.Rounded.Close, stringResource(R.string.action_cancel), tint = Mono.Text) }
+                Text(stringResource(R.string.account_edit_profile), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                 TextButton(enabled = canSave, onClick = ::save) {
                     if (busy) CircularProgressIndicator(color = Mono.Muted, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
-                    else Text("Save", color = if (canSave) Mono.Text else Mono.Faint)
+                    else Text(stringResource(R.string.action_save), color = if (canSave) Mono.Text else Mono.Faint)
                 }
             }
             Column(
                 Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                MonoTextField(displayName, { displayName = it.take(64) }, "Display name", Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next))
+                MonoTextField(displayName, { displayName = it.take(64) }, stringResource(R.string.profile_editor_display_name), Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next))
                 MonoTextField(
-                    username, { username = it.replace(" ", "").take(32); usernameError = null }, "Username",
+                    username, { username = it.replace(" ", "").take(32); usernameError = null }, stringResource(R.string.profile_editor_username),
                     Modifier.fillMaxWidth(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Next, autoCorrectEnabled = false),
                     isError = usernameError != null,
-                    supportingText = usernameError ?: if (username.isBlank()) "Username cannot be empty" else null,
+                    supportingText = usernameError ?: if (username.isBlank()) stringResource(R.string.profile_editor_username_empty) else null,
                 )
-                UrlField(avatar, { avatar = it }, "Avatar image URL", avatarInvalid)
-                UrlField(banner, { banner = it }, "Banner image URL", bannerInvalid)
+                UrlField(avatar, { avatar = it }, stringResource(R.string.profile_editor_avatar_url), avatarInvalid)
+                UrlField(banner, { banner = it }, stringResource(R.string.profile_editor_banner_url), bannerInvalid)
                 StatusPicker(status) { status = it }
                 FavoritesPicker(albums)
-                MonoTextField(about, { about = it.take(500) }, "About me", Modifier.fillMaxWidth(), singleLine = false)
-                UrlField(website, { website = it }, "Website", websiteInvalid, "Use an https:// link")
+                MonoTextField(about, { about = it.take(500) }, stringResource(R.string.profile_editor_about), Modifier.fillMaxWidth(), singleLine = false)
+                UrlField(website, { website = it }, stringResource(R.string.profile_editor_website), websiteInvalid, stringResource(R.string.profile_editor_https_link_hint))
                 MonoTextField(
-                    lastfm, { lastfm = it.replace(" ", "") }, "Last.fm username",
+                    lastfm, { lastfm = it.replace(" ", "") }, stringResource(R.string.profile_editor_lastfm_username),
                     Modifier.fillMaxWidth(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Done, autoCorrectEnabled = false),
                 )
-                Text("PRIVACY", style = MaterialTheme.typography.labelSmall, color = Mono.Muted, modifier = Modifier.padding(top = 8.dp))
-                ToggleRow("Public playlists", "Show your public playlists on your profile", publicPlaylists) { publicPlaylists = it }
-                ToggleRow("Show Last.fm link & stats", "Show your scrobbles and top music on your profile", publicLastfm) { publicLastfm = it }
+                Text(stringResource(R.string.profile_editor_privacy), style = MaterialTheme.typography.labelSmall, color = Mono.Muted, modifier = Modifier.padding(top = 8.dp))
+                ToggleRow(stringResource(R.string.profile_editor_public_playlists), stringResource(R.string.profile_editor_public_playlists_subtitle), publicPlaylists) { publicPlaylists = it }
+                ToggleRow(stringResource(R.string.profile_editor_public_lastfm), stringResource(R.string.profile_editor_public_lastfm_subtitle), publicLastfm) { publicLastfm = it }
                 error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
                 Spacer(Modifier.size(24.dp))
             }
@@ -167,7 +170,7 @@ fun ProfileEditorDialog(profile: Profile?, fallbackName: String?, onDismiss: () 
 }
 
 @Composable
-private fun UrlField(value: String, onChange: (String) -> Unit, label: String, invalid: Boolean, hint: String = "Use an https:// image link") {
+private fun UrlField(value: String, onChange: (String) -> Unit, label: String, invalid: Boolean, hint: String = stringResource(R.string.profile_editor_https_image_hint)) {
     MonoTextField(
         value, onChange, label,
         Modifier.fillMaxWidth(),
@@ -224,17 +227,17 @@ private fun StatusPicker(status: String?, onChange: (String?) -> Unit) {
     var query by remember { mutableStateOf("") }
     val results = rememberSearch(query)
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text("Status (Listening to…)", style = MaterialTheme.typography.labelMedium, color = Mono.Muted)
-        MonoTextField(query, { query = it }, "Search for a song or album…", Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search))
+        Text(stringResource(R.string.profile_editor_status), style = MaterialTheme.typography.labelMedium, color = Mono.Muted)
+        MonoTextField(query, { query = it }, stringResource(R.string.profile_editor_status_search), Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search))
         results?.let { r ->
             Column(Modifier.fillMaxWidth().clip(box).background(Mono.Elevated).padding(vertical = 4.dp)) {
                 r.tracks.take(3).forEach { t ->
-                    PickerRow(t.artwork, t.title, "Song · ${t.artistLine}") { onChange(Profiles.status(t)); query = "" }
+                    PickerRow(t.artwork, t.title, stringResource(R.string.profile_editor_song_by, t.artistLine)) { onChange(Profiles.status(t)); query = "" }
                 }
                 r.albums.take(3).forEach { a ->
-                    PickerRow(a.artwork, a.title, "Album · ${a.artistLine}") { onChange(Profiles.status(a)); query = "" }
+                    PickerRow(a.artwork, a.title, stringResource(R.string.profile_editor_album_by, a.artistLine)) { onChange(Profiles.status(a)); query = "" }
                 }
-                if (r.tracks.isEmpty() && r.albums.isEmpty()) Text("No results", style = MaterialTheme.typography.bodySmall, color = Mono.Faint, modifier = Modifier.padding(12.dp))
+                if (r.tracks.isEmpty() && r.albums.isEmpty()) Text(stringResource(R.string.profile_editor_no_results), style = MaterialTheme.typography.bodySmall, color = Mono.Faint, modifier = Modifier.padding(12.dp))
             }
         }
         Profiles.status(status)?.let { s ->
@@ -245,7 +248,7 @@ private fun StatusPicker(status: String?, onChange: (String?) -> Unit) {
                     Text(s.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     s.subtitle?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Mono.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 }
-                IconButton(onClick = { onChange(null) }, modifier = Modifier.size(32.dp)) { Icon(Icons.Rounded.Close, "Clear status", tint = Mono.Muted, modifier = Modifier.size(18.dp)) }
+                IconButton(onClick = { onChange(null) }, modifier = Modifier.size(32.dp)) { Icon(Icons.Rounded.Close, stringResource(R.string.profile_editor_clear_status), tint = Mono.Muted, modifier = Modifier.size(18.dp)) }
             }
         }
     }
@@ -256,7 +259,7 @@ private fun FavoritesPicker(albums: MutableList<FavoriteAlbum>) {
     var query by remember { mutableStateOf("") }
     val results = rememberSearch(query)
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text("Favorite albums (max $MAX_FAVORITES)", style = MaterialTheme.typography.labelMedium, color = Mono.Muted)
+        Text(pluralStringResource(R.plurals.profile_editor_favorite_albums_max, MAX_FAVORITES, MAX_FAVORITES), style = MaterialTheme.typography.labelMedium, color = Mono.Muted)
         albums.forEachIndexed { i, a ->
             Column(Modifier.fillMaxWidth().clip(box).background(Mono.Elevated).padding(8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -266,19 +269,19 @@ private fun FavoritesPicker(albums: MutableList<FavoriteAlbum>) {
                         Text(a.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(a.artist, style = MaterialTheme.typography.bodySmall, color = Mono.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
-                    IconButton(onClick = { albums.removeAt(i) }, modifier = Modifier.size(32.dp)) { Icon(Icons.Rounded.Close, "Remove ${a.title}", tint = Mono.Muted, modifier = Modifier.size(18.dp)) }
+                    IconButton(onClick = { albums.removeAt(i) }, modifier = Modifier.size(32.dp)) { Icon(Icons.Rounded.Close, stringResource(R.string.profile_editor_remove_album, a.title), tint = Mono.Muted, modifier = Modifier.size(18.dp)) }
                 }
                 MonoTextField(
-                    a.description, { albums[i] = a.copy(description = it.take(200)) }, "Why is this a favorite?",
+                    a.description, { albums[i] = a.copy(description = it.take(200)) }, stringResource(R.string.profile_editor_favorite_reason),
                     Modifier.fillMaxWidth(),
                     singleLine = false,
                 )
             }
         }
         if (albums.size >= MAX_FAVORITES) {
-            Text("Max $MAX_FAVORITES albums reached", style = MaterialTheme.typography.bodySmall, color = Mono.Faint)
+            Text(pluralStringResource(R.plurals.profile_editor_favorites_reached, MAX_FAVORITES, MAX_FAVORITES), style = MaterialTheme.typography.bodySmall, color = Mono.Faint)
         } else {
-            MonoTextField(query, { query = it }, "Search for an album…", Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search))
+            MonoTextField(query, { query = it }, stringResource(R.string.profile_editor_album_search), Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search))
             results?.let { r ->
                 val options = r.albums.filter { o -> albums.none { it.id == o.id } }.take(5)
                 Column(Modifier.fillMaxWidth().clip(box).background(Mono.Elevated).padding(vertical = 4.dp)) {
@@ -288,7 +291,7 @@ private fun FavoritesPicker(albums: MutableList<FavoriteAlbum>) {
                             query = ""
                         }
                     }
-                    if (options.isEmpty()) Text("No albums found", style = MaterialTheme.typography.bodySmall, color = Mono.Faint, modifier = Modifier.padding(12.dp))
+                    if (options.isEmpty()) Text(stringResource(R.string.profile_editor_no_albums), style = MaterialTheme.typography.bodySmall, color = Mono.Faint, modifier = Modifier.padding(12.dp))
                 }
             }
         }

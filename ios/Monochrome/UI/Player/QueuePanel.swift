@@ -57,7 +57,7 @@ struct QueuePanel: View {
                             .listRowSeparator(.hidden)
                     }
                 } header: {
-                    header(title: "Autoplay", source: .auto)
+                    header(title: String(localized: "Autoplay"), source: .auto)
                 }
             }
         }
@@ -87,9 +87,9 @@ struct QueuePanel: View {
             let key = "\(item.source)|\(item.source == .context ? item.from ?? "" : "")"
             if key != lastKey {
                 let title = switch item.source {
-                case .queue: "Next in queue"
-                case .context: item.from.map { "Next from \($0)" } ?? (player.shuffle ? "Up next · Shuffling" : "Up next")
-                case .auto: player.radio?.name ?? "Autoplay"
+                case .queue: String(localized: "Next in queue")
+                case .context: item.from.map { String(localized: "Next from \($0)") } ?? (player.shuffle ? String(localized: "Up next · Shuffling") : String(localized: "Up next"))
+                case .auto: player.radio?.name ?? String(localized: "Autoplay")
                 }
                 out.append(QueueGroup(id: "h-\(out.count)-\(item.source)", title: title, source: item.source, start: offset, rows: []))
                 lastKey = key
@@ -107,7 +107,7 @@ struct QueuePanel: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(title).mono(.titleMedium).foregroundStyle(.white).lineLimit(1)
                 if source == .auto {
-                    Text(player.radio == nil ? "Similar to what you're playing" : "Infinite radio").mono(.bodySmall).foregroundStyle(.white.opacity(0.55))
+                    Text(player.radio == nil ? "Similar to what you're playing" as LocalizedStringKey : "Infinite radio").mono(.bodySmall).foregroundStyle(.white.opacity(0.55))
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

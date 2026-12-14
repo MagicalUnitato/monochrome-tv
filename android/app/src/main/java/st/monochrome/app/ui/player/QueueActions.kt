@@ -13,10 +13,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.rounded.ClearAll
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.FavoriteBorder
-import androidx.compose.material.icons.rounded.PlaylistAdd
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -27,8 +27,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import st.monochrome.app.R
 import st.monochrome.app.data.byId
 import st.monochrome.app.data.done
 import st.monochrome.app.data.likedIds
@@ -46,20 +48,20 @@ fun QueueActions() {
         Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Chip(Icons.Rounded.PlaylistAdd, "Add to playlist") { mono.addToPlaylist(tracks) }
-        Chip(Icons.Rounded.FavoriteBorder, "Like all") {
+        Chip(Icons.AutoMirrored.Rounded.PlaylistAdd, stringResource(R.string.action_add_to_playlist)) { mono.addToPlaylist(tracks) }
+        Chip(Icons.Rounded.FavoriteBorder, stringResource(R.string.queue_like_all)) {
             val unliked = tracks.filter { it.id !in lib.likedIds }
-            if (unliked.isEmpty()) return@Chip mono.toast("All tracks in queue are already liked")
+            if (unliked.isEmpty()) return@Chip mono.toast(mono.str(R.string.queue_all_liked))
             unliked.forEach(mono.library::toggleLike)
-            mono.toast("Added ${unliked.size} track${if (unliked.size == 1) "" else "s"} to Liked")
+            mono.toast(mono.plural(R.plurals.queue_added_to_liked, unliked.size, unliked.size))
         }
-        Chip(Icons.Rounded.Download, "Download") {
+        Chip(Icons.Rounded.Download, stringResource(R.string.action_download)) {
             val missing = tracks.filter { downloads.byId[it.id]?.done != true }
-            if (missing.isEmpty()) mono.toast("Queue is already downloaded") else mono.download(missing)
+            if (missing.isEmpty()) mono.toast(mono.str(R.string.queue_already_downloaded)) else mono.download(missing)
         }
-        Chip(Icons.Rounded.ClearAll, "Clear") {
+        Chip(Icons.Rounded.ClearAll, stringResource(R.string.action_clear)) {
             mono.player.clearAll()
-            mono.toast("Queue cleared")
+            mono.toast(mono.str(R.string.queue_cleared))
         }
     }
 }

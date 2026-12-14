@@ -233,7 +233,7 @@ struct AlbumCard: View {
 
     private var subtitle: String {
         if showArtist { return album.artistLine }
-        let type = album.typeLabel == "Album" ? nil : album.typeLabel
+        let type = album.isPlainAlbum ? nil : album.typeLabel
         return [album.year, type].compactMap { $0 }.joined(separator: " · ")
     }
 }
@@ -245,7 +245,7 @@ struct ArtistCard: View {
 
     var body: some View {
         Button { router.open(.artist(artist.id)) } label: {
-            MediaCard(artwork: artist.avatar, title: artist.name, subtitle: "Artist", circle: true, width: width)
+            MediaCard(artwork: artist.avatar, title: artist.name, subtitle: String(localized: "Artist"), circle: true, width: width)
         }
         .buttonStyle(PressStyle())
     }
@@ -317,7 +317,7 @@ struct DetailScaffold<Content: View>: View {
                 let barAlpha = collapsed ? 1.0 : 0.0
                 HStack(spacing: 8) {
                     Button { dismiss() } label: {
-                        Image(systemName: "chevron.left")
+                        Image(systemName: "chevron.backward")
                             .font(.system(size: 17, weight: .semibold))
                             .foregroundStyle(collapsed ? Mono.text : .white)
                             .frame(width: 36, height: 36)

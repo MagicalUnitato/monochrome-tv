@@ -44,6 +44,9 @@ import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.Artwork
 import st.monochrome.app.ui.components.ConfirmDialog
 import st.monochrome.app.ui.theme.Mono
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalConfiguration
+import st.monochrome.app.R
 
 private enum class Dialog { None, Edit, SignOut, Clear }
 
@@ -61,44 +64,45 @@ fun AccountScreen(contentPadding: PaddingValues) {
     var alsoLocal by remember { mutableStateOf(false) }
 
     val u = user ?: return
-    val name = profile?.displayName ?: u.name ?: profile?.username ?: "Your account"
+    val name = profile?.displayName ?: u.name ?: profile?.username ?: stringResource(R.string.account_your_account)
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(contentPadding)) {
         Row(Modifier.statusBarsPadding().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back", tint = Mono.Text) }
-            Text("Account", style = MaterialTheme.typography.titleLarge)
+            IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text) }
+            Text(stringResource(R.string.account_title), style = MaterialTheme.typography.titleLarge)
         }
         Column(Modifier.fillMaxWidth().padding(vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Artwork(profile?.avatarUrl ?: u.image, Modifier.size(112.dp), circle = true)
             Spacer(Modifier.height(16.dp))
             Text(name, style = MaterialTheme.typography.headlineMedium)
-            profile?.username?.let { Text("@$it", style = MaterialTheme.typography.bodyLarge, color = Mono.Muted) }
+            profile?.username?.let { Text(stringResource(R.string.profile_handle, it), style = MaterialTheme.typography.bodyLarge, color = Mono.Muted) }
             u.email?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Mono.Faint, modifier = Modifier.padding(top = 2.dp)) }
         }
-        Section("Profile")
-        Item("Edit profile", "Name, avatar, banner, status, favorite albums and more") { dialog = Dialog.Edit }
+        Section(stringResource(R.string.account_section_profile))
+        Item(stringResource(R.string.account_edit_profile), stringResource(R.string.account_edit_profile_subtitle)) { dialog = Dialog.Edit }
         profile?.username?.let { handle ->
-            Item("View my profile", "@$handle") { mono.openProfile(handle) }
-            Item("View profile on the web", "monochrome.st/user/@$handle") {
+            Item(stringResource(R.string.account_view_my_profile), stringResource(R.string.profile_handle, handle)) { mono.openProfile(handle) }
+            Item(stringResource(R.string.account_view_profile_web), "monochrome.st/user/@$handle") {
                 context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://monochrome.st/user/@" + Uri.encode(handle))))
             }
         }
         Divider()
-        Section("Sync")
+        Section(stringResource(R.string.account_section_sync))
         Row(
             Modifier.fillMaxWidth().clickable(enabled = !status.syncing) { sync.syncNow() }.padding(horizontal = 20.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
-                Text("Sync now", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.account_sync_now), style = MaterialTheme.typography.titleMedium)
                 Text(
                     when {
-                        status.syncing -> "Syncing…"
-                        status.error != null -> status.error!!
-                        status.lastSynced > 0 -> "Last synced " + DateUtils.getRelativeTimeSpanString(
-                            status.lastSynced, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS,
+                        status.syncing -> stringResource(R.string.account_syncing)
+                        status.error != null -> mono.core(status.error!!)
+                        status.lastSynced > 0 -> stringResource(
+                            R.string.account_last_synced,
+                            DateUtils.getRelativeTimeSpanString(status.lastSynced, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS),
                         )
-                        else -> "Library, history and playlists sync automatically"
+                        else -> stringResource(R.string.account_sync_auto)
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     color = if (status.error != null && !status.syncing) MaterialTheme.colorScheme.error else Mono.Muted,
@@ -106,35 +110,35 @@ fun AccountScreen(contentPadding: PaddingValues) {
             }
             if (status.syncing) CircularProgressIndicator(color = Mono.Muted, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
         }
-        Item("Clear cloud data", "Remove your synced library, history and playlists from the server", danger = true) {
+        Item(stringResource(R.string.account_clear_cloud), stringResource(R.string.account_clear_cloud_subtitle), danger = true) {
             alsoLocal = false
             dialog = Dialog.Clear
         }
         Divider()
-        Section("Session")
-        Item("Sign out", "Your library stays on this device") { dialog = Dialog.SignOut }
+        Section(stringResource(R.string.account_section_session))
+        Item(stringResource(R.string.account_sign_out), stringResource(R.string.account_sign_out_subtitle)) { dialog = Dialog.SignOut }
         Spacer(Modifier.height(24.dp))
     }
 
     when (dialog) {
         Dialog.Edit -> ProfileEditorDialog(profile, u.name, onDismiss = { dialog = Dialog.None })
         Dialog.SignOut -> ConfirmDialog(
-            "Sign out?",
-            "Your library and playlists stay on this device but stop syncing until you sign in again.",
-            "Sign out",
+            stringResource(R.string.account_sign_out_confirm_title),
+            stringResource(R.string.account_sign_out_confirm_body),
+            stringResource(R.string.account_sign_out),
             onConfirm = {
                 dialog = Dialog.None
                 scope.launch {
                     account.signOut()
-                    mono.toast("Signed out")
+                    mono.toast(mono.str(R.string.account_toast_signed_out))
                 }
             },
             onDismiss = { dialog = Dialog.None },
         )
         Dialog.Clear -> ConfirmDialog(
-            "Clear cloud data?",
-            "This permanently removes your liked songs, albums, artists, history, playlists and folders from your Monochrome account, then signs you out. This can't be undone.",
-            "Clear",
+            stringResource(R.string.account_clear_cloud_confirm_title),
+            stringResource(R.string.account_clear_cloud_confirm_body),
+            stringResource(R.string.action_clear),
             destructive = true,
             onConfirm = {
                 dialog = Dialog.None
@@ -143,9 +147,9 @@ fun AccountScreen(contentPadding: PaddingValues) {
                     runCatching { sync.clearCloud(local) }
                         .onSuccess {
                             account.signOut()
-                            mono.toast("Cloud data cleared")
+                            mono.toast(mono.str(R.string.account_toast_cloud_cleared))
                         }
-                        .onFailure { mono.toast(it.message ?: "Couldn't clear cloud data") }
+                        .onFailure { mono.toast(it.message?.let(mono::core) ?: mono.str(R.string.account_toast_clear_failed)) }
                 }
             },
             onDismiss = { dialog = Dialog.None },
@@ -159,7 +163,7 @@ fun AccountScreen(contentPadding: PaddingValues) {
                         onCheckedChange = { alsoLocal = it },
                         colors = CheckboxDefaults.colors(checkedColor = Mono.Text, checkmarkColor = Mono.Black, uncheckedColor = Mono.Faint),
                     )
-                    Text("Also clear this device", style = MaterialTheme.typography.bodyMedium, color = Mono.Text)
+                    Text(stringResource(R.string.account_clear_also_device), style = MaterialTheme.typography.bodyMedium, color = Mono.Text)
                 }
             },
         )
@@ -170,7 +174,7 @@ fun AccountScreen(contentPadding: PaddingValues) {
 @Composable
 private fun Section(title: String) {
     Text(
-        title.uppercase(),
+        title.uppercase(LocalConfiguration.current.locales[0]),
         style = MaterialTheme.typography.labelSmall,
         color = Mono.Muted,
         modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 8.dp),

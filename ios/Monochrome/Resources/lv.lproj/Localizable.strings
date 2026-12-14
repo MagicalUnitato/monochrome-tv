@@ -1,0 +1,2540 @@
+/* Latvian */
+
+/* Tab bar item / filter chip: home screen. Short. Used in AppModel, HomeScreen. */
+"Home" = "Sākums";
+
+/* Tab bar item and screen title; also shown as the playback source ('Next from Search'). Short. Used in AppModel, SearchScreen. */
+"Search" = "Meklēt";
+
+/* Tab bar item and screen title: the user's music library. Short. Used in AppModel, LibraryScreen. */
+"Library" = "Bibliotēka";
+
+/* Toast after signing in; %@ is the user's display name. Used in AppModel. */
+"Signed in as %@" = "Pierakstīšanās veiksmīga: %@";
+
+/* Toast after signing in. Used in AppModel. */
+"Signed in" = "Pierakstīšanās veiksmīga";
+
+/* Toast after signing out. Used in AppModel. */
+"Signed out" = "Izrakstīšanās veiksmīga";
+
+/* Error shown when the sign-in page could not be opened. Used in CoreData. */
+"Couldn't start sign-in" = "Neizdevās sākt pierakstīšanos";
+
+/* VoiceOver label / error: the download failed. Used in CoreData, Downloads. */
+"Download failed" = "Lejupielāde neizdevās";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Original file · .flac" = "Oriģinālais fails · .flac";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Lossless · .m4a" = "Bezzudumu · .m4a";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Lossy · .m4a" = "Ar zudumiem · .m4a";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Lossy · .opus" = "Ar zudumiem · .opus";
+
+/* Fallback album title when an offline track has no album name. Short. Used in DataTools, HomeScreen, Models, TrackMenuExtras. */
+"Album" = "Albums";
+
+/* Toast; %@ is the track title. Used in MenuStore. */
+"Unblocked track: %@" = "Atbloķēta dziesma: %@";
+
+/* Toast; %@ is the track title. Used in MenuStore. */
+"Blocked track: %@" = "Bloķēta dziesma: %@";
+
+/* Toast; %@ is the album title. Used in MenuStore. */
+"Unblocked album: %@" = "Atbloķēts albums: %@";
+
+/* Toast; %@ is the album title. Used in MenuStore. */
+"Blocked album: %@" = "Bloķēts albums: %@";
+
+/* Toast; %@ is the artist name. Used in MenuStore. */
+"Unblocked artist: %@" = "Atbloķēts izpildītājs: %@";
+
+/* Toast; %@ is the artist name. Used in MenuStore. */
+"Blocked artist: %@" = "Bloķēts izpildītājs: %@";
+
+/* Fallback when a track or album has no artist name. Used in Models. */
+"Unknown artist" = "Nezināms izpildītājs";
+
+/* Release type label: a single. Short. Used in Models. */
+"Single" = "Singls";
+
+/* Release type label: an EP (extended play). Short. Used in Models. */
+"EP" = "EP";
+
+/* Release type label: a compilation album. Short. Used in Models. */
+"Compilation" = "Kompilācija";
+
+/* Streaming quality option name. Short. Used in Models. */
+"Lossless" = "Bezzudumu";
+
+/* Streaming quality option name (lowest bitrate). Short. Used in Models. */
+"Data saver" = "Datu taupīšana";
+
+/* Description of the Lossless streaming quality. Used in Models. */
+"FLAC, up to 24-bit" = "FLAC, līdz 24 bitiem";
+
+/* Description of the High streaming quality. Used in Models. */
+"Compressed, about 320 kbps" = "Saspiests, aptuveni 320 kbps";
+
+/* Description of the Data saver streaming quality. Used in Models. */
+"Compressed, lower bitrate" = "Saspiests, zemāks bitu pārraides ātrums";
+
+/* Error shown when the network request failed. Used in Models. */
+"Connection problem" = "Savienojuma problēma";
+
+/* Error shown when the requested item does not exist. Used in Models. */
+"Not found" = "Nav atrasts";
+
+/* Error shown when the track cannot be streamed. Used in Models. */
+"Stream unavailable" = "Straume nav pieejama";
+
+/* Error shown when the playback session expired. Used in Models. */
+"Playback session expired" = "Atskaņošanas sesija beigusies";
+
+/* Error shown in offline mode when a track is not downloaded. Used in Models. */
+"Not downloaded" = "Nav lejupielādēts";
+
+/* Sort option: the playlist's own order. Used in PlaylistIO. */
+"Playlist Order" = "Saraksta secība";
+
+/* Sort option. Used in PlaylistIO. */
+"Date Added (Newest)" = "Pievienošanas datums (jaunākās)";
+
+/* Sort option. Used in PlaylistIO. */
+"Date Added (Oldest)" = "Pievienošanas datums (vecākās)";
+
+/* Sort option. Used in PlaylistIO. */
+"Title (A-Z)" = "Nosaukums (A–Z)";
+
+/* Sort option. Used in PlaylistIO. */
+"Artist (A-Z)" = "Izpildītājs (A–Z)";
+
+/* Sort option. Used in PlaylistIO. */
+"Album (A-Z)" = "Albums (A–Z)";
+
+/* Total length of an album or playlist, hours and minutes. Short. Used in LocalizedFormat. */
+"%lld hr %lld min" = "%lld h %lld min";
+
+/* Total length of an album or playlist in minutes. Short. Used in LocalizedFormat, PlaybackAudio. */
+"%lld min" = "%lld min";
+
+/* Number of songs, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld songs" = "%lld dziesmas";
+
+/* Number of tracks, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld tracks" = "%lld dziesmas";
+
+/* Number of albums, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld albums" = "%lld albumi";
+
+/* Number of playlists, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld playlists" = "%lld atskaņošanas saraksti";
+
+/* How many times a track was played (scrobble count). Short. Used in LocalizedFormat. */
+"%lld plays" = "%lld atskaņojumi";
+
+/* Duration in whole hours (sleep timer). Used in PlaybackAudio. */
+"%lld hours" = "%lld stundas";
+
+/* Sleep timer preset (90 minutes). Short. Used in PlaybackAudio. */
+"1.5 hours" = "1,5 stundas";
+
+/* Sleep timer badge next to the moon icon meaning playback stops at the end of the song. Very short (≤4 chars ideally). Used in PlaybackAudio. */
+"END" = "GALS";
+
+/* Sleep timer status: playback stops after the current song. Used in PlaybackAudio. */
+"After this track" = "Pēc šīs dziesmas";
+
+/* Duration in minutes (sleep timer toast). Used in PlaybackAudio. */
+"%lld minutes" = "%lld minūtes";
+
+/* Compact duration, hours and minutes, e.g. "1h 30m". Very short. Used in PlaybackAudio. */
+"%lldh %lldm" = "%lld h %lld min";
+
+/* Title of the playback verification banner when the check failed. Used in ChallengeHost. */
+"Couldn't verify playback" = "Neizdevās apstiprināt atskaņošanu";
+
+/* Title of the banner shown while a short anti-abuse check runs before playback. Used in ChallengeHost. */
+"Quick check before playback" = "Ātra pārbaude pirms atskaņošanas";
+
+/* Message shown when the playback verification check failed. Used in ChallengeHost. */
+"The check didn't complete. Try again in a moment." = "Pārbaude netika pabeigta. Pēc brīža mēģini vēlreiz.";
+
+/* Button: hide the verification banner. Short. Used in ChallengeHost. */
+"Dismiss" = "Aizvērt";
+
+/* Button: retry the verification check. Short. Used in ChallengeHost. */
+"Try again" = "Mēģināt vēlreiz";
+
+/* Explicit-content badge shown next to a track. One letter. Short. Used in Components. */
+"E" = "E";
+
+/* Noun: subtitle marking an item as an artist. Short. Used in Components, DetailScreens, HomeScreen, SearchScreen, TrackMenuExtras. */
+"Artist" = "Izpildītājs";
+
+/* Button state: all songs are downloaded. Short. Used in Downloads, LibraryScreen, LikedTracksList. */
+"Downloaded" = "Lejupielādēts";
+
+/* Status / toast / section header: download in progress. Short. Used in Downloads, LibraryScreen, Sheets. */
+"Downloading" = "Lejupielādē";
+
+/* VoiceOver label: track is queued for download. Used in Downloads. */
+"Waiting to download" = "Gaida lejupielādi";
+
+/* Alert title: confirm removing downloaded files. Used in Downloads. */
+"Remove download?" = "Noņemt lejupielādi?";
+
+/* Button: export downloaded audio files to the iOS Files app. Short. Used in Downloads, Sheets. */
+"Export to Files" = "Eksportēt uz lietotni Faili";
+
+/* Toast after deleting a downloaded file. Used in Downloads, Sheets. */
+"Download removed" = "Lejupielāde noņemta";
+
+/* Message of the 'Remove download?' alert. Used in Downloads. */
+"These songs won't be available offline anymore." = "Šīs dziesmas vairs nebūs pieejamas bezsaistē.";
+
+/* VoiceOver label of the download button when some songs are downloaded. %1$lld = downloaded count, %2$lld = total. Used in Downloads. */
+"Download remaining, %lld of %lld downloaded" = "Lejupielādēt atlikušās, lejupielādētas %lld no %lld";
+
+/* VoiceOver label of the download button while downloading; %lld is the percentage. Used in Downloads. */
+"Downloading, %lld percent. Tap to cancel" = "Lejupielādē, %lld procenti. Pieskaries, lai atceltu";
+
+/* Banner at the top when offline mode is on. Used in Downloads. */
+"Offline mode · only downloads play" = "Bezsaistes režīms · skan tikai lejupielādes";
+
+/* Banner at the top when there is no internet connection. Used in Downloads. */
+"No connection · only downloads play" = "Nav savienojuma · skan tikai lejupielādes";
+
+/* Accessibility label for the like button when liked. Used in Sheets, TrackScreen. */
+"Remove from Liked Songs" = "Noņemt no iecienītajiem";
+
+/* Accessibility label for the like button. Used in Sheets, TrackScreen. */
+"Add to Liked Songs" = "Pievienot iecienītajiem";
+
+/* Menu action: opens the add-to-playlist sheet. Short. Used in Sheets. */
+"Add to playlist…" = "Pievienot atskaņošanas sarakstam…";
+
+/* Menu action: retry a failed download. Short. Used in Sheets. */
+"Retry download" = "Atkārtot lejupielādi";
+
+/* Menu action: delete the downloaded file. Short. Used in Sheets. */
+"Remove download" = "Noņemt lejupielādi";
+
+/* Menu action placeholder while the album loads. Short. Used in Sheets. */
+"Loading album…" = "Ielādē albumu…";
+
+/* Menu action: add the whole album to a playlist. Short. Used in Sheets. */
+"Add album to playlist…" = "Pievienot albumu atskaņošanas sarakstam…";
+
+/* Toast when the album could not be loaded. Used in Sheets. */
+"Couldn't load album" = "Neizdevās ielādēt albumu";
+
+/* Menu action: play this track right after the current one. Short. Used in Sheets. */
+"Play next" = "Atskaņot nākamo";
+
+/* Toast after choosing 'Play next'. Used in Sheets. */
+"Playing next" = "Skanēs nākamā";
+
+/* Menu/bar action: add to the end of the play queue. Short. Used in Sheets, TrackSelection. */
+"Add to queue" = "Pievienot rindai";
+
+/* Toast after adding a track to the queue. Used in Sheets. */
+"Added to queue" = "Pievienota rindai";
+
+/* Menu action: start endless radio based on this item. Short. Used in Sheets. */
+"Start radio" = "Sākt radio";
+
+/* Menu action: open an auto-generated mix based on this track. Short. Used in Sheets. */
+"Start mix" = "Sākt miksu";
+
+/* Menu action. Short. Used in Sheets. */
+"Go to album" = "Atvērt albumu";
+
+/* Menu action. Short. Used in Sheets. */
+"Go to artist" = "Atvērt izpildītāju";
+
+/* Accessibility label for the share button. Short. Used in Sheets, TrackMenuExtras, TrackScreen. */
+"Share" = "Kopīgot";
+
+/* Menu action: stop the running download. Short. Used in Sheets. */
+"Cancel download" = "Atcelt lejupielādi";
+
+/* Menu action with progress; %@ is a percentage like 45%. Used in Sheets. */
+"Cancel download · %@" = "Atcelt lejupielādi · %@";
+
+/* Title of the add-to-playlist sheet. The singular form omits the number (one song is being added). Used in Sheets. */
+"Add %lld songs to playlist" = "Pievienot %lld dziesmas atskaņošanas sarakstam";
+
+/* Shown next to a playlist that already contains the song. Short. Used in Sheets. */
+"Already added" = "Jau pievienota";
+
+/* Empty state in the add-to-playlist sheet. Used in Sheets. */
+"You don't have any playlists yet." = "Tev vēl nav neviena atskaņošanas saraksta.";
+
+/* Toast; %@ is the playlist name. Used in Sheets. */
+"Added to %@" = "Pievienota sarakstam „%@”";
+
+/* Toast when the songs were already in the playlist; %@ is the playlist name. Used in Sheets. */
+"Already in %@" = "Jau ir sarakstā „%@”";
+
+/* Toast after adding songs to a playlist. %1$lld = number of songs, %2$@ = playlist name. The singular form omits the number. Used in Sheets. */
+"Added %lld songs to %@" = "Sarakstam „%2$@” pievienotas %1$lld dziesmas";
+
+/* Sheet title. Short. Used in Sheets. */
+"Edit playlist" = "Rediģēt atskaņošanas sarakstu";
+
+/* Button: create the new playlist or folder. Short. Used in Sheets. */
+"Create" = "Izveidot";
+
+/* Form field label: web address of a cover image. Used in Sheets. */
+"Cover image URL" = "Vāka attēla URL";
+
+/* Hint under the playlist cover URL field. Used in Sheets. */
+"Leave empty to use album covers" = "Atstāj tukšu, lai izmantotu albumu vāciņus";
+
+/* Description of the 'Public' toggle. Used in Sheets. */
+"Anyone with the link can view it" = "Ikviens ar saiti var to skatīt";
+
+/* Sheet title. Short. Used in Sheets. */
+"Edit folder" = "Rediģēt mapi";
+
+/* Hint under an optional form field. Short. Used in Sheets. */
+"Optional" = "Neobligāts";
+
+/* Subtitle: the playlist is in the folder named %@. Short. Used in Sheets. */
+"In %@" = "Mapē %@";
+
+/* Menu action: unpin the item from the Library. Short. Used in Sheets, TrackMenuExtras. */
+"Unpin" = "Atspraust";
+
+/* Menu action: pin the playlist to the top of the Library. Short. Used in Sheets. */
+"Pin to top" = "Piespraust augšā";
+
+/* Menu action / section header. Short. Used in Sheets. */
+"Move to folder" = "Pārvietot uz mapi";
+
+/* Menu action. Short. Used in Sheets. */
+"Move to another folder" = "Pārvietot uz citu mapi";
+
+/* Menu action; %@ is the folder name. Used in Sheets. */
+"Remove from %@" = "Izņemt no mapes %@";
+
+/* Toast; %@ is the folder name. Used in Sheets. */
+"Removed from %@" = "Izņemts no mapes %@";
+
+/* Toast; %@ is the folder name. Used in Sheets. */
+"Moved to %@" = "Pārvietots uz mapi %@";
+
+/* Sheet title; %@ is the folder name. Used in Sheets. */
+"Add to %@" = "Pievienot mapei %@";
+
+/* Button: add the selected playlists to the folder. Short. Used in Sheets. */
+"Add" = "Pievienot";
+
+/* Empty state of the add-to-folder sheet. Used in Sheets. */
+"All your playlists are already in this folder." = "Visi tavi atskaņošanas saraksti jau ir šajā mapē.";
+
+/* Menu action: copy a share link. Short. Used in TrackMenuExtras. */
+"Copy link" = "Kopēt saiti";
+
+/* Toast after copying a share link. Used in TrackMenuExtras. */
+"Link copied to clipboard!" = "Saite nokopēta starpliktuvē!";
+
+/* Menu action: show track details. Short. Used in TrackMenuExtras. */
+"Track info" = "Informācija par dziesmu";
+
+/* Menu action: stop hiding this track. Short. Used in TrackMenuExtras. */
+"Unblock track" = "Atbloķēt dziesmu";
+
+/* Menu action: hide this track everywhere. Short. Used in TrackMenuExtras. */
+"Block track" = "Bloķēt dziesmu";
+
+/* Menu action: stop hiding this album. Short. Used in TrackMenuExtras. */
+"Unblock album" = "Atbloķēt albumu";
+
+/* Menu action: hide this album everywhere. Short. Used in TrackMenuExtras. */
+"Block album" = "Bloķēt albumu";
+
+/* Fallback when a track has no album title. Used in TrackMenuExtras. */
+"Unknown Album" = "Nezināms albums";
+
+/* Menu action: stop hiding this artist. Short. Used in TrackMenuExtras. */
+"Unblock artist" = "Atbloķēt izpildītāju";
+
+/* Menu action: hide this artist everywhere. Short. Used in TrackMenuExtras. */
+"Block artist" = "Bloķēt izpildītāju";
+
+/* Track info field label: track title. Short. Used in TrackMenuExtras. */
+"Title" = "Nosaukums";
+
+/* Fallback value in the track info sheet when a field is missing. Short. Used in TrackMenuExtras. */
+"Unknown" = "Nezināms";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Album Artist" = "Albuma izpildītājs";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Track Number" = "Dziesmas numurs";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Disc Number" = "Diska numurs";
+
+/* Track info field label: track length. Short. Used in TrackMenuExtras. */
+"Duration" = "Ilgums";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Release Date" = "Izdošanas datums";
+
+/* Track info value for 'Explicit'. Short. Used in TrackMenuExtras. */
+"Yes" = "Jā";
+
+/* Track info value for 'Explicit'. Short. Used in TrackMenuExtras. */
+"No" = "Nē";
+
+/* Track info field label: whether the track has explicit lyrics. Short. Used in TrackMenuExtras. */
+"Explicit" = "Nepiedienīgs saturs";
+
+/* Track info field label: audio quality. Short. Used in TrackMenuExtras. */
+"Quality" = "Kvalitāte";
+
+/* Track info field label: internal identifier. Short. Used in TrackMenuExtras. */
+"Track ID" = "Dziesmas ID";
+
+/* Track info field label: internal identifier. Short. Used in TrackMenuExtras. */
+"Album ID" = "Albuma ID";
+
+/* Audio bitrate in kilobits per second. Short. Used in TrackMenuExtras. */
+"%lld kbps" = "%lld kbps";
+
+/* VoiceOver label of the '…' menu button. Used in TrackMenuExtras. */
+"More options" = "Citas iespējas";
+
+/* Menu action: pin the item to the top of the Library. Short. Used in TrackMenuExtras. */
+"Pin" = "Piespraust";
+
+/* Toast after pinning an item. Used in TrackMenuExtras. */
+"Pinned to Library" = "Piesprausts bibliotēkā";
+
+/* Toast after unpinning an item. Used in TrackMenuExtras. */
+"Unpinned from Library" = "Atsprausts no bibliotēkas";
+
+/* Section header: pinned items in the Library. Short. Used in TrackMenuExtras. */
+"Pinned" = "Piespraustie";
+
+/* Header of the multi-select bar: number of selected tracks. Short. Used in TrackSelection. */
+"%lld selected" = "Atlasītas: %lld";
+
+/* Toast after adding the selected tracks to the play queue. Used in TrackSelection. */
+"Added %lld tracks to queue" = "Rindai pievienotas %lld dziesmas";
+
+/* Toast after starting downloads of the selected tracks. Used in TrackSelection. */
+"Downloading %lld tracks" = "Lejupielādē %lld dziesmas";
+
+/* Bar action: remove selected tracks from Liked Songs. Short. Used in TrackSelection. */
+"Unlike" = "Noņemt";
+
+/* Bar action (verb): add selected tracks to Liked Songs. Short. Used in TrackSelection. */
+"Like" = "Iecienīt";
+
+/* Toast. 'Liked Songs' is the name of the user's liked-tracks collection. Used in TrackSelection. */
+"Removed from Liked Songs" = "Noņemta no iecienītajiem";
+
+/* Toast. 'Liked Songs' is the name of the user's liked-tracks collection. Used in TrackSelection. */
+"Added to Liked Songs" = "Pievienota iecienītajiem";
+
+/* Sheet title: list of devices (phones, computers, speakers) the user can play music on. Short. Used in DevicesSheet. */
+"Devices" = "Ierīces";
+
+/* Devices sheet hint when cross-device sync is off. "Sync Across Devices" is the name of a setting. Used in DevicesSheet. */
+"Turn on Sync Across Devices in Settings to control playback on your other devices." = "Ieslēdz iestatījumos „Sinhronizēt ierīcēs”, lai vadītu atskaņošanu citās savās ierīcēs.";
+
+/* Devices sheet hint while not connected/signed in. Used in DevicesSheet. */
+"Sign in to see your other devices. Connecting…" = "Pieraksties, lai redzētu citas savas ierīces. Savieno…";
+
+/* Devices sheet hint when only this device is available. Used in DevicesSheet. */
+"Open Monochrome on another device signed in to the same account." = "Atver Monochrome citā ierīcē, kurā pierakstīts tas pats konts.";
+
+/* Device list row; %@ is the device name (e.g. iPhone). Marks the device the user is holding. Used in DevicesSheet. */
+"%@ (this device)" = "%@ (šī ierīce)";
+
+/* Device list: status under the device that is currently playing. Short. Used in DevicesSheet. */
+"Playing" = "Atskaņo";
+
+/* Shown while music plays on another device; %@ is the device name or "another device". Used in DevicesSheet, MiniPlayer. */
+"Playing on %@" = "Skan ierīcē: %@";
+
+/* Fallback device name used in "Playing on %@" when the name is unknown. Used in DevicesSheet, MiniPlayer. */
+"another device" = "cita ierīce";
+
+/* Button: move playback from the remote device to this device. Short. Used in DevicesSheet. */
+"Play here" = "Atskaņot šeit";
+
+/* Full player header label above the album/playlist name the music comes from. All caps in English. Short. Used in FullPlayer. */
+"PLAYING FROM" = "ATSKAŅO NO";
+
+/* Settings toggle: keep playing similar songs when the queue ends. Short. Used in FullPlayer, QueuePanel, SettingsScreens. */
+"Autoplay" = "Automātiskā atskaņošana";
+
+/* Full player header: music is playing from the user's manual queue. Short. Used in FullPlayer. */
+"Your queue" = "Tava rinda";
+
+/* Playback error line in the full player; %@ is the error message. Used in FullPlayer. */
+"%@ · tap play to retry" = "%@ · pieskaries atskaņošanas pogai, lai mēģinātu vēlreiz";
+
+/* Credit under lyrics; %@ is the lyrics provider name (e.g. LRCLIB). Used in LyricsPanel. */
+"Lyrics from %@" = "Vārdi no %@";
+
+/* Lyrics panel: the song has no vocals. Short. Used in LyricsPanel. */
+"Instrumental" = "Instrumentāls skaņdarbs";
+
+/* Lyrics panel message for instrumental songs. Used in LyricsPanel. */
+"Sit back and enjoy." = "Atpūties un baudi.";
+
+/* Lyrics panel empty state title. Used in LyricsPanel. */
+"No lyrics for this song" = "Šai dziesmai nav vārdu";
+
+/* Lyrics panel empty state; lrc.red and LRCLIB are lyrics provider names, do not translate them. Used in LyricsPanel. */
+"lrc.red and LRCLIB don't have this one yet." = "Pakalpojumos lrc.red un LRCLIB šīs dziesmas vārdu vēl nav.";
+
+/* Lyrics chip: show romanized (Latin-script) lines. Short. Used in LyricsPanel. */
+"Romanization" = "Romanizācija";
+
+/* Lyrics chip: show English translation of lyric lines. Short. Used in LyricsPanel. */
+"Translate to English" = "Tulkot angļu valodā";
+
+/* Lyrics menu section title; %@ is a signed offset like +0.5s. Used in LyricsPanel. */
+"Sync offset %@" = "Sinhronizācijas nobīde %@";
+
+/* Lyrics menu: shift lyric timing earlier by half a second. Used in LyricsPanel. */
+"Lyrics earlier (−0.5s)" = "Vārdi agrāk (−0,5 s)";
+
+/* Lyrics menu: shift lyric timing later by half a second. Used in LyricsPanel. */
+"Lyrics later (+0.5s)" = "Vārdi vēlāk (+0,5 s)";
+
+/* Lyrics menu: reset lyric timing shift to zero. Used in LyricsPanel. */
+"Reset offset" = "Atiestatīt nobīdi";
+
+/* Lyrics menu toggle: show Japanese lyrics in romaji (Latin letters). Used in LyricsPanel. */
+"Romaji lyrics" = "Vārdi romadzi";
+
+/* Lyrics menu: share synced lyrics as an .lrc file. LRC is a file format, keep it. Used in LyricsPanel. */
+"Share LRC" = "Kopīgot LRC";
+
+/* Lyrics menu: share lyrics as plain text. Used in LyricsPanel. */
+"Share text" = "Kopīgot tekstu";
+
+/* Accessibility label for the lyrics "more" menu button. Used in LyricsPanel. */
+"Lyrics options" = "Vārdu iespējas";
+
+/* Playback settings section header (shown uppercase). Short. Used in PlaybackControls, PlaybackSettingsScreen. */
+"Speed" = "Ātrums";
+
+/* Toggle in the playback speed menu: keep pitch unchanged when speed changes. Used in PlaybackControls. */
+"Preserve pitch" = "Saglabāt toņa augstumu";
+
+/* Accessibility label for the playback speed button. Used in PlaybackControls. */
+"Playback speed" = "Atskaņošanas ātrums";
+
+/* Title of the sleep timer sheet and accessibility label of its button. Short. Used in PlaybackControls. */
+"Sleep timer" = "Miega taimeris";
+
+/* Sleep timer status; %@ is a countdown like 12:30. Used in PlaybackControls. */
+"%@ remaining" = "Atlicis: %@";
+
+/* Sleep timer option: stop playback when the current song ends. Used in PlaybackControls. */
+"End of current track" = "Pašreizējās dziesmas beigās";
+
+/* Toast after choosing "End of current track". Used in PlaybackControls. */
+"Playback will stop after this track" = "Atskaņošana apstāsies pēc šīs dziesmas";
+
+/* Placeholder of a number field for a custom sleep timer length in minutes. Used in PlaybackControls. */
+"Custom minutes" = "Minūšu skaits";
+
+/* Button: apply the custom sleep timer minutes. Short. Used in PlaybackControls. */
+"Set" = "Iestatīt";
+
+/* Sleep timer button: extend the timer by this many minutes. Short. Used in PlaybackControls. */
+"+%lld min" = "+%lld min";
+
+/* Button: cancel the sleep timer. Short. Used in PlaybackControls. */
+"Turn off" = "Izslēgt";
+
+/* Toast after cancelling the sleep timer. Used in PlaybackControls. */
+"Sleep timer turned off" = "Miega taimeris izslēgts";
+
+/* Toast; %@ is a duration like "30 minutes", "2 hours" or "1h 30m". Used in PlaybackControls. */
+"Sleep timer set for %@" = "Miega taimeris iestatīts: %@";
+
+/* Bar action: add selected tracks to a playlist. Short. Used in QueueActions, TrackSelection. */
+"Add to playlist" = "Pievienot atskaņošanas sarakstam";
+
+/* Queue action chip: like every song in the queue. Short. Used in QueueActions. */
+"Like all" = "Iecienīt visas";
+
+/* Toast after clearing the queue. Used in QueueActions. */
+"Queue cleared" = "Rinda notīrīta";
+
+/* Toast. Used in QueueActions. */
+"All tracks in queue are already liked" = "Visas rindas dziesmas jau ir iecienītas";
+
+/* Toast after liking all songs in the queue. Used in QueueActions. */
+"Added %lld tracks to Liked" = "Iecienītajiem pievienotas %lld dziesmas";
+
+/* Toast. Used in QueueActions. */
+"Queue is already downloaded" = "Rinda jau ir lejupielādēta";
+
+/* Hint under the Autoplay toggle in the queue. Used in QueuePanel. */
+"Turn on to keep the music going with similar songs when your queue ends." = "Ieslēdz, lai mūzika turpinātos ar līdzīgām dziesmām, kad rinda beidzas.";
+
+/* Queue section header: songs the user queued manually. Short. Used in QueuePanel. */
+"Next in queue" = "Nākamās rindā";
+
+/* Queue section header; %@ is the album, playlist or other source name. Used in QueuePanel. */
+"Next from %@" = "Nākamās no: %@";
+
+/* Queue section header when shuffle is on. Short. Used in QueuePanel. */
+"Up next · Shuffling" = "Nākamā · jauktā secībā";
+
+/* Queue section header. Short. Used in QueuePanel. */
+"Up next" = "Nākamā";
+
+/* Subtitle under the Autoplay queue section. Used in QueuePanel. */
+"Similar to what you're playing" = "Līdzīgas tam, kas skan";
+
+/* Subtitle under the queue section when a radio station is playing. Short. Used in QueuePanel. */
+"Infinite radio" = "Bezgalīgais radio";
+
+/* Audio quality popover row label: where the stream comes from. Short. Used in SeekBar. */
+"Source" = "Avots";
+
+/* Audio quality popover value: source chosen automatically. Short. Used in SeekBar. */
+"Auto" = "Automātisks";
+
+/* Audio quality popover row label: audio codec/format. Short. Used in SeekBar. */
+"Format" = "Formāts";
+
+/* Section title; %@ is an artist name. Used in AlbumSections. */
+"More from %@" = "Vairāk: %@";
+
+/* Section title; %@ is an artist name. Used in AlbumSections. */
+"EPs & Singles from %@" = "EP un singli: %@";
+
+/* Section title. Short. Used in AlbumSections, ArtistSections. */
+"Similar artists" = "Līdzīgi izpildītāji";
+
+/* Section title. Short. Used in AlbumSections. */
+"Similar albums" = "Līdzīgi albumi";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Theme" = "Motīvs";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Colors" = "Krāsas";
+
+/* Appearance toggle: tint UI with artwork colors. Short. Used in AppearanceScreen. */
+"Dynamic colors" = "Dinamiskās krāsas";
+
+/* Subtitle of Dynamic colors. Used in AppearanceScreen. */
+"Tint the player and pages with colors from the artwork" = "Iekrāsot atskaņotāju un lapas albuma vāciņa krāsās";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Text size" = "Teksta lielums";
+
+/* Label / accessibility label of the font size slider. Short. Used in AppearanceScreen. */
+"Font size" = "Fonta lielums";
+
+/* Sample letter shown at both ends of the font size slider (small and large). Use a typical letter of your script. Short. Used in AppearanceScreen. */
+"A" = "A";
+
+/* Font size preview text. Used in AppearanceScreen. */
+"Songs, albums and playlists will look like this." = "Dziesmas, albumi un atskaņošanas saraksti izskatīsies šādi.";
+
+/* Button: reset font size to the default. Used in AppearanceScreen. */
+"Reset to 100%" = "Atiestatīt uz 100%";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Player" = "Atskaņotājs";
+
+/* Appearance toggle. Short. Used in AppearanceScreen. */
+"Square album cover" = "Kvadrātveida albuma vāciņš";
+
+/* Subtitle of Square album cover. Used in AppearanceScreen. */
+"Show the cover without rounded corners in the full player" = "Pilnekrāna atskaņotājā rādīt vāciņu ar taisniem stūriem";
+
+/* Settings row and screen title: theme, colors, text size. Short. Used in AppearanceScreen, SettingsScreens. */
+"Appearance" = "Izskats";
+
+/* Appearance setting: highlight color. Short. Used in AppearanceScreen. */
+"Accent color" = "Akcenta krāsa";
+
+/* Accent color explanation when dynamic colors are on. Used in AppearanceScreen. */
+"Used when there's no artwork. Turn off dynamic colors to use it everywhere." = "Tiek izmantota, ja nav vāciņa. Izslēdz dinamiskās krāsas, lai to izmantotu visur.";
+
+/* Accent color explanation when dynamic colors are off. Used in AppearanceScreen. */
+"Used for the player, playing songs and highlights" = "Tiek izmantota atskaņotājā, skanošajām dziesmām un izcēlumiem";
+
+/* Accessibility label: use the theme's own accent color. Used in AppearanceScreen. */
+"Theme default" = "Motīva noklusējums";
+
+/* Accessibility label of the custom color picker. Used in AppearanceScreen. */
+"Custom accent color" = "Pielāgota akcenta krāsa";
+
+/* Sample text in theme preview tiles. Use a typical sample of your script. Short. Used in AppearanceScreen. */
+"Aa" = "Aa";
+
+/* Artist popularity percentage, e.g. "73% Popularity". Short. Used in ArtistSections. */
+"%lld%% Popularity" = "Popularitāte: %lld%%";
+
+/* Button: opens the full artist biography. Short. Used in ArtistSections. */
+"Read more" = "Lasīt vairāk";
+
+/* Menu label grouping an artist's website links. Short. Used in ArtistSections. */
+"Websites" = "Tīmekļa vietnes";
+
+/* Accessibility label for the menu with more artist links. Used in ArtistSections. */
+"More links" = "Citas saites";
+
+/* Sheet title. Used in ArtistSections. */
+"Artist Biography" = "Izpildītāja biogrāfija";
+
+/* Credit under an artist biography; %@ is the source name (e.g. Wikipedia). Used in ArtistSections. */
+"Source: %@" = "Avots: %@";
+
+/* Section title: the artist's most popular tracks. Short. Used in ArtistSections. */
+"Popular" = "Populārākās";
+
+/* Button: shows more tracks. Short. Used in ArtistSections. */
+"Show more" = "Rādīt vairāk";
+
+/* Button: loads more tracks. Short. Used in ArtistSections, SearchScreen. */
+"Load more" = "Ielādēt vairāk";
+
+/* Button: shows fewer tracks. Short. Used in ArtistSections. */
+"Show less" = "Rādīt mazāk";
+
+/* Section title on an artist page: their music in your library. Used in ArtistSections. */
+"In your library" = "Tavā bibliotēkā";
+
+/* Accessibility value of a collapsible section. Short. Used in ArtistSections. */
+"Expanded" = "Izvērsts";
+
+/* Accessibility value of a collapsible section. Short. Used in ArtistSections. */
+"Collapsed" = "Sakļauts";
+
+/* Button: opens the sheet to download all of an artist's releases. Used in ArtistSections. */
+"Download discography" = "Lejupielādēt diskogrāfiju";
+
+/* Sheet title. Used in ArtistSections. */
+"Download Discography" = "Lejupielādēt diskogrāfiju";
+
+/* %@ is an artist name. Used in ArtistSections. */
+"Select which releases to download for %@:" = "Izvēlies, kurus izdevumus lejupielādēt (%@):";
+
+/* Section header (shown uppercase). Short. Used in ArtistSections, BlockedContentScreen, DetailScreens, LibraryScreen, SearchScreen. */
+"Albums" = "Albumi";
+
+/* Checkbox label: release type. Short. Used in ArtistSections. */
+"EPs" = "EP";
+
+/* Checkbox label: release type. Short. Used in ArtistSections. */
+"Singles" = "Singli";
+
+/* Error in the discography sheet. Used in ArtistSections. */
+"Couldn't load releases." = "Neizdevās ielādēt izdevumus.";
+
+/* Button. Short. Used in ArtistSections, AudioEffectsScreen, BlockedContentScreen, DataScreen, DetailScreens, Downloads, LibraryScreen, PlaylistImport, ScrobblingScreen, SettingsScreens, Sheets. */
+"Cancel" = "Atcelt";
+
+/* Button: starts downloading. Short. Used in ArtistSections, Downloads, LyricsPanel, QueueActions, Sheets, TrackSelection. */
+"Download" = "Lejupielādēt";
+
+/* Toast. Used in ArtistSections. */
+"Please select at least one type of release to download." = "Lūdzu, izvēlies vismaz vienu lejupielādējamo izdevumu veidu.";
+
+/* Toast. Used in ArtistSections. */
+"Nothing to download" = "Nav ko lejupielādēt";
+
+/* Toast after starting downloads. Used in ArtistSections, Downloads, LikedTracksList, QueueActions. */
+"Downloading %lld songs" = "Lejupielādē %lld dziesmas";
+
+/* EQ band frequency; %@ is a number like "1k" or "250". Short. Used in AudioEffectsScreen. */
+"%@ Hz" = "%@ Hz";
+
+/* EQ band slider label. Short. Used in AudioEffectsScreen. */
+"Frequency" = "Frekvence";
+
+/* EQ band slider label: Q factor (filter width). Usually kept as "Q". Very short. Used in AudioEffectsScreen. */
+"Q" = "Q";
+
+/* Button. Short. Used in AudioEffectsScreen. */
+"Disable band" = "Atspējot joslu";
+
+/* Button. Short. Used in AudioEffectsScreen. */
+"Enable band" = "Iespējot joslu";
+
+/* Button. Short. Used in AudioEffectsScreen, Downloads, QueuePanel. */
+"Remove" = "Noņemt";
+
+/* Abbreviation of "Peaking" EQ filter type. Very short (2-3 letters). Used in AudioEffectsScreen. */
+"PK" = "PK";
+
+/* Abbreviation of "Low shelf" EQ filter type. Very short (2-3 letters). Used in AudioEffectsScreen. */
+"LS" = "LS";
+
+/* Abbreviation of "High shelf" EQ filter type. Very short (2-3 letters). Used in AudioEffectsScreen. */
+"HS" = "HS";
+
+/* EQ filter type. Short. Used in AudioEffectsScreen. */
+"Peaking" = "Pīķis";
+
+/* EQ filter type. Short. Used in AudioEffectsScreen. */
+"Low shelf" = "Zemais plaukts";
+
+/* EQ filter type. Short. Used in AudioEffectsScreen. */
+"High shelf" = "Augstais plaukts";
+
+/* Audio effects section header and toggle. Short. Used in AudioEffectsScreen. */
+"Equalizer" = "Ekvalaizers";
+
+/* Subtitle of the Equalizer toggle. AutoEQ is a product name. Used in AudioEffectsScreen. */
+"Graphic and parametric EQ with presets and AutoEQ" = "Grafiskais un parametriskais EQ ar priekšiestatījumiem un AutoEQ";
+
+/* Equalizer toggle: automatically lower volume. Short. Used in AudioEffectsScreen. */
+"Auto preamp" = "Automātisks priekšpastiprinājums";
+
+/* Subtitle of Auto preamp. Used in AudioEffectsScreen. */
+"Lower the volume to leave headroom for boosts" = "Samazināt skaļumu, lai atstātu rezervi pastiprinājumiem";
+
+/* Equalizer slider: gain before the EQ. Short. Used in AudioEffectsScreen. */
+"Preamp" = "Priekšpastiprinājums";
+
+/* Equalizer: number of EQ frequency bands. Short. Used in AudioEffectsScreen. */
+"Bands" = "Joslas";
+
+/* Button: add an EQ band. Short. Used in AudioEffectsScreen. */
+"Add band" = "Pievienot joslu";
+
+/* Button: reset to default. Short. Used in AudioEffectsScreen, DataScreen, PlaybackSettingsScreen. */
+"Reset" = "Atiestatīt";
+
+/* Section header for saved EQ profiles (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Saved profiles" = "Saglabātie profili";
+
+/* Saved EQ profile subtitle; %@ is a gain like "-3.5 dB". Used in AudioEffectsScreen. */
+"%lld bands · %@ preamp" = "%lld joslas · priekšpastiprinājums %@";
+
+/* Button: save the current EQ as a named profile. Used in AudioEffectsScreen. */
+"Save current as profile" = "Saglabāt pašreizējo kā profilu";
+
+/* Audio effects section header (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Channels" = "Kanāli";
+
+/* Audio effects toggle. Short. Used in AudioEffectsScreen. */
+"Mono audio" = "Mono audio";
+
+/* Subtitle of Mono audio. Used in AudioEffectsScreen. */
+"Combine left and right channels" = "Apvienot kreiso un labo kanālu";
+
+/* Audio effects section header (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Spatial" = "Telpiskais audio";
+
+/* Audio effects toggle for headphone spatial processing. Short. Used in AudioEffectsScreen. */
+"Spatial DSP" = "Telpiskais DSP";
+
+/* Subtitle of Spatial DSP. Used in AudioEffectsScreen. */
+"Crossfeed and stereo width for headphones" = "Crossfeed un stereo platums austiņām";
+
+/* Audio effects toggle: blend left and right channels like speakers. Short. Used in AudioEffectsScreen. */
+"Crossfeed" = "Crossfeed";
+
+/* Subtitle of Crossfeed. Used in AudioEffectsScreen. */
+"Simulate speaker presentation on headphones" = "Simulēt skaļruņu skanējumu austiņās";
+
+/* Streaming quality option (about 320 kbps). Short. */
+"High" = "Augsta";
+
+/* Audio effects toggle. Short. Used in AudioEffectsScreen. */
+"Stereo width" = "Stereo platums";
+
+/* Subtitle of Stereo width. Used in AudioEffectsScreen. */
+"Adjust spatial width (0 = mono, 1 = neutral, 2 = wide)" = "Pielāgot telpisko platumu (0 = mono, 1 = neitrāls, 2 = plats)";
+
+/* Slider label for stereo width. Short. Used in AudioEffectsScreen. */
+"Width amount" = "Platuma lielums";
+
+/* Settings row / screen title for equalizer and DSP. Short. Used in AudioEffectsScreen, SettingsScreens. */
+"Audio effects" = "Audio efekti";
+
+/* Alert title: name a new EQ profile. Used in AudioEffectsScreen. */
+"Save profile" = "Saglabāt profilu";
+
+/* Text field placeholder. Short. Used in AudioEffectsScreen. */
+"Profile name" = "Profila nosaukums";
+
+/* Button: save changes. Short. Used in AudioEffectsScreen, ProfileEditor, ScrobblingScreen, SettingsScreens, Sheets. */
+"Save" = "Saglabāt";
+
+/* Toast after saving an EQ profile. Used in AudioEffectsScreen, ProfileEditor. */
+"Profile saved" = "Profils saglabāts";
+
+/* AutoEQ section explanation. AutoEq is a product name. Used in AudioEffectsScreen. */
+"Correct your headphones' frequency response to a target curve using AutoEq measurements." = "Koriģē austiņu frekvenču raksturlīkni atbilstoši mērķa līknei, izmantojot AutoEq mērījumus.";
+
+/* Headphone type (earbuds/IEMs). Short. Used in AudioEffectsScreen. */
+"In-ear" = "Ieliekamās";
+
+/* Headphone type. Short. Used in AudioEffectsScreen. */
+"Over-ear" = "Aptverošās";
+
+/* Button: apply the AutoEQ correction again. Short. Used in AudioEffectsScreen. */
+"Re-apply" = "Lietot vēlreiz";
+
+/* AutoEQ option: target frequency curve (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Target" = "Mērķis";
+
+/* AutoEQ option: number of filters (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Filter bands" = "Filtra joslas";
+
+/* AutoEQ option: highest corrected frequency (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Max Hz" = "Maks. Hz";
+
+/* AutoEQ option (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Sample rate" = "Iztveršanas frekvence";
+
+/* Search field placeholder. Used in AudioEffectsScreen. */
+"Search headphone model" = "Meklēt austiņu modeli";
+
+/* Filter chip: show all headphone types. Short. Used in AudioEffectsScreen, HomeScreen, SearchScreen. */
+"All" = "Visi";
+
+/* List header for popular headphones (already uppercase). Short. Used in AudioEffectsScreen. */
+"POPULAR" = "POPULĀRĀKĀS";
+
+/* AutoEQ status; %@ is the headphone model. Used in AudioEffectsScreen. */
+"Loading %@…" = "Ielādē %@…";
+
+/* AutoEQ status after applying a headphone correction; %@ is the headphone model. Used in AudioEffectsScreen. */
+"Applied %lld bands for %@" = "Lietotas %lld joslas: %@";
+
+/* AutoEQ status. Used in AudioEffectsScreen. */
+"No correction needed" = "Korekcija nav nepieciešama";
+
+/* AutoEQ error; %@ is the headphone model. Used in AudioEffectsScreen. */
+"Couldn't load measurements for %@" = "Neizdevās ielādēt mērījumus: %@";
+
+/* Empty state title. Used in BlockedContentScreen. */
+"No blocked content" = "Nav bloķēta satura";
+
+/* Empty state message on the blocked content screen. Used in BlockedContentScreen. */
+"Blocked artists, albums and tracks are hidden from search, recommendations and your queue." = "Bloķētie izpildītāji, albumi un dziesmas tiek paslēpti meklēšanā, ieteikumos un tavā rindā.";
+
+/* Section header (shown uppercase). Short. Used in BlockedContentScreen, LibraryScreen, SearchScreen. */
+"Artists" = "Izpildītāji";
+
+/* Section header (shown uppercase). Short. Used in BlockedContentScreen. */
+"Tracks" = "Dziesmas";
+
+/* Settings row / screen title: artists, albums and tracks the user blocked. Short. Used in BlockedContentScreen, SettingsScreens. */
+"Blocked content" = "Bloķētais saturs";
+
+/* Toolbar button: unblock everything. Short. Used in BlockedContentScreen. */
+"Clear all" = "Notīrīt visu";
+
+/* Alert title. Used in BlockedContentScreen. */
+"Clear all blocked content?" = "Notīrīt visu bloķēto saturu?";
+
+/* Destructive alert button. Short. Used in BlockedContentScreen. */
+"Unblock all" = "Atbloķēt visu";
+
+/* Toast. Used in BlockedContentScreen. */
+"All content unblocked" = "Viss saturs atbloķēts";
+
+/* Alert message. Used in BlockedContentScreen. */
+"Are you sure you want to unblock all artists, albums, and tracks?" = "Vai tiešām atbloķēt visus izpildītājus, albumus un dziesmas?";
+
+/* Button: unblock one item. Short. Used in BlockedContentScreen. */
+"Unblock" = "Atbloķēt";
+
+/* Toast; %@ is the name of an artist, album or track. Used in BlockedContentScreen. */
+"Unblocked %@" = "Atbloķēts: %@";
+
+/* Data screen section header (shown uppercase). Short. Used in DataScreen. */
+"Backups" = "Dublējumi";
+
+/* Data screen row. Short. Used in DataScreen. */
+"Library Backup" = "Bibliotēkas dublējums";
+
+/* Subtitle of Library Backup. Used in DataScreen. */
+"Export or import your library and history as JSON" = "Eksportēt vai importēt bibliotēku un vēsturi JSON formātā";
+
+/* Button. Short. Used in DataScreen, LibraryScreen. */
+"Export" = "Eksportēt";
+
+/* Button. Short. Used in DataScreen, PlaylistImport. */
+"Import" = "Importēt";
+
+/* Data screen row. Short. Used in DataScreen. */
+"Settings Backup" = "Iestatījumu dublējums";
+
+/* Subtitle of Settings Backup. Used in DataScreen. */
+"Export or import all app settings as JSON" = "Eksportēt vai importēt visus lietotnes iestatījumus JSON formātā";
+
+/* Data screen section header (shown uppercase). Short. Used in DataScreen. */
+"Exported files" = "Eksportētie faili";
+
+/* Hint below export formats. Used in DataScreen. */
+"Lossless downloads are converted when you export them. Other downloads keep their format." = "Bezzudumu lejupielādes eksportējot tiek konvertētas. Pārējās lejupielādes saglabā savu formātu.";
+
+/* Data screen row / picker: size of artwork embedded in exported files. Short. Used in DataScreen. */
+"Cover Art Size" = "Vāciņa attēla izmērs";
+
+/* Subtitle; the numbers are width and height in pixels. Used in DataScreen. */
+"%dx%d · Size of embedded cover art" = "%dx%d · Iegultā vāciņa attēla izmērs";
+
+/* Data screen row. Used in DataScreen. */
+"Export all downloads" = "Eksportēt visas lejupielādes";
+
+/* Subtitle when there are no downloads. Used in DataScreen. */
+"No downloaded songs yet" = "Vēl nav lejupielādētu dziesmu";
+
+/* Data settings row subtitle: export every downloaded song to the Files app. Used in DataScreen. */
+"Save %lld songs to Files, one folder per album" = "Saglabāt %lld dziesmas lietotnē Faili, katram albumam sava mape";
+
+/* Settings section header (shown uppercase). Short. Used in DataScreen, SettingsScreens. */
+"Storage" = "Krātuve";
+
+/* Data screen row. Short. Used in DataScreen. */
+"Cache" = "Kešatmiņa";
+
+/* Cache row subtitle while measuring. Used in DataScreen. */
+"Artwork and audio · Calculating…" = "Attēli un audio · Aprēķina…";
+
+/* Cache row subtitle; %@ is a size like "12 MB". Used in DataScreen. */
+"Artwork and audio · %@" = "Attēli un audio · %@";
+
+/* Button. Short. Used in DataScreen. */
+"Clear Cache" = "Notīrīt kešatmiņu";
+
+/* Data screen row (destructive). Used in DataScreen. */
+"Reset local data" = "Atiestatīt lokālos datus";
+
+/* Subtitle of Reset local data. Used in DataScreen. */
+"Clear settings, cache, downloads and library on this device. Cloud-synced data will not be affected." = "Notīrīt iestatījumus, kešatmiņu, lejupielādes un bibliotēku šajā ierīcē. Mākonī sinhronizētie dati netiks ietekmēti.";
+
+/* Settings row / screen title: backups, export and local data. Short. Used in DataScreen, SettingsScreens. */
+"Data" = "Dati";
+
+/* Alert title. Used in DataScreen. */
+"Reset Local Data" = "Atiestatīt lokālos datus";
+
+/* Alert message. Used in DataScreen. */
+"This will clear all local data including settings, cache, and library. Cloud-synced data will not be affected.\n\nAre you sure you want to continue?" = "Tiks notīrīti visi lokālie dati, tostarp iestatījumi, kešatmiņa un bibliotēka. Mākonī sinhronizētie dati netiks ietekmēti.\n\nVai tiešām turpināt?";
+
+/* Toast. Used in DataScreen. */
+"Library exported" = "Bibliotēka eksportēta";
+
+/* Toast. Used in DataScreen. */
+"Settings exported" = "Iestatījumi eksportēti";
+
+/* Toast. Used in DataScreen. */
+"Couldn't create the backup" = "Neizdevās izveidot dublējumu";
+
+/* Toast. Used in DataScreen. */
+"Library imported successfully!" = "Bibliotēka veiksmīgi importēta!";
+
+/* Toast. Used in DataScreen. */
+"Failed to import library. Please check the file format." = "Neizdevās importēt bibliotēku. Lūdzu, pārbaudi faila formātu.";
+
+/* Toast. Used in DataScreen. */
+"Settings imported successfully!" = "Iestatījumi veiksmīgi importēti!";
+
+/* Toast. Used in DataScreen. */
+"Failed to import settings. Please check the file format." = "Neizdevās importēt iestatījumus. Lūdzu, pārbaudi faila formātu.";
+
+/* Toast after clearing a cache. Used in DataScreen, SettingsScreens. */
+"Cache cleared" = "Kešatmiņa notīrīta";
+
+/* Toast. Used in DataScreen. */
+"Local data reset" = "Lokālie dati atiestatīti";
+
+/* Export progress pill; %@ is a percentage like "40%". Used in DataScreen. */
+"Preparing export · %@" = "Sagatavo eksportu · %@";
+
+/* Toast after exporting downloaded songs to Files. The singular form intentionally has no number. Used in DataScreen. */
+"Exported %lld songs" = "Eksportētas %lld dziesmas";
+
+/* Toast. Used in DataScreen. */
+"Couldn't export downloads" = "Neizdevās eksportēt lejupielādes";
+
+/* Message shown under a load error. Used in DetailScreens, ProfileScreen, SearchScreen, TrackScreen. */
+"Check your connection and try again." = "Pārbaudi savienojumu un mēģini vēlreiz.";
+
+/* Button. Short. Used in DetailScreens, HomeExtras, LibraryScreen, MixScreen, ProfileScreen, ScrobblingScreen, SearchScreen, TrackScreen. */
+"Retry" = "Mēģināt vēlreiz";
+
+/* Error title when an album page fails to load. Used in DetailScreens. */
+"Couldn't load this album" = "Neizdevās ielādēt šo albumu";
+
+/* Toast after removing an item from the library. Used in DetailScreens, LibraryScreen, MixScreen. */
+"Removed from Library" = "Noņemts no bibliotēkas";
+
+/* Toast after saving an album and also liking its songs. Used in DetailScreens. */
+"Saved to Library and liked %lld songs" = "Saglabāts bibliotēkā, iecienītas %lld dziesmas";
+
+/* Toast after saving an item to the library. Used in DetailScreens, MixScreen. */
+"Saved to Library" = "Saglabāts bibliotēkā";
+
+/* Accessibility label for the saved-album button. Used in DetailScreens. */
+"Remove album from Library" = "Noņemt albumu no bibliotēkas";
+
+/* Accessibility label for the save-album button. Used in DetailScreens. */
+"Save album to Library" = "Saglabāt albumu bibliotēkā";
+
+/* Header above the tracks of one disc of a multi-disc album. Short. Used in DetailScreens. */
+"Disc %lld" = "%lld. disks";
+
+/* Album page footer; %@ is a year. Used in DetailScreens. */
+"Originally released %@" = "Sākotnēji izdots: %@";
+
+/* Error title when an artist page fails to load. Used in DetailScreens. */
+"Couldn't load this artist" = "Neizdevās ielādēt šo izpildītāju";
+
+/* Button state: you follow this artist. Short. Used in DetailScreens. */
+"Following" = "Sekoju";
+
+/* Button: follow this artist. Short. Used in DetailScreens. */
+"Follow" = "Sekot";
+
+/* Section title on an artist page. Short. Used in DetailScreens. */
+"Singles & EPs" = "Singli un EP";
+
+/* Section title on an artist page. Short. Used in DetailScreens. */
+"Compilations" = "Kompilācijas";
+
+/* Title of the collection of songs the user liked. Used in DetailScreens, HomeScreen. */
+"Liked Songs" = "Iecienītās dziesmas";
+
+/* Title of the listening-history collection. Used in DetailScreens. */
+"Recently played" = "Nesen atskaņotās";
+
+/* Button: clear the cache. Short. Used in DetailScreens, QueueActions, QueuePanel, SearchScreen, SettingsScreens, TrackSelection. */
+"Clear" = "Notīrīt";
+
+/* Empty state title for liked songs. Used in DetailScreens. */
+"Songs you like will appear here" = "Šeit būs dziesmas, kuras iecienīsi";
+
+/* Empty state hint for liked songs. Used in DetailScreens. */
+"Tap the heart in the player to save a song." = "Pieskaries sirsniņai atskaņotājā, lai saglabātu dziesmu.";
+
+/* Empty state title for listening history. Used in DetailScreens. */
+"Nothing played yet" = "Vēl nekas nav atskaņots";
+
+/* Empty state message for listening history. Used in DetailScreens. */
+"Your listening history stays on this device." = "Tava klausīšanās vēsture paliek šajā ierīcē.";
+
+/* Error title when a playlist fails to load. Used in DetailScreens. */
+"Couldn't load playlist" = "Neizdevās ielādēt atskaņošanas sarakstu";
+
+/* Error title. Used in DetailScreens. */
+"Playlist not found" = "Atskaņošanas saraksts nav atrasts";
+
+/* Explains why a playlist was not found. Used in DetailScreens. */
+"It may be private or deleted." = "Iespējams, tas ir privāts vai izdzēsts.";
+
+/* Button: navigates back. Short. Used in DetailScreens, ProfileScreen. */
+"Go back" = "Atgriezties";
+
+/* Empty state title. Used in DetailScreens. */
+"This playlist is empty" = "Šis atskaņošanas saraksts ir tukšs";
+
+/* "Add to playlist" is the name of a song menu action; translate it the same way. Used in DetailScreens. */
+"Long-press any song and choose Add to playlist." = "Ilgi nospied jebkuru dziesmu un izvēlies „Pievienot atskaņošanas sarakstam”.";
+
+/* Noun: subtitle marking an item as a playlist. Short. Used in DetailScreens, HomeScreen, SearchScreen, Sheets. */
+"Playlist" = "Atskaņošanas saraksts";
+
+/* Button: deletes the playlist. Short. Used in DetailScreens, LibraryScreen. */
+"Delete" = "Dzēst";
+
+/* Toast. Used in DetailScreens. */
+"Playlist deleted" = "Atskaņošanas saraksts izdzēsts";
+
+/* Button: makes the playlist public. Short. Used in DetailScreens. */
+"Make public" = "Padarīt publisku";
+
+/* Button / title: sign in to a Monochrome account. Short. Used in DetailScreens, SettingsScreens. */
+"Sign in" = "Pierakstīties";
+
+/* Delete-playlist alert message; %@ is the playlist name. Used in DetailScreens. */
+"\"%@\" will be removed from all your devices." = "„%@” tiks noņemts no visām tavām ierīcēm.";
+
+/* Alert message before sharing a private playlist. Used in DetailScreens. */
+"Only public playlists can be opened from a link. Anyone with the link will be able to view it." = "No saites var atvērt tikai publiskus atskaņošanas sarakstus. Ikviens ar saiti varēs to skatīt.";
+
+/* Alert message when sharing while signed out. Used in DetailScreens. */
+"Playlists are shared from your Monochrome account. Sign in so the link works for others." = "Atskaņošanas saraksti tiek kopīgoti no tava Monochrome konta. Pieraksties, lai saite darbotos arī citiem.";
+
+/* Alert title. Used in DetailScreens. */
+"Delete playlist?" = "Dzēst atskaņošanas sarakstu?";
+
+/* Alert title. Used in DetailScreens. */
+"Make playlist public?" = "Padarīt sarakstu publisku?";
+
+/* Alert title. Used in DetailScreens. */
+"Sign in to share" = "Pieraksties, lai kopīgotu";
+
+/* Playlist visibility: anyone can view it. Short. Used in DetailScreens, PlaylistImport, Sheets. */
+"Public" = "Publisks";
+
+/* Playlist visibility: only you can view it. Short. Used in DetailScreens. */
+"Private" = "Privāts";
+
+/* Accessibility label for the saved-playlist button. Used in DetailScreens, LibraryScreen. */
+"Remove from Library" = "Noņemt no bibliotēkas";
+
+/* Accessibility label for the save-playlist button. Used in DetailScreens. */
+"Save to Library" = "Saglabāt bibliotēkā";
+
+/* Toast after copying someone else's playlist into your playlists. Used in DetailScreens. */
+"Saved to your playlists" = "Saglabāts tavos atskaņošanas sarakstos";
+
+/* Button: finishes reordering tracks. Short. Used in DetailScreens. */
+"Done" = "Gatavs";
+
+/* Home section / filter chip with curated albums. Short. Used in HomeExtras, HomeScreen. */
+"Editor's picks" = "Redaktoru izvēle";
+
+/* Empty state of the Editor's picks section. Used in HomeExtras. */
+"No editor's picks available." = "Redaktoru izvēle nav pieejama.";
+
+/* Error state of the Editor's picks section. Used in HomeExtras. */
+"Failed to load editor's picks." = "Neizdevās ielādēt redaktoru izvēli.";
+
+/* Toast when an editor's pick could not be resolved. Used in HomeExtras. */
+"Couldn't find this in the catalog" = "Katalogā to neizdevās atrast";
+
+/* Error state of a genre page. Used in HomeExtras. */
+"Failed to load genre content." = "Neizdevās ielādēt žanra saturu.";
+
+/* Empty state of a genre page. Used in HomeExtras. */
+"No content available for this genre." = "Šim žanram nav pieejama satura.";
+
+/* Home/genre section title: new releases. Short. Used in HomeExtras, HomeScreen. */
+"New & Noteworthy" = "Ievērības cienīgi jaunumi";
+
+/* Empty state of the New & Noteworthy section. Used in HomeExtras, HomeScreen. */
+"No new releases found." = "Jauni izdevumi netika atrasti.";
+
+/* Error state of the New & Noteworthy section. Used in HomeExtras, HomeScreen. */
+"Failed to load new releases." = "Neizdevās ielādēt jaunos izdevumus.";
+
+/* Section title; also shown as playback source. Short. Used in HomeExtras, HomeScreen. */
+"Trending Tracks" = "Pašlaik populāras dziesmas";
+
+/* Empty state. Used in HomeExtras, HomeScreen. */
+"No trending tracks found." = "Populāras dziesmas netika atrastas.";
+
+/* Error state. Used in HomeExtras, HomeScreen. */
+"Failed to load trending tracks." = "Neizdevās ielādēt populārās dziesmas.";
+
+/* Section title. Short. Used in HomeExtras, HomeScreen. */
+"Trending Albums" = "Pašlaik populāri albumi";
+
+/* Empty state. Used in HomeExtras, HomeScreen. */
+"No trending albums found." = "Populāri albumi netika atrasti.";
+
+/* Error state. Used in HomeExtras, HomeScreen. */
+"Failed to load trending albums." = "Neizdevās ielādēt populāros albumus.";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Show Recommended Songs" = "Rādīt ieteiktās dziesmas";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display recommended songs section on home page" = "Rādīt sākumlapā ieteikto dziesmu sadaļu";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Show Recommended Albums" = "Rādīt ieteiktos albumus";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display recommended albums section on home page" = "Rādīt sākumlapā ieteikto albumu sadaļu";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Show Recommended Artists" = "Rādīt ieteiktos izpildītājus";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display recommended artists section on home page" = "Rādīt sākumlapā ieteikto izpildītāju sadaļu";
+
+/* Home page settings toggle. "Jump Back In" is the name of a Home section. Used in HomePageSettings. */
+"Show Jump Back In" = "Rādīt „Turpini klausīties”";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display jump back in section on home page" = "Rādīt sākumlapā sadaļu „Turpini klausīties”";
+
+/* Home page settings toggle. "Editor's Picks" is the name of a Home section. Used in HomePageSettings. */
+"Show Editor's Picks" = "Rādīt „Redaktoru izvēle”";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display editor's picks section on home page" = "Rādīt sākumlapā sadaļu „Redaktoru izvēle”";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Shuffle Editor's Picks" = "Jaukt sadaļu „Redaktoru izvēle”";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Randomize the order of editor's picks" = "Rādīt redaktoru izvēli nejaušā secībā";
+
+/* Settings row / screen title: choose sections shown on the Home tab. Short. Used in HomePageSettings, SettingsScreens. */
+"Home page" = "Sākumlapa";
+
+/* Home filter chip: explore genres and charts. Short. Used in HomeScreen. */
+"Explore" = "Izpētīt";
+
+/* Home greeting (5–11 h). Used in HomeScreen. */
+"Good morning" = "Labrīt";
+
+/* Home greeting (12–17 h). Used in HomeScreen. */
+"Good afternoon" = "Labdien";
+
+/* Home greeting (evening and night). Used in HomeScreen. */
+"Good evening" = "Labvakar";
+
+/* Home section title: recently played items. Short. Used in HomeScreen. */
+"Jump back in" = "Turpini klausīties";
+
+/* Home section title; also shown as playback source. Short. Used in HomeScreen. */
+"Recommended songs" = "Ieteiktās dziesmas";
+
+/* Empty state. Used in HomeScreen. */
+"No song recommendations found." = "Dziesmu ieteikumi netika atrasti.";
+
+/* Error state. Used in HomeScreen. */
+"Failed to load song recommendations." = "Neizdevās ielādēt dziesmu ieteikumus.";
+
+/* Home section title. Short. Used in HomeScreen. */
+"Recommended albums" = "Ieteiktie albumi";
+
+/* Empty state of the Recommended albums section. Used in HomeScreen. */
+"Tell us more about what you like so we can recommend albums!" = "Pastāsti mums vairāk par to, kas tev patīk, lai mēs varētu ieteikt albumus!";
+
+/* Error state. Used in HomeScreen. */
+"Failed to load album recommendations." = "Neizdevās ielādēt albumu ieteikumus.";
+
+/* Home section title. Short. Used in HomeScreen. */
+"Recommended artists" = "Ieteiktie izpildītāji";
+
+/* Empty state of the Recommended artists section. Used in HomeScreen. */
+"Listen to more music to get artist recommendations." = "Klausies vairāk mūzikas, lai saņemtu izpildītāju ieteikumus.";
+
+/* Error state. Used in HomeScreen. */
+"Failed to load artist recommendations." = "Neizdevās ielādēt izpildītāju ieteikumus.";
+
+/* Noun: an auto-generated mix (header label and accessibility label of the button that opens a mix). Short. Used in HomeScreen, MixScreen. */
+"Mix" = "Mikss";
+
+/* Home empty state title. Used in HomeScreen. */
+"Welcome to Monochrome" = "Laipni lūdzam Monochrome";
+
+/* Home empty state message. Used in HomeScreen. */
+"You haven't listened to anything yet. Search for your favorite songs to get started!" = "Klausīšanās vēsture vēl ir tukša. Lai sāktu, sameklē savas mīļākās dziesmas!";
+
+/* Placeholder of the search field. Used in HomeScreen, SearchScreen. */
+"Artists, songs or albums" = "Izpildītāji, dziesmas vai albumi";
+
+/* Shown as the source of the playing queue (the liked songs collection). Used in LibraryScreen, LikedTracksList. */
+"Liked Tracks" = "Iecienītās dziesmas";
+
+/* Library tab. Short. Used in LibraryScreen. */
+"Playlists and Mixes" = "Saraksti un miksi";
+
+/* Settings row: downloaded songs on this device. Short. Used in LibraryScreen, SettingsScreens. */
+"Downloads" = "Lejupielādes";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked tracks yet." = "Vēl nav iecienītu dziesmu.";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Tap the heart on any song to save it here." = "Pieskaries sirsniņai pie jebkuras dziesmas, lai to saglabātu šeit.";
+
+/* Button: play in random order. Short. Used in LibraryScreen. */
+"Shuffle" = "Jaukt";
+
+/* Button: start playback. Short. Used in LibraryScreen, TrackSelection. */
+"Play" = "Atskaņot";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked albums yet." = "Vēl nav iecienītu albumu.";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Save albums to find them here." = "Saglabā albumus, lai tie būtu šeit.";
+
+/* Button: open the full list of saved albums. Short. Used in LibraryScreen. */
+"View list" = "Skatīt sarakstu";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked artists yet." = "Vēl nav iecienītu izpildītāju.";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Follow artists to find them here." = "Seko izpildītājiem, lai tie būtu šeit.";
+
+/* Button / sheet title: create a new playlist. Short. Used in LibraryScreen, Sheets. */
+"New playlist" = "Jauns saraksts";
+
+/* Button / sheet title: create a playlist folder. Short. Used in LibraryScreen, Sheets. */
+"New folder" = "Jauna mape";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked playlists or mixes yet." = "Vēl nav iecienītu atskaņošanas sarakstu vai miksu.";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Create a playlist or save one to see it here." = "Izveido atskaņošanas sarakstu vai saglabā kādu, lai to redzētu šeit.";
+
+/* Section header in the Library. Short. Used in LibraryScreen. */
+"Saved playlists and mixes" = "Saglabātie atskaņošanas saraksti un miksi";
+
+/* Button: delete every downloaded song. Short. Used in LibraryScreen, SettingsScreens. */
+"Remove all" = "Noņemt visu";
+
+/* Empty state. Used in LibraryScreen. */
+"No downloads yet." = "Vēl nav lejupielāžu.";
+
+/* Empty state hint. 'Download' refers to the menu action of the same name. Used in LibraryScreen. */
+"Tap the download button on an album or playlist, or choose Download from a song's menu." = "Pieskaries lejupielādes pogai albumā vai atskaņošanas sarakstā vai dziesmas izvēlnē izvēlies „Lejupielādēt”.";
+
+/* Section header in Downloads: downloads in progress and how many failed. Used in LibraryScreen. */
+"Downloading · %lld failed" = "Lejupielādē · neizdevās: %lld";
+
+/* Alert title. Used in LibraryScreen, SettingsScreens. */
+"Remove all downloads?" = "Noņemt visas lejupielādes?";
+
+/* Toast after deleting all downloads. Used in LibraryScreen, SettingsScreens. */
+"Downloads removed" = "Lejupielādes noņemtas";
+
+/* Message of the 'Remove all downloads?' confirmation. Used in LibraryScreen. */
+"%lld songs will be removed from this device. Your library isn't affected." = "No šīs ierīces tiks noņemtas %lld dziesmas. Tava bibliotēka netiks ietekmēta.";
+
+/* Free storage space; %@ is a size like 12.3 GB. Short. Used in LibraryScreen. */
+"%@ free" = "Brīvs: %@";
+
+/* Subtitle of Offline mode. Used in LibraryScreen, SettingsScreens. */
+"Only play downloaded songs" = "Atskaņot tikai lejupielādētās dziesmas";
+
+/* Settings toggle: only play downloaded songs. Short. Used in LibraryScreen, SettingsScreens. */
+"Offline mode" = "Bezsaistes režīms";
+
+/* VoiceOver value: toggle is on. Short. Used in LibraryScreen. */
+"On" = "Ieslēgts";
+
+/* VoiceOver value: toggle is off. Short. Used in LibraryScreen, PlaybackControls. */
+"Off" = "Izslēgts";
+
+/* Item type label for a playlist folder. Short. Used in LibraryScreen, Sheets. */
+"Folder" = "Mape";
+
+/* Button: add playlists to this folder. Short. Used in LibraryScreen. */
+"Add playlists" = "Pievienot sarakstus";
+
+/* Empty state of a playlist folder. Used in LibraryScreen. */
+"This folder is empty." = "Šī mape ir tukša.";
+
+/* Empty state hint of a playlist folder. Used in LibraryScreen. */
+"Add playlists here, or use a playlist's menu to move it into this folder." = "Pievieno atskaņošanas sarakstus šeit vai izmanto saraksta izvēlni, lai to pārvietotu uz šo mapi.";
+
+/* Alert title. Used in LibraryScreen. */
+"Delete folder?" = "Dzēst mapi?";
+
+/* Delete-folder alert message; %@ is the folder name. Used in LibraryScreen. */
+"\"%@\" will be deleted. Its playlists stay in your library." = "Mape „%@” tiks dzēsta. Tās atskaņošanas saraksti paliks tavā bibliotēkā.";
+
+/* Search field placeholder. Used in LikedTracksList. */
+"Search liked songs" = "Meklēt iecienītajās dziesmās";
+
+/* Accessibility label for the button that clears a search field. Used in LikedTracksList, PlaylistTools, ProfileEditor. */
+"Clear search" = "Notīrīt meklēšanu";
+
+/* Accessibility label: switch to list layout. Short. Used in LikedTracksList. */
+"List view" = "Saraksta skats";
+
+/* Accessibility label: switch to card layout. Short. Used in LikedTracksList. */
+"Card view" = "Kartīšu skats";
+
+/* Shown when filtering a list finds nothing. Used in LikedTracksList, PlaylistTools. */
+"No matching songs" = "Nav atbilstošu dziesmu";
+
+/* Toast. Used in LikedTracksList. */
+"All liked songs are downloaded" = "Visas iecienītās dziesmas ir lejupielādētas";
+
+/* Button state while downloading; tapping cancels. Short. Used in LikedTracksList. */
+"Downloading…" = "Lejupielādē…";
+
+/* Button. Short. Used in LikedTracksList. */
+"Download all" = "Lejupielādēt visas";
+
+/* Toast. Used in MixScreen. */
+"Could not start infinite radio: No tracks found" = "Neizdevās sākt bezgalīgo radio: dziesmas netika atrastas";
+
+/* Toast; %@ is the album title. Used in MixScreen. */
+"Started radio based on album: %@" = "Sākts radio, pamatā albums: %@";
+
+/* Toast; %@ is the artist name. Used in MixScreen. */
+"Started radio based on artist: %@" = "Sākts radio, pamatā izpildītājs: %@";
+
+/* Toast; %@ is the playlist name. Used in MixScreen. */
+"Started radio based on playlist: %@" = "Sākts radio, pamatā atskaņošanas saraksts: %@";
+
+/* Toast; %@ is the mix title. Used in MixScreen. */
+"Started radio based on mix: %@" = "Sākts radio, pamatā mikss: %@";
+
+/* Toast; %@ is the track title. Used in MixScreen. */
+"Started radio based on track: %@" = "Sākts radio, pamatā dziesma: %@";
+
+/* Toast while a radio station is prepared. Used in MixScreen. */
+"Starting radio…" = "Sāk radio…";
+
+/* Shown while radio loads more songs. Used in MixScreen. */
+"Finding more songs for you..." = "Meklē tev vairāk dziesmu…";
+
+/* Accessibility label of the button that starts a radio station. Short. Used in MixScreen. */
+"Radio" = "Radio";
+
+/* Error title. Used in MixScreen. */
+"Could not load mix details." = "Neizdevās ielādēt miksa informāciju.";
+
+/* Accessibility label for the saved-mix button. Used in MixScreen. */
+"Remove mix from Library" = "Noņemt miksu no bibliotēkas";
+
+/* Accessibility label for the save-mix button. Used in MixScreen. */
+"Save mix to Library" = "Saglabāt miksu bibliotēkā";
+
+/* Playback speed subtitle; %@ is a speed like "1.5x". Used in PlaybackSettingsScreen. */
+"Currently %@" = "Pašlaik: %@";
+
+/* Playback settings row. Short. Used in PlaybackSettingsScreen. */
+"Playback Speed" = "Atskaņošanas ātrums";
+
+/* Minimum playback speed label. Short. Used in PlaybackSettingsScreen. */
+"0.25x" = "0,25x";
+
+/* Maximum playback speed label. Short. Used in PlaybackSettingsScreen. */
+"4x" = "4x";
+
+/* Subtitle of Preserve Pitch. Used in PlaybackSettingsScreen. */
+"Keep the original pitch when changing speed" = "Mainot ātrumu, saglabāt sākotnējo toņa augstumu";
+
+/* Playback settings toggle. Short. Used in PlaybackSettingsScreen. */
+"Preserve Pitch" = "Saglabāt toņa augstumu";
+
+/* Playback settings section header (shown uppercase). Short. Used in PlaybackSettingsScreen. */
+"Transitions" = "Pārejas";
+
+/* Subtitle of Gapless Playback. Used in PlaybackSettingsScreen. */
+"Start the next track with no silence in between" = "Sākt nākamo dziesmu bez klusuma starp tām";
+
+/* Playback settings toggle. Short. Used in PlaybackSettingsScreen. */
+"Gapless Playback" = "Atskaņošana bez pauzēm";
+
+/* Subtitle of Crossfade. Used in PlaybackSettingsScreen. */
+"Overlap the end and start of tracks" = "Pārklāt dziesmu beigas un sākumu";
+
+/* Playback settings toggle: fade between tracks. Short. Used in PlaybackSettingsScreen. */
+"Crossfade" = "Plūstoša pāreja";
+
+/* Subtitle of Crossfade Duration. Used in PlaybackSettingsScreen. */
+"How long tracks overlap" = "Cik ilgi dziesmas pārklājas";
+
+/* Playback settings row / picker. Short. Used in PlaybackSettingsScreen. */
+"Crossfade Duration" = "Plūstošās pārejas ilgums";
+
+/* Playback settings section header (shown uppercase). Short. Used in PlaybackSettingsScreen. */
+"Volume" = "Skaļums";
+
+/* Subtitle of ReplayGain Mode. Used in PlaybackSettingsScreen. */
+"Normalize volume across tracks" = "Izlīdzināt skaļumu starp dziesmām";
+
+/* Playback settings row / picker. ReplayGain is a technical name. Short. Used in PlaybackSettingsScreen. */
+"ReplayGain Mode" = "ReplayGain režīms";
+
+/* Subtitle of ReplayGain Pre-Amp. Used in PlaybackSettingsScreen. */
+"Extra gain in dB" = "Papildu pastiprinājums dB";
+
+/* Playback settings row: extra gain in decibels. Short. Used in PlaybackSettingsScreen. */
+"ReplayGain Pre-Amp" = "ReplayGain priekšpastiprinājums";
+
+/* Hint below the volume settings. Used in PlaybackSettingsScreen. */
+"ReplayGain is applied when the stream provides loudness data." = "ReplayGain tiek lietots, ja straume nodrošina skaļuma datus.";
+
+/* Settings section header / screen title for playback options. Short. Used in PlaybackSettingsScreen, SettingsScreens. */
+"Playback" = "Atskaņošana";
+
+/* Crossfade duration option. Short. Used in PlaybackSettingsScreen. */
+"%lld seconds" = "%lld sekundes";
+
+/* Button / sheet title. Used in PlaylistImport. */
+"Import playlist" = "Importēt atskaņošanas sarakstu";
+
+/* Progress text before the first track is processed. Used in PlaylistImport. */
+"Preparing import..." = "Sagatavo importēšanu…";
+
+/* Sheet title shown above the list of tracks that could not be imported. Short. Used in PlaylistImport. */
+"Note" = "Piezīme";
+
+/* Field label: device name. Short. Used in PlaylistImport, SettingsScreens, Sheets. */
+"Name" = "Nosaukums";
+
+/* Field label: playlist description. Short. Used in PlaylistImport, Sheets. */
+"Description" = "Apraksts";
+
+/* Description of the Public toggle. Used in PlaylistImport. */
+"Anyone with the link can view it." = "Ikviens ar saiti var to skatīt.";
+
+/* Section heading. Used in PlaylistImport. */
+"Import tracks from a file" = "Importēt dziesmas no faila";
+
+/* Toggle title. Used in PlaylistImport. */
+"Strict album matching" = "Stingra albumu atbilstība";
+
+/* Toggle description. Used in PlaylistImport. */
+"Only match tracks from the same album." = "Saskaņot tikai dziesmas no tā paša albuma.";
+
+/* Button. Short. Used in PlaylistImport. */
+"Choose file" = "Izvēlēties failu";
+
+/* Button. Short. Used in PlaylistImport. */
+"Change file" = "Mainīt failu";
+
+/* Hint under the import form. Used in PlaylistImport. */
+"Matching isn't perfect, so check the playlist after importing." = "Saskaņošana nav perfekta, tāpēc pēc importēšanas pārbaudi sarakstu.";
+
+/* Progress title; %@ is a file format name such as CSV. Used in PlaylistImport. */
+"Importing Tracks from %@" = "Importē dziesmas no %@";
+
+/* Progress message. Used in PlaylistImport. */
+"This can take a while depending on your playlist size. Please be patient." = "Atkarībā no saraksta lieluma tas var aizņemt kādu laiku. Lūdzu, uzgaidi.";
+
+/* Shown after import when some tracks were not found. Used in PlaylistImport. */
+"Unfortunately, some songs weren't able to be added. This could be an issue with our import system - try searching for the song and adding it. It could also be due to Monochrome not having the song :(" = "Diemžēl dažas dziesmas neizdevās pievienot. Iespējams, vaina ir mūsu importēšanas sistēmā — pamēģini sameklēt dziesmu un pievienot to manuāli. Iespējams arī, ka šīs dziesmas nav Monochrome katalogā :(";
+
+/* Heading above the list of tracks that were not found. Used in PlaylistImport. */
+"Missing Tracks:" = "Trūkstošās dziesmas:";
+
+/* Button state after copying. Short. Used in PlaylistImport. */
+"Copied!" = "Nokopēts!";
+
+/* Button. Short. Used in PlaylistImport. */
+"Copy to Clipboard" = "Kopēt starpliktuvē";
+
+/* Menu item / button. Keep "CSV". Used in PlaylistImport, PlaylistTools. */
+"Export as CSV" = "Eksportēt kā CSV";
+
+/* Toast. Used in PlaylistImport. */
+"Couldn't export file" = "Neizdevās eksportēt failu";
+
+/* Button. Short. Used in PlaylistImport. */
+"OK" = "Labi";
+
+/* Import hint; keep the URL and ".csv" unchanged. Used in PlaylistImport. */
+"Spotify: Export with Exportify (https://exportify.app/), then pick the .csv." = "Spotify: eksportē ar Exportify (https://exportify.app/), pēc tam izvēlies .csv failu.";
+
+/* Import hint; keep the URL and ".csv" unchanged. Used in PlaylistImport. */
+"Apple Music: Export with TuneMyMusic (https://www.tunemymusic.com/transfer/spotify-to-apple-music), then pick the .csv. Apple Music exports match less reliably." = "Apple Music: eksportē ar TuneMyMusic (https://www.tunemymusic.com/transfer/spotify-to-apple-music), pēc tam izvēlies .csv failu. Apple Music eksportiem atbilstība ir mazāk precīza.";
+
+/* Import hint: column names in the CSV file must be English. Used in PlaylistImport. */
+"CSV headers must be in English." = "CSV kolonnu virsrakstiem jābūt angļu valodā.";
+
+/* Import hint for the JSPF format. Used in PlaylistImport. */
+"JSON playlists, including MusicBrainz IDs." = "JSON atskaņošanas saraksti, ieskaitot MusicBrainz ID.";
+
+/* Import hint for the XSPF format (app names). Used in PlaylistImport. */
+"From VLC, Audacious, Clementine and others." = "No VLC, Audacious, Clementine un citām lietotnēm.";
+
+/* Import hint for the XML format. Used in PlaylistImport. */
+"iTunes, Winamp and other XML playlists." = "iTunes, Winamp un citi XML atskaņošanas saraksti.";
+
+/* Import hint for the M3U format. Used in PlaylistImport. */
+"Extended M3U / M3U8 files." = "Paplašinātie M3U / M3U8 faili.";
+
+/* Error; %@ is a file format name such as CSV. Used in PlaylistImport. */
+"Failed to parse %@ file! Couldn't read the file." = "Neizdevās parsēt %@ failu! Failu nevarēja nolasīt.";
+
+/* Validation error. Used in PlaylistImport. */
+"Please enter a playlist name." = "Lūdzu, ievadi atskaņošanas saraksta nosaukumu.";
+
+/* Fallback title while importing. Used in PlaylistImport. */
+"Unknown track" = "Nezināma dziesma";
+
+/* Toast after a successful import. Used in PlaylistImport. */
+"Imported %lld songs" = "Importētas %lld dziesmas";
+
+/* Accessibility label / toast. Used in PlaylistTools, TrackMenuExtras. */
+"Remove from playlist" = "Noņemt no atskaņošanas saraksta";
+
+/* Search field placeholder. Used in PlaylistTools. */
+"Search in playlist" = "Meklēt sarakstā";
+
+/* Picker label for the sort order. Short. Used in PlaylistTools. */
+"Sort" = "Kārtot";
+
+/* Accessibility label; %@ is the current sort order. Used in PlaylistTools. */
+"Sort: %@" = "Kārtot: %@";
+
+/* Section title under a playlist. Used in PlaylistTools. */
+"Recommended Songs" = "Ieteiktās dziesmas";
+
+/* Section subtitle. Used in PlaylistTools. */
+"Suggested Songs From Your Playlist" = "Ieteikumi, balstoties uz tavu sarakstu";
+
+/* Accessibility label. Used in PlaylistTools. */
+"Refresh Recommendations" = "Atsvaidzināt ieteikumus";
+
+/* Empty text. Used in PlaylistTools. */
+"No suggestions right now" = "Pašlaik nav ieteikumu";
+
+/* Accessibility label of the add button on a suggested song. Used in PlaylistTools. */
+"Add to this playlist" = "Pievienot šim sarakstam";
+
+/* Toast. Used in PlaylistTools, TrackMenuExtras. */
+"Removed from playlist" = "Noņemta no atskaņošanas saraksta";
+
+/* Toast; %@ is a track title. Used in PlaylistTools. */
+"Added \"%@\" to playlist" = "Atskaņošanas sarakstam pievienota „%@”";
+
+/* Toast. Used in PlaylistTools. */
+"Already in playlist" = "Jau ir atskaņošanas sarakstā";
+
+/* Menu item. Keep "JSON". Used in PlaylistTools. */
+"Export as JSON" = "Eksportēt kā JSON";
+
+/* Accessibility label of the export menu. Used in PlaylistTools. */
+"Export playlist" = "Eksportēt atskaņošanas sarakstu";
+
+/* Toast. Used in PlaylistTools. */
+"Fetching track details for export…" = "Iegūst dziesmu informāciju eksportam…";
+
+/* Toast. Used in PlaylistTools. */
+"Failed to export playlist." = "Neizdevās eksportēt atskaņošanas sarakstu.";
+
+/* Account row: edit the public profile. Short. Used in ProfileEditor, ProfileScreen, SettingsScreens. */
+"Edit profile" = "Rediģēt profilu";
+
+/* Button state while saving. Short. Used in ProfileEditor. */
+"Saving…" = "Saglabā…";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Display name" = "Attēlojamais vārds";
+
+/* Field label / placeholder. Short. Used in ProfileEditor, ScrobblingScreen. */
+"Username" = "Lietotājvārds";
+
+/* Field validation hint. Used in ProfileEditor. */
+"Username cannot be empty" = "Lietotājvārds nevar būt tukšs";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Avatar image URL" = "Avatāra attēla URL";
+
+/* Field validation hint; keep "https://" as is. Used in ProfileEditor, Sheets. */
+"Use an https:// image link" = "Izmanto https:// attēla saiti";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Banner image URL" = "Galvenes attēla URL";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"About me" = "Par mani";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Website" = "Tīmekļa vietne";
+
+/* Field validation hint; keep "https://" as is. Used in ProfileEditor. */
+"Use an https:// link" = "Izmanto https:// saiti";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Last.fm username" = "Last.fm lietotājvārds";
+
+/* Profile editor section heading. Short. Used in ProfileEditor. */
+"Privacy" = "Privātums";
+
+/* Section title on a profile page / privacy toggle title. Used in ProfileEditor, ProfileScreen. */
+"Public playlists" = "Publiskie atskaņošanas saraksti";
+
+/* Privacy toggle description. Used in ProfileEditor. */
+"Show your public playlists on your profile" = "Rādīt savus publiskos atskaņošanas sarakstus profilā";
+
+/* Privacy toggle title. Used in ProfileEditor. */
+"Show Last.fm link & stats" = "Rādīt Last.fm saiti un statistiku";
+
+/* Privacy toggle description. Used in ProfileEditor. */
+"Show your scrobbles and top music on your profile" = "Rādīt savus skroblējumus un top mūziku profilā";
+
+/* Field validation error. Used in ProfileEditor. */
+"Username is already taken" = "Lietotājvārds jau ir aizņemts";
+
+/* Profile editor field label: pick the song/album shown as your status. Used in ProfileEditor. */
+"Status (Listening to…)" = "Statuss (klausās…)";
+
+/* Search field placeholder. Used in ProfileEditor. */
+"Search for a song or album…" = "Meklē dziesmu vai albumu…";
+
+/* Search result subtitle; %@ is the artist name. Used in ProfileEditor. */
+"Song · %@" = "Dziesma · %@";
+
+/* Search result subtitle; %@ is the artist name. Used in ProfileEditor. */
+"Album · %@" = "Albums · %@";
+
+/* Shown when a search finds nothing. Short. Used in ProfileEditor. */
+"No results" = "Nav rezultātu";
+
+/* Accessibility label. Used in ProfileEditor. */
+"Clear status" = "Notīrīt statusu";
+
+/* Profile editor field label; %lld is the maximum number of albums. Used in ProfileEditor. */
+"Favorite albums (max %lld)" = "Mīļākie albumi (maks. %lld)";
+
+/* Accessibility label; %@ is an album title. Used in ProfileEditor. */
+"Remove %@" = "Noņemt: %@";
+
+/* Text field placeholder for a note about a favorite album. Used in ProfileEditor. */
+"Why is this a favorite?" = "Kāpēc šis ir mīļākais?";
+
+/* Accessibility label; %@ is an album title. Used in ProfileEditor. */
+"Why is %@ a favorite?" = "Kāpēc „%@” ir mīļākais?";
+
+/* Shown when the favorite albums limit is reached. Used in ProfileEditor. */
+"Max %lld albums reached" = "Sasniegts maksimums: %lld albumi";
+
+/* Search field placeholder. Used in ProfileEditor. */
+"Search for an album…" = "Meklē albumu…";
+
+/* Shown when an album search finds nothing. Used in ProfileEditor. */
+"No albums found" = "Neviens albums nav atrasts";
+
+/* Error title on a profile page. Used in ProfileScreen. */
+"User not found" = "Lietotājs nav atrasts";
+
+/* %@ is a username (shown after @). Used in ProfileScreen. */
+"@%@ doesn't exist." = "Nav neviena lietotāja ar vārdu @%@.";
+
+/* Error title when a user profile fails to load. Used in ProfileScreen. */
+"Couldn't load this profile" = "Neizdevās ielādēt šo profilu";
+
+/* Fallback display name when a profile has no name. Short. Used in ProfileScreen. */
+"User" = "Lietotājs";
+
+/* Section title on a profile page. Used in ProfileScreen. */
+"Favorite albums" = "Mīļākie albumi";
+
+/* Empty text on a profile page. Used in ProfileScreen. */
+"No public playlists." = "Nav publisku atskaņošanas sarakstu.";
+
+/* Toast when a Last.fm item can't be found in the catalog. Used in ProfileScreen. */
+"Not available on Monochrome" = "Nav pieejams pakalpojumā Monochrome";
+
+/* Label above the track a user is currently listening to (profile status). Short. Used in ProfileScreen. */
+"Listening to" = "Klausās";
+
+/* Empty text on a profile page. Used in ProfileScreen. */
+"No Last.fm stats yet." = "Vēl nav Last.fm statistikas.";
+
+/* Section title: recently scrobbled tracks. Used in ProfileScreen. */
+"Recent scrobbles" = "Nesenie skroblējumi";
+
+/* Section title. Short. Used in ProfileScreen. */
+"Top artists" = "Top izpildītāji";
+
+/* Section title. Short. Used in ProfileScreen. */
+"Top albums" = "Top albumi";
+
+/* Section title. Short. Used in ProfileScreen. */
+"Top tracks" = "Top dziesmas";
+
+/* Shown next to the track being scrobbled right now. Short. Used in ProfileScreen. */
+"Scrobbling now" = "Skan tagad";
+
+/* Screen title. Used in SavedAlbumsScreen. */
+"Saved albums" = "Saglabātie albumi";
+
+/* Empty state title. Used in SavedAlbumsScreen. */
+"No saved albums" = "Nav saglabātu albumu";
+
+/* Empty state hint. Used in SavedAlbumsScreen. */
+"Tap + on any album to save it." = "Pieskaries + jebkuram albumam, lai to saglabātu.";
+
+/* Scrobbling section header (shown uppercase). Short. Used in ScrobblingScreen. */
+"General" = "Vispārīgi";
+
+/* Scrobbling setting. Short. Used in ScrobblingScreen. */
+"Scrobble threshold" = "Skroblēšanas slieksnis";
+
+/* Subtitle of Scrobble threshold. Used in ScrobblingScreen. */
+"How much of a track to play before scrobbling, up to 4 minutes" = "Cik daudz dziesmas jānoklausās pirms skroblēšanas (līdz 4 minūtēm)";
+
+/* Scrobbling row: scrobbles queued offline. Short. Used in ScrobblingScreen. */
+"Waiting to send" = "Gaida nosūtīšanu";
+
+/* Scrobbling settings: number of scrobbles queued while offline. Used in ScrobblingScreen. */
+"%lld items will be sent when you're online" = "%lld vienumi tiks nosūtīti, kad būsi tiešsaistē";
+
+/* ListenBrainz access token field / row. Short. Used in ScrobblingScreen. */
+"User token" = "Lietotāja marķieris";
+
+/* Hint where to find the ListenBrainz token. Used in ScrobblingScreen. */
+"Found on your ListenBrainz profile page" = "Atrodams tavā ListenBrainz profila lapā";
+
+/* ListenBrainz status when no user name is known. Used in ScrobblingScreen. */
+"Token saved" = "Marķieris saglabāts";
+
+/* Toggle. ListenBrainz is a brand name. Short. Used in ScrobblingScreen. */
+"ListenBrainz scrobbling" = "ListenBrainz skroblēšana";
+
+/* Subtitle of the ListenBrainz toggle. Used in ScrobblingScreen. */
+"Submit listens to ListenBrainz" = "Sūtīt skroblējumus uz ListenBrainz";
+
+/* Toggle: mark a track as loved on the service when liked in the app. Short. Used in ScrobblingScreen. */
+"Love on like" = "Iemīļot, iecienot";
+
+/* Subtitle of Love on like. Used in ScrobblingScreen. */
+"Love tracks on ListenBrainz when you like them" = "Iemīļot dziesmas pakalpojumā ListenBrainz, kad tās iecieni";
+
+/* Button: disconnect a scrobbling service. Short. Used in ScrobblingScreen. */
+"Disconnect" = "Atvienot";
+
+/* Subtitle of Disconnect. Used in ScrobblingScreen. */
+"Remove your ListenBrainz token from this device" = "Noņemt ListenBrainz marķieri no šīs ierīces";
+
+/* Maloja server row. Short. Used in ScrobblingScreen. */
+"Server" = "Serveris";
+
+/* Maloja row subtitle when not connected. Used in ScrobblingScreen. */
+"Submit listens to a self-hosted Maloja server" = "Sūtīt skroblējumus uz pašizvietotu Maloja serveri";
+
+/* Toggle. Maloja is a brand name. Short. Used in ScrobblingScreen. */
+"Maloja scrobbling" = "Maloja skroblēšana";
+
+/* Subtitle of the Maloja toggle. Used in ScrobblingScreen. */
+"Submit listens to your Maloja server" = "Sūtīt skroblējumus uz tavu Maloja serveri";
+
+/* Subtitle of Disconnect for Maloja. Used in ScrobblingScreen. */
+"Remove your Maloja API key from this device" = "Noņemt Maloja API atslēgu no šīs ierīces";
+
+/* Settings row / screen title: sending listening history to Last.fm etc. Short. Used in ScrobblingScreen, SettingsScreens. */
+"Scrobbling" = "Skroblēšana";
+
+/* Alert title; %@ is a service name (Last.fm, ListenBrainz, …). Used in ScrobblingScreen. */
+"Disconnect from %@?" = "Atvienot pakalpojumu %@?";
+
+/* Alert message. Used in ScrobblingScreen. */
+"Unsent scrobbles for this service will be discarded." = "Šī pakalpojuma nenosūtītie skroblējumi tiks atmesti.";
+
+/* Scrobbling status; %@ is the user name on the service. Used in ScrobblingScreen. */
+"Connected as %@" = "Savienots kā %@";
+
+/* Scrobbling status. Short. Used in ScrobblingScreen. */
+"Not connected" = "Nav savienots";
+
+/* Status subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Scrobbles go to your %@ profile" = "Skroblējumi tiek sūtīti uz tavu %@ profilu";
+
+/* Status subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Connect your %@ account to scrobble tracks" = "Savieno savu %@ kontu, lai skroblētu dziesmas";
+
+/* Button: connect a scrobbling service. Short. Used in ScrobblingScreen. */
+"Connect" = "Savienot";
+
+/* Toggle. Short. Used in ScrobblingScreen. */
+"Enable scrobbling" = "Iespējot skroblēšanu";
+
+/* Subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Scrobble played tracks to %@" = "Skroblēt atskaņotās dziesmas uz %@";
+
+/* Subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Love tracks on %@ when you like them" = "Iemīļot dziesmas pakalpojumā %@, kad tās iecieni";
+
+/* Last.fm row: sign in with username and password instead of the browser. Used in ScrobblingScreen. */
+"Sign in with password" = "Pierakstīties ar paroli";
+
+/* Subtitle of Sign in with password. Used in ScrobblingScreen. */
+"Use your Last.fm username and password instead" = "Izmantot Last.fm lietotājvārdu un paroli";
+
+/* Last.fm row / editor title: use your own API key. Used in ScrobblingScreen. */
+"Custom API credentials" = "Pielāgoti API akreditācijas dati";
+
+/* Status subtitle. Used in ScrobblingScreen. */
+"Using your own API key" = "Tiek izmantota tava API atslēga";
+
+/* Subtitle / explanation. Used in ScrobblingScreen. */
+"Use your own Last.fm API key and secret" = "Izmantot savu Last.fm API atslēgu un noslēpumu";
+
+/* Toast; first %@ is the service name, second the user name. Used in ScrobblingScreen. */
+"Connected to %@ as %@" = "Savienots ar %@ kā %@";
+
+/* Error: the scrobbling session is no longer valid. Used in ScrobblingScreen. */
+"Session expired" = "Sesija beigusies";
+
+/* Button label while signing in. Short. Used in ScrobblingScreen. */
+"Signing in…" = "Pierakstās…";
+
+/* Button: sign in to Last.fm. Short. Used in ScrobblingScreen. */
+"Login" = "Pierakstīties";
+
+/* Last.fm sign-in explanation. Used in ScrobblingScreen. */
+"Enter your Last.fm credentials. Your password is sent only to Last.fm." = "Ievadi savus Last.fm akreditācijas datus. Parole tiek nosūtīta tikai uz Last.fm.";
+
+/* Text field placeholder / label. Short. Used in ScrobblingScreen, SettingsScreens. */
+"Password" = "Parole";
+
+/* Toggle in the Last.fm credentials editor. Used in ScrobblingScreen. */
+"Use custom API credentials" = "Izmantot pielāgotus API akreditācijas datus";
+
+/* Field label / placeholder. Short. Used in ScrobblingScreen. */
+"API key" = "API atslēga";
+
+/* Field label / placeholder. Short. Used in ScrobblingScreen. */
+"API secret" = "API noslēpums";
+
+/* Hint below the API secret field. Used in ScrobblingScreen. */
+"Reconnect after saving" = "Pēc saglabāšanas savieno atkārtoti";
+
+/* Shown while validating a server or token. Short. Used in ScrobblingScreen, SeekBar, SettingsScreens. */
+"Checking…" = "Pārbauda…";
+
+/* ListenBrainz editor explanation. Used in ScrobblingScreen. */
+"Submit listens to ListenBrainz. Leave the token empty to disconnect." = "Sūtīt skroblējumus uz ListenBrainz. Atstāj marķieri tukšu, lai atvienotu.";
+
+/* Placeholder. Short. Used in ScrobblingScreen. */
+"Enter token" = "Ievadi marķieri";
+
+/* Editor title / field label: address of a self-hosted API server. Short. Used in ScrobblingScreen, SettingsScreens. */
+"Custom API URL" = "Pielāgots API URL";
+
+/* Hint below the custom ListenBrainz URL field. Used in ScrobblingScreen. */
+"Optional; leave empty for the official server" = "Neobligāts; atstāj tukšu, lai izmantotu oficiālo serveri";
+
+/* Maloja editor explanation. Used in ScrobblingScreen. */
+"Submit listens to a self-hosted Maloja server." = "Sūtīt skroblējumus uz pašizvietotu Maloja serveri.";
+
+/* Field label. Short. Used in ScrobblingScreen. */
+"Server URL" = "Servera URL";
+
+/* Hint below the Maloja URL field. Used in ScrobblingScreen. */
+"Your Maloja instance URL" = "Tavas Maloja instances URL";
+
+/* Placeholder. Short. Used in ScrobblingScreen. */
+"Enter API key" = "Ievadi API atslēgu";
+
+/* Hint below the Maloja API key field. Used in ScrobblingScreen. */
+"Found in your Maloja settings" = "Atrodama tavos Maloja iestatījumos";
+
+/* Search filter chip / section title. Short. Used in SearchScreen. */
+"Songs" = "Dziesmas";
+
+/* Search filter chip / section title. Short. Used in SearchScreen. */
+"Playlists" = "Atskaņošanas saraksti";
+
+/* Error when the search request failed. Used in SearchScreen. */
+"Search is unavailable right now" = "Meklēšana pašlaik nav pieejama";
+
+/* Toast for catalog playlists that the app cannot open. Used in SearchScreen. */
+"This playlist can't be opened in the app" = "Šo atskaņošanas sarakstu nevar atvērt lietotnē";
+
+/* Toast when a linked track failed to load. Used in SearchScreen. */
+"Couldn't open this track" = "Neizdevās atvērt šo dziesmu";
+
+/* Search empty state; %@ is the search query. Used in SearchScreen. */
+"No results for “%@”" = "Nav rezultātu vaicājumam „%@”";
+
+/* Search empty state hint. Used in SearchScreen. */
+"Try a different spelling or fewer words." = "Pamēģini citu rakstību vai mazāk vārdu.";
+
+/* Search screen idle title. Used in SearchScreen. */
+"Find your music" = "Atrodi savu mūziku";
+
+/* Search screen idle message. Used in SearchScreen. */
+"Search millions of songs in lossless quality." = "Meklē miljoniem dziesmu bezzudumu kvalitātē.";
+
+/* Section header. Short. Used in SearchScreen. */
+"Recent searches" = "Nesenie meklējumi";
+
+/* Search empty state for the Playlists filter. Used in SearchScreen. */
+"No playlists found." = "Atskaņošanas saraksti netika atrasti.";
+
+/* Item type label for a track in the top search result. Short. Used in SearchScreen. */
+"Song" = "Dziesma";
+
+/* Search section title: best match. Short. Used in SearchScreen. */
+"Top result" = "Labākais rezultāts";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Account" = "Konts";
+
+/* Fallback name when the signed-in user has no display name. Used in SettingsScreens. */
+"Your account" = "Tavs konts";
+
+/* Settings account row subtitle when signed out. Used in SettingsScreens. */
+"Sync your library and playlists with monochrome.st" = "Sinhronizē bibliotēku un atskaņošanas sarakstus ar monochrome.st";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Display" = "Attēlojums";
+
+/* Settings row subtitle for Appearance. Used in SettingsScreens. */
+"Theme, colors and text size" = "Motīvs, krāsas un teksta lielums";
+
+/* Settings row: app language. Opens the system Settings page for the app. Short. Used in SettingsScreens. */
+"Language" = "Valoda";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Streaming quality" = "Straumēšanas kvalitāte";
+
+/* Hint below the streaming quality options. Used in SettingsScreens. */
+"Applies to songs you start after changing it." = "Attiecas uz dziesmām, ko sāksi atskaņot pēc maiņas.";
+
+/* Subtitle of the Autoplay setting. Used in SettingsScreens. */
+"Keep playing similar songs when your queue ends" = "Turpināt atskaņot līdzīgas dziesmas, kad rinda beidzas";
+
+/* Settings toggle title. Short. Used in SettingsScreens. */
+"Like album tracks" = "Iecienīt albuma dziesmas";
+
+/* Subtitle of "Like album tracks". "Liked Songs" is the name of the user's liked songs list. Used in SettingsScreens. */
+"Add every song to Liked Songs when you save an album" = "Saglabājot albumu, pievienot visas tā dziesmas iecienītajiem";
+
+/* Settings toggle name for remote control between the user's devices. Short. Used in SettingsScreens. */
+"Sync Across Devices" = "Sinhronizēt ierīcēs";
+
+/* Subtitle of Sync Across Devices. Used in SettingsScreens. */
+"Control and switch playback between your signed-in devices" = "Vadi un pārslēdz atskaņošanu starp ierīcēm, kurās pierakstīts tavs konts";
+
+/* Settings row / editor title: name of this device shown to other devices. Short. Used in SettingsScreens. */
+"Device Name" = "Ierīces nosaukums";
+
+/* Settings row that opens playback options. Used in SettingsScreens. */
+"Speed, crossfade & volume" = "Ātrums, plūstoša pāreja un skaļums";
+
+/* Subtitle of the playback options row. ReplayGain is a technical name; keep it. Used in SettingsScreens. */
+"Playback speed, gapless, crossfade and ReplayGain" = "Atskaņošanas ātrums, bez pauzēm, plūstoša pāreja un ReplayGain";
+
+/* Subtitle of Blocked content. Used in SettingsScreens. */
+"Manage blocked artists, albums and tracks" = "Pārvaldīt bloķētos izpildītājus, albumus un dziesmas";
+
+/* Subtitle of Home page settings. Used in SettingsScreens. */
+"Choose what shows on Home" = "Izvēlies, ko rādīt sadaļā „Sākums”";
+
+/* Subtitle of Audio effects. AutoEQ is a product name. Used in SettingsScreens. */
+"Equalizer, AutoEQ, mono and spatial audio" = "Ekvalaizers, AutoEQ, mono un telpiskais audio";
+
+/* Subtitle of Scrobbling; service names, do not translate them. Used in SettingsScreens. */
+"Last.fm, ListenBrainz, Libre.fm and more" = "Last.fm, ListenBrainz, Libre.fm un citi";
+
+/* Settings row / picker: audio quality used for downloads. Short. Used in SettingsScreens. */
+"Download quality" = "Lejupielādes kvalitāte";
+
+/* Download quality option: use the streaming quality setting. Used in SettingsScreens. */
+"Same as streaming" = "Kā straumējot";
+
+/* Settings toggle. Short. Used in SettingsScreens. */
+"Download liked songs" = "Lejupielādēt iecienītās dziesmas";
+
+/* Subtitle of "Download liked songs". Used in SettingsScreens. */
+"Keep every liked song available offline" = "Visas iecienītās dziesmas pieejamas bezsaistē";
+
+/* Settings row: disk cache for cover images. Short. Used in SettingsScreens. */
+"Artwork cache" = "Attēlu kešatmiņa";
+
+/* Shown while computing a storage size. Short. Used in SettingsScreens. */
+"Calculating…" = "Aprēķina…";
+
+/* Artwork cache usage; %@ is a decimal number of megabytes. Used in SettingsScreens. */
+"%@ MB of 256 MB used" = "Izmantoti %@ MB no 256 MB";
+
+/* Subtitle of the Data settings row. Used in SettingsScreens. */
+"Backups, export formats, cache and local data" = "Dublējumi, eksporta formāti, kešatmiņa un lokālie dati";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Advanced" = "Papildu";
+
+/* Settings row: custom server address. Short. Used in SettingsScreens. */
+"API URL" = "API URL";
+
+/* API URL value when no custom server is set. Short. Used in SettingsScreens. */
+"Default" = "Noklusējums";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"About" = "Par lietotni";
+
+/* About row subtitle; %@ is the app version number. Used in SettingsScreens. */
+"Version %@ · monochrome.st" = "Versija %@ · monochrome.st";
+
+/* Settings row that opens the donation page. Used in SettingsScreens. */
+"Support Monochrome" = "Atbalstīt Monochrome";
+
+/* Subtitle of Support Monochrome. Used in SettingsScreens. */
+"Monochrome is free and runs on donations." = "Monochrome ir bezmaksas un pastāv no ziedojumiem.";
+
+/* Screen title / tab name. Short. Used in SettingsScreens. */
+"Settings" = "Iestatījumi";
+
+/* Alert message when removing all downloads. Used in SettingsScreens. */
+"Downloaded songs will be removed from this device. Your library isn't affected." = "Lejupielādētās dziesmas tiks noņemtas no šīs ierīces. Tava bibliotēka netiks ietekmēta.";
+
+/* Custom API editor explanation. Used in SettingsScreens. */
+"Point the app at your own Monochrome-compatible API. Search, albums, artists and streaming will use it." = "Norādi lietotnei savu ar Monochrome saderīgu API. To izmantos meklēšanai, albumiem, izpildītājiem un straumēšanai.";
+
+/* Button: go back to the default API server. Used in SettingsScreens. */
+"Reset to default" = "Atiestatīt uz noklusējumu";
+
+/* Toast after resetting the API URL. Used in SettingsScreens. */
+"Using default API" = "Tiek izmantots noklusējuma API";
+
+/* Validation error for the API URL field. Used in SettingsScreens. */
+"Enter a valid URL" = "Ievadi derīgu URL";
+
+/* Toast. Used in SettingsScreens. */
+"API URL saved" = "API URL saglabāts";
+
+/* Validation error for the API URL field. Used in SettingsScreens. */
+"Couldn't reach a compatible API at that URL" = "Šajā URL neizdevās sasniegt saderīgu API";
+
+/* Device name editor explanation. Used in SettingsScreens. */
+"Shown to your other devices when switching where music plays." = "Tiek rādīts citās tavās ierīcēs, kad pārslēdz, kur skan mūzika.";
+
+/* Login screen title / button. Short. Used in SettingsScreens. */
+"Create account" = "Izveidot kontu";
+
+/* Login screen title. Short. Used in SettingsScreens. */
+"Reset password" = "Atiestatīt paroli";
+
+/* Password reset explanation. Used in SettingsScreens. */
+"Enter your email and we'll send you a link to set a new password." = "Ievadi savu e-pastu, un mēs nosūtīsim saiti jaunas paroles iestatīšanai.";
+
+/* Login screen explanation. Used in SettingsScreens. */
+"Your liked songs, albums, artists, history and playlists stay in sync with monochrome.st." = "Tavas iecienītās dziesmas, albumi, izpildītāji, vēsture un atskaņošanas saraksti tiek sinhronizēti ar monochrome.st.";
+
+/* Sign-in button. Discord is a brand name. Used in SettingsScreens. */
+"Continue with Discord" = "Turpināt ar Discord";
+
+/* Sign-in button; %@ is a provider brand name (Google, GitHub). Used in SettingsScreens. */
+"Continue with %@" = "Turpināt ar %@";
+
+/* Divider between social sign-in buttons and the email form. Short. Used in SettingsScreens. */
+"or" = "vai";
+
+/* Text field placeholder. Short. Used in SettingsScreens. */
+"Email" = "E-pasts";
+
+/* Password requirement hint on sign-up. Used in SettingsScreens. */
+"At least 8 characters" = "Vismaz 8 rakstzīmes";
+
+/* Button: send the password reset email. Short. Used in SettingsScreens. */
+"Send reset link" = "Sūtīt saiti";
+
+/* Link button on the login screen. Used in SettingsScreens. */
+"Forgot password?" = "Aizmirsi paroli?";
+
+/* Link button on the login screen. Used in SettingsScreens. */
+"New here? Create an account" = "Pirmo reizi šeit? Izveido kontu";
+
+/* Link button on the sign-up screen. Used in SettingsScreens. */
+"Already have an account? Sign in" = "Jau ir konts? Pieraksties";
+
+/* Privacy hint below the login form. Used in SettingsScreens. */
+"Your password is sent only to api.monochrome.st." = "Tava parole tiek nosūtīta tikai uz api.monochrome.st.";
+
+/* Notice after creating an account. Used in SettingsScreens. */
+"Check your inbox to verify your email, then sign in." = "Pārbaudi iesūtni, lai apstiprinātu e-pastu, un pēc tam pieraksties.";
+
+/* Notice after requesting a password reset. Used in SettingsScreens. */
+"If an account exists for that email, a reset link is on its way." = "Ja šim e-pastam ir konts, atiestatīšanas saite jau ceļā.";
+
+/* Account screen section header (shown uppercase). Short. Used in SettingsScreens. */
+"Profile" = "Profils";
+
+/* Subtitle of Edit profile. Used in SettingsScreens. */
+"Name, avatar, banner, status, favorite albums and more" = "Vārds, avatārs, galvenes attēls, statuss, mīļākie albumi un citi";
+
+/* Account row: open your public profile in the app. Used in SettingsScreens. */
+"View my profile" = "Skatīt manu profilu";
+
+/* Account row: open your public profile in the browser. Used in SettingsScreens. */
+"View profile on the web" = "Skatīt profilu tīmeklī";
+
+/* Account screen section header (shown uppercase). Short. Used in SettingsScreens. */
+"Sync" = "Sinhronizācija";
+
+/* Account row: sync library with the server now. Short. Used in SettingsScreens. */
+"Sync now" = "Sinhronizēt tagad";
+
+/* Account row: delete synced data from the server. Used in SettingsScreens. */
+"Clear cloud data" = "Notīrīt mākoņa datus";
+
+/* Subtitle of Clear cloud data. Used in SettingsScreens. */
+"Remove your synced library, history and playlists from the server" = "Noņemt sinhronizēto bibliotēku, vēsturi un atskaņošanas sarakstus no servera";
+
+/* Account screen section header (shown uppercase). Short. Used in SettingsScreens. */
+"Session" = "Sesija";
+
+/* Button / row: sign out of the account. Short. Used in SettingsScreens. */
+"Sign out" = "Izrakstīties";
+
+/* Subtitle of Sign out. Used in SettingsScreens. */
+"Your library stays on this device" = "Tava bibliotēka paliek šajā ierīcē";
+
+/* Alert title. Used in SettingsScreens. */
+"Sign out?" = "Izrakstīties?";
+
+/* Sign-out alert message. Used in SettingsScreens. */
+"Your library and playlists stay on this device but stop syncing until you sign in again." = "Tava bibliotēka un atskaņošanas saraksti paliek šajā ierīcē, taču netiks sinhronizēti, līdz atkal pierakstīsies.";
+
+/* Toast. Used in SettingsScreens. */
+"Cloud data cleared" = "Mākoņa dati notīrīti";
+
+/* Sync status. Short. Used in SettingsScreens. */
+"Syncing…" = "Sinhronizē…";
+
+/* Sync status; %@ is a relative time such as "5 minutes ago". Used in SettingsScreens. */
+"Last synced %@" = "Pēdējā sinhronizācija: %@";
+
+/* Sync status when never synced. Used in SettingsScreens. */
+"Library, history and playlists sync automatically" = "Bibliotēka, vēsture un atskaņošanas saraksti tiek sinhronizēti automātiski";
+
+/* Sheet title. Used in SettingsScreens. */
+"Clear cloud data?" = "Notīrīt mākoņa datus?";
+
+/* Clear cloud data warning. Used in SettingsScreens. */
+"This permanently removes your liked songs, albums, artists, history, playlists and folders from your Monochrome account, then signs you out. This can't be undone." = "Tiks neatgriezeniski noņemtas tavas iecienītās dziesmas, albumi, izpildītāji, vēsture, atskaņošanas saraksti un mapes no tava Monochrome konta, un pēc tam notiks izrakstīšanās. To nevar atsaukt.";
+
+/* Checkbox: also delete local data. Used in SettingsScreens. */
+"Also clear this device" = "Notīrīt arī šo ierīci";
+
+/* Error title when a track page fails to load. Used in TrackScreen. */
+"Couldn't load this track" = "Neizdevās ielādēt šo dziesmu";
+
+/* Accessibility label for the button that opens lyrics. Short. Used in TrackScreen. */
+"Lyrics" = "Vārdi";
+
+/* Section title: other tracks of the same album. Used in TrackScreen. */
+"More from album" = "Vairāk no albuma";
+
+/* Section title. Short. Used in TrackScreen. */
+"Similar tracks" = "Līdzīgas dziesmas";
+
+/* Toast when the saved sign-in is no longer valid. Used in CoreText. */
+"Your session expired. Sign in again." = "Tava sesija ir beigusies. Pieraksties vēlreiz.";
+
+/* Toast when signing in through a browser/provider failed. %@ is the reason returned by the sign-in provider (may be English). Used in CoreText. */
+"Sign in failed: %@" = "Pierakstīšanās neizdevās: %@";
+
+/* Toast after a successful sign-in when the account details could not be loaded. Used in CoreText. */
+"Signed in, but couldn't load your account. Check your connection." = "Pierakstīšanās izdevās, bet neizdevās ielādēt kontu. Pārbaudi savienojumu.";
+
+/* Error when the browser sign-in (Google, GitHub, …) could not be started. Used in CoreText. */
+"Couldn't start sign in. Try again." = "Neizdevās sākt pierakstīšanos. Mēģini vēlreiz.";
+
+/* Sign-in error for a wrong email address or password. Used in CoreText. */
+"Invalid email or password" = "Nepareizs e-pasts vai parole";
+
+/* Sign-in error when the server rate-limits the user. Used in CoreText. */
+"Too many attempts. Try again in a moment." = "Pārāk daudz mēģinājumu. Pēc brīža mēģini vēlreiz.";
+
+/* Generic account error. %lld is the HTTP status code, e.g. 500. Used in CoreText. */
+"Something went wrong (%lld)" = "Radās kļūda (%lld)";
+
+/* Error when the server answered with data the app could not read. Used in CoreText. */
+"Malformed response" = "Nederīga atbilde";
+
+/* Error when the server sent unreadable song data. Used in CoreText. */
+"Malformed track" = "Nederīgi dziesmas dati";
+
+/* Error when the server sent unreadable album data. Used in CoreText. */
+"Malformed album" = "Nederīgi albuma dati";
+
+/* Error when the server sent unreadable artist data. Used in CoreText. */
+"Malformed artist" = "Nederīgi izpildītāja dati";
+
+/* Error when a network request took too long. Used in CoreText. */
+"Request timed out" = "Pieprasījuma noildze";
+
+/* Error when the device could not reach the server. Used in CoreText. */
+"Couldn't connect. Check your connection." = "Neizdevās izveidot savienojumu. Pārbaudi savienojumu.";
+
+/* Generic network request error. Used in CoreText. */
+"Request failed" = "Pieprasījums neizdevās";
+
+/* Network request error. %lld is the HTTP status code, e.g. 404. Used in CoreText. */
+"Request failed (%lld)" = "Pieprasījums neizdevās (%lld)";
+
+/* Error when the playback session could not be set up. %lld is the HTTP status code. Used in CoreText. */
+"Session request failed (%lld)" = "Sesijas pieprasījums neizdevās (%lld)";
+
+/* Error when the music server is overloaded. Used in CoreText. */
+"Server busy" = "Serveris ir aizņemts";
+
+/* Sync error when the server returned nothing. Used in CoreText. */
+"Empty response from server" = "Tukša atbilde no servera";
+
+/* Sync status when the library could not be synced with the account server. Used in CoreText. */
+"Couldn't reach the sync server" = "Neizdevās sasniegt sinhronizācijas serveri";
+
+/* Error when the song a mix is based on no longer exists. Used in CoreText. */
+"Track not found" = "Dziesma nav atrasta";
+
+/* Error when an auto-generated mix could not be built. Used in CoreText. */
+"Could not load mix details. No tracks found" = "Neizdevās ielādēt miksa informāciju. Dziesmas netika atrastas";
+
+/* Error when a saved mix is gone. Used in CoreText. */
+"Could not load mix details. This mix is no longer available" = "Neizdevās ielādēt miksa informāciju. Šis mikss vairs nav pieejams";
+
+/* Error when a song cannot be streamed. %lld is the HTTP status code. Used in CoreText. */
+"No stream available (%lld)" = "Straume nav pieejama (%lld)";
+
+/* Download error: the download was restarted and this attempt dropped. Used in CoreText. */
+"Download restarted" = "Lejupielāde atsākta";
+
+/* Download error: the connection dropped while downloading. Used in CoreText. */
+"Download interrupted" = "Lejupielāde pārtraukta";
+
+/* Download error. %lld is the HTTP status code. Used in CoreText. */
+"Download failed (%lld)" = "Lejupielāde neizdevās (%lld)";
+
+/* Download error when the song's stream format cannot be saved. Used in CoreText. */
+"This stream can't be downloaded" = "Šo straumi nevar lejupielādēt";
+
+/* Playlist import error. The first %@ is the file format (CSV, JSPF, XSPF, XML, M3U), the second a technical detail (English). Used in CoreText. */
+"Failed to parse %@ file! %@" = "Neizdevās parsēt %1$@ failu! %2$@";
+
+/* Playlist import error. %@ is the file format (CSV, JSPF, XSPF, XML, M3U). Used in CoreText. */
+"No valid tracks found in the %@ file! Please check the format." = "%@ failā netika atrasta neviena derīga dziesma! Lūdzu, pārbaudi formātu.";
+
+/* AutoEQ error when headphone measurement data could not be downloaded. %@ is the headphone model name. Used in CoreText. */
+"Failed to fetch data for %@" = "Neizdevās iegūt datus: %@";
+
+/* AutoEQ error when the chosen target curve is unknown. Used in CoreText. */
+"Invalid target curve" = "Nederīga mērķa līkne";
+
+/* Scrobbling error when the user did not finish authorizing the app in the browser. Used in CoreText. */
+"Authorization was not completed" = "Autorizācija netika pabeigta";
+
+/* Scrobbling error when the entered ListenBrainz token is rejected. Keep "ListenBrainz". Used in CoreText. */
+"Invalid ListenBrainz token" = "Nederīgs ListenBrainz marķieris";
+
+/* Title of an auto-generated mix based on a song or artist. %@ is the song title or artist name. Used in CoreText. */
+"%@ Mix" = "Mikss: %@";
+
+/* Separator placed between artist names in a list, e.g. "Artist A, Artist B". Keep the trailing space if your language uses one. Used in CoreText. */
+", " = ", ";
+
+/* Mix description listing some of its artists when there are more. %@ is a list of up to three artist names. Used in CoreText. */
+"%@ and more" = "%@ un citi";
+
+/* Part of a saved playlist's subtitle naming its creator, e.g. "Playlist · by Ann · 12 songs". %@ is the user name. Short. Used in CoreText. */
+"by %@" = "autors: %@";
+
+/* Queue name of a radio station. %@ is the album/artist/song/playlist name it is based on. Used in CoreText. */
+"%@ Radio" = "Radio: %@";
+
+/* First line of the copied list of songs that could not be imported. %@ is the playlist name. Used in CoreText. */
+"Missing songs from %@ import:" = "Trūkstošās dziesmas no „%@” importēšanas:";
+
+/* Playback speed, e.g. "1.25x". %@ is a localized number. Short. Used in CoreText. */
+"%@x" = "%@x";
+
+/* Codec name used when the lossy codec is unknown, e.g. in the player quality badge. Short. Used in CoreText. */
+"LOSSY" = "AR ZUDUMIEM";
+
+/* Value in the audio quality popup for lossless FLAC audio. FLAC is a format name; do not translate. Used in CoreText. */
+"FLAC (lossless)" = "FLAC (bezzudumu)";
+
+/* Row label in the audio quality popup. Short. Used in CoreText. */
+"Bit depth" = "Bitu dziļums";
+
+/* Bit depth value, e.g. "24-bit". %lld is the number of bits. Short. Used in CoreText. */
+"%lld-bit" = "%lld biti";
+
+/* Sample rate value. %@ is a localized number such as "44.1". Short. Used in CoreText. */
+"%@ kHz" = "%@ kHz";
+
+/* Value in the audio quality popup for compressed audio. %@ is a codec name such as AAC. Used in CoreText. */
+"%@ (lossy)" = "%@ (ar zudumiem)";
+
+/* Row label in the audio quality popup. Short. Used in CoreText. */
+"Bitrate" = "Bitu pārraides ātrums";
+
+/* Audio channel layout with two channels. Short. Used in CoreText. */
+"Stereo" = "Stereo";
+
+/* Audio channel layout with one channel (not the app name). Short. Used in CoreText. */
+"Mono" = "Mono";
+
+/* Audio quality note: playback switched to another stream source after some failed. %lld is how many sources failed. Used in CoreText. */
+"Switched after %lld sources failed" = "Pārslēgts pēc %lld avotu kļūmes";
+
+/* Theme name: follows the system light/dark setting. Short. Used in AppearanceScreen. */
+"System" = "Sistēmas";
+
+/* Theme name: pure black theme. Short. Used in AppearanceScreen. */
+"Black" = "Melns";
+
+/* Theme name. Short. Used in AppearanceScreen. */
+"Dark" = "Tumšs";
+
+/* Theme name: light theme. Short. Used in AppearanceScreen. */
+"White" = "Balts";
+
+/* Theme name: blue color theme. Short. Used in AppearanceScreen. */
+"Ocean" = "Okeāns";
+
+/* Theme name: purple color theme. Short. Used in AppearanceScreen. */
+"Purple" = "Purpura";
+
+/* Theme name: green color theme. Short. Used in AppearanceScreen. */
+"Forest" = "Mežs";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Red" = "Sarkana";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Orange" = "Oranža";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Amber" = "Dzintara";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Lime" = "Laima";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Green" = "Zaļa";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Teal" = "Zilganzaļa";
+
+/* Accent color name (light blue). Short. Used in AppearanceScreen. */
+"Sky" = "Debeszila";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Blue" = "Zila";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Violet" = "Violeta";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Pink" = "Rozā";
+
+/* Player error: the stream could not be verified (playback session check failed). Used in PlayerEngine. */
+"Verification didn't complete" = "Pārbaude netika pabeigta";
+
+/* Player error: a downloaded file is missing from the device. Used in PlayerEngine. */
+"Download missing" = "Lejupielāde nav atrodama";
+
+/* Player error for any other playback failure. Used in PlayerEngine. */
+"Playback error" = "Atskaņošanas kļūda";
+
+/* Sign-in error when the user closed the browser sign-in sheet. Used in AccountStore. */
+"Sign-in was cancelled" = "Pierakstīšanās atcelta";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.low" = "Zema";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.medium" = "Vidēja";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.high" = "Augsta";
+

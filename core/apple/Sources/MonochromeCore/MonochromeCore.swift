@@ -10827,15 +10827,21 @@ public struct Mix: Equatable, Hashable {
     public var subtitle: String
     public var cover: String?
     public var kind: String
+    public var seed: String?
+    public var summaryArtists: [String]
+    public var summaryMore: Bool
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
-    public init(id: String, title: String, subtitle: String, cover: String?, kind: String) {
+    public init(id: String, title: String, subtitle: String, cover: String?, kind: String, seed: String? = nil, summaryArtists: [String] = [], summaryMore: Bool = false) {
         self.id = id
         self.title = title
         self.subtitle = subtitle
         self.cover = cover
         self.kind = kind
+        self.seed = seed
+        self.summaryArtists = summaryArtists
+        self.summaryMore = summaryMore
     }
 
     
@@ -10858,7 +10864,10 @@ public struct FfiConverterTypeMix: FfiConverterRustBuffer {
                 title: FfiConverterString.read(from: &buf), 
                 subtitle: FfiConverterString.read(from: &buf), 
                 cover: FfiConverterOptionString.read(from: &buf), 
-                kind: FfiConverterString.read(from: &buf)
+                kind: FfiConverterString.read(from: &buf), 
+                seed: FfiConverterOptionString.read(from: &buf), 
+                summaryArtists: FfiConverterSequenceString.read(from: &buf), 
+                summaryMore: FfiConverterBool.read(from: &buf)
         )
     }
 
@@ -10868,6 +10877,9 @@ public struct FfiConverterTypeMix: FfiConverterRustBuffer {
         FfiConverterString.write(value.subtitle, into: &buf)
         FfiConverterOptionString.write(value.cover, into: &buf)
         FfiConverterString.write(value.kind, into: &buf)
+        FfiConverterOptionString.write(value.seed, into: &buf)
+        FfiConverterSequenceString.write(value.summaryArtists, into: &buf)
+        FfiConverterBool.write(value.summaryMore, into: &buf)
     }
 }
 
@@ -13047,6 +13059,345 @@ public func FfiConverterTypeCoreError_lift(_ buf: RustBuffer) throws -> CoreErro
 
 
 
+public enum CoreMessage: Equatable, Hashable {
+    
+    case sessionExpired
+    case signInFailed(reason: String
+    )
+    case accountLoadFailed
+    case verifyEmail
+    case signInStartFailed
+    case invalidCredentials
+    case tooManyAttempts
+    case somethingWentWrong(code: UInt16
+    )
+    case malformedResponse
+    case malformedTrack
+    case malformedAlbum
+    case malformedArtist
+    case requestTimedOut
+    case connectionFailed
+    case requestFailed
+    case requestFailedCode(code: UInt16
+    )
+    case sessionRequestFailed(code: UInt16
+    )
+    case serverBusy
+    case emptyResponse
+    case syncUnreachable
+    case trackNotFound
+    case mixNoTracks
+    case mixUnavailable
+    case noStream(code: UInt16
+    )
+    case downloadRestarted
+    case downloadInterrupted
+    case downloadFailed(code: UInt16
+    )
+    case downloadUnsupported
+    case usernameEmpty
+    case libraryImportFailed
+    case settingsImportFailed
+    case playlistParseFailed(format: String, detail: String
+    )
+    case playlistNoTracks(format: String
+    )
+    case eqDataFetchFailed(name: String
+    )
+    case invalidTargetCurve
+    case scrobbleAuthIncomplete
+    case invalidListenBrainzToken
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension CoreMessage: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeCoreMessage: FfiConverterRustBuffer {
+    typealias SwiftType = CoreMessage
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> CoreMessage {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+        
+        case 1: return .sessionExpired
+        
+        case 2: return .signInFailed(reason: try FfiConverterString.read(from: &buf)
+        )
+        
+        case 3: return .accountLoadFailed
+        
+        case 4: return .verifyEmail
+        
+        case 5: return .signInStartFailed
+        
+        case 6: return .invalidCredentials
+        
+        case 7: return .tooManyAttempts
+        
+        case 8: return .somethingWentWrong(code: try FfiConverterUInt16.read(from: &buf)
+        )
+        
+        case 9: return .malformedResponse
+        
+        case 10: return .malformedTrack
+        
+        case 11: return .malformedAlbum
+        
+        case 12: return .malformedArtist
+        
+        case 13: return .requestTimedOut
+        
+        case 14: return .connectionFailed
+        
+        case 15: return .requestFailed
+        
+        case 16: return .requestFailedCode(code: try FfiConverterUInt16.read(from: &buf)
+        )
+        
+        case 17: return .sessionRequestFailed(code: try FfiConverterUInt16.read(from: &buf)
+        )
+        
+        case 18: return .serverBusy
+        
+        case 19: return .emptyResponse
+        
+        case 20: return .syncUnreachable
+        
+        case 21: return .trackNotFound
+        
+        case 22: return .mixNoTracks
+        
+        case 23: return .mixUnavailable
+        
+        case 24: return .noStream(code: try FfiConverterUInt16.read(from: &buf)
+        )
+        
+        case 25: return .downloadRestarted
+        
+        case 26: return .downloadInterrupted
+        
+        case 27: return .downloadFailed(code: try FfiConverterUInt16.read(from: &buf)
+        )
+        
+        case 28: return .downloadUnsupported
+        
+        case 29: return .usernameEmpty
+        
+        case 30: return .libraryImportFailed
+        
+        case 31: return .settingsImportFailed
+        
+        case 32: return .playlistParseFailed(format: try FfiConverterString.read(from: &buf), detail: try FfiConverterString.read(from: &buf)
+        )
+        
+        case 33: return .playlistNoTracks(format: try FfiConverterString.read(from: &buf)
+        )
+        
+        case 34: return .eqDataFetchFailed(name: try FfiConverterString.read(from: &buf)
+        )
+        
+        case 35: return .invalidTargetCurve
+        
+        case 36: return .scrobbleAuthIncomplete
+        
+        case 37: return .invalidListenBrainzToken
+        
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: CoreMessage, into buf: inout [UInt8]) {
+        switch value {
+        
+        
+        case .sessionExpired:
+            writeInt(&buf, Int32(1))
+        
+        
+        case let .signInFailed(reason):
+            writeInt(&buf, Int32(2))
+            FfiConverterString.write(reason, into: &buf)
+            
+        
+        case .accountLoadFailed:
+            writeInt(&buf, Int32(3))
+        
+        
+        case .verifyEmail:
+            writeInt(&buf, Int32(4))
+        
+        
+        case .signInStartFailed:
+            writeInt(&buf, Int32(5))
+        
+        
+        case .invalidCredentials:
+            writeInt(&buf, Int32(6))
+        
+        
+        case .tooManyAttempts:
+            writeInt(&buf, Int32(7))
+        
+        
+        case let .somethingWentWrong(code):
+            writeInt(&buf, Int32(8))
+            FfiConverterUInt16.write(code, into: &buf)
+            
+        
+        case .malformedResponse:
+            writeInt(&buf, Int32(9))
+        
+        
+        case .malformedTrack:
+            writeInt(&buf, Int32(10))
+        
+        
+        case .malformedAlbum:
+            writeInt(&buf, Int32(11))
+        
+        
+        case .malformedArtist:
+            writeInt(&buf, Int32(12))
+        
+        
+        case .requestTimedOut:
+            writeInt(&buf, Int32(13))
+        
+        
+        case .connectionFailed:
+            writeInt(&buf, Int32(14))
+        
+        
+        case .requestFailed:
+            writeInt(&buf, Int32(15))
+        
+        
+        case let .requestFailedCode(code):
+            writeInt(&buf, Int32(16))
+            FfiConverterUInt16.write(code, into: &buf)
+            
+        
+        case let .sessionRequestFailed(code):
+            writeInt(&buf, Int32(17))
+            FfiConverterUInt16.write(code, into: &buf)
+            
+        
+        case .serverBusy:
+            writeInt(&buf, Int32(18))
+        
+        
+        case .emptyResponse:
+            writeInt(&buf, Int32(19))
+        
+        
+        case .syncUnreachable:
+            writeInt(&buf, Int32(20))
+        
+        
+        case .trackNotFound:
+            writeInt(&buf, Int32(21))
+        
+        
+        case .mixNoTracks:
+            writeInt(&buf, Int32(22))
+        
+        
+        case .mixUnavailable:
+            writeInt(&buf, Int32(23))
+        
+        
+        case let .noStream(code):
+            writeInt(&buf, Int32(24))
+            FfiConverterUInt16.write(code, into: &buf)
+            
+        
+        case .downloadRestarted:
+            writeInt(&buf, Int32(25))
+        
+        
+        case .downloadInterrupted:
+            writeInt(&buf, Int32(26))
+        
+        
+        case let .downloadFailed(code):
+            writeInt(&buf, Int32(27))
+            FfiConverterUInt16.write(code, into: &buf)
+            
+        
+        case .downloadUnsupported:
+            writeInt(&buf, Int32(28))
+        
+        
+        case .usernameEmpty:
+            writeInt(&buf, Int32(29))
+        
+        
+        case .libraryImportFailed:
+            writeInt(&buf, Int32(30))
+        
+        
+        case .settingsImportFailed:
+            writeInt(&buf, Int32(31))
+        
+        
+        case let .playlistParseFailed(format,detail):
+            writeInt(&buf, Int32(32))
+            FfiConverterString.write(format, into: &buf)
+            FfiConverterString.write(detail, into: &buf)
+            
+        
+        case let .playlistNoTracks(format):
+            writeInt(&buf, Int32(33))
+            FfiConverterString.write(format, into: &buf)
+            
+        
+        case let .eqDataFetchFailed(name):
+            writeInt(&buf, Int32(34))
+            FfiConverterString.write(name, into: &buf)
+            
+        
+        case .invalidTargetCurve:
+            writeInt(&buf, Int32(35))
+        
+        
+        case .scrobbleAuthIncomplete:
+            writeInt(&buf, Int32(36))
+        
+        
+        case .invalidListenBrainzToken:
+            writeInt(&buf, Int32(37))
+        
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeCoreMessage_lift(_ buf: RustBuffer) throws -> CoreMessage {
+    return try FfiConverterTypeCoreMessage.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeCoreMessage_lower(_ value: CoreMessage) -> RustBuffer {
+    return FfiConverterTypeCoreMessage.lower(value)
+}
+
+
+
+
 public enum CrossfeedLevel: Equatable, Hashable {
     
     case low
@@ -14655,6 +15006,30 @@ fileprivate struct FfiConverterOptionTypeUserPlaylist: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionTypeCoreMessage: FfiConverterRustBuffer {
+    typealias SwiftType = CoreMessage?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeCoreMessage.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeCoreMessage.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterOptionTypeImportFormat: FfiConverterRustBuffer {
     typealias SwiftType = ImportFormat?
 
@@ -15993,12 +16368,29 @@ public func shareUrl(kind: String, id: String) -> String  {
     )
 })
 }
+public func coreMessage(text: String) -> CoreMessage?  {
+    return try!  FfiConverterOptionTypeCoreMessage.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_core_message(
+        FfiConverterString.lower(text),uniffiCallStatus
+    )
+})
+}
 public func mixId(kind: String, id: String) -> String  {
     return try!  FfiConverterString.lift(try! rustCall() {
         uniffiCallStatus in
     uniffi_mono_core_fn_func_mix_id(
         FfiConverterString.lower(kind),
         FfiConverterString.lower(id),uniffiCallStatus
+    )
+})
+}
+public func savedMixSeed(id: String, title: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_saved_mix_seed(
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(title),uniffiCallStatus
     )
 })
 }
@@ -16285,7 +16677,13 @@ private let initializationResult: InitializationResult = {
     if (uniffi_mono_core_checksum_func_share_url() != 52274) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_mono_core_checksum_func_core_message() != 57766) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_mono_core_checksum_func_mix_id() != 25806) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_saved_mix_seed() != 50394) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_func_album_artist_line() != 31759) {

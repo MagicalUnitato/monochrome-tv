@@ -54,6 +54,14 @@ android {
         disable += "UnsafeOptInUsageError"
     }
 
+    androidResources {
+        generateLocaleConfig = true
+    }
+
+    bundle {
+        language { enableSplit = false }
+    }
+
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false
@@ -88,6 +96,7 @@ tasks.named("preBuild") { dependsOn(buildMonoCore) }
 dependencies {
     implementation(libs.androidx.core)
     implementation(libs.androidx.splash)
+    implementation(libs.androidx.appcompat)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.lifecycle.viewmodel)

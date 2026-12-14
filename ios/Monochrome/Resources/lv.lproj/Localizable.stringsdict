@@ -1,0 +1,559 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld albums</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld albumi</string>
+			<key>one</key>
+			<string>%lld albums</string>
+			<key>other</key>
+			<string>%lld albumi</string>
+		</dict>
+	</dict>
+	<key>%lld bands · %@ preamp</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%1$lld joslas · priekšpastiprinājums %2$@</string>
+			<key>one</key>
+			<string>%1$lld josla · priekšpastiprinājums %2$@</string>
+			<key>other</key>
+			<string>%1$lld joslas · priekšpastiprinājums %2$@</string>
+		</dict>
+	</dict>
+	<key>%lld hours</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld stundas</string>
+			<key>one</key>
+			<string>%lld stunda</string>
+			<key>other</key>
+			<string>%lld stundas</string>
+		</dict>
+	</dict>
+	<key>%lld hr %lld min</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@hours@ %2$#@minutes@</string>
+		<key>hours</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%1$lld h</string>
+			<key>one</key>
+			<string>%1$lld h</string>
+			<key>other</key>
+			<string>%1$lld h</string>
+		</dict>
+		<key>minutes</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%2$lld min</string>
+			<key>one</key>
+			<string>%2$lld min</string>
+			<key>other</key>
+			<string>%2$lld min</string>
+		</dict>
+	</dict>
+	<key>%lld items will be sent when you're online</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld vienumi tiks nosūtīti, kad būsi tiešsaistē</string>
+			<key>one</key>
+			<string>%lld vienums tiks nosūtīts, kad būsi tiešsaistē</string>
+			<key>other</key>
+			<string>%lld vienumi tiks nosūtīti, kad būsi tiešsaistē</string>
+		</dict>
+	</dict>
+	<key>%lld min</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld min</string>
+			<key>one</key>
+			<string>%lld min</string>
+			<key>other</key>
+			<string>%lld min</string>
+		</dict>
+	</dict>
+	<key>%lld minutes</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld minūtes</string>
+			<key>one</key>
+			<string>%lld minūte</string>
+			<key>other</key>
+			<string>%lld minūtes</string>
+		</dict>
+	</dict>
+	<key>%lld playlists</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld atskaņošanas saraksti</string>
+			<key>one</key>
+			<string>%lld atskaņošanas saraksts</string>
+			<key>other</key>
+			<string>%lld atskaņošanas saraksti</string>
+		</dict>
+	</dict>
+	<key>%lld plays</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld atskaņojumi</string>
+			<key>one</key>
+			<string>%lld atskaņojums</string>
+			<key>other</key>
+			<string>%lld atskaņojumi</string>
+		</dict>
+	</dict>
+	<key>%lld seconds</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld sekundes</string>
+			<key>one</key>
+			<string>%lld sekunde</string>
+			<key>other</key>
+			<string>%lld sekundes</string>
+		</dict>
+	</dict>
+	<key>%lld selected</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Atlasītas: %lld</string>
+			<key>one</key>
+			<string>Atlasīta: %lld</string>
+			<key>other</key>
+			<string>Atlasītas: %lld</string>
+		</dict>
+	</dict>
+	<key>%lld songs</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld dziesmas</string>
+			<key>one</key>
+			<string>%lld dziesma</string>
+			<key>other</key>
+			<string>%lld dziesmas</string>
+		</dict>
+	</dict>
+	<key>%lld songs will be removed from this device. Your library isn't affected.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>No šīs ierīces tiks noņemtas %lld dziesmas. Tava bibliotēka netiks ietekmēta.</string>
+			<key>one</key>
+			<string>No šīs ierīces tiks noņemta %lld dziesma. Tava bibliotēka netiks ietekmēta.</string>
+			<key>other</key>
+			<string>No šīs ierīces tiks noņemtas %lld dziesmas. Tava bibliotēka netiks ietekmēta.</string>
+		</dict>
+	</dict>
+	<key>%lld tracks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld dziesmas</string>
+			<key>one</key>
+			<string>%lld dziesma</string>
+			<key>other</key>
+			<string>%lld dziesmas</string>
+		</dict>
+	</dict>
+	<key>+%lld min</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>+%lld min</string>
+			<key>one</key>
+			<string>+%lld min</string>
+			<key>other</key>
+			<string>+%lld min</string>
+		</dict>
+	</dict>
+	<key>Add %lld songs to playlist</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Pievienot %lld dziesmas atskaņošanas sarakstam</string>
+			<key>one</key>
+			<string>Pievienot %lld dziesmu atskaņošanas sarakstam</string>
+			<key>other</key>
+			<string>Pievienot %lld dziesmas atskaņošanas sarakstam</string>
+		</dict>
+	</dict>
+	<key>Added %lld songs to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Sarakstam „%2$@” pievienotas %1$lld dziesmas</string>
+			<key>one</key>
+			<string>Sarakstam „%2$@” pievienota %1$lld dziesma</string>
+			<key>other</key>
+			<string>Sarakstam „%2$@” pievienotas %1$lld dziesmas</string>
+		</dict>
+	</dict>
+	<key>Added %lld tracks to Liked</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Iecienītajiem pievienotas %lld dziesmas</string>
+			<key>one</key>
+			<string>Iecienītajiem pievienota %lld dziesma</string>
+			<key>other</key>
+			<string>Iecienītajiem pievienotas %lld dziesmas</string>
+		</dict>
+	</dict>
+	<key>Added %lld tracks to queue</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Rindai pievienotas %lld dziesmas</string>
+			<key>one</key>
+			<string>Rindai pievienota %lld dziesma</string>
+			<key>other</key>
+			<string>Rindai pievienotas %lld dziesmas</string>
+		</dict>
+	</dict>
+	<key>Applied %lld bands for %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Lietotas %1$lld joslas: %2$@</string>
+			<key>one</key>
+			<string>Lietota %1$lld josla: %2$@</string>
+			<key>other</key>
+			<string>Lietotas %1$lld joslas: %2$@</string>
+		</dict>
+	</dict>
+	<key>Downloading %lld songs</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Lejupielādē %lld dziesmas</string>
+			<key>one</key>
+			<string>Lejupielādē %lld dziesmu</string>
+			<key>other</key>
+			<string>Lejupielādē %lld dziesmas</string>
+		</dict>
+	</dict>
+	<key>Downloading %lld tracks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Lejupielādē %lld dziesmas</string>
+			<key>one</key>
+			<string>Lejupielādē %lld dziesmu</string>
+			<key>other</key>
+			<string>Lejupielādē %lld dziesmas</string>
+		</dict>
+	</dict>
+	<key>Downloading · %lld failed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Lejupielādē · neizdevās: %lld</string>
+			<key>one</key>
+			<string>Lejupielādē · neizdevās: %lld</string>
+			<key>other</key>
+			<string>Lejupielādē · neizdevās: %lld</string>
+		</dict>
+	</dict>
+	<key>Downloading, %lld percent. Tap to cancel</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Lejupielādē, %lld procenti. Pieskaries, lai atceltu</string>
+			<key>one</key>
+			<string>Lejupielādē, %lld procents. Pieskaries, lai atceltu</string>
+			<key>other</key>
+			<string>Lejupielādē, %lld procenti. Pieskaries, lai atceltu</string>
+		</dict>
+	</dict>
+	<key>Exported %lld songs</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Eksportētas %lld dziesmas</string>
+			<key>one</key>
+			<string>Eksportēta %lld dziesma</string>
+			<key>other</key>
+			<string>Eksportētas %lld dziesmas</string>
+		</dict>
+	</dict>
+	<key>Imported %lld songs</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Importētas %lld dziesmas</string>
+			<key>one</key>
+			<string>Importēta %lld dziesma</string>
+			<key>other</key>
+			<string>Importētas %lld dziesmas</string>
+		</dict>
+	</dict>
+	<key>Max %lld albums reached</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Sasniegts maksimums: %lld albumi</string>
+			<key>one</key>
+			<string>Sasniegts maksimums: %lld albums</string>
+			<key>other</key>
+			<string>Sasniegts maksimums: %lld albumi</string>
+		</dict>
+	</dict>
+	<key>Save %lld songs to Files, one folder per album</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Saglabāt %lld dziesmas lietotnē Faili, katram albumam sava mape</string>
+			<key>one</key>
+			<string>Saglabāt %lld dziesmu lietotnē Faili, katram albumam sava mape</string>
+			<key>other</key>
+			<string>Saglabāt %lld dziesmas lietotnē Faili, katram albumam sava mape</string>
+		</dict>
+	</dict>
+	<key>Saved to Library and liked %lld songs</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Saglabāts bibliotēkā, iecienītas %lld dziesmas</string>
+			<key>one</key>
+			<string>Saglabāts bibliotēkā, iecienīta %lld dziesma</string>
+			<key>other</key>
+			<string>Saglabāts bibliotēkā, iecienītas %lld dziesmas</string>
+		</dict>
+	</dict>
+	<key>Switched after %lld sources failed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Pārslēgts pēc %lld avotu kļūmes</string>
+			<key>one</key>
+			<string>Pārslēgts pēc %lld avota kļūmes</string>
+			<key>other</key>
+			<string>Pārslēgts pēc %lld avotu kļūmes</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

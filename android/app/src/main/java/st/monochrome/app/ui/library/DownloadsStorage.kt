@@ -1,5 +1,8 @@
 package st.monochrome.app.ui.library
 
+import st.monochrome.app.R
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 import android.os.Environment
 import android.os.StatFs
 import androidx.compose.foundation.background
@@ -56,14 +59,14 @@ fun DownloadsStorage(modifier: Modifier = Modifier) {
         Row(verticalAlignment = Alignment.Bottom) {
             Text(formatBytes(used), style = MaterialTheme.typography.headlineSmall, color = Mono.Text)
             Text(
-                " · ${state.completed} ${if (state.completed == 1) "song" else "songs"}",
+                stringResource(R.string.downloads_storage_song_count, pluralStringResource(R.plurals.common_song_count, state.completed, state.completed)),
                 style = MaterialTheme.typography.bodyMedium,
                 color = Mono.Muted,
                 modifier = Modifier.padding(bottom = 3.dp),
             )
             Spacer(Modifier.weight(1f))
             free?.let {
-                Text("${formatBytes(it)} free", style = MaterialTheme.typography.bodySmall, color = Mono.Muted, modifier = Modifier.padding(bottom = 3.dp))
+                Text(stringResource(R.string.downloads_storage_free, formatBytes(it)), style = MaterialTheme.typography.bodySmall, color = Mono.Muted, modifier = Modifier.padding(bottom = 3.dp))
             }
         }
         Spacer(Modifier.height(10.dp))
@@ -78,8 +81,8 @@ fun DownloadsStorage(modifier: Modifier = Modifier) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
-                Text("Offline mode", style = MaterialTheme.typography.titleMedium, color = Mono.Text)
-                Text("Only play downloaded songs", style = MaterialTheme.typography.bodySmall, color = Mono.Muted)
+                Text(stringResource(R.string.downloads_storage_offline_title), style = MaterialTheme.typography.titleMedium, color = Mono.Text)
+                Text(stringResource(R.string.downloads_storage_offline_body), style = MaterialTheme.typography.bodySmall, color = Mono.Muted)
             }
             Switch(checked = offline, onCheckedChange = mono.container.offline::setMode, colors = monoSwitchColors())
         }

@@ -1,5 +1,6 @@
 use crate::account::{Account, Profile};
 use crate::error::{CoreError, Result};
+use crate::messages::CoreMessage;
 use crate::http::{enc, Ctx};
 use crate::json::{arr_of, bool_of, content, double_of, obj_of, str_of, Obj};
 use crate::library::{saved_subtitle, ItemRef, Library, LibraryState, SavedAlbum, SavedArtist, SavedTrack};
@@ -594,7 +595,6 @@ pub struct CloudSync {
     kick: mpsc::UnboundedSender<()>,
 }
 
-const SYNC_ERROR: &str = "Couldn't reach the sync server";
 
 impl CloudSync {
     pub fn new(ctx: &Ctx, account: Arc<Account>, library: Arc<Library>, playlists: Arc<Playlists>, listener: Arc<dyn CoreListener>) -> Arc<Self> {
@@ -745,7 +745,7 @@ impl CloudSync {
                         }
                         message.clone()
                     }
-                    _ => SYNC_ERROR.into(),
+                    _ => CoreMessage::SyncUnreachable.text(),
                 };
                 self.set_status(|s| SyncStatus { syncing: false, error: Some(msg), ..s.clone() });
                 false
@@ -755,7 +755,7 @@ impl CloudSync {
 
     async fn pull_body(&self, i: &mut Inner, uid: String) -> Result<()> {
         let data = self.account.request("GET", "/api/sync", None, true).await?;
-        let Some(Value::Object(data)) = data else { return Err(CoreError::msg("Empty response from server")) };
+        let Some(Value::Object(data)) = data else { return Err(CoreError::msg(CoreMessage::EmptyResponse)) };
         if let Some(p) = as_object(data.get("profile")) {
             if let Ok(p) = serde_json::from_value::<Profile>(Value::Object(p)) {
                 self.account.set_profile_inner(Some(p));
@@ -906,7 +906,7 @@ impl CloudSync {
                     }
                     error = Some(message);
                 }
-                Err(_) => error = Some(SYNC_ERROR.into()),
+                Err(_) => error = Some(CoreMessage::SyncUnreachable.text()),
             }
         }
         i.meta.tracks = i.keys("library", Some("tracks"));

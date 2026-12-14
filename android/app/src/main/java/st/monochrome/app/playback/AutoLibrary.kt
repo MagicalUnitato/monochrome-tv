@@ -1,5 +1,6 @@
 package st.monochrome.app.playback
 
+import android.content.Context
 import android.net.Uri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
@@ -13,30 +14,34 @@ import com.google.common.util.concurrent.ListenableFuture
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.guava.future
 import st.monochrome.app.AppContainer
+import st.monochrome.app.R
 import st.monochrome.app.data.Track
 import st.monochrome.app.data.artistLine
 import st.monochrome.app.data.images
 import st.monochrome.app.data.offlineAlbum
+import st.monochrome.app.i18n.localized
 
-class AutoLibrary(private val packageName: String, private val container: AppContainer, private val scope: CoroutineScope) : MediaLibrarySession.Callback {
+class AutoLibrary(private val context: Context, private val packageName: String, private val container: AppContainer, private val scope: CoroutineScope) : MediaLibrarySession.Callback {
     private val searches = HashMap<String, List<Track>>()
     private var recommended: List<Track>? = null
 
     private val sections = listOf(
-        LIKED to "Liked songs",
-        RECENT to "Recently played",
-        PLAYLISTS to "Playlists",
-        ALBUMS to "Saved albums",
-        DOWNLOADS to "Downloads",
-        RECOMMENDED to "Recommended",
+        LIKED to R.string.auto_liked_songs,
+        RECENT to R.string.auto_recently_played,
+        PLAYLISTS to R.string.auto_playlists,
+        ALBUMS to R.string.auto_saved_albums,
+        DOWNLOADS to R.string.auto_downloads,
+        RECOMMENDED to R.string.auto_recommended,
     )
+
+    private val res get() = context.localized().resources
 
     override fun onGetLibraryRoot(
         session: MediaLibrarySession,
         browser: MediaSession.ControllerInfo,
         params: LibraryParams?,
     ): ListenableFuture<LibraryResult<MediaItem>> = scope.future {
-        LibraryResult.ofItem(folder(ROOT, "Monochrome"), params)
+        LibraryResult.ofItem(folder(ROOT, context.getString(R.string.app_name)), params)
     }
 
     override fun onGetItem(
@@ -47,7 +52,7 @@ class AutoLibrary(private val packageName: String, private val container: AppCon
         val item = if (SEP in mediaId) {
             val (parent, id) = split(mediaId)
             tracks(parent).firstOrNull { it.id == id }?.let { browseItem(parent, it) }
-        } else sections.firstOrNull { it.first == mediaId }?.let { folder(it.first, it.second) }
+        } else sections.firstOrNull { it.first == mediaId }?.let { folder(it.first, res.getString(it.second)) }
         item?.let { LibraryResult.ofItem(it, null) } ?: LibraryResult.ofError(SessionError.ERROR_BAD_VALUE)
     }
 
@@ -125,9 +130,11 @@ class AutoLibrary(private val packageName: String, private val container: AppCon
     }
 
     private suspend fun children(parentId: String): List<MediaItem> = when (parentId) {
-        ROOT -> sections.map { folder(it.first, it.second) }
-        PLAYLISTS -> container.playlists.state.value.playlists.map { p ->
-            folder("$PLAYLIST${p.id}", p.name, p.cover ?: p.images.firstOrNull(), MediaMetadata.MEDIA_TYPE_PLAYLIST, "${p.tracks.size} songs")
+        ROOT -> res.let { r -> sections.map { folder(it.first, r.getString(it.second)) } }
+        PLAYLISTS -> res.let { r ->
+            container.playlists.state.value.playlists.map { p ->
+                folder("$PLAYLIST${p.id}", p.name, p.cover ?: p.images.firstOrNull(), MediaMetadata.MEDIA_TYPE_PLAYLIST, r.getQuantityString(R.plurals.auto_playlist_songs, p.tracks.size, p.tracks.size))
+            }
         }
         ALBUMS -> container.library.state.value.albums.map { s ->
             folder("$ALBUM${s.album.id}", s.album.title, s.album.artwork, MediaMetadata.MEDIA_TYPE_ALBUM, s.album.artistLine)
@@ -164,7 +171,7 @@ class AutoLibrary(private val packageName: String, private val container: AppCon
     private suspend fun search(query: String): List<Track> = searches[query]
         ?: runCatching { container.catalog.search(query).tracks }.getOrDefault(emptyList()).also { if (it.isNotEmpty()) searches[query] = it }
 
-    private fun label(parent: String): String? = sections.firstOrNull { it.first == parent }?.second
+    private fun label(parent: String): String? = sections.firstOrNull { it.first == parent }?.second?.let { res.getString(it) }
         ?: when {
             parent.startsWith(PLAYLIST) -> container.playlists.state.value.playlists.firstOrNull { it.id == parent.removePrefix(PLAYLIST) }?.name
             parent.startsWith(ALBUM) -> container.library.state.value.albums.firstOrNull { it.album.id == parent.removePrefix(ALBUM) }?.album?.title

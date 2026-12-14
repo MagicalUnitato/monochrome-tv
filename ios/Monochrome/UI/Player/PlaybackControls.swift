@@ -59,7 +59,7 @@ struct SleepTimerSheet: View {
         VStack(alignment: .leading, spacing: 0) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Sleep timer").mono(.titleMedium).foregroundStyle(Mono.text)
-                Text(sleep.status.map { sleep.atTrackEnd ? $0 : "\($0) remaining" } ?? "Off").mono(.bodyMedium).foregroundStyle(Mono.muted)
+                Text(sleep.status.map { sleep.atTrackEnd ? $0 : String(localized: "\($0) remaining") } ?? String(localized: "Off")).mono(.bodyMedium).foregroundStyle(Mono.muted)
             }
             .padding(20)
             .padding(.top, 8)
@@ -68,9 +68,9 @@ struct SleepTimerSheet: View {
             ForEach(SleepTimer.presets, id: \.0) { m, label in
                 SheetAction(icon: "timer", label: label) { set(m) }
             }
-            SheetAction(icon: "music.note", label: "End of current track") {
+            SheetAction(icon: "music.note", label: String(localized: "End of current track")) {
                 sleep.setTrackEnd()
-                done("Playback will stop after this track")
+                done(String(localized: "Playback will stop after this track"))
             }
             HStack(spacing: 18) {
                 Image(systemName: "pencil").font(.system(size: 19)).foregroundStyle(Mono.muted).frame(width: 24)
@@ -89,14 +89,14 @@ struct SleepTimerSheet: View {
             if sleep.active {
                 Divider().overlay(Mono.line).padding(.vertical, 6)
                 if !sleep.atTrackEnd {
-                    SheetAction(icon: "plus.circle", label: "+15 min") {
+                    SheetAction(icon: "plus.circle", label: String(localized: "+\(15) min")) {
                         sleep.extend(minutes: 15)
                         done(nil)
                     }
                 }
-                SheetAction(icon: "xmark.circle", label: "Turn off", tint: Mono.error) {
+                SheetAction(icon: "xmark.circle", label: String(localized: "Turn off"), tint: Mono.error) {
                     sleep.cancel()
-                    done("Sleep timer turned off")
+                    done(String(localized: "Sleep timer turned off"))
                 }
             }
             Color.clear.frame(height: 8)
@@ -110,7 +110,7 @@ struct SleepTimerSheet: View {
 
     private func set(_ m: Int) {
         player.audio.sleep.set(minutes: m)
-        done("Sleep timer set for \(SleepTimer.minutesLabel(m))")
+        done(String(localized: "Sleep timer set for \(SleepTimer.minutesLabel(m))"))
     }
 
     private func done(_ toast: String?) {

@@ -12,31 +12,31 @@ struct TrackMenuExtras: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            SheetAction(icon: "link", label: "Copy link") {
+            SheetAction(icon: "link", label: String(localized: "Copy link")) {
                 UIPasteboard.general.string = MenuStore.link("track", track.id).absoluteString
-                router.showToast("Link copied to clipboard!")
+                router.showToast(String(localized: "Link copied to clipboard!"))
                 dismiss()
             }
-            SheetAction(icon: "info.circle", label: "Track info") { info = true }
+            SheetAction(icon: "info.circle", label: String(localized: "Track info")) { info = true }
             if let slot, library.playlist(slot.id)?.tracks[safe: slot.index]?.track.id == track.id {
-                SheetAction(icon: "minus.circle", label: "Remove from playlist") {
+                SheetAction(icon: "minus.circle", label: String(localized: "Remove from playlist")) {
                     library.removeAt(slot.id, slot.index)
-                    router.showToast("Removed from playlist")
+                    router.showToast(String(localized: "Removed from playlist"))
                     dismiss()
                 }
             }
-            SheetAction(icon: "nosign", label: menu.isBlocked(track: track.id) ? "Unblock track" : "Block track") {
+            SheetAction(icon: "nosign", label: menu.isBlocked(track: track.id) ? String(localized: "Unblock track") : String(localized: "Block track")) {
                 router.showToast(menu.toggleBlock(track))
                 dismiss()
             }
             if let albumId = track.albumId {
-                SheetAction(icon: "nosign", label: menu.isBlocked(album: albumId) ? "Unblock album" : "Block album") {
-                    router.showToast(menu.toggleBlock(Album(id: albumId, title: track.albumTitle ?? "Unknown Album", artists: track.artists, artwork: track.artwork)))
+                SheetAction(icon: "nosign", label: menu.isBlocked(album: albumId) ? String(localized: "Unblock album") : String(localized: "Block album")) {
+                    router.showToast(menu.toggleBlock(Album(id: albumId, title: track.albumTitle ?? String(localized: "Unknown Album"), artists: track.artists, artwork: track.artwork)))
                     dismiss()
                 }
             }
             if let artist = track.artists.first(where: { !$0.id.isEmpty }) {
-                SheetAction(icon: "nosign", label: menu.isBlocked(artist: artist.id) ? "Unblock artist" : "Block artist") {
+                SheetAction(icon: "nosign", label: menu.isBlocked(artist: artist.id) ? String(localized: "Unblock artist") : String(localized: "Block artist")) {
                     router.showToast(menu.toggleBlock(artist: artist))
                     dismiss()
                 }
@@ -86,13 +86,13 @@ struct TrackInfoSheet: View {
                 .padding(.horizontal, 20).padding(.top, 24).padding(.bottom, 12)
             row("Title", track.title)
             row("Artist", track.artistLine)
-            row("Album", track.albumTitle ?? album?.title ?? "Unknown")
+            row("Album", track.albumTitle ?? album?.title ?? String(localized: "Unknown"))
             if let a = album?.artistLine, album?.artists.isEmpty == false { row("Album Artist", a) }
-            if let n = full.trackNumber { row("Track Number", "\(n)") }
-            if let n = full.discNumber { row("Disc Number", "\(n)") }
+            if let n = full.trackNumber { row("Track Number", n.formatted()) }
+            if let n = full.discNumber { row("Disc Number", n.formatted()) }
             row("Duration", formatDuration(track.durationMs))
-            row("Release Date", album?.releaseDate.map(dateLabel) ?? "Unknown")
-            row("Explicit", track.explicit ? "Yes" : "No")
+            row("Release Date", album?.releaseDate.map(dateLabel) ?? String(localized: "Unknown"))
+            row("Explicit", track.explicit ? String(localized: "Yes") : String(localized: "No"))
             row("Quality", quality)
             row("Track ID", track.id)
             if let id = track.albumId { row("Album ID", id) }
@@ -108,18 +108,19 @@ struct TrackInfoSheet: View {
     private var quality: String {
         guard player.currentTrack?.id == track.id, let s = player.stream else { return library.state.quality.label }
         var parts = [s.quality.label, s.format.uppercased()]
-        if let b = s.bitrate { parts.append("\(b) kbps") }
+        if let b = s.bitrate { parts.append(String(localized: "\(b) kbps")) }
         return parts.joined(separator: " · ")
     }
 
     private func dateLabel(_ raw: String) -> String {
         let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
         f.dateFormat = "yyyy-MM-dd"
         guard let d = f.date(from: String(raw.prefix(10))) else { return raw }
         return d.formatted(date: .long, time: .omitted)
     }
 
-    private func row(_ label: String, _ value: String) -> some View {
+    private func row(_ label: LocalizedStringKey, _ value: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             Text(label).mono(.bodyMedium).foregroundStyle(Mono.muted).frame(width: 110, alignment: .leading)
             Text(value).mono(.bodyMedium).foregroundStyle(Mono.text).textSelection(.enabled)
@@ -195,7 +196,7 @@ struct EntityMenuSheet: View {
         let url = MenuStore.link(target.kind, target.id)
         let pinned = menu.isPinned(target.kind, target.id)
         VStack(spacing: 0) {
-            SheetHeader(artwork: AnyView(Artwork(url: target.cover, radius: 4, circle: target.kind == "artist", pixels: 160).frame(width: 52, height: 52)), title: target.name, subtitle: target.kind == "album" ? "Album" : "Artist")
+            SheetHeader(artwork: AnyView(Artwork(url: target.cover, radius: 4, circle: target.kind == "artist", pixels: 160).frame(width: 52, height: 52)), title: target.name, subtitle: target.kind == "album" ? String(localized: "Album") : String(localized: "Artist"))
                 .padding(.top, 8)
             Divider().overlay(Mono.line)
             Color.clear.frame(height: 6)
@@ -210,14 +211,14 @@ struct EntityMenuSheet: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(RowPressStyle())
-            SheetAction(icon: "link", label: "Copy link") {
+            SheetAction(icon: "link", label: String(localized: "Copy link")) {
                 UIPasteboard.general.string = url.absoluteString
-                router.showToast("Link copied to clipboard!")
+                router.showToast(String(localized: "Link copied to clipboard!"))
                 dismiss()
             }
-            SheetAction(icon: pinned ? "pin.slash" : "pin", label: pinned ? "Unpin" : "Pin") {
+            SheetAction(icon: pinned ? "pin.slash" : "pin", label: pinned ? String(localized: "Unpin") : String(localized: "Pin")) {
                 let on = menu.togglePin(target.kind, id: target.id, name: target.name, cover: target.cover)
-                router.showToast(on ? "Pinned to Library" : "Unpinned from Library")
+                router.showToast(on ? String(localized: "Pinned to Library") : String(localized: "Unpinned from Library"))
                 dismiss()
             }
             SheetAction(icon: "nosign", label: blockLabel) {
@@ -234,8 +235,8 @@ struct EntityMenuSheet: View {
 
     private var blockLabel: String {
         switch target {
-        case .album(let a): menu.isBlocked(album: a.id) ? "Unblock album" : "Block album"
-        case .artist(let a): menu.isBlocked(artist: a.id) ? "Unblock artist" : "Block artist"
+        case .album(let a): menu.isBlocked(album: a.id) ? String(localized: "Unblock album") : String(localized: "Block album")
+        case .artist(let a): menu.isBlocked(artist: a.id) ? String(localized: "Unblock artist") : String(localized: "Block artist")
         }
     }
 }

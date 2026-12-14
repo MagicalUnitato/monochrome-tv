@@ -29,11 +29,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import java.text.NumberFormat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import st.monochrome.app.R
 import st.monochrome.app.ui.theme.Mono
 
 @Composable
@@ -46,7 +49,7 @@ fun OfflineBanner(modifier: Modifier = Modifier) {
             Icon(if (mode) Icons.Rounded.AirplanemodeActive else Icons.Rounded.WifiOff, null, tint = Mono.Text, modifier = Modifier.size(14.dp))
             Spacer(Modifier.width(8.dp))
             Text(
-                if (mode) "Offline mode · only downloads play" else "No connection · only downloads play",
+                stringResource(if (mode) R.string.offline_banner_mode else R.string.offline_banner_no_connection),
                 style = MaterialTheme.typography.labelMedium,
                 color = Mono.Text,
             )
@@ -72,9 +75,9 @@ fun ExportHost(modifier: Modifier = Modifier) {
             progress = null
             mono.toast(
                 when {
-                    count == 0 -> "Couldn't export downloads"
-                    count == 1 && req.ids.size == 1 -> "Song exported"
-                    else -> "Exported $count ${if (count == 1) "song" else "songs"}"
+                    count == 0 -> mono.str(R.string.export_failed)
+                    count == 1 && req.ids.size == 1 -> mono.str(R.string.export_single_done)
+                    else -> mono.plural(R.plurals.export_done, count, count)
                 },
             )
         }
@@ -88,7 +91,7 @@ fun ExportHost(modifier: Modifier = Modifier) {
 
     progress?.let { p ->
         Pill(modifier) {
-            Text("Exporting · ${(p * 100).toInt()}%", style = MaterialTheme.typography.labelMedium, color = Mono.Text)
+            Text(stringResource(R.string.export_progress, NumberFormat.getPercentInstance().format((p * 100).toInt() / 100.0)), style = MaterialTheme.typography.labelMedium, color = Mono.Text)
         }
     }
 }

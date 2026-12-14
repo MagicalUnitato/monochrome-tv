@@ -1,5 +1,7 @@
 package st.monochrome.app.data
 
+import android.content.res.Resources
+import st.monochrome.app.R
 import st.monochrome.core.ImportProgressListener
 import st.monochrome.core.MonoCore
 import st.monochrome.core.detectImportFormat
@@ -7,7 +9,6 @@ import st.monochrome.core.exportFileName
 import st.monochrome.core.filterTracks
 import st.monochrome.core.missingTracksCsv
 import st.monochrome.core.missingTracksFileName
-import st.monochrome.core.missingTracksText
 import st.monochrome.core.parsePlaylist
 import st.monochrome.core.playlistTrackOrder
 
@@ -41,7 +42,9 @@ class PlaylistIO internal constructor(private val core: MonoCore) {
 
         fun filter(tracks: List<Track>, query: String): List<Int> = filterTracks(tracks, query).map { it.toInt() }
 
-        fun missingText(name: String, entries: List<ImportEntry>): String = missingTracksText(name, entries)
+        fun missingText(res: Resources, name: String, entries: List<ImportEntry>): String =
+            res.getString(R.string.playlist_import_missing_text_header, name) + "\n\n" +
+                entries.joinToString("\n") { if (it.artist.isEmpty()) it.title else "${it.artist} - ${it.title}" }
 
         fun missingCsv(entries: List<ImportEntry>): String = missingTracksCsv(entries)
 
@@ -59,11 +62,11 @@ val ImportFormat.label: String get() = when (this) {
     ImportFormat.M3U -> "M3U"
 }
 
-val PlaylistSort.label: String get() = when (this) {
-    PlaylistSort.CUSTOM -> "Playlist Order"
-    PlaylistSort.ADDED_NEWEST -> "Date Added (Newest)"
-    PlaylistSort.ADDED_OLDEST -> "Date Added (Oldest)"
-    PlaylistSort.TITLE -> "Title (A-Z)"
-    PlaylistSort.ARTIST -> "Artist (A-Z)"
-    PlaylistSort.ALBUM -> "Album (A-Z)"
+val PlaylistSort.labelRes: Int get() = when (this) {
+    PlaylistSort.CUSTOM -> R.string.playlist_sort_custom
+    PlaylistSort.ADDED_NEWEST -> R.string.playlist_sort_added_newest
+    PlaylistSort.ADDED_OLDEST -> R.string.playlist_sort_added_oldest
+    PlaylistSort.TITLE -> R.string.playlist_sort_title
+    PlaylistSort.ARTIST -> R.string.playlist_sort_artist
+    PlaylistSort.ALBUM -> R.string.playlist_sort_album
 }

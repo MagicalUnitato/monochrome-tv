@@ -83,19 +83,19 @@ struct SelectionBar: View {
                     }
                     item("text.badge.plus", "Add to queue") {
                         tracks.forEach(player.addToQueue)
-                        router.showToast("Added \(plural(tracks.count, "track")) to queue")
+                        router.showToast(String(localized: "Added \(tracks.count) tracks to queue"))
                     }
                     item("plus.circle", "Add to playlist") {
                         router.addToPlaylist = tracks
                     }
                     item("arrow.down.circle", "Download") {
                         downloads.download(tracks)
-                        router.showToast("Downloading \(plural(tracks.count, "track"))")
+                        router.showToast(String(localized: "Downloading \(tracks.count) tracks"))
                     }
                     item(allLiked(tracks) ? "heart.fill" : "heart", allLiked(tracks) ? "Unlike" : "Like") {
                         let unlike = allLiked(tracks)
                         for t in tracks where library.isLiked(t.id) == unlike { library.toggleLike(t) }
-                        router.showToast(unlike ? "Removed from Liked Songs" : "Added to Liked Songs")
+                        router.showToast(unlike ? String(localized: "Removed from Liked Songs") : String(localized: "Added to Liked Songs"))
                     }
                 }
             }
@@ -113,7 +113,7 @@ struct SelectionBar: View {
         !tracks.isEmpty && tracks.allSatisfy { library.isLiked($0.id) }
     }
 
-    private func item(_ icon: String, _ label: String, action: @escaping () -> Void) -> some View {
+    private func item(_ icon: String, _ label: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         Button {
             action()
             selection.clear()

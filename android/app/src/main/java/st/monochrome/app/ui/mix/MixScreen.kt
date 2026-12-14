@@ -1,5 +1,8 @@
 package st.monochrome.app.ui.mix
 
+import st.monochrome.app.i18n.mixTitle
+import st.monochrome.app.i18n.mixSubtitle
+import androidx.compose.ui.platform.LocalResources
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -77,14 +80,24 @@ import st.monochrome.app.ui.components.TrackRow
 import st.monochrome.app.ui.theme.LocalAccent
 import st.monochrome.app.ui.theme.Mono
 import st.monochrome.app.ui.theme.rememberAccent
-
-private const val NO_TRACKS = "Could not start infinite radio: No tracks found"
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
+import st.monochrome.app.R
 
 fun MonoActions.startRadio(seeds: List<Track>, title: String, type: String) {
     val playable = seeds.filter { it.playable }
-    if (playable.isEmpty()) return toast(NO_TRACKS)
-    player.startRadio(playable, RadioApi.title(title))
-    toast("Started radio based on $type: $title")
+    if (playable.isEmpty()) return toast(str(R.string.mix_toast_radio_no_tracks))
+    val name = title.trim()
+    player.startRadio(playable, if (name.isEmpty()) str(R.string.mix_radio) else str(R.string.mix_radio_named, name))
+    toast(
+        when (type) {
+            "album" -> str(R.string.mix_toast_radio_album, title)
+            "artist" -> str(R.string.mix_toast_radio_artist, title)
+            "track" -> str(R.string.mix_toast_radio_track, title)
+            "playlist" -> str(R.string.mix_toast_radio_playlist, title)
+            else -> str(R.string.mix_toast_radio_started, title)
+        },
+    )
 }
 
 @Composable
@@ -99,22 +112,22 @@ fun RadioMixButtons(kind: String, title: String, id: String? = null, tracks: Lis
             scope.launch {
                 runCatching { mono.container.radio.seeds(kind, id) }
                     .onSuccess { mono.startRadio(it, title, kind) }
-                    .onFailure { mono.toast(NO_TRACKS) }
+                    .onFailure { mono.toast(mono.str(R.string.mix_toast_radio_no_tracks)) }
                 loading = false
             }
         }
     }) {
-        Icon(Icons.Rounded.Radio, "Start radio", tint = Mono.Muted, modifier = Modifier.size(26.dp))
+        Icon(Icons.Rounded.Radio, stringResource(R.string.action_start_radio), tint = Mono.Muted, modifier = Modifier.size(26.dp))
     }
     if (mixArtist != null) IconButton(onClick = { mono.openMix(RadioApi.artistMix(mixArtist)) }) {
-        Icon(Icons.Rounded.AutoAwesomeMotion, "Start mix", tint = Mono.Muted, modifier = Modifier.size(26.dp))
+        Icon(Icons.Rounded.AutoAwesomeMotion, stringResource(R.string.mix_start_mix), tint = Mono.Muted, modifier = Modifier.size(26.dp))
     }
 }
 
 @Composable
 fun RadioLoadingLabel(modifier: Modifier = Modifier) {
     Text(
-        "Finding more songs for you...",
+        stringResource(R.string.mix_radio_loading),
         style = MaterialTheme.typography.labelSmall,
         color = Color.White.copy(alpha = 0.6f),
         modifier = modifier,
@@ -131,7 +144,7 @@ class MixViewModel(private val radio: RadioApi, private val id: String, private 
         _state.value = Loadable.Loading
         viewModelScope.launch {
             _state.value = runCatching { Loadable.Ready(radio.mix(id, saved?.title, saved?.subtitle?.ifBlank { null })) }
-                .getOrElse { Loadable.Failed("Could not load mix details.") }
+                .getOrElse { Loadable.Failed("") }
         }
     }
 }
@@ -147,7 +160,7 @@ fun MixScreen(id: String, contentPadding: PaddingValues) {
     when (val s = state) {
         Loadable.Loading -> LoadingState()
         is Loadable.Failed -> Box(Modifier.fillMaxSize().statusBarsPadding(), contentAlignment = Alignment.Center) {
-            MessageState(s.message, "Check your connection and try again.", action = "Retry", onAction = vm::load)
+            MessageState(stringResource(R.string.mix_load_failed), stringResource(R.string.error_check_connection), action = stringResource(R.string.action_retry), onAction = vm::load)
         }
         is Loadable.Ready -> MixContent(id, s.value, contentPadding)
     }
@@ -157,12 +170,15 @@ fun MixScreen(id: String, contentPadding: PaddingValues) {
 private fun MixContent(id: String, page: MixPage, contentPadding: PaddingValues) {
     val mono = LocalMono.current
     val mix = page.mix
+    val res = LocalResources.current
+    val title = res.mixTitle(mix)
+    val subtitle = res.mixSubtitle(mix)
     val accent by rememberAccent(mix.cover)
     val lib by mono.library.state.collectAsStateWithLifecycle()
     val player by mono.player.state.collectAsStateWithLifecycle()
     val saved = lib.isSaved("mix", id)
     val listState = rememberLazyListState()
-    val playingHere = player.currentFrom == mix.title && page.tracks.any { it.id == player.current?.id }
+    val playingHere = player.currentFrom == title && page.tracks.any { it.id == player.current?.id }
     val ref = ItemRef(kind = "mix", id = id, title = mix.title, subtitle = mix.subtitle, artwork = mix.cover, count = page.tracks.size)
 
     LaunchedEffect(id) {
@@ -170,7 +186,7 @@ private fun MixContent(id: String, page: MixPage, contentPadding: PaddingValues)
     }
 
     CompositionLocalProvider(LocalAccent provides accent) {
-        DetailScaffold(mix.title, listState, accent, threshold = 700) {
+        DetailScaffold(title, listState, accent, threshold = 700) {
             LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = contentPadding) {
                 item {
                     Box(Modifier.fillMaxWidth()) {
@@ -196,14 +212,14 @@ private fun MixContent(id: String, page: MixPage, contentPadding: PaddingValues)
                                 radius = 8.dp,
                             )
                             Spacer(Modifier.height(24.dp))
-                            Text("MIX", style = MaterialTheme.typography.labelMedium, color = Mono.Muted)
+                            Text(stringResource(R.string.mix_label), style = MaterialTheme.typography.labelMedium, color = Mono.Muted)
                             Spacer(Modifier.height(4.dp))
-                            Text(mix.title, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                            Text(title, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
                             Spacer(Modifier.height(6.dp))
-                            Text(mix.subtitle, style = MaterialTheme.typography.bodyMedium, color = Mono.Muted, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = Mono.Muted, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             Spacer(Modifier.height(4.dp))
                             Text(
-                                "${page.tracks.size} ${if (page.tracks.size == 1) "song" else "songs"}",
+                                pluralStringResource(R.plurals.mix_song_count, page.tracks.size, page.tracks.size),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = Mono.Muted,
                             )
@@ -217,30 +233,30 @@ private fun MixContent(id: String, page: MixPage, contentPadding: PaddingValues)
                     ) {
                         IconButton(onClick = {
                             mono.library.toggleSaved(ref)
-                            mono.toast(if (saved) "Removed from Library" else "Saved to Library")
+                            mono.toast(mono.str(if (saved) R.string.toast_removed_from_library else R.string.toast_saved_to_library))
                         }) {
                             Icon(
                                 if (saved) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
-                                if (saved) "Remove from library" else "Save to library",
+                                stringResource(if (saved) R.string.action_remove_from_library else R.string.action_save_to_library),
                                 tint = if (saved) accent else Mono.Muted,
                                 modifier = Modifier.size(28.dp),
                             )
                         }
-                        DownloadButton(page.tracks, mix.title)
+                        DownloadButton(page.tracks, title)
                         Spacer(Modifier.weight(1f))
-                        IconButton(onClick = { mono.player.play(page.tracks, shuffle = true, from = mix.title) }) {
-                            Icon(Icons.Rounded.Shuffle, "Shuffle", tint = Mono.Muted, modifier = Modifier.size(26.dp))
+                        IconButton(onClick = { mono.player.play(page.tracks, shuffle = true, from = title) }) {
+                            Icon(Icons.Rounded.Shuffle, stringResource(R.string.action_shuffle), tint = Mono.Muted, modifier = Modifier.size(26.dp))
                         }
                         Spacer(Modifier.width(8.dp))
                         Box(
                             Modifier.size(56.dp).clip(CircleShape).background(accent).clickable {
-                                if (playingHere) mono.player.toggle() else mono.player.play(page.tracks, from = mix.title)
+                                if (playingHere) mono.player.toggle() else mono.player.play(page.tracks, from = title)
                             },
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
                                 if (playingHere && player.playWhenReady) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                                "Play",
+                                stringResource(R.string.action_play),
                                 tint = Color.Black,
                                 modifier = Modifier.size(30.dp),
                             )
@@ -248,7 +264,7 @@ private fun MixContent(id: String, page: MixPage, contentPadding: PaddingValues)
                     }
                 }
                 itemsIndexed(page.tracks) { i, t ->
-                    TrackRow(t, onClick = { mono.player.play(page.tracks, i, from = mix.title) })
+                    TrackRow(t, onClick = { mono.player.play(page.tracks, i, from = title) })
                 }
             }
         }

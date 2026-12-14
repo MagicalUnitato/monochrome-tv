@@ -69,7 +69,7 @@ struct DetailActions: View {
 }
 
 @MainActor private func failure(_ title: String, retry: @escaping @MainActor () -> Void) -> some View {
-    Pending { MessageState(icon: "wifi.exclamationmark", title: title, message: "Check your connection and try again.", action: "Retry", onAction: retry) }
+    Pending { MessageState(icon: "wifi.exclamationmark", title: title, message: String(localized: "Check your connection and try again."), action: String(localized: "Retry"), onAction: retry) }
 }
 
 private struct Pending<Content: View>: View {
@@ -80,7 +80,7 @@ private struct Pending<Content: View>: View {
         content
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay(alignment: .topLeading) {
-                IconButton(icon: "chevron.left", size: 18, frame: 44, glass: true) { dismiss() }
+                IconButton(icon: "chevron.backward", size: 18, frame: 44, glass: true) { dismiss() }
                     .padding(.leading, 4)
             }
     }
@@ -106,7 +106,7 @@ struct AlbumScreen: View {
             if case .ready = state { return }
             state = .loading
             if model.downloads.offline, let page = model.downloads.offlineAlbum(id) { state = .ready(page); return }
-            do { state = .ready(try await model.data.album(id)) } catch { state = model.downloads.offlineAlbum(id).map { .ready($0) } ?? .failed("Couldn't load this album") }
+            do { state = .ready(try await model.data.album(id)) } catch { state = model.downloads.offlineAlbum(id).map { .ready($0) } ?? .failed(String(localized: "Couldn't load this album")) }
         }
     }
 }
@@ -136,7 +136,7 @@ private struct AlbumContent: View {
                     Button {
                         library.toggleAlbum(album)
                         let liked = !saved && UserDefaults.standard.bool(forKey: HomePrefs.likeAlbumTracks) ? library.likeAll(page.tracks) : 0
-                        router.showToast(saved ? "Removed from Library" : liked > 0 ? "Saved to Library and liked \(liked) \(liked == 1 ? "song" : "songs")" : "Saved to Library")
+                        router.showToast(saved ? String(localized: "Removed from Library") : liked > 0 ? String(localized: "Saved to Library and liked \(liked) songs") : String(localized: "Saved to Library"))
                     } label: {
                         Image(systemName: saved ? "checkmark.circle.fill" : "plus.circle")
                             .font(.system(size: 26))
@@ -145,7 +145,7 @@ private struct AlbumContent: View {
                             .frame(width: 48, height: 48)
                     }
                     .buttonStyle(PressStyle(scale: 0.85))
-                    .accessibilityLabel(saved ? "Remove album from Library" : "Save album to Library")
+                    .accessibilityLabel(saved ? String(localized: "Remove album from Library") : String(localized: "Save album to Library"))
                     DownloadButton(tracks: page.tracks, size: 26, tint: accent)
                     RadioMixButtons(kind: .album, id: album.id, title: album.title, mix: album.artists.first { !$0.id.isEmpty }.map { MixIds.artist($0.id) })
                 }))
@@ -222,7 +222,7 @@ private struct AlbumHeader: View {
                 }
             }
             .padding(.top, 6)
-            Text([album.typeLabel, album.year, plural(page.tracks.count, "song"), page.totalDurationMs > 0 ? formatMinutes(page.totalDurationMs) : nil].compactMap { $0 }.joined(separator: " · "))
+            Text([album.typeLabel, album.year, songCount(page.tracks.count), page.totalDurationMs > 0 ? formatTotalDuration(page.totalDurationMs) : nil].compactMap { $0 }.joined(separator: " · "))
                 .mono(.bodyMedium).foregroundStyle(Mono.muted).padding(.top, 4)
         }
         .padding(.horizontal, 24)
@@ -257,7 +257,7 @@ struct ArtistScreen: View {
         .task(id: attempt) {
             if case .ready = state { return }
             state = .loading
-            do { state = .ready(try await model.data.artist(id)) } catch { state = .failed("Couldn't load this artist") }
+            do { state = .ready(try await model.data.artist(id)) } catch { state = .failed(String(localized: "Couldn't load this artist")) }
         }
     }
 }
@@ -279,7 +279,7 @@ private struct ArtistContent: View {
             LazyVStack(alignment: .leading, spacing: 0) {
                 ParallaxHero(url: page.banner ?? artist.avatar, name: artist.name)
                 DetailActions(tracks: page.topTracks, from: artist.name, leading: AnyView(HStack(spacing: 4) {
-                    PillButton(title: following ? "Following" : "Follow", icon: following ? "checkmark" : nil) { library.toggleArtist(artist) }
+                    PillButton(title: following ? String(localized: "Following") : String(localized: "Follow"), icon: following ? "checkmark" : nil) { library.toggleArtist(artist) }
                     RadioMixButtons(kind: .artist, id: artist.id, title: artist.name, mix: MixIds.artist(artist.id))
                 }))
                 .padding(.leading, 20)
@@ -288,9 +288,9 @@ private struct ArtistContent: View {
                 ArtistAbout(artist: artist)
                 PopularTracks(page: page)
                 InLibrarySection(artist: artist)
-                AlbumSection(title: "Albums", albums: page.albums)
-                AlbumSection(title: "Singles & EPs", albums: page.singles)
-                AlbumSection(title: "Compilations", albums: page.compilations)
+                AlbumSection(title: String(localized: "Albums"), albums: page.albums)
+                AlbumSection(title: String(localized: "Singles & EPs"), albums: page.singles)
+                AlbumSection(title: String(localized: "Compilations"), albums: page.compilations)
                 SimilarArtistsSection(artist: artist)
                 if !page.albums.isEmpty || !page.singles.isEmpty { DiscographyButton(artist: artist) }
                 Color.clear.frame(height: 24)
@@ -298,7 +298,7 @@ private struct ArtistContent: View {
         }
         .modifier(ExtractedAccent(url: artist.avatar ?? page.banner, accent: $accent))
         .overlay(alignment: .topTrailing) { EntityMenuButton(target: .artist(artist)) }
-        .onAppear { library.recordRecent(.artist, id: artist.id, title: artist.name, subtitle: "Artist", artwork: artist.avatar) }
+        .onAppear { library.recordRecent(.artist, id: artist.id, title: artist.name, subtitle: nil, artwork: artist.avatar) }
     }
 }
 
@@ -354,7 +354,7 @@ struct CollectionScreen: View {
 
     var body: some View {
         let liked = kind == .liked
-        let title = liked ? "Liked Songs" : "Recently played"
+        let title = liked ? String(localized: "Liked Songs") : String(localized: "Recently played")
         let tracks = liked ? library.state.liked.map(\.value) : library.state.history.map(\.value)
         let tint = liked ? Color(white: 0.54) : Color(white: 0.29)
         DetailScaffold(title: title, tint: tint, threshold: 200) {
@@ -377,7 +377,7 @@ private struct CollectionBody: View {
         LazyVStack(alignment: .leading, spacing: 0) {
             VStack(alignment: .leading, spacing: 6) {
                 Text(title).mono(.displayMedium).foregroundStyle(Mono.text)
-                Text(plural(tracks.count, "song")).mono(.bodyMedium).foregroundStyle(Mono.muted)
+                Text(songCount(tracks.count)).mono(.bodyMedium).foregroundStyle(Mono.muted)
                 if !tracks.isEmpty {
                     DetailActions(tracks: tracks, from: title, leading: AnyView(Group {
                         if !liked {
@@ -395,9 +395,9 @@ private struct CollectionBody: View {
             .background(LinearGradient(colors: [tint.opacity(0.45), Mono.black], startPoint: .top, endPoint: .bottom).stretchy())
             if tracks.isEmpty {
                 if liked {
-                    MessageState(icon: "heart", title: "Songs you like will appear here", message: "Tap the heart in the player to save a song.")
+                    MessageState(icon: "heart", title: String(localized: "Songs you like will appear here"), message: String(localized: "Tap the heart in the player to save a song."))
                 } else {
-                    MessageState(icon: "clock.arrow.circlepath", title: "Nothing played yet", message: "Your listening history stays on this device.")
+                    MessageState(icon: "clock.arrow.circlepath", title: String(localized: "Nothing played yet"), message: String(localized: "Your listening history stays on this device."))
                 }
             }
             ForEach(Array(tracks.enumerated()), id: \.offset) { i, t in
@@ -437,9 +437,9 @@ struct PlaylistScreen: View {
                 switch remote {
                 case .loading: Pending { LoadingState() }
                 case .failed(let m):
-                    Pending { MessageState(icon: "wifi.exclamationmark", title: "Couldn't load playlist", message: m, action: "Retry") { attempt += 1 } }
+                    Pending { MessageState(icon: "wifi.exclamationmark", title: String(localized: "Couldn't load playlist"), message: m, action: String(localized: "Retry")) { attempt += 1 } }
                 case .ready(nil):
-                    Pending { MessageState(icon: "music.note.list", title: "Playlist not found", message: "It may be private or deleted.", action: "Go back") { router.back() } }
+                    Pending { MessageState(icon: "music.note.list", title: String(localized: "Playlist not found"), message: String(localized: "It may be private or deleted."), action: String(localized: "Go back")) { router.back() } }
                 case .ready(let p?): PlaylistContent(playlist: p, editable: false)
                 }
             }
@@ -452,7 +452,7 @@ struct PlaylistScreen: View {
             do { remote = .ready(try await model.data.publicPlaylist(id)) } catch MonoError.notFound {
                 remote = .ready(nil)
             } catch {
-                remote = .failed("Check your connection and try again.")
+                remote = .failed(String(localized: "Check your connection and try again."))
             }
         }
     }
@@ -493,7 +493,7 @@ private struct PlaylistContent: View {
             LazyVStack(alignment: .leading, spacing: 0) {
                 header(tracks)
                 if tracks.isEmpty {
-                    MessageState(icon: "music.note.list", title: "This playlist is empty", message: editable ? "Long-press any song and choose Add to playlist." : nil)
+                    MessageState(icon: "music.note.list", title: String(localized: "This playlist is empty"), message: editable ? String(localized: "Long-press any song and choose Add to playlist.") : nil)
                 }
                 if reorder && editable {
                     ForEach(order) { r in
@@ -516,7 +516,7 @@ private struct PlaylistContent: View {
         .trackSelectable("playlist:\(playlist.id)")
         .onAppear {
             order = keyed(playlist.tracks)
-            library.recordRecent(.playlist, id: playlist.id, title: playlist.name, subtitle: "Playlist", artwork: playlist.cover ?? playlist.images.first)
+            library.recordRecent(.playlist, id: playlist.id, title: playlist.name, subtitle: nil, artwork: playlist.cover ?? playlist.images.first)
         }
         .onChange(of: playlist.tracks) { _, t in if dragging == nil { order = keyed(t) } }
         .sheet(isPresented: Binding(get: { ask == .edit }, set: { if !$0 { ask = nil } })) {
@@ -531,7 +531,7 @@ private struct PlaylistContent: View {
             case .delete:
                 Button("Delete", role: .destructive) {
                     library.deletePlaylist(playlist.id)
-                    router.showToast("Playlist deleted")
+                    router.showToast(String(localized: "Playlist deleted"))
                     router.back()
                 }
             case .share:
@@ -559,9 +559,9 @@ private struct PlaylistContent: View {
 
     private var alertTitle: String {
         switch ask {
-        case .delete: "Delete playlist?"
-        case .share: "Make playlist public?"
-        case .login: "Sign in to share"
+        case .delete: String(localized: "Delete playlist?")
+        case .share: String(localized: "Make playlist public?")
+        case .login: String(localized: "Sign in to share")
         default: ""
         }
     }
@@ -582,7 +582,7 @@ private struct PlaylistContent: View {
                 if editable {
                     Image(systemName: playlist.isPublic ? "globe" : "lock.fill").font(.system(size: 12)).foregroundStyle(Mono.muted)
                 }
-                Text([editable ? (playlist.isPublic ? "Public" : "Private") : nil, plural(tracks.count, "song"), playlist.durationMs > 0 ? formatMinutes(playlist.durationMs) : nil].compactMap { $0 }.joined(separator: " · "))
+                Text([editable ? (playlist.isPublic ? String(localized: "Public") : String(localized: "Private")) : nil, songCount(tracks.count), playlist.durationMs > 0 ? formatTotalDuration(playlist.durationMs) : nil].compactMap { $0 }.joined(separator: " · "))
                     .mono(.bodyMedium).foregroundStyle(Mono.muted)
             }
             .padding(.top, 8)
@@ -604,8 +604,8 @@ private struct PlaylistContent: View {
                 } else {
                     let saved = library.isSaved(ref: playlist.id)
                     Button {
-                        library.setSaved(ItemRef(kind: .playlist, id: playlist.id, title: playlist.name, subtitle: plural(tracks.count, "song"), artwork: playlist.cover ?? playlist.images.first, count: tracks.count), saved: !saved)
-                        router.showToast(saved ? "Removed from Library" : "Saved to Library")
+                        library.setSaved(ItemRef(kind: .playlist, id: playlist.id, title: playlist.name, subtitle: songCount(tracks.count), artwork: playlist.cover ?? playlist.images.first, count: tracks.count), saved: !saved)
+                        router.showToast(saved ? String(localized: "Removed from Library") : String(localized: "Saved to Library"))
                     } label: {
                         Image(systemName: saved ? "checkmark.circle.fill" : "plus.circle")
                             .font(.system(size: 22))
@@ -614,11 +614,11 @@ private struct PlaylistContent: View {
                             .frame(width: 44, height: 44)
                     }
                     .buttonStyle(PressStyle(scale: 0.85))
-                    .accessibilityLabel(saved ? "Remove from Library" : "Save to Library")
+                    .accessibilityLabel(saved ? String(localized: "Remove from Library") : String(localized: "Save to Library"))
                     DownloadButton(tracks: tracks, size: 21, frame: 44, tint: accent)
                     IconButton(icon: "plus.square.on.square", size: 19, color: Mono.muted) {
                         let copy = library.createPlaylist(name: playlist.name, tracks: tracks, description: playlist.description ?? "", cover: playlist.cover)
-                        router.showToast("Saved to your playlists")
+                        router.showToast(String(localized: "Saved to your playlists"))
                         router.open(.playlist(copy.id))
                     }
                     IconButton(icon: "square.and.arrow.up", size: 19, color: Mono.muted) { sharing = true }

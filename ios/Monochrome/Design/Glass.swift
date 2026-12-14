@@ -85,7 +85,7 @@ extension View {
 }
 
 extension View {
-    func nativeNav(_ title: String, large: Bool = true) -> some View {
+    func nativeNav(_ title: LocalizedStringKey, large: Bool = true) -> some View {
         navigationTitle(title)
             .navigationBarTitleDisplayMode(large ? .large : .inline)
             .toolbar(.visible, for: .navigationBar)

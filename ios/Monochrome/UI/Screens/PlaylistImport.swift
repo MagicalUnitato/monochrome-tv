@@ -5,7 +5,7 @@ struct ImportPlaylistButton: View {
     @State private var open = false
 
     var body: some View {
-        PillButton(title: "Import playlist", icon: "square.and.arrow.down") { open = true }
+        PillButton(title: String(localized: "Import playlist"), icon: "square.and.arrow.down") { open = true }
             .sheet(isPresented: $open) { PlaylistImportSheet() }
     }
 }
@@ -14,7 +14,7 @@ struct ImportPlaylistButton: View {
 private final class ImportProgress {
     var current = 0
     var total = 0
-    var title = "Preparing import..."
+    var title = String(localized: "Preparing import...")
     var artist = ""
 }
 
@@ -62,7 +62,7 @@ private struct PlaylistImportSheet: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .background(Mono.raised)
-            .navigationTitle(report != nil ? "Note" : "Import playlist")
+            .navigationTitle(report != nil ? String(localized: "Note") : String(localized: "Import playlist"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if report == nil {
@@ -90,8 +90,8 @@ private struct PlaylistImportSheet: View {
     }
 
     @ViewBuilder private var form: some View {
-        EditorField(label: "Name", text: Binding(get: { name }, set: { name = String($0.prefix(100)) }))
-        EditorField(label: "Description", text: Binding(get: { description }, set: { description = String($0.prefix(500)) }), axis: .vertical)
+        EditorField(label: String(localized: "Name"), text: Binding(get: { name }, set: { name = String($0.prefix(100)) }))
+        EditorField(label: String(localized: "Description"), text: Binding(get: { description }, set: { description = String($0.prefix(500)) }), axis: .vertical)
         Toggle(isOn: $isPublic) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Public").mono(.titleSmall).foregroundStyle(Mono.text)
@@ -130,11 +130,11 @@ private struct PlaylistImportSheet: View {
             .padding(.vertical, 4)
         }
         HStack(spacing: 12) {
-            PillButton(title: fileName == nil ? "Choose file" : "Change file", icon: "doc") { picking = true }
+            PillButton(title: fileName == nil ? String(localized: "Choose file") : String(localized: "Change file"), icon: "doc") { picking = true }
             if let fileName, let parsed {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(fileName).mono(.titleSmall).foregroundStyle(Mono.text).lineLimit(1)
-                    Text(plural(parsed.entries.count, "song")).mono(.bodySmall).foregroundStyle(Mono.muted)
+                    Text(songCount(parsed.entries.count)).mono(.bodySmall).foregroundStyle(Mono.muted)
                 }
             }
         }
@@ -152,7 +152,7 @@ private struct PlaylistImportSheet: View {
             ProgressView(value: Double(p.current), total: Double(max(p.total, 1)))
                 .tint(Mono.text)
                 .padding(.top, 8)
-            Text("\(p.current) / \(p.total)").mono(.labelMedium).foregroundStyle(Mono.muted).monospacedDigit()
+            Text(verbatim: "\(p.current) / \(p.total)").mono(.labelMedium).foregroundStyle(Mono.muted).monospacedDigit()
             Text(p.title).mono(.titleMedium).foregroundStyle(Mono.text).lineLimit(1).padding(.top, 4)
             if !p.artist.isEmpty {
                 Text(p.artist).mono(.bodySmall).foregroundStyle(Mono.muted).lineLimit(1)
@@ -173,7 +173,7 @@ private struct PlaylistImportSheet: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Mono.elevated, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
         HStack(spacing: 10) {
-            PillButton(title: copied ? "Copied!" : "Copy to Clipboard", icon: "doc.on.doc") {
+            PillButton(title: copied ? String(localized: "Copied!") : String(localized: "Copy to Clipboard"), icon: "doc.on.doc") {
                 UIPasteboard.general.string = PlaylistIO.missingText(r.name, r.entries)
                 copied = true
                 Task {
@@ -181,18 +181,18 @@ private struct PlaylistImportSheet: View {
                     copied = false
                 }
             }
-            PillButton(title: "Export as CSV", icon: "square.and.arrow.up") {
+            PillButton(title: String(localized: "Export as CSV"), icon: "square.and.arrow.up") {
                 let url = FileManager.default.temporaryDirectory.appending(path: PlaylistIO.missingFileName(r.name))
                 do {
                     try PlaylistIO.missingCSV(r.entries).write(to: url, atomically: true, encoding: .utf8)
                     exportURL = url
                 } catch {
-                    router.showToast("Couldn't export file")
+                    router.showToast(String(localized: "Couldn't export file"))
                 }
             }
         }
         .padding(.top, 4)
-        PillButton(title: "OK", filled: true) {
+        PillButton(title: String(localized: "OK"), filled: true) {
             dismiss()
             router.open(.playlist(r.playlistId))
         }
@@ -203,14 +203,14 @@ private struct PlaylistImportSheet: View {
         switch f {
         case .csv:
             [
-                "Spotify: Export with Exportify (https://exportify.app/), then pick the .csv.",
-                "Apple Music: Export with TuneMyMusic (https://www.tunemymusic.com/transfer/spotify-to-apple-music), then pick the .csv. Apple Music exports match less reliably.",
-                "CSV headers must be in English.",
+                String(localized: "Spotify: Export with Exportify (https://exportify.app/), then pick the .csv."),
+                String(localized: "Apple Music: Export with TuneMyMusic (https://www.tunemymusic.com/transfer/spotify-to-apple-music), then pick the .csv. Apple Music exports match less reliably."),
+                String(localized: "CSV headers must be in English."),
             ]
-        case .jspf: ["JSON playlists, including MusicBrainz IDs."]
-        case .xspf: ["From VLC, Audacious, Clementine and others."]
-        case .xml: ["iTunes, Winamp and other XML playlists."]
-        case .m3u: ["Extended M3U / M3U8 files."]
+        case .jspf: [String(localized: "JSON playlists, including MusicBrainz IDs.")]
+        case .xspf: [String(localized: "From VLC, Audacious, Clementine and others.")]
+        case .xml: [String(localized: "iTunes, Winamp and other XML playlists.")]
+        case .m3u: [String(localized: "Extended M3U / M3U8 files.")]
         }
     }
 
@@ -239,7 +239,7 @@ private struct PlaylistImportSheet: View {
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         let f = PlaylistIO.format(for: url.lastPathComponent) ?? format
         guard let data = try? Data(contentsOf: url) else {
-            error = "Failed to parse \(f.label) file! Couldn't read the file."
+            error = String(localized: "Failed to parse \(f.label) file! Couldn't read the file.")
             return
         }
         let text = String(data: data, encoding: .utf8) ?? String(data: data, encoding: .isoLatin1) ?? ""
@@ -262,7 +262,7 @@ private struct PlaylistImportSheet: View {
     private func start() {
         let trimmed = name.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else {
-            error = "Please enter a playlist name."
+            error = String(localized: "Please enter a playlist name.")
             return
         }
         guard let parsed, let io = model.data.playlistIO else { return }
@@ -278,7 +278,7 @@ private struct PlaylistImportSheet: View {
                         p.current = current
                         p.total = total
                         if !title.isEmpty || !artist.isEmpty {
-                            p.title = title.isEmpty ? "Unknown track" : title
+                            p.title = title.isEmpty ? String(localized: "Unknown track") : title
                             p.artist = artist
                         }
                     }
@@ -287,7 +287,7 @@ private struct PlaylistImportSheet: View {
                 let created = library.createPlaylist(name: trimmed, tracks: r.tracks, description: description, cover: parsed.cover, isPublic: isPublic)
                 task = nil
                 if r.missing.isEmpty {
-                    router.showToast("Imported \(plural(r.tracks.count, "song"))")
+                    router.showToast(String(localized: "Imported \(r.tracks.count) songs"))
                     dismiss()
                     router.open(.playlist(created.id))
                 } else {

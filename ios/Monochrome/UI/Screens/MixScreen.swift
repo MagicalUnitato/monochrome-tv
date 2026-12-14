@@ -2,16 +2,26 @@ import SwiftUI
 
 extension AppModel {
     func startRadio(_ seeds: [Track], title: String, type: String) {
-        guard seeds.contains(where: \.playable) else { return router.showToast("Could not start infinite radio: No tracks found") }
+        guard seeds.contains(where: \.playable) else { return router.showToast(String(localized: "Could not start infinite radio: No tracks found")) }
         player.startRadio(seeds, name: radioName(title))
-        router.showToast("Started radio based on \(type): \(title)")
+        router.showToast(radioStarted(type: type, title: title))
+    }
+
+    private func radioStarted(type: String, title: String) -> String {
+        switch type {
+        case "album": String(localized: "Started radio based on album: \(title)")
+        case "artist": String(localized: "Started radio based on artist: \(title)")
+        case "playlist": String(localized: "Started radio based on playlist: \(title)")
+        case "mix": String(localized: "Started radio based on mix: \(title)")
+        default: String(localized: "Started radio based on track: \(title)")
+        }
     }
 
     func startRadio(kind: ItemKind, id: String, title: String) {
-        router.showToast("Starting radio…")
+        router.showToast(String(localized: "Starting radio…"))
         Task {
             do { startRadio(try await data.radioSeeds(kind: kind, id: id), title: title, type: kind.rawValue) } catch {
-                router.showToast("Could not start infinite radio: No tracks found")
+                router.showToast(String(localized: "Could not start infinite radio: No tracks found"))
             }
         }
     }
@@ -62,14 +72,14 @@ struct MixScreen: View {
             switch state {
             case .loading: LoadingState().frame(maxWidth: .infinity, maxHeight: .infinity)
             case .failed(let m):
-                MessageState(icon: "wifi.exclamationmark", title: "Could not load mix details.", message: m, action: "Retry") { attempt += 1 }
+                MessageState(icon: "wifi.exclamationmark", title: String(localized: "Could not load mix details."), message: m, action: String(localized: "Retry")) { attempt += 1 }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             case .ready(let page): MixContent(page: page)
             }
         }
         .overlay(alignment: .topLeading) {
             if case .ready = state {} else {
-                IconButton(icon: "chevron.left", size: 18, frame: 44, glass: true) { dismiss() }.padding(.leading, 4)
+                IconButton(icon: "chevron.backward", size: 18, frame: 44, glass: true) { dismiss() }.padding(.leading, 4)
             }
         }
         .background(Mono.black)
@@ -100,14 +110,15 @@ private struct MixContent: View {
 
     var body: some View {
         let mix = page.mix
+        let title = mix.displayTitle
         let saved = library.isSaved(ref: mix.id)
-        DetailScaffold(title: mix.title, tint: accent, threshold: 520) {
+        DetailScaffold(title: title, tint: accent, threshold: 520) {
             LazyVStack(alignment: .leading, spacing: 0) {
                 MixHeader(page: page, accent: accent)
-                DetailActions(tracks: page.tracks, from: mix.title, leading: AnyView(HStack(spacing: 0) {
+                DetailActions(tracks: page.tracks, from: title, leading: AnyView(HStack(spacing: 0) {
                     Button {
                         library.setSaved(ItemRef(kind: .mix, id: mix.id, title: mix.title, subtitle: mix.subtitle, artwork: mix.cover, count: page.tracks.count), saved: !saved)
-                        router.showToast(saved ? "Removed from Library" : "Saved to Library")
+                        router.showToast(saved ? String(localized: "Removed from Library") : String(localized: "Saved to Library"))
                     } label: {
                         Image(systemName: saved ? "checkmark.circle.fill" : "plus.circle")
                             .font(.system(size: 26))
@@ -116,13 +127,13 @@ private struct MixContent: View {
                             .frame(width: 48, height: 48)
                     }
                     .buttonStyle(PressStyle(scale: 0.85))
-                    .accessibilityLabel(saved ? "Remove mix from Library" : "Save mix to Library")
+                    .accessibilityLabel(saved ? String(localized: "Remove mix from Library") : String(localized: "Save mix to Library"))
                     DownloadButton(tracks: page.tracks, size: 26, tint: accent)
                 }))
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
                 ForEach(Array(page.tracks.enumerated()), id: \.element.id) { i, t in
-                    TrackRow(track: t, lead: .art) { player.play(page.tracks, start: i, from: mix.title) }
+                    TrackRow(track: t, lead: .art) { player.play(page.tracks, start: i, from: title) }
                 }
                 Color.clear.frame(height: 24)
             }
@@ -151,11 +162,11 @@ private struct MixHeader: View {
             }
             .aspectRatio(1 / 0.68, contentMode: .fit)
             .padding(.bottom, 24)
-            Text(mix.title).mono(.headlineMedium).foregroundStyle(Mono.text).multilineTextAlignment(.center).lineLimit(3)
-            if !mix.subtitle.isEmpty {
-                Text(mix.subtitle).mono(.titleMedium).foregroundStyle(accent).multilineTextAlignment(.center).lineLimit(2).padding(.top, 6)
+            Text(mix.displayTitle).mono(.headlineMedium).foregroundStyle(Mono.text).multilineTextAlignment(.center).lineLimit(3)
+            if !mix.displaySubtitle.isEmpty {
+                Text(mix.displaySubtitle).mono(.titleMedium).foregroundStyle(accent).multilineTextAlignment(.center).lineLimit(2).padding(.top, 6)
             }
-            Text(["Mix", plural(page.tracks.count, "song"), total > 0 ? formatMinutes(total) : nil].compactMap { $0 }.joined(separator: " · "))
+            Text([String(localized: "Mix"), songCount(page.tracks.count), total > 0 ? formatTotalDuration(total) : nil].compactMap { $0 }.joined(separator: " · "))
                 .mono(.bodyMedium).foregroundStyle(Mono.muted).padding(.top, 4)
         }
         .padding(.horizontal, 24)

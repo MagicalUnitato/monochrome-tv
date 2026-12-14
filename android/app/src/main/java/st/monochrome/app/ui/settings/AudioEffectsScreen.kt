@@ -84,6 +84,14 @@ import st.monochrome.core.EqBand
 import st.monochrome.core.FilterKind
 import st.monochrome.core.FreqPoint
 import st.monochrome.core.HeadphoneEntry
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalResources
+import java.text.NumberFormat
+import java.util.Locale
+import st.monochrome.app.R
+import androidx.annotation.StringRes
 
 @Composable
 fun AudioEffectsRow() {
@@ -93,8 +101,8 @@ fun AudioEffectsRow() {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text("Audio effects", style = MaterialTheme.typography.titleMedium)
-            Text("Equalizer, AutoEQ, mono and spatial audio", style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
+            Text(stringResource(R.string.audio_effects_title), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.audio_effects_row_detail), style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
         }
     }
     if (open) {
@@ -110,7 +118,7 @@ fun AudioEffectsRow() {
 @Composable
 private fun FxGroup(title: String) {
     Text(
-        title.uppercase(),
+        title.uppercase(LocalConfiguration.current.locales[0]),
         style = MaterialTheme.typography.labelSmall,
         color = Mono.Muted,
         modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 8.dp),
@@ -169,7 +177,7 @@ private fun <T> FxMenu(title: String, options: List<Pair<T, String>>, selected: 
             Modifier.fillMaxWidth().background(Mono.Raised, RoundedCornerShape(10.dp)).clickable { expanded = true }
                 .padding(horizontal = 12.dp, vertical = 8.dp),
         ) {
-            Text(title.uppercase(), style = MaterialTheme.typography.labelSmall, color = Mono.Faint)
+            Text(title.uppercase(LocalConfiguration.current.locales[0]), style = MaterialTheme.typography.labelSmall, color = Mono.Faint)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(options.firstOrNull { it.first == selected }?.second ?: "", style = MaterialTheme.typography.labelLarge, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
                 Icon(Icons.Rounded.UnfoldMore, null, tint = Mono.Muted, modifier = Modifier.size(14.dp))
@@ -187,10 +195,15 @@ private fun <T> FxMenu(title: String, options: List<Pair<T, String>>, selected: 
     }
 }
 
-private fun formatHz(f: Double): String =
-    if (f >= 1000) (if (f >= 10000) "%.0fk" else "%.1fk").format(f / 1000).replace(".0k", "k") else "%.0f".format(f)
+private fun formatHz(f: Double, locale: Locale): String {
+    val n = NumberFormat.getNumberInstance(locale).apply { isGroupingUsed = false }
+    if (f < 1000) return n.apply { maximumFractionDigits = 0 }.format(f)
+    return n.apply { maximumFractionDigits = if (f >= 10000) 0 else 1 }.format(f / 1000) + "k"
+}
 
-private fun formatDb(v: Double): String = (if (v > 0) "+" else "") + "%.1f dB".format(v)
+@Composable
+private fun formatDb(v: Double): String =
+    stringResource(R.string.audio_effects_db_value, (if (v > 0) "+" else "") + String.format(LocalConfiguration.current.locales[0], "%.1f", v))
 
 @Composable
 private fun EqGraph(eq: List<FreqPoint>, measurement: List<FreqPoint>, target: List<FreqPoint>, corrected: List<FreqPoint>, enabled: Boolean) {
@@ -223,12 +236,13 @@ private fun EqGraph(eq: List<FreqPoint>, measurement: List<FreqPoint>, target: L
 
 @Composable
 private fun BandEditor(band: EqBand, onChange: (EqBand) -> Unit, onRemove: (() -> Unit)?) {
+    val locale = LocalConfiguration.current.locales[0]
     var open by remember { mutableStateOf(false) }
     Column(Modifier.padding(horizontal = 20.dp, vertical = 2.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.width(80.dp).clickable { open = !open }) {
-                Text("${formatHz(band.freq)} Hz", style = MaterialTheme.typography.titleSmall, color = if (band.enabled) Mono.Text else Mono.Faint)
-                Text("${kindLabel(band.kind)} · Q ${"%.2f".format(band.q)}", style = MaterialTheme.typography.bodySmall, color = Mono.Faint)
+                Text(stringResource(R.string.audio_effects_hz_value, formatHz(band.freq, locale)), style = MaterialTheme.typography.titleSmall, color = if (band.enabled) Mono.Text else Mono.Faint)
+                Text(stringResource(R.string.audio_effects_band_detail, stringResource(kindLabel(band.kind)), String.format(locale, "%.2f", band.q)), style = MaterialTheme.typography.bodySmall, color = Mono.Faint)
             }
             Slider(
                 value = band.gain.toFloat(),
@@ -237,16 +251,16 @@ private fun BandEditor(band: EqBand, onChange: (EqBand) -> Unit, onRemove: (() -
                 colors = sliderColors(),
                 modifier = Modifier.weight(1f),
             )
-            Text("%+.1f".format(band.gain), style = MaterialTheme.typography.labelMedium, color = Mono.Muted, modifier = Modifier.widthIn(min = 44.dp))
+            Text(String.format(locale, "%+.1f", band.gain), style = MaterialTheme.typography.labelMedium, color = Mono.Muted, modifier = Modifier.widthIn(min = 44.dp))
         }
         if (open) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf(FilterKind.PEAKING to "Peaking", FilterKind.LOWSHELF to "Low shelf", FilterKind.HIGHSHELF to "High shelf").forEach { (k, n) ->
+                listOf(FilterKind.PEAKING to stringResource(R.string.audio_effects_filter_peaking), FilterKind.LOWSHELF to stringResource(R.string.audio_effects_filter_low_shelf), FilterKind.HIGHSHELF to stringResource(R.string.audio_effects_filter_high_shelf)).forEach { (k, n) ->
                     Chip(n, band.kind == k) { onChange(band.copy(kind = k)) }
                 }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Frequency", style = MaterialTheme.typography.bodySmall, color = Mono.Muted, modifier = Modifier.width(80.dp))
+                Text(stringResource(R.string.audio_effects_frequency), style = MaterialTheme.typography.bodySmall, color = Mono.Muted, modifier = Modifier.width(80.dp))
                 Slider(
                     value = log10(band.freq).toFloat(),
                     onValueChange = { onChange(band.copy(freq = 10.0.pow(it.toDouble()).roundToInt().toDouble())) },
@@ -265,19 +279,41 @@ private fun BandEditor(band: EqBand, onChange: (EqBand) -> Unit, onRemove: (() -
             }
             Row {
                 TextButton(onClick = { onChange(band.copy(enabled = !band.enabled)) }) {
-                    Text(if (band.enabled) "Disable band" else "Enable band", color = Mono.Text)
+                    Text(stringResource(if (band.enabled) R.string.audio_effects_band_disable else R.string.audio_effects_band_enable), color = Mono.Text)
                 }
                 Spacer(Modifier.weight(1f))
-                if (onRemove != null) TextButton(onClick = onRemove) { Text("Remove", color = MaterialTheme.colorScheme.error) }
+                if (onRemove != null) TextButton(onClick = onRemove) { Text(stringResource(R.string.action_remove), color = MaterialTheme.colorScheme.error) }
             }
         }
     }
 }
 
+@Composable
+private fun presetName(id: String, fallback: String): String = when (id) {
+    "flat" -> stringResource(R.string.audio_effects_preset_flat)
+    "bass_boost" -> stringResource(R.string.audio_effects_preset_bass_boost)
+    "bass_reducer" -> stringResource(R.string.audio_effects_preset_bass_reducer)
+    "treble_boost" -> stringResource(R.string.audio_effects_preset_treble_boost)
+    "treble_reducer" -> stringResource(R.string.audio_effects_preset_treble_reducer)
+    "vocal_boost" -> stringResource(R.string.audio_effects_preset_vocal_boost)
+    "loudness" -> stringResource(R.string.audio_effects_preset_loudness)
+    "rock" -> stringResource(R.string.audio_effects_preset_rock)
+    "pop" -> stringResource(R.string.audio_effects_preset_pop)
+    "classical" -> stringResource(R.string.audio_effects_preset_classical)
+    "jazz" -> stringResource(R.string.audio_effects_preset_jazz)
+    "electronic" -> stringResource(R.string.audio_effects_preset_electronic)
+    "hip_hop" -> stringResource(R.string.audio_effects_preset_hip_hop)
+    "r_and_b" -> stringResource(R.string.audio_effects_preset_r_and_b)
+    "acoustic" -> stringResource(R.string.audio_effects_preset_acoustic)
+    "podcast" -> stringResource(R.string.audio_effects_preset_podcast)
+    else -> fallback
+}
+
+@StringRes
 private fun kindLabel(k: FilterKind) = when (k) {
-    FilterKind.PEAKING -> "PK"
-    FilterKind.LOWSHELF -> "LS"
-    FilterKind.HIGHSHELF -> "HS"
+    FilterKind.PEAKING -> R.string.audio_effects_filter_peaking_short
+    FilterKind.LOWSHELF -> R.string.audio_effects_filter_low_shelf_short
+    FilterKind.HIGHSHELF -> R.string.audio_effects_filter_high_shelf_short
 }
 
 @Composable
@@ -297,24 +333,24 @@ fun AudioEffectsScreen(onBack: () -> Unit) {
 
     Column(Modifier.fillMaxSize().background(Mono.Black).verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding()) {
         Row(Modifier.padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back", tint = Mono.Text) }
-            Text("Audio effects", style = MaterialTheme.typography.titleLarge)
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text) }
+            Text(stringResource(R.string.audio_effects_title), style = MaterialTheme.typography.titleLarge)
         }
-        FxGroup("Equalizer")
-        FxSwitch("Equalizer", "Graphic and parametric EQ with presets and AutoEQ", s.eqEnabled) { v -> fx.edit { it.copy(eqEnabled = v) } }
+        FxGroup(stringResource(R.string.audio_effects_equalizer))
+        FxSwitch(stringResource(R.string.audio_effects_equalizer), stringResource(R.string.audio_effects_equalizer_detail), s.eqEnabled) { v -> fx.edit { it.copy(eqEnabled = v) } }
         Box(Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) {
             EqGraph(eq, if (hasMeasurement) curves.measurement else emptyList(), if (hasMeasurement) curves.target else emptyList(), corrected, s.eqEnabled)
         }
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            fx.presets.forEach { p -> Chip(p.name, s.preset == p.id) { fx.perform { it.applyPreset(p.id) } } }
+            fx.presets.forEach { p -> Chip(presetName(p.id, p.name), s.preset == p.id) { fx.perform { it.applyPreset(p.id) } } }
         }
-        FxSwitch("Auto preamp", "Lower the volume to leave headroom for boosts", s.autoPreamp) { v -> fx.edit { it.copy(autoPreamp = v) } }
-        FxSlider("Preamp", s.preamp, -20f..20f, formatDb(s.preamp)) { v -> fx.edit { it.copy(preamp = (v * 10).roundToInt() / 10.0, autoPreamp = false) } }
+        FxSwitch(stringResource(R.string.audio_effects_auto_preamp_title), stringResource(R.string.audio_effects_auto_preamp_detail), s.autoPreamp) { v -> fx.edit { it.copy(autoPreamp = v) } }
+        FxSlider(stringResource(R.string.audio_effects_preamp), s.preamp, -20f..20f, formatDb(s.preamp)) { v -> fx.edit { it.copy(preamp = (v * 10).roundToInt() / 10.0, autoPreamp = false) } }
         Row(Modifier.padding(horizontal = 20.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("Bands", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-            IconButton(onClick = { fx.perform { it.setBandCount((s.bands.size - 1).coerceAtLeast(3).toUInt()) } }) { Icon(Icons.Rounded.Remove, "Fewer bands", tint = Mono.Text) }
-            Text("${s.bands.size}", style = MaterialTheme.typography.titleSmall)
-            IconButton(onClick = { fx.perform { it.setBandCount((s.bands.size + 1).coerceAtMost(32).toUInt()) } }) { Icon(Icons.Rounded.Add, "More bands", tint = Mono.Text) }
+            Text(stringResource(R.string.audio_effects_bands), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            IconButton(onClick = { fx.perform { it.setBandCount((s.bands.size - 1).coerceAtLeast(3).toUInt()) } }) { Icon(Icons.Rounded.Remove, stringResource(R.string.audio_effects_fewer_bands), tint = Mono.Text) }
+            Text(NumberFormat.getIntegerInstance(LocalConfiguration.current.locales[0]).format(s.bands.size), style = MaterialTheme.typography.titleSmall)
+            IconButton(onClick = { fx.perform { it.setBandCount((s.bands.size + 1).coerceAtMost(32).toUInt()) } }) { Icon(Icons.Rounded.Add, stringResource(R.string.audio_effects_more_bands), tint = Mono.Text) }
         }
         s.bands.forEachIndexed { i, b ->
             BandEditor(
@@ -327,43 +363,43 @@ fun AudioEffectsScreen(onBack: () -> Unit) {
             if (s.bands.size < 32) {
                 TextButton(onClick = {
                     fx.edit { cur -> cur.copy(bands = (cur.bands + EqBand(1000.0, 0.0, 1.0, FilterKind.PEAKING, true)).sortedBy { it.freq }, preset = null) }
-                }) { Text("Add band", color = Mono.Text) }
+                }) { Text(stringResource(R.string.audio_effects_add_band), color = Mono.Text) }
             }
             Spacer(Modifier.weight(1f))
-            TextButton(onClick = { fx.perform { it.reset() } }) { Text("Reset", color = Mono.Muted) }
+            TextButton(onClick = { fx.perform { it.reset() } }) { Text(stringResource(R.string.action_reset), color = Mono.Muted) }
         }
         FxDivider()
-        FxGroup("Saved profiles")
+        FxGroup(stringResource(R.string.audio_effects_saved_profiles))
         profiles.forEach { p ->
             Row(Modifier.padding(start = 20.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f).clickable { fx.perform { it.applyProfile(p.id) } }.padding(vertical = 6.dp)) {
                     Text(p.name, style = MaterialTheme.typography.titleMedium)
-                    Text("${p.bands.size} bands · ${formatDb(p.preamp)} preamp", style = MaterialTheme.typography.bodySmall, color = Mono.Muted)
+                    Text(pluralStringResource(R.plurals.audio_effects_profile_detail, p.bands.size, p.bands.size, formatDb(p.preamp)), style = MaterialTheme.typography.bodySmall, color = Mono.Muted)
                 }
-                IconButton(onClick = { fx.setProfiles(fx.engine.deleteProfile(p.id)) }) { Icon(Icons.Rounded.Delete, "Delete", tint = Mono.Muted) }
+                IconButton(onClick = { fx.setProfiles(fx.engine.deleteProfile(p.id)) }) { Icon(Icons.Rounded.Delete, stringResource(R.string.action_delete), tint = Mono.Muted) }
             }
         }
-        TextButton(onClick = { profileName = ""; naming = true }, modifier = Modifier.padding(horizontal = 12.dp)) { Text("Save current as profile", color = Mono.Text) }
+        TextButton(onClick = { profileName = ""; naming = true }, modifier = Modifier.padding(horizontal = 12.dp)) { Text(stringResource(R.string.audio_effects_save_profile_button), color = Mono.Text) }
         FxDivider()
         AutoEqSection(fx, s)
         FxDivider()
-        FxGroup("Channels")
-        FxSwitch("Mono audio", "Combine left and right channels", s.mono) { v -> fx.edit { it.copy(mono = v) } }
+        FxGroup(stringResource(R.string.audio_effects_channels))
+        FxSwitch(stringResource(R.string.audio_effects_mono_title), stringResource(R.string.audio_effects_mono_detail), s.mono) { v -> fx.edit { it.copy(mono = v) } }
         FxDivider()
-        FxGroup("Spatial")
-        FxSwitch("Spatial DSP", "Crossfeed and stereo width for headphones", s.spatialEnabled) { v -> fx.edit { it.copy(spatialEnabled = v) } }
+        FxGroup(stringResource(R.string.audio_effects_spatial))
+        FxSwitch(stringResource(R.string.audio_effects_spatial_title), stringResource(R.string.audio_effects_spatial_detail), s.spatialEnabled) { v -> fx.edit { it.copy(spatialEnabled = v) } }
         if (s.spatialEnabled) {
-            FxSwitch("Crossfeed", "Simulate speaker presentation on headphones", s.crossfeedEnabled) { v -> fx.edit { it.copy(crossfeedEnabled = v) } }
+            FxSwitch(stringResource(R.string.audio_effects_crossfeed_title), stringResource(R.string.audio_effects_crossfeed_detail), s.crossfeedEnabled) { v -> fx.edit { it.copy(crossfeedEnabled = v) } }
             if (s.crossfeedEnabled) {
                 Row(Modifier.padding(horizontal = 20.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf(CrossfeedLevel.LOW to "Low", CrossfeedLevel.MEDIUM to "Medium", CrossfeedLevel.HIGH to "High").forEach { (l, n) ->
+                    listOf(CrossfeedLevel.LOW to stringResource(R.string.audio_effects_crossfeed_low), CrossfeedLevel.MEDIUM to stringResource(R.string.audio_effects_crossfeed_medium), CrossfeedLevel.HIGH to stringResource(R.string.audio_effects_crossfeed_high)).forEach { (l, n) ->
                         Chip(n, s.crossfeedLevel == l) { fx.edit { it.copy(crossfeedLevel = l) } }
                     }
                 }
             }
-            FxSwitch("Stereo width", "Adjust spatial width (0 = mono, 1 = neutral, 2 = wide)", s.widthEnabled) { v -> fx.edit { it.copy(widthEnabled = v) } }
+            FxSwitch(stringResource(R.string.audio_effects_width_title), stringResource(R.string.audio_effects_width_detail), s.widthEnabled) { v -> fx.edit { it.copy(widthEnabled = v) } }
             if (s.widthEnabled) {
-                FxSlider("Width amount", s.width, 0f..2f, "%.2f".format(s.width)) { v -> fx.edit { it.copy(width = (v * 20).roundToInt() / 20.0) } }
+                FxSlider(stringResource(R.string.audio_effects_width_amount), s.width, 0f..2f, String.format(LocalConfiguration.current.locales[0], "%.2f", s.width)) { v -> fx.edit { it.copy(width = (v * 20).roundToInt() / 20.0) } }
             }
         }
         Spacer(Modifier.height(24.dp))
@@ -374,16 +410,16 @@ fun AudioEffectsScreen(onBack: () -> Unit) {
             onDismissRequest = { naming = false },
             containerColor = Mono.Raised,
             titleContentColor = Mono.Text,
-            title = { Text("Save profile") },
-            text = { MonoTextField(profileName, { profileName = it }, "Profile name") },
+            title = { Text(stringResource(R.string.audio_effects_save_profile_title)) },
+            text = { MonoTextField(profileName, { profileName = it }, stringResource(R.string.audio_effects_profile_name)) },
             confirmButton = {
                 TextButton(onClick = {
                     naming = false
                     fx.flush()
                     fx.setProfiles(fx.engine.saveProfile(profileName))
-                }) { Text("Save", color = Mono.Text) }
+                }) { Text(stringResource(R.string.action_save), color = Mono.Text) }
             },
-            dismissButton = { TextButton(onClick = { naming = false }) { Text("Cancel", color = Mono.Muted) } },
+            dismissButton = { TextButton(onClick = { naming = false }) { Text(stringResource(R.string.action_cancel), color = Mono.Muted) } },
         )
     }
 }
@@ -391,6 +427,7 @@ fun AudioEffectsScreen(onBack: () -> Unit) {
 @Composable
 private fun AutoEqSection(fx: AudioEffects, s: DspSettings) {
     val scope = rememberCoroutineScope()
+    val res = LocalResources.current
     var query by remember { mutableStateOf("") }
     var kind by remember { mutableStateOf("all") }
     var results by remember { mutableStateOf<List<HeadphoneEntry>>(emptyList()) }
@@ -405,23 +442,23 @@ private fun AutoEqSection(fx: AudioEffects, s: DspSettings) {
 
     fun run(entry: HeadphoneEntry) {
         busy = true
-        status = "Loading ${entry.name}…"
+        status = res.getString(R.string.audio_effects_autoeq_loading, entry.name)
         scope.launch {
             fx.flush()
             status = try {
                 val r = fx.engine.applyAutoeq(entry)
                 fx.apply(r.settings)
-                if (r.applied > 0u) "Applied ${r.applied} bands for ${entry.name}" else "No correction needed"
+                if (r.applied > 0u) res.getQuantityString(R.plurals.audio_effects_autoeq_applied, r.applied.toInt(), r.applied.toInt(), entry.name) else res.getString(R.string.audio_effects_autoeq_no_correction)
             } catch (e: Exception) {
-                "Couldn't load measurements for ${entry.name}"
+                res.getString(R.string.audio_effects_autoeq_failed, entry.name)
             }
             busy = false
         }
     }
 
-    FxGroup("AutoEQ")
+    FxGroup(stringResource(R.string.audio_effects_autoeq))
     Text(
-        "Correct your headphones' frequency response to a target curve using AutoEq measurements.",
+        stringResource(R.string.audio_effects_autoeq_detail),
         style = MaterialTheme.typography.bodyMedium,
         color = Mono.Muted,
         modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp),
@@ -431,34 +468,34 @@ private fun AutoEqSection(fx: AudioEffects, s: DspSettings) {
         Row(Modifier.padding(start = 20.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(h.name, style = MaterialTheme.typography.titleSmall)
-                Text(status ?: if (h.kind == "in-ear") "In-ear" else "Over-ear", style = MaterialTheme.typography.bodySmall, color = Mono.Muted)
+                Text(status ?: stringResource(if (h.kind == "in-ear") R.string.audio_effects_in_ear else R.string.audio_effects_over_ear), style = MaterialTheme.typography.bodySmall, color = Mono.Muted)
             }
-            TextButton(onClick = { run(h) }, enabled = !busy) { Text("Re-apply", color = Mono.Text) }
+            TextButton(onClick = { run(h) }, enabled = !busy) { Text(stringResource(R.string.audio_effects_reapply), color = Mono.Text) }
         }
     } else {
         status?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Mono.Muted, modifier = Modifier.padding(horizontal = 20.dp)) }
     }
     Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FxMenu("Target", fx.targets.map { it.id to it.label }, s.autoeqTarget, Modifier.weight(1f)) { v -> fx.edit { it.copy(autoeqTarget = v) }; fx.flush() }
-            FxMenu("Filter bands", listOf(5u, 10u, 15u, 20u, 32u).map { it to "$it" }, s.autoeqBands, Modifier.weight(1f)) { v -> fx.edit { it.copy(autoeqBands = v) }; fx.flush() }
+            FxMenu(stringResource(R.string.audio_effects_target), fx.targets.map { it.id to it.label }, s.autoeqTarget, Modifier.weight(1f)) { v -> fx.edit { it.copy(autoeqTarget = v) }; fx.flush() }
+            FxMenu(stringResource(R.string.audio_effects_filter_bands), listOf(5u, 10u, 15u, 20u, 32u).map { it to "$it" }, s.autoeqBands, Modifier.weight(1f)) { v -> fx.edit { it.copy(autoeqBands = v) }; fx.flush() }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FxMenu("Max Hz", listOf(6000u, 8000u, 10000u, 16000u, 20000u, 22000u).map { it to "${it / 1000u}k" }, s.autoeqMaxFreq, Modifier.weight(1f)) { v -> fx.edit { it.copy(autoeqMaxFreq = v) }; fx.flush() }
-            FxMenu("Sample rate", listOf(44100u to "44.1k", 48000u to "48k", 96000u to "96k"), s.autoeqSampleRate, Modifier.weight(1f)) { v -> fx.edit { it.copy(autoeqSampleRate = v) }; fx.flush() }
+            FxMenu(stringResource(R.string.audio_effects_max_hz), listOf(6000u, 8000u, 10000u, 16000u, 20000u, 22000u).map { it to "${it / 1000u}k" }, s.autoeqMaxFreq, Modifier.weight(1f)) { v -> fx.edit { it.copy(autoeqMaxFreq = v) }; fx.flush() }
+            FxMenu(stringResource(R.string.audio_effects_sample_rate), listOf(44100u to "44.1k", 48000u to "48k", 96000u to "96k"), s.autoeqSampleRate, Modifier.weight(1f)) { v -> fx.edit { it.copy(autoeqSampleRate = v) }; fx.flush() }
         }
     }
     Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(Icons.Rounded.Search, null, tint = Mono.Faint, modifier = Modifier.padding(end = 8.dp))
-        MonoTextField(query, { query = it }, "Search headphone model", Modifier.weight(1f))
+        MonoTextField(query, { query = it }, stringResource(R.string.audio_effects_search_headphones), Modifier.weight(1f))
     }
     Row(Modifier.padding(horizontal = 20.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        listOf("all" to "All", "over-ear" to "Over-ear", "in-ear" to "In-ear").forEach { (k, n) -> Chip(n, kind == k) { kind = k } }
+        listOf("all" to stringResource(R.string.audio_effects_kind_all), "over-ear" to stringResource(R.string.audio_effects_over_ear), "in-ear" to stringResource(R.string.audio_effects_in_ear)).forEach { (k, n) -> Chip(n, kind == k) { kind = k } }
         Spacer(Modifier.weight(1f))
         if (busy) CircularProgressIndicator(color = Mono.Muted, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
     }
     if (query.isEmpty() && kind == "all") {
-        Text("POPULAR", style = MaterialTheme.typography.labelSmall, color = Mono.Faint, modifier = Modifier.padding(horizontal = 20.dp))
+        Text(stringResource(R.string.audio_effects_popular).uppercase(LocalConfiguration.current.locales[0]), style = MaterialTheme.typography.labelSmall, color = Mono.Faint, modifier = Modifier.padding(horizontal = 20.dp))
     }
     results.take(30).forEach { e ->
         Row(
@@ -467,7 +504,7 @@ private fun AutoEqSection(fx: AudioEffects, s: DspSettings) {
         ) {
             Column(Modifier.weight(1f)) {
                 Text(e.name, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
-                Text(if (e.kind == "in-ear") "In-ear" else "Over-ear", style = MaterialTheme.typography.bodySmall, color = Mono.Faint)
+                Text(stringResource(if (e.kind == "in-ear") R.string.audio_effects_in_ear else R.string.audio_effects_over_ear), style = MaterialTheme.typography.bodySmall, color = Mono.Faint)
             }
             if (s.headphone == e) Icon(Icons.Rounded.Check, null, tint = Mono.Text)
         }

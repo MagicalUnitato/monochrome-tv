@@ -38,10 +38,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import st.monochrome.app.R
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.theme.LocalAccent
 import st.monochrome.app.ui.theme.Mono
@@ -61,7 +63,7 @@ fun DevicesButton(tint: Color = Color.White) {
     if (!status.connected) return
     val remote = status.remote != null
     IconButton(onClick = { open = true }) {
-        Icon(Icons.Rounded.Devices, "Devices", tint = if (remote) LocalAccent.current.brighten() else tint.copy(alpha = if (status.devices.size > 1) 1f else 0.55f))
+        Icon(Icons.Rounded.Devices, stringResource(R.string.devices_button), tint = if (remote) LocalAccent.current.brighten() else tint.copy(alpha = if (status.devices.size > 1) 1f else 0.55f))
     }
     if (open) DevicesSheet { open = false }
 }
@@ -76,7 +78,7 @@ fun DevicesSheet(onDismiss: () -> Unit) {
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet, containerColor = Mono.Raised, dragHandle = null) {
         Column(Modifier.navigationBarsPadding().padding(bottom = 8.dp)) {
-            Text("Play on", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(20.dp))
+            Text(stringResource(R.string.devices_play_on_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(20.dp))
             HorizontalDivider(color = Mono.Line)
             val devices = status.devices.sortedWith(compareByDescending<st.monochrome.core.ConnectDevice> { it.active }.thenByDescending { it.isSelf })
             devices.forEach { d ->
@@ -98,19 +100,19 @@ fun DevicesSheet(onDismiss: () -> Unit) {
                     Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
                         Text(
-                            if (d.isSelf) "${d.name} (this device)" else d.name,
+                            if (d.isSelf) stringResource(R.string.devices_this_device, d.name) else d.name,
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = if (d.active) FontWeight.Bold else null,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
-                        if (d.active) Text("Playing", style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
+                        if (d.active) Text(stringResource(R.string.devices_playing), style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
                     }
                     if (d.active) Icon(Icons.AutoMirrored.Rounded.VolumeUp, null, tint = Mono.Text, modifier = Modifier.size(20.dp))
                 }
             }
             if (devices.size <= 1) Text(
-                "Open Monochrome on another device signed in to the same account to play there.",
+                stringResource(R.string.devices_empty_hint),
                 style = MaterialTheme.typography.bodyMedium,
                 color = Mono.Muted,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
@@ -137,7 +139,7 @@ fun RemoteBanner(modifier: Modifier = Modifier) {
         Box(Modifier.size(8.dp).clip(CircleShape).background(LocalAccent.current.brighten()))
         Spacer(Modifier.width(10.dp))
         Text(
-            "Playing on ${status.activeName ?: "another device"}",
+            status.activeName?.let { stringResource(R.string.connect_playing_on_device, it) } ?: stringResource(R.string.connect_playing_on_other_device),
             style = MaterialTheme.typography.labelLarge,
             color = Color.White,
             maxLines = 1,
@@ -145,7 +147,7 @@ fun RemoteBanner(modifier: Modifier = Modifier) {
             modifier = Modifier.weight(1f),
         )
         Text(
-            "Play here",
+            stringResource(R.string.devices_play_here),
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
             color = Color.White,

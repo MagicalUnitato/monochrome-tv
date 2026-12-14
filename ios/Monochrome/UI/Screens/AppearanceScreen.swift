@@ -30,7 +30,7 @@ struct AppearanceScreen: View {
                     HStack {
                         Text("Font size").mono(.titleMedium).foregroundStyle(Mono.text)
                         Spacer()
-                        Text("\(Int((appearance.fontScale * 100).rounded()))%").mono(.labelLarge).foregroundStyle(Mono.muted).monospacedDigit()
+                        Text(appearance.fontScale.formatted(.percent.precision(.fractionLength(0)))).mono(.labelLarge).foregroundStyle(Mono.muted).monospacedDigit()
                     }
                     HStack(spacing: 12) {
                         Text("A").font(.system(size: 13, weight: .semibold)).foregroundStyle(Mono.muted)
@@ -67,11 +67,11 @@ struct AppearanceScreen: View {
             }
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
-                    AccentSwatch(color: appearance.themeAccent, selected: appearance.accent.isEmpty, label: "Theme default", slashed: true) {
+                    AccentSwatch(color: appearance.themeAccent, selected: appearance.accent.isEmpty, label: String(localized: "Theme default"), slashed: true) {
                         pick("")
                     }
                     ForEach(appearance.accents) { a in
-                        AccentSwatch(color: a.color, selected: appearance.accent == a.id, label: a.name) { pick(a.id) }
+                        AccentSwatch(color: a.color, selected: appearance.accent == a.id, label: accentName(id: a.id, fallback: a.name)) { pick(a.id) }
                     }
                     ColorPicker("Custom accent color", selection: Binding(get: { Mono.defaultAccent }, set: { pick($0.hexString) }), supportsOpacity: false)
                         .labelsHidden()
@@ -97,8 +97,9 @@ struct AppearanceScreen: View {
         Task { await model.updateAccent(for: art) }
     }
 
-    private func title(_ text: String) -> some View {
-        Text(text.uppercased())
+    private func title(_ text: LocalizedStringKey) -> some View {
+        Text(text)
+            .textCase(.uppercase)
             .mono(.labelSmall)
             .tracking(0.8)
             .foregroundStyle(Mono.muted)
@@ -112,7 +113,7 @@ struct AppearanceScreen: View {
         Rectangle().fill(Mono.line).frame(height: 1).padding(.top, 20)
     }
 
-    private func row(_ title: String, _ subtitle: String, isOn: Binding<Bool>) -> some View {
+    private func row(_ title: LocalizedStringKey, _ subtitle: LocalizedStringKey, isOn: Binding<Bool>) -> some View {
         Toggle(isOn: isOn) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).mono(.titleMedium).foregroundStyle(Mono.text)
@@ -190,11 +191,11 @@ private struct ThemeTile: View {
                 .frame(height: 64)
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(selected ? Mono.text : Mono.line, lineWidth: selected ? 2 : 1))
-                Text(theme.name).mono(.labelMedium).foregroundStyle(selected ? Mono.text : Mono.muted).lineLimit(1)
+                Text(themeName(id: theme.id, fallback: theme.name)).mono(.labelMedium).foregroundStyle(selected ? Mono.text : Mono.muted).lineLimit(1)
             }
         }
         .buttonStyle(PressStyle(scale: 0.96))
-        .accessibilityLabel(theme.name)
+        .accessibilityLabel(themeName(id: theme.id, fallback: theme.name))
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

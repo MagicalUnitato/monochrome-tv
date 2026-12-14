@@ -46,10 +46,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
+import st.monochrome.app.R
 import st.monochrome.app.data.Radio as RadioApi
 import st.monochrome.app.data.Track
 import st.monochrome.app.data.artistLine
@@ -95,52 +97,52 @@ fun TrackMenuSheet(track: Track, onDismiss: () -> Unit) {
             }
             HorizontalDivider(color = Mono.Line)
             Spacer(Modifier.height(6.dp))
-            MenuItem(if (liked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, if (liked) "Remove from Liked Songs" else "Add to Liked Songs") {
+            MenuItem(if (liked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, stringResource(if (liked) R.string.common_remove_from_liked else R.string.common_add_to_liked)) {
                 act { mono.library.toggleLike(track) }
             }
-            MenuItem(Icons.Rounded.AddCircleOutline, "Add to playlist…") {
+            MenuItem(Icons.Rounded.AddCircleOutline, stringResource(R.string.track_menu_add_to_playlist)) {
                 act { mono.addToPlaylist(listOf(track)) }
             }
             val albumId = track.albumId
-            if (albumId != null) MenuItem(Icons.Rounded.LibraryAdd, if (loadingAlbum) "Loading album…" else "Add album to playlist…") {
+            if (albumId != null) MenuItem(Icons.Rounded.LibraryAdd, stringResource(if (loadingAlbum) R.string.track_menu_loading_album else R.string.track_menu_add_album_to_playlist)) {
                 if (!loadingAlbum) {
                     loadingAlbum = true
                     scope.launch {
                         val page = runCatching { mono.container.catalog.album(albumId) }.getOrNull()
                         loadingAlbum = false
-                        if (page == null || page.tracks.isEmpty()) mono.toast("Couldn't load album")
+                        if (page == null || page.tracks.isEmpty()) mono.toast(mono.str(R.string.track_menu_album_load_failed))
                         else act { mono.addToPlaylist(page.tracks) }
                     }
                 }
             }
             if (track.playable) when (download?.state) {
-                DownloadState.COMPLETED -> MenuItem(Icons.Rounded.DownloadForOffline, "Remove download") {
-                    act { mono.downloads.remove(listOf(track.id)); mono.toast("Download removed") }
+                DownloadState.COMPLETED -> MenuItem(Icons.Rounded.DownloadForOffline, stringResource(R.string.download_button_remove)) {
+                    act { mono.downloads.remove(listOf(track.id)); mono.toast(mono.str(R.string.track_menu_download_removed)) }
                 }
-                DownloadState.QUEUED, DownloadState.DOWNLOADING -> MenuItem(Icons.Rounded.Close, "Cancel download") {
+                DownloadState.QUEUED, DownloadState.DOWNLOADING -> MenuItem(Icons.Rounded.Close, stringResource(R.string.download_button_cancel)) {
                     act { mono.downloads.cancel(listOf(track.id)) }
                 }
-                DownloadState.FAILED -> MenuItem(Icons.Rounded.Refresh, "Retry download") {
+                DownloadState.FAILED -> MenuItem(Icons.Rounded.Refresh, stringResource(R.string.track_menu_retry_download)) {
                     act { mono.download(listOf(track)) }
                 }
-                null -> MenuItem(Icons.Rounded.ArrowCircleDown, "Download") {
+                null -> MenuItem(Icons.Rounded.ArrowCircleDown, stringResource(R.string.action_download)) {
                     act { mono.download(listOf(track)) }
                 }
             }
-            if (track.playable && download?.state == DownloadState.COMPLETED) MenuItem(Icons.Rounded.FileDownload, "Export to folder") {
+            if (track.playable && download?.state == DownloadState.COMPLETED) MenuItem(Icons.Rounded.FileDownload, stringResource(R.string.common_export_to_folder)) {
                 act { mono.container.exporter.request(listOf(track.id), false) }
             }
-            MenuItem(Icons.AutoMirrored.Rounded.QueueMusic, "Play next") {
-                act { mono.player.playNext(track); mono.toast("Playing next") }
+            MenuItem(Icons.AutoMirrored.Rounded.QueueMusic, stringResource(R.string.track_menu_play_next)) {
+                act { mono.player.playNext(track); mono.toast(mono.str(R.string.track_menu_playing_next)) }
             }
-            MenuItem(Icons.AutoMirrored.Rounded.PlaylistAdd, "Add to queue") {
-                act { mono.player.addToQueue(track); mono.toast("Added to queue") }
+            MenuItem(Icons.AutoMirrored.Rounded.PlaylistAdd, stringResource(R.string.common_add_to_queue)) {
+                act { mono.player.addToQueue(track); mono.toast(mono.str(R.string.track_menu_added_to_queue)) }
             }
-            if (track.playable) MenuItem(Icons.Rounded.Radio, "Start radio") { act { mono.startRadio(listOf(track), track.title, "track") } }
-            if (track.playable) MenuItem(Icons.Rounded.AutoAwesomeMotion, "Start mix") { act { mono.openMix(RadioApi.trackMix(track.id)) } }
-            if (track.albumId != null) MenuItem(Icons.Rounded.Album, "Go to album") { act { mono.openAlbumOf(track) } }
-            if (track.artists.any { it.id.isNotEmpty() }) MenuItem(Icons.Rounded.Person, "Go to artist") { act { mono.openArtistOf(track) } }
-            MenuItem(Icons.Rounded.Share, "Share") {
+            if (track.playable) MenuItem(Icons.Rounded.Radio, stringResource(R.string.action_start_radio)) { act { mono.startRadio(listOf(track), track.title, "track") } }
+            if (track.playable) MenuItem(Icons.Rounded.AutoAwesomeMotion, stringResource(R.string.track_menu_start_mix)) { act { mono.openMix(RadioApi.trackMix(track.id)) } }
+            if (track.albumId != null) MenuItem(Icons.Rounded.Album, stringResource(R.string.track_menu_go_to_album)) { act { mono.openAlbumOf(track) } }
+            if (track.artists.any { it.id.isNotEmpty() }) MenuItem(Icons.Rounded.Person, stringResource(R.string.track_menu_go_to_artist)) { act { mono.openArtistOf(track) } }
+            MenuItem(Icons.Rounded.Share, stringResource(R.string.action_share)) {
                 act {
                     val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
                         type = "text/plain"

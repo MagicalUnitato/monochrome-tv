@@ -1,0 +1,559 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld albums</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld álbum</string>
+			<key>other</key>
+			<string>%lld álbumes</string>
+			<key>many</key>
+			<string>%lld de álbumes</string>
+		</dict>
+	</dict>
+	<key>%lld bands · %@ preamp</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld banda · preamp. %2$@</string>
+			<key>other</key>
+			<string>%1$lld bandas · preamp. %2$@</string>
+			<key>many</key>
+			<string>%1$lld de bandas · preamp. %2$@</string>
+		</dict>
+	</dict>
+	<key>%lld hours</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld hora</string>
+			<key>other</key>
+			<string>%lld horas</string>
+			<key>many</key>
+			<string>%lld de horas</string>
+		</dict>
+	</dict>
+	<key>%lld hr %lld min</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@hours@ %2$#@minutes@</string>
+		<key>hours</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld h</string>
+			<key>other</key>
+			<string>%1$lld h</string>
+			<key>many</key>
+			<string>%1$lld h</string>
+		</dict>
+		<key>minutes</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%2$lld min</string>
+			<key>other</key>
+			<string>%2$lld min</string>
+			<key>many</key>
+			<string>%2$lld min</string>
+		</dict>
+	</dict>
+	<key>%lld items will be sent when you're online</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld elemento se enviará cuando tengas conexión</string>
+			<key>other</key>
+			<string>%lld elementos se enviarán cuando tengas conexión</string>
+			<key>many</key>
+			<string>%lld de elementos se enviarán cuando tengas conexión</string>
+		</dict>
+	</dict>
+	<key>%lld min</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld min</string>
+			<key>other</key>
+			<string>%lld min</string>
+			<key>many</key>
+			<string>%lld min</string>
+		</dict>
+	</dict>
+	<key>%lld minutes</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld minuto</string>
+			<key>other</key>
+			<string>%lld minutos</string>
+			<key>many</key>
+			<string>%lld de minutos</string>
+		</dict>
+	</dict>
+	<key>%lld playlists</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld playlist</string>
+			<key>other</key>
+			<string>%lld playlists</string>
+			<key>many</key>
+			<string>%lld de playlists</string>
+		</dict>
+	</dict>
+	<key>%lld plays</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld reproducción</string>
+			<key>other</key>
+			<string>%lld reproducciones</string>
+			<key>many</key>
+			<string>%lld de reproducciones</string>
+		</dict>
+	</dict>
+	<key>%lld seconds</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld segundo</string>
+			<key>other</key>
+			<string>%lld segundos</string>
+			<key>many</key>
+			<string>%lld de segundos</string>
+		</dict>
+	</dict>
+	<key>%lld selected</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld seleccionada</string>
+			<key>other</key>
+			<string>%lld seleccionadas</string>
+			<key>many</key>
+			<string>%lld seleccionadas</string>
+		</dict>
+	</dict>
+	<key>%lld songs</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld canción</string>
+			<key>other</key>
+			<string>%lld canciones</string>
+			<key>many</key>
+			<string>%lld de canciones</string>
+		</dict>
+	</dict>
+	<key>%lld songs will be removed from this device. Your library isn't affected.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Se eliminará %lld canción de este dispositivo. Tu biblioteca no se verá afectada.</string>
+			<key>other</key>
+			<string>Se eliminarán %lld canciones de este dispositivo. Tu biblioteca no se verá afectada.</string>
+			<key>many</key>
+			<string>Se eliminarán %lld de canciones de este dispositivo. Tu biblioteca no se verá afectada.</string>
+		</dict>
+	</dict>
+	<key>%lld tracks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld canción</string>
+			<key>other</key>
+			<string>%lld canciones</string>
+			<key>many</key>
+			<string>%lld de canciones</string>
+		</dict>
+	</dict>
+	<key>+%lld min</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>+%lld min</string>
+			<key>other</key>
+			<string>+%lld min</string>
+			<key>many</key>
+			<string>+%lld min</string>
+		</dict>
+	</dict>
+	<key>Add %lld songs to playlist</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Añadir a playlist</string>
+			<key>other</key>
+			<string>Añadir %lld canciones a una playlist</string>
+			<key>many</key>
+			<string>Añadir %lld de canciones a una playlist</string>
+		</dict>
+	</dict>
+	<key>Added %lld songs to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Se añadió a %2$@</string>
+			<key>other</key>
+			<string>Se añadieron %1$lld canciones a %2$@</string>
+			<key>many</key>
+			<string>Se añadieron %1$lld de canciones a %2$@</string>
+		</dict>
+	</dict>
+	<key>Added %lld tracks to Liked</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Se añadió %lld canción a Me gusta</string>
+			<key>other</key>
+			<string>Se añadieron %lld canciones a Me gusta</string>
+			<key>many</key>
+			<string>Se añadieron %lld de canciones a Me gusta</string>
+		</dict>
+	</dict>
+	<key>Added %lld tracks to queue</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Se añadió %lld canción a la cola</string>
+			<key>other</key>
+			<string>Se añadieron %lld canciones a la cola</string>
+			<key>many</key>
+			<string>Se añadieron %lld de canciones a la cola</string>
+		</dict>
+	</dict>
+	<key>Applied %lld bands for %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Se aplicó %1$lld banda para %2$@</string>
+			<key>other</key>
+			<string>Se aplicaron %1$lld bandas para %2$@</string>
+			<key>many</key>
+			<string>Se aplicaron %1$lld de bandas para %2$@</string>
+		</dict>
+	</dict>
+	<key>Downloading %lld songs</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Descargando %lld canción</string>
+			<key>other</key>
+			<string>Descargando %lld canciones</string>
+			<key>many</key>
+			<string>Descargando %lld de canciones</string>
+		</dict>
+	</dict>
+	<key>Downloading %lld tracks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Descargando %lld canción</string>
+			<key>other</key>
+			<string>Descargando %lld canciones</string>
+			<key>many</key>
+			<string>Descargando %lld de canciones</string>
+		</dict>
+	</dict>
+	<key>Downloading · %lld failed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Descargando · %lld fallida</string>
+			<key>other</key>
+			<string>Descargando · %lld fallidas</string>
+			<key>many</key>
+			<string>Descargando · %lld fallidas</string>
+		</dict>
+	</dict>
+	<key>Downloading, %lld percent. Tap to cancel</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Descargando, %lld por ciento. Toca para cancelar</string>
+			<key>other</key>
+			<string>Descargando, %lld por ciento. Toca para cancelar</string>
+			<key>many</key>
+			<string>Descargando, %lld por ciento. Toca para cancelar</string>
+		</dict>
+	</dict>
+	<key>Exported %lld songs</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Canción exportada</string>
+			<key>other</key>
+			<string>Se exportaron %lld canciones</string>
+			<key>many</key>
+			<string>Se exportaron %lld de canciones</string>
+		</dict>
+	</dict>
+	<key>Imported %lld songs</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Se importó %lld canción</string>
+			<key>other</key>
+			<string>Se importaron %lld canciones</string>
+			<key>many</key>
+			<string>Se importaron %lld de canciones</string>
+		</dict>
+	</dict>
+	<key>Max %lld albums reached</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Alcanzaste el máximo de %lld álbum</string>
+			<key>other</key>
+			<string>Alcanzaste el máximo de %lld álbumes</string>
+			<key>many</key>
+			<string>Alcanzaste el máximo de %lld de álbumes</string>
+		</dict>
+	</dict>
+	<key>Save %lld songs to Files, one folder per album</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Guarda %lld canción en Archivos, con una carpeta por álbum</string>
+			<key>other</key>
+			<string>Guarda %lld canciones en Archivos, con una carpeta por álbum</string>
+			<key>many</key>
+			<string>Guarda %lld de canciones en Archivos, con una carpeta por álbum</string>
+		</dict>
+	</dict>
+	<key>Saved to Library and liked %lld songs</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Se guardó en la biblioteca y se añadió %lld canción a Me gusta</string>
+			<key>other</key>
+			<string>Se guardó en la biblioteca y se añadieron %lld canciones a Me gusta</string>
+			<key>many</key>
+			<string>Se guardó en la biblioteca y se añadieron %lld de canciones a Me gusta</string>
+		</dict>
+	</dict>
+	<key>Switched after %lld sources failed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Se cambió tras fallar %lld fuente</string>
+			<key>other</key>
+			<string>Se cambió tras fallar %lld fuentes</string>
+			<key>many</key>
+			<string>Se cambió tras fallar %lld de fuentes</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

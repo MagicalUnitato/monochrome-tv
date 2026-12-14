@@ -1,4 +1,5 @@
 use crate::error::{CoreError, Result};
+use crate::messages::CoreMessage;
 use crate::http::Ctx;
 use crate::library::Library;
 use crate::listener::CoreListener;
@@ -495,14 +496,14 @@ impl Downloads {
         let code = res.status().as_u16();
         if code == 416 {
             let _ = tokio::fs::remove_file(&part).await;
-            return Err(CoreError::msg("Download restarted"));
+            return Err(CoreError::msg(CoreMessage::DownloadRestarted));
         }
         if !res.status().is_success() {
             self.streams.forget_inner(id);
             if code == 401 {
                 self.session.invalidate();
             }
-            return Err(CoreError::api(code, format!("Download failed ({code})")));
+            return Err(CoreError::api(code, CoreMessage::DownloadFailed { code }));
         }
         let append = code == 206 && have > 0;
         if !append {
@@ -520,14 +521,14 @@ impl Downloads {
         f.sync_all().await.map_err(io)?;
         drop(f);
         if total > 0 && have < total {
-            return Err(CoreError::msg("Download interrupted"));
+            return Err(CoreError::msg(CoreMessage::DownloadInterrupted));
         }
         let mut head = [0u8; 64];
         let n = std::fs::File::open(&part).and_then(|mut h| h.read(&mut head)).map_err(io)?;
         let head = &head[..n];
         if have == 0 || is_manifest(head) {
             let _ = tokio::fs::remove_file(&part).await;
-            return Err(CoreError::Malformed("This stream can't be downloaded".into()));
+            return Err(CoreError::Malformed(CoreMessage::DownloadUnsupported.into()));
         }
         let ext = extension(head, &info.format);
         let file = format!("{}.{ext}", file_stem(id));

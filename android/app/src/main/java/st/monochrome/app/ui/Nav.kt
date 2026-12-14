@@ -1,11 +1,16 @@
 package st.monochrome.app.ui
 
+import android.content.res.Resources
+import androidx.annotation.PluralsRes
+import androidx.annotation.StringRes
 import androidx.compose.runtime.staticCompositionLocalOf
 import kotlinx.serialization.Serializable
 import st.monochrome.app.AppContainer
 import st.monochrome.app.data.Album
 import st.monochrome.app.data.Artist
 import st.monochrome.app.data.Track
+import st.monochrome.app.i18n.UiText
+import st.monochrome.app.i18n.coreText
 import st.monochrome.app.playback.PlayerConnection
 
 @Serializable object HomeRoute
@@ -29,6 +34,7 @@ import st.monochrome.app.playback.PlayerConnection
 @Serializable object AppearanceRoute
 
 class MonoActions(
+    val resources: Resources,
     val container: AppContainer,
     val player: PlayerConnection,
     val openAlbum: (String) -> Unit,
@@ -56,6 +62,11 @@ class MonoActions(
     val library get() = container.library
     val playlists get() = container.playlists
     val downloads get() = container.downloads
+
+    fun str(@StringRes id: Int, vararg args: Any): String = resources.getString(id, *args)
+    fun plural(@PluralsRes id: Int, count: Int, vararg args: Any): String = resources.getQuantityString(id, count, *args)
+    fun text(t: UiText): String = t.resolve(resources)
+    fun core(text: String): String = coreText(text).resolve(resources)
 
     fun open(album: Album) = openAlbum(album.id)
     fun open(artist: Artist) = openArtist(artist.id)

@@ -5,7 +5,8 @@ private struct FxTitle: View {
     let title: String
 
     var body: some View {
-        Text(title.uppercased())
+        Text(title)
+            .textCase(.uppercase)
             .mono(.labelSmall)
             .tracking(0.8)
             .foregroundStyle(Mono.muted)
@@ -23,8 +24,8 @@ private struct FxDivider: View {
 }
 
 private struct FxToggleRow: View {
-    let title: String
-    let subtitle: String
+    let title: LocalizedStringKey
+    let subtitle: LocalizedStringKey
     let isOn: Bool
     let set: (Bool) -> Void
 
@@ -47,7 +48,7 @@ private struct FxToggleRow: View {
 }
 
 private struct FxSlider: View {
-    let title: String
+    let title: LocalizedStringKey
     let value: Double
     let range: ClosedRange<Double>
     var step: Double = 0.1
@@ -69,7 +70,7 @@ private struct FxSlider: View {
 }
 
 private struct FxMenu<T: Hashable>: View {
-    let title: String
+    let title: LocalizedStringKey
     let options: [(T, String)]
     let selected: T
     let set: (T) -> Void
@@ -83,7 +84,7 @@ private struct FxMenu<T: Hashable>: View {
             }
         } label: {
             VStack(alignment: .leading, spacing: 2) {
-                Text(title.uppercased()).mono(.labelSmall).foregroundStyle(Mono.faint)
+                Text(title).textCase(.uppercase).mono(.labelSmall).foregroundStyle(Mono.faint)
                 HStack(spacing: 4) {
                     Text(options.first { $0.0 == selected }?.1 ?? "").mono(.labelLarge).foregroundStyle(Mono.text).lineLimit(1)
                     Image(systemName: "chevron.up.chevron.down").font(.system(size: 10, weight: .semibold)).foregroundStyle(Mono.muted)
@@ -154,8 +155,8 @@ private struct EqGraph: View {
             for (f, t) in [(100.0, "100"), (1000, "1k"), (10000, "10k")] {
                 ctx.draw(Text(t).font(.system(size: 9, weight: .medium)).foregroundStyle(Mono.faint), at: CGPoint(x: x(f) + 3, y: size.height - 6), anchor: .leading)
             }
-            ctx.draw(Text("+\(Int(range))").font(.system(size: 9, weight: .medium)).foregroundStyle(Mono.faint), at: CGPoint(x: 4, y: 7), anchor: .leading)
-            ctx.draw(Text("-\(Int(range))").font(.system(size: 9, weight: .medium)).foregroundStyle(Mono.faint), at: CGPoint(x: 4, y: size.height - 18), anchor: .leading)
+            ctx.draw(Text(verbatim: "+\(Int(range))").font(.system(size: 9, weight: .medium)).foregroundStyle(Mono.faint), at: CGPoint(x: 4, y: 7), anchor: .leading)
+            ctx.draw(Text(verbatim: "-\(Int(range))").font(.system(size: 9, weight: .medium)).foregroundStyle(Mono.faint), at: CGPoint(x: 4, y: size.height - 18), anchor: .leading)
             func line(_ pts: [FreqPoint]) -> Path {
                 var p = Path()
                 for (i, pt) in pts.enumerated() {
@@ -188,7 +189,7 @@ private struct BandEditor: View {
                 Button { open.toggle() } label: {
                     VStack(alignment: .leading, spacing: 1) {
                         Text("\(formatHz(band.freq)) Hz").mono(.titleSmall).monospacedDigit().foregroundStyle(band.enabled ? Mono.text : Mono.faint)
-                        Text("\(kindLabel(band.kind)) · Q \(String(format: "%.2f", band.q))").mono(.bodySmall).foregroundStyle(Mono.faint)
+                        Text(verbatim: "\(kindLabel(band.kind)) · Q \(band.q.formatted(.number.precision(.fractionLength(2))))").mono(.bodySmall).foregroundStyle(Mono.faint)
                     }
                     .frame(width: 78, alignment: .leading)
                     .contentShape(Rectangle())
@@ -232,17 +233,17 @@ private struct BandEditor: View {
 
     private func kindLabel(_ k: FilterKind) -> String {
         switch k {
-        case .peaking: "PK"
-        case .lowshelf: "LS"
-        case .highshelf: "HS"
+        case .peaking: String(localized: "PK")
+        case .lowshelf: String(localized: "LS")
+        case .highshelf: String(localized: "HS")
         }
     }
 
     private func kindName(_ k: FilterKind) -> String {
         switch k {
-        case .peaking: "Peaking"
-        case .lowshelf: "Low shelf"
-        case .highshelf: "High shelf"
+        case .peaking: String(localized: "Peaking")
+        case .lowshelf: String(localized: "Low shelf")
+        case .highshelf: String(localized: "High shelf")
         }
     }
 }
@@ -266,7 +267,7 @@ struct AudioEffectsScreen: View {
         let corrected = hasMeasurement ? zip(fx.curves.measurement, eq).map { FreqPoint(freq: $0.freq, gain: $0.gain + (s.eqEnabled ? $1.gain : 0)) } : []
         ScrollView {
             VStack(spacing: 0) {
-                FxTitle(title: "Equalizer")
+                FxTitle(title: String(localized: "Equalizer"))
                 FxToggleRow(title: "Equalizer", subtitle: "Graphic and parametric EQ with presets and AutoEQ", isOn: s.eqEnabled) { v in fx.edit { $0.eqEnabled = v } }
                 EqGraph(eq: eq, measurement: hasMeasurement ? fx.curves.measurement : [], target: hasMeasurement ? fx.curves.target : [], corrected: corrected, enabled: s.eqEnabled)
                     .padding(.horizontal, 20)
@@ -286,7 +287,7 @@ struct AudioEffectsScreen: View {
                     Text("Bands").mono(.titleMedium).foregroundStyle(Mono.text)
                     Spacer()
                     IconButton(icon: "minus", size: 14, frame: 36) { fx.perform { $0.setBandCount(count: UInt32(max(3, s.bands.count - 1))) } }
-                    Text("\(s.bands.count)").mono(.titleSmall).monospacedDigit().foregroundStyle(Mono.text).frame(minWidth: 24)
+                    Text(s.bands.count, format: .number).mono(.titleSmall).monospacedDigit().foregroundStyle(Mono.text).frame(minWidth: 24)
                     IconButton(icon: "plus", size: 14, frame: 36) { fx.perform { $0.setBandCount(count: UInt32(min(32, s.bands.count + 1))) } }
                 }
                 .padding(.horizontal, 20)
@@ -308,7 +309,7 @@ struct AudioEffectsScreen: View {
                 .padding(.horizontal, 20)
                 .padding(.vertical, 10)
                 FxDivider()
-                FxTitle(title: "Saved profiles")
+                FxTitle(title: String(localized: "Saved profiles"))
                 ForEach(fx.profiles, id: \.id) { p in
                     HStack {
                         Button { fx.perform { $0.applyProfile(id: p.id) } } label: {
@@ -332,16 +333,16 @@ struct AudioEffectsScreen: View {
                 FxDivider()
                 autoEq(s)
                 FxDivider()
-                FxTitle(title: "Channels")
+                FxTitle(title: String(localized: "Channels"))
                 FxToggleRow(title: "Mono audio", subtitle: "Combine left and right channels", isOn: s.mono) { v in fx.edit { $0.mono = v } }
                 FxDivider()
-                FxTitle(title: "Spatial")
+                FxTitle(title: String(localized: "Spatial"))
                 FxToggleRow(title: "Spatial DSP", subtitle: "Crossfeed and stereo width for headphones", isOn: s.spatialEnabled) { v in fx.edit { $0.spatialEnabled = v } }
                 if s.spatialEnabled {
                     FxToggleRow(title: "Crossfeed", subtitle: "Simulate speaker presentation on headphones", isOn: s.crossfeedEnabled) { v in fx.edit { $0.crossfeedEnabled = v } }
                     if s.crossfeedEnabled {
                         HStack(spacing: 8) {
-                            ForEach([(CrossfeedLevel.low, "Low"), (.medium, "Medium"), (.high, "High")], id: \.0) { l in
+                            ForEach([(CrossfeedLevel.low, String(localized: "crossfeed.low", defaultValue: "Low", comment: "Crossfeed strength option. Short.")), (.medium, String(localized: "crossfeed.medium", defaultValue: "Medium", comment: "Crossfeed strength option. Short.")), (.high, String(localized: "crossfeed.high", defaultValue: "High", comment: "Crossfeed strength option. Short."))], id: \.0) { l in
                                 FxChip(title: l.1, on: s.crossfeedLevel == l.0) { fx.edit { $0.crossfeedLevel = l.0 } }
                             }
                             Spacer()
@@ -374,7 +375,7 @@ struct AudioEffectsScreen: View {
             Button("Save") {
                 fx.flush()
                 fx.setProfiles(fx.engine.saveProfile(name: profileName))
-                router.showToast("Profile saved")
+                router.showToast(String(localized: "Profile saved"))
             }
         }
     }
@@ -390,7 +391,7 @@ struct AudioEffectsScreen: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(h.name).mono(.titleSmall).foregroundStyle(Mono.text)
-                    Text(status ?? (h.kind == "in-ear" ? "In-ear" : "Over-ear")).mono(.bodySmall).foregroundStyle(Mono.muted)
+                    Text(status ?? (h.kind == "in-ear" ? String(localized: "In-ear") : String(localized: "Over-ear"))).mono(.bodySmall).foregroundStyle(Mono.muted)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Button("Re-apply") { run(h) }.font(.system(size: 14, weight: .semibold)).foregroundStyle(Mono.text).disabled(busy)
@@ -419,7 +420,7 @@ struct AudioEffectsScreen: View {
         .padding(.horizontal, 20)
         .padding(.top, 12)
         HStack(spacing: 8) {
-            ForEach([("all", "All"), ("over-ear", "Over-ear"), ("in-ear", "In-ear")], id: \.0) { k in
+            ForEach([("all", String(localized: "All")), ("over-ear", String(localized: "Over-ear")), ("in-ear", String(localized: "In-ear"))], id: \.0) { k in
                 FxChip(title: k.1, on: kind == k.0) { kind = k.0 }
             }
             Spacer()
@@ -451,15 +452,15 @@ struct AudioEffectsScreen: View {
 
     private func run(_ entry: HeadphoneEntry) {
         busy = true
-        status = "Loading \(entry.name)…"
+        status = String(localized: "Loading \(entry.name)…")
         Task {
             fx.flush()
             do {
                 let r = try await fx.engine.applyAutoeq(entry: entry)
                 fx.apply(r.settings)
-                status = r.applied > 0 ? "Applied \(r.applied) bands for \(entry.name)" : "No correction needed"
+                status = r.applied > 0 ? String(localized: "Applied \(Int(r.applied)) bands for \(entry.name)") : String(localized: "No correction needed")
             } catch {
-                status = "Couldn't load measurements for \(entry.name)"
+                status = String(localized: "Couldn't load measurements for \(entry.name)")
             }
             busy = false
         }

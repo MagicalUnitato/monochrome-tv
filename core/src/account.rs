@@ -1,4 +1,5 @@
 use crate::error::{CoreError, Result};
+use crate::messages::CoreMessage;
 use crate::http::{enc, Ctx};
 use crate::json::{content, obj_of, str_of, Obj};
 use crate::listener::{CoreListener, SecureStorage};
@@ -154,9 +155,9 @@ fn error_message(data: Option<&Value>, code: u16) -> String {
         .or_else(|| err.and_then(content))
         .or_else(|| o.and_then(|o| str_of(o, "message")))
         .unwrap_or_else(|| match code {
-            401 => "Invalid email or password".into(),
-            429 => "Too many attempts. Try again in a moment.".into(),
-            _ => format!("Something went wrong ({code})"),
+            401 => CoreMessage::InvalidCredentials.text(),
+            429 => CoreMessage::TooManyAttempts.text(),
+            _ => CoreMessage::SomethingWentWrong { code }.text(),
         })
 }
 
@@ -330,7 +331,7 @@ impl Account {
             }
             Err(CoreError::Api { code: 401, .. }) => {
                 self.clear(true);
-                self.message("Your session expired. Sign in again.");
+                self.message(CoreMessage::SessionExpired);
             }
             Err(_) => {}
         }
@@ -345,7 +346,7 @@ impl Account {
             .request("POST", "/api/auth/sign-in/email", Some(json!({"email": email.trim(), "password": password})), false)
             .await?;
         let t = res.as_ref().and_then(Value::as_object).and_then(|o| str_of(o, "token"));
-        let Some(t) = t else { return Err(CoreError::msg("Check your inbox to verify your email, then sign in.")) };
+        let Some(t) = t else { return Err(CoreError::msg(CoreMessage::VerifyEmail)) };
         self.set_session(t, parse_user(res.as_ref()));
         self.refresh_inner().await;
         Ok(())
@@ -387,7 +388,7 @@ impl Account {
         .into_iter()
         .flatten()
         .find(|u| u.starts_with("https://") || u.starts_with("http://"))
-        .ok_or_else(|| CoreError::msg("Couldn't start sign in. Try again."))
+        .ok_or_else(|| CoreError::msg(CoreMessage::SignInStartFailed))
     }
 
     async fn update_profile_inner(&self, fields: HashMap<String, String>) -> Result<()> {
@@ -471,7 +472,7 @@ impl Account {
         let Some(p) = p else { return true };
         if let Some(error) = p.get("error") {
             let desc = p.get("error_description").unwrap_or(error);
-            self.message(format!("Sign in failed: {}", desc.replace('_', " ")));
+            self.message(CoreMessage::SignInFailed { reason: desc.replace('_', " ") });
         } else if let Some(secret) = p.get("secret").filter(|s| !s.trim().is_empty()) {
             self.set_session(secret.clone(), None);
             let me = self.clone();
@@ -482,7 +483,7 @@ impl Account {
                     (i.user.is_none(), i.token.is_some())
                 };
                 if no_user && has_token {
-                    me.message("Signed in, but couldn't load your account. Check your connection.");
+                    me.message(CoreMessage::AccountLoadFailed);
                 }
             });
         }

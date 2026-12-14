@@ -1,0 +1,2538 @@
+/* Tab bar item / filter chip: home screen. Short. */
+"Home" = "홈";
+
+/* Tab bar item and screen title; also shown as the playback source ('Next from Search'). Short. */
+"Search" = "검색";
+
+/* Tab bar item and screen title: the user's music library. Short. */
+"Library" = "보관함";
+
+/* Toast after signing in; %@ is the user's display name. */
+"Signed in as %@" = "%@님으로 로그인했어요";
+
+/* Toast after signing in. */
+"Signed in" = "로그인했어요";
+
+/* Toast after signing out. */
+"Signed out" = "로그아웃했어요";
+
+/* Error shown when the sign-in page could not be opened. */
+"Couldn't start sign-in" = "로그인을 시작하지 못했어요";
+
+/* VoiceOver label / error: the download failed. */
+"Download failed" = "다운로드 실패";
+
+/* Export format description; keep the file extension. */
+"Original file · .flac" = "원본 파일 · .flac";
+
+/* Export format description; keep the file extension. */
+"Lossless · .m4a" = "무손실 · .m4a";
+
+/* Export format description; keep the file extension. */
+"Lossy · .m4a" = "손실 압축 · .m4a";
+
+/* Export format description; keep the file extension. */
+"Lossy · .opus" = "손실 압축 · .opus";
+
+/* Fallback album title when an offline track has no album name. Short. */
+"Album" = "앨범";
+
+/* Toast; %@ is the track title. */
+"Unblocked track: %@" = "곡 차단을 해제했어요: %@";
+
+/* Toast; %@ is the track title. */
+"Blocked track: %@" = "곡을 차단했어요: %@";
+
+/* Toast; %@ is the album title. */
+"Unblocked album: %@" = "앨범 차단을 해제했어요: %@";
+
+/* Toast; %@ is the album title. */
+"Blocked album: %@" = "앨범을 차단했어요: %@";
+
+/* Toast; %@ is the artist name. */
+"Unblocked artist: %@" = "아티스트 차단을 해제했어요: %@";
+
+/* Toast; %@ is the artist name. */
+"Blocked artist: %@" = "아티스트를 차단했어요: %@";
+
+/* Fallback when a track or album has no artist name. */
+"Unknown artist" = "알 수 없는 아티스트";
+
+/* Release type label: a single. Short. */
+"Single" = "싱글";
+
+/* Release type label: an EP (extended play). Short. */
+"EP" = "EP";
+
+/* Release type label: a compilation album. Short. */
+"Compilation" = "컴필레이션";
+
+/* Streaming quality option name. Short. */
+"Lossless" = "무손실";
+
+/* Streaming quality option name (lowest bitrate). Short. */
+"Data saver" = "데이터 절약";
+
+/* Description of the Lossless streaming quality. */
+"FLAC, up to 24-bit" = "FLAC, 최대 24비트";
+
+/* Description of the High streaming quality. */
+"Compressed, about 320 kbps" = "압축, 약 320 kbps";
+
+/* Description of the Data saver streaming quality. */
+"Compressed, lower bitrate" = "압축, 낮은 비트레이트";
+
+/* Error shown when the network request failed. */
+"Connection problem" = "연결 문제";
+
+/* Error shown when the requested item does not exist. */
+"Not found" = "찾을 수 없음";
+
+/* Error shown when the track cannot be streamed. */
+"Stream unavailable" = "스트림을 사용할 수 없음";
+
+/* Error shown when the playback session expired. */
+"Playback session expired" = "재생 세션이 만료됐어요";
+
+/* Error shown in offline mode when a track is not downloaded. */
+"Not downloaded" = "다운로드되지 않음";
+
+/* Sort option: the playlist's own order. */
+"Playlist Order" = "플레이리스트 순서";
+
+/* Sort option. */
+"Date Added (Newest)" = "추가한 날짜(최신순)";
+
+/* Sort option. */
+"Date Added (Oldest)" = "추가한 날짜(오래된순)";
+
+/* Sort option. */
+"Title (A-Z)" = "제목(가나다순)";
+
+/* Sort option. */
+"Artist (A-Z)" = "아티스트(가나다순)";
+
+/* Sort option. */
+"Album (A-Z)" = "앨범(가나다순)";
+
+/* Total length of an album or playlist, hours and minutes. Short. */
+"%lld hr %lld min" = "%lld시간 %lld분";
+
+/* Total length of an album or playlist in minutes. Short. */
+"%lld min" = "%lld분";
+
+/* Number of songs, e.g. in a subtitle. Short. */
+"%lld songs" = "%lld곡";
+
+/* Number of tracks, e.g. in a subtitle. Short. */
+"%lld tracks" = "%lld곡";
+
+/* Number of albums, e.g. in a subtitle. Short. */
+"%lld albums" = "앨범 %lld개";
+
+/* Number of playlists, e.g. in a subtitle. Short. */
+"%lld playlists" = "플레이리스트 %lld개";
+
+/* How many times a track was played (scrobble count). Short. */
+"%lld plays" = "%lld회 재생";
+
+/* Duration in whole hours (sleep timer). */
+"%lld hours" = "%lld시간";
+
+/* Sleep timer preset (90 minutes). Short. */
+"1.5 hours" = "1.5시간";
+
+/* Sleep timer badge next to the moon icon meaning playback stops at the end of the song. Very short (≤4 chars ideally). */
+"END" = "끝";
+
+/* Sleep timer status: playback stops after the current song. */
+"After this track" = "이 곡이 끝나면";
+
+/* Duration in minutes (sleep timer toast). */
+"%lld minutes" = "%lld분";
+
+/* Compact duration, hours and minutes, e.g. "1h 30m". Very short. */
+"%lldh %lldm" = "%lld시간 %lld분";
+
+/* Title of the playback verification banner when the check failed. */
+"Couldn't verify playback" = "재생 확인에 실패했어요";
+
+/* Title of the banner shown while a short anti-abuse check runs before playback. */
+"Quick check before playback" = "재생 전 간단한 확인";
+
+/* Message shown when the playback verification check failed. */
+"The check didn't complete. Try again in a moment." = "확인이 완료되지 않았어요. 잠시 후 다시 시도하세요.";
+
+/* Button: hide the verification banner. Short. */
+"Dismiss" = "닫기";
+
+/* Button: retry the verification check. Short. */
+"Try again" = "다시 시도";
+
+/* Explicit-content badge shown next to a track. One letter. Short. */
+"E" = "E";
+
+/* Noun: subtitle marking an item as an artist. Short. */
+"Artist" = "아티스트";
+
+/* Button state: all songs are downloaded. Short. */
+"Downloaded" = "다운로드됨";
+
+/* Status / toast / section header: download in progress. Short. */
+"Downloading" = "다운로드 중";
+
+/* VoiceOver label: track is queued for download. */
+"Waiting to download" = "다운로드 대기 중";
+
+/* Alert title: confirm removing downloaded files. */
+"Remove download?" = "다운로드를 삭제할까요?";
+
+/* Button: export downloaded audio files to the iOS Files app. Short. */
+"Export to Files" = "파일 앱으로 내보내기";
+
+/* Toast after deleting a downloaded file. */
+"Download removed" = "다운로드를 삭제했어요";
+
+/* Message of the 'Remove download?' alert. */
+"These songs won't be available offline anymore." = "이 곡들을 더 이상 오프라인으로 들을 수 없어요.";
+
+/* VoiceOver label of the download button when some songs are downloaded. %1$lld = downloaded count, %2$lld = total. */
+"Download remaining, %lld of %lld downloaded" = "나머지 다운로드, %lld/%lld곡 다운로드됨";
+
+/* VoiceOver label of the download button while downloading; %lld is the percentage. */
+"Downloading, %lld percent. Tap to cancel" = "다운로드 중, %lld퍼센트. 탭하여 취소";
+
+/* Banner at the top when offline mode is on. */
+"Offline mode · only downloads play" = "오프라인 모드 · 다운로드한 곡만 재생 가능";
+
+/* Banner at the top when there is no internet connection. */
+"No connection · only downloads play" = "연결 없음 · 다운로드한 곡만 재생 가능";
+
+/* Accessibility label for the like button when liked. */
+"Remove from Liked Songs" = "좋아요 표시한 곡에서 삭제";
+
+/* Accessibility label for the like button. */
+"Add to Liked Songs" = "좋아요 표시한 곡에 추가";
+
+/* Menu action: opens the add-to-playlist sheet. Short. */
+"Add to playlist…" = "플레이리스트에 추가…";
+
+/* Menu action: retry a failed download. Short. */
+"Retry download" = "다운로드 다시 시도";
+
+/* Menu action: delete the downloaded file. Short. */
+"Remove download" = "다운로드 삭제";
+
+/* Menu action placeholder while the album loads. Short. */
+"Loading album…" = "앨범 불러오는 중…";
+
+/* Menu action: add the whole album to a playlist. Short. */
+"Add album to playlist…" = "앨범을 플레이리스트에 추가…";
+
+/* Toast when the album could not be loaded. */
+"Couldn't load album" = "앨범을 불러오지 못했어요";
+
+/* Menu action: play this track right after the current one. Short. */
+"Play next" = "다음에 재생";
+
+/* Toast after choosing 'Play next'. */
+"Playing next" = "다음에 재생돼요";
+
+/* Menu/bar action: add to the end of the play queue. Short. */
+"Add to queue" = "대기열에 추가";
+
+/* Toast after adding a track to the queue. */
+"Added to queue" = "대기열에 추가했어요";
+
+/* Menu action: start endless radio based on this item. Short. */
+"Start radio" = "라디오 시작";
+
+/* Menu action: open an auto-generated mix based on this track. Short. */
+"Start mix" = "믹스 시작";
+
+/* Menu action. Short. */
+"Go to album" = "앨범으로 이동";
+
+/* Menu action. Short. */
+"Go to artist" = "아티스트로 이동";
+
+/* Accessibility label for the share button. Short. */
+"Share" = "공유";
+
+/* Menu action: stop the running download. Short. */
+"Cancel download" = "다운로드 취소";
+
+/* Menu action with progress; %@ is a percentage like 45%. */
+"Cancel download · %@" = "다운로드 취소 · %@";
+
+/* Title of the add-to-playlist sheet. The singular form omits the number (one song is being added). */
+"Add %lld songs to playlist" = "플레이리스트에 %lld곡 추가";
+
+/* Shown next to a playlist that already contains the song. Short. */
+"Already added" = "이미 추가됨";
+
+/* Empty state in the add-to-playlist sheet. */
+"You don't have any playlists yet." = "아직 플레이리스트가 없어요.";
+
+/* Toast; %@ is the playlist name. */
+"Added to %@" = "‘%@’에 추가했어요";
+
+/* Toast when the songs were already in the playlist; %@ is the playlist name. */
+"Already in %@" = "이미 ‘%@’에 있어요";
+
+/* Toast after adding songs to a playlist. %1$lld = number of songs, %2$@ = playlist name. The singular form omits the number. */
+"Added %lld songs to %@" = "‘%2$@’에 %1$lld곡을 추가했어요";
+
+/* Sheet title. Short. */
+"Edit playlist" = "플레이리스트 편집";
+
+/* Button: create the new playlist or folder. Short. */
+"Create" = "만들기";
+
+/* Form field label: web address of a cover image. */
+"Cover image URL" = "커버 이미지 URL";
+
+/* Hint under the playlist cover URL field. */
+"Leave empty to use album covers" = "비워 두면 앨범 커버를 사용해요";
+
+/* Description of the 'Public' toggle. */
+"Anyone with the link can view it" = "링크가 있는 누구나 볼 수 있어요";
+
+/* Sheet title. Short. */
+"Edit folder" = "폴더 편집";
+
+/* Hint under an optional form field. Short. */
+"Optional" = "선택 사항";
+
+/* Subtitle: the playlist is in the folder named %@. Short. */
+"In %@" = "폴더: %@";
+
+/* Menu action: unpin the item from the Library. Short. */
+"Unpin" = "고정 해제";
+
+/* Menu action: pin the playlist to the top of the Library. Short. */
+"Pin to top" = "맨 위에 고정";
+
+/* Menu action / section header. Short. */
+"Move to folder" = "폴더로 이동";
+
+/* Menu action. Short. */
+"Move to another folder" = "다른 폴더로 이동";
+
+/* Menu action; %@ is the folder name. */
+"Remove from %@" = "‘%@’에서 제거";
+
+/* Toast; %@ is the folder name. */
+"Removed from %@" = "‘%@’에서 제거했어요";
+
+/* Toast; %@ is the folder name. */
+"Moved to %@" = "‘%@’(으)로 이동했어요";
+
+/* Sheet title; %@ is the folder name. */
+"Add to %@" = "‘%@’에 추가";
+
+/* Button: add the selected playlists to the folder. Short. */
+"Add" = "추가";
+
+/* Empty state of the add-to-folder sheet. */
+"All your playlists are already in this folder." = "모든 플레이리스트가 이미 이 폴더에 있어요.";
+
+/* Menu action: copy a share link. Short. */
+"Copy link" = "링크 복사";
+
+/* Toast after copying a share link. */
+"Link copied to clipboard!" = "링크를 클립보드에 복사했어요!";
+
+/* Menu action: show track details. Short. */
+"Track info" = "곡 정보";
+
+/* Menu action: stop hiding this track. Short. */
+"Unblock track" = "곡 차단 해제";
+
+/* Menu action: hide this track everywhere. Short. */
+"Block track" = "곡 차단";
+
+/* Menu action: stop hiding this album. Short. */
+"Unblock album" = "앨범 차단 해제";
+
+/* Menu action: hide this album everywhere. Short. */
+"Block album" = "앨범 차단";
+
+/* Fallback when a track has no album title. */
+"Unknown Album" = "알 수 없는 앨범";
+
+/* Menu action: stop hiding this artist. Short. */
+"Unblock artist" = "아티스트 차단 해제";
+
+/* Menu action: hide this artist everywhere. Short. */
+"Block artist" = "아티스트 차단";
+
+/* Track info field label: track title. Short. */
+"Title" = "제목";
+
+/* Fallback value in the track info sheet when a field is missing. Short. */
+"Unknown" = "알 수 없음";
+
+/* Track info field label. Short. */
+"Album Artist" = "앨범 아티스트";
+
+/* Track info field label. Short. */
+"Track Number" = "트랙 번호";
+
+/* Track info field label. Short. */
+"Disc Number" = "디스크 번호";
+
+/* Track info field label: track length. Short. */
+"Duration" = "재생 시간";
+
+/* Track info field label. Short. */
+"Release Date" = "발매일";
+
+/* Track info value for 'Explicit'. Short. */
+"Yes" = "예";
+
+/* Track info value for 'Explicit'. Short. */
+"No" = "아니요";
+
+/* Track info field label: whether the track has explicit lyrics. Short. */
+"Explicit" = "19금";
+
+/* Track info field label: audio quality. Short. */
+"Quality" = "음질";
+
+/* Track info field label: internal identifier. Short. */
+"Track ID" = "곡 ID";
+
+/* Track info field label: internal identifier. Short. */
+"Album ID" = "앨범 ID";
+
+/* Audio bitrate in kilobits per second. Short. */
+"%lld kbps" = "%lld kbps";
+
+/* VoiceOver label of the '…' menu button. */
+"More options" = "옵션 더보기";
+
+/* Menu action: pin the item to the top of the Library. Short. */
+"Pin" = "고정";
+
+/* Toast after pinning an item. */
+"Pinned to Library" = "보관함에 고정했어요";
+
+/* Toast after unpinning an item. */
+"Unpinned from Library" = "보관함에서 고정을 해제했어요";
+
+/* Section header: pinned items in the Library. Short. */
+"Pinned" = "고정됨";
+
+/* Header of the multi-select bar: number of selected tracks. Short. */
+"%lld selected" = "%lld개 선택됨";
+
+/* Toast after adding the selected tracks to the play queue. */
+"Added %lld tracks to queue" = "대기열에 %lld곡을 추가했어요";
+
+/* Toast after starting downloads of the selected tracks. */
+"Downloading %lld tracks" = "%lld곡 다운로드 중";
+
+/* Bar action: remove selected tracks from Liked Songs. Short. */
+"Unlike" = "좋아요 취소";
+
+/* Bar action (verb): add selected tracks to Liked Songs. Short. */
+"Like" = "좋아요";
+
+/* Toast. 'Liked Songs' is the name of the user's liked-tracks collection. */
+"Removed from Liked Songs" = "좋아요 표시한 곡에서 삭제했어요";
+
+/* Toast. 'Liked Songs' is the name of the user's liked-tracks collection. */
+"Added to Liked Songs" = "좋아요 표시한 곡에 추가했어요";
+
+/* Sheet title: list of devices (phones, computers, speakers) the user can play music on. Short. */
+"Devices" = "기기";
+
+/* Devices sheet hint when cross-device sync is off. "Sync Across Devices" is the name of a setting. */
+"Turn on Sync Across Devices in Settings to control playback on your other devices." = "다른 기기의 재생을 제어하려면 설정에서 기기 간 동기화를 켜세요.";
+
+/* Devices sheet hint while not connected/signed in. */
+"Sign in to see your other devices. Connecting…" = "다른 기기를 보려면 로그인하세요. 연결 중…";
+
+/* Devices sheet hint when only this device is available. */
+"Open Monochrome on another device signed in to the same account." = "같은 계정으로 로그인한 다른 기기에서 Monochrome을 여세요.";
+
+/* Device list row; %@ is the device name (e.g. iPhone). Marks the device the user is holding. */
+"%@ (this device)" = "%@(이 기기)";
+
+/* Device list: status under the device that is currently playing. Short. */
+"Playing" = "재생 중";
+
+/* Shown while music plays on another device; %@ is the device name or "another device". */
+"Playing on %@" = "%@에서 재생 중";
+
+/* Fallback device name used in "Playing on %@" when the name is unknown. */
+"another device" = "다른 기기";
+
+/* Button: move playback from the remote device to this device. Short. */
+"Play here" = "여기서 재생";
+
+/* Full player header label above the album/playlist name the music comes from. All caps in English. Short. */
+"PLAYING FROM" = "재생 중인 목록";
+
+/* Settings toggle: keep playing similar songs when the queue ends. Short. */
+"Autoplay" = "자동 재생";
+
+/* Full player header: music is playing from the user's manual queue. Short. */
+"Your queue" = "내 대기열";
+
+/* Playback error line in the full player; %@ is the error message. */
+"%@ · tap play to retry" = "%@ · 재생을 눌러 다시 시도";
+
+/* Credit under lyrics; %@ is the lyrics provider name (e.g. LRCLIB). */
+"Lyrics from %@" = "가사 제공: %@";
+
+/* Lyrics panel: the song has no vocals. Short. */
+"Instrumental" = "연주곡";
+
+/* Lyrics panel message for instrumental songs. */
+"Sit back and enjoy." = "편안하게 감상하세요.";
+
+/* Lyrics panel empty state title. */
+"No lyrics for this song" = "이 곡의 가사가 없어요";
+
+/* Lyrics panel empty state; lrc.red and LRCLIB are lyrics provider names, do not translate them. */
+"lrc.red and LRCLIB don't have this one yet." = "lrc.red와 LRCLIB에 아직 이 곡의 가사가 없어요.";
+
+/* Lyrics chip: show romanized (Latin-script) lines. Short. */
+"Romanization" = "로마자 표기";
+
+/* Lyrics chip: show English translation of lyric lines. Short. */
+"Translate to English" = "영어로 번역";
+
+/* Lyrics menu section title; %@ is a signed offset like +0.5s. */
+"Sync offset %@" = "싱크 오프셋 %@";
+
+/* Lyrics menu: shift lyric timing earlier by half a second. */
+"Lyrics earlier (−0.5s)" = "가사 앞당기기(−0.5초)";
+
+/* Lyrics menu: shift lyric timing later by half a second. */
+"Lyrics later (+0.5s)" = "가사 늦추기(+0.5초)";
+
+/* Lyrics menu: reset lyric timing shift to zero. */
+"Reset offset" = "오프셋 초기화";
+
+/* Lyrics menu toggle: show Japanese lyrics in romaji (Latin letters). */
+"Romaji lyrics" = "로마자 가사";
+
+/* Lyrics menu: share synced lyrics as an .lrc file. LRC is a file format, keep it. */
+"Share LRC" = "LRC 공유";
+
+/* Lyrics menu: share lyrics as plain text. */
+"Share text" = "텍스트 공유";
+
+/* Accessibility label for the lyrics "more" menu button. */
+"Lyrics options" = "가사 옵션";
+
+/* Playback settings section header (shown uppercase). Short. */
+"Speed" = "속도";
+
+/* Toggle in the playback speed menu: keep pitch unchanged when speed changes. */
+"Preserve pitch" = "음높이 유지";
+
+/* Accessibility label for the playback speed button. */
+"Playback speed" = "재생 속도";
+
+/* Title of the sleep timer sheet and accessibility label of its button. Short. */
+"Sleep timer" = "수면 타이머";
+
+/* Sleep timer status; %@ is a countdown like 12:30. */
+"%@ remaining" = "%@ 남음";
+
+/* Sleep timer option: stop playback when the current song ends. */
+"End of current track" = "현재 곡이 끝날 때";
+
+/* Toast after choosing "End of current track". */
+"Playback will stop after this track" = "이 곡이 끝나면 재생이 멈춰요";
+
+/* Placeholder of a number field for a custom sleep timer length in minutes. */
+"Custom minutes" = "분 직접 입력";
+
+/* Button: apply the custom sleep timer minutes. Short. */
+"Set" = "설정";
+
+/* Sleep timer button: extend the timer by this many minutes. Short. */
+"+%lld min" = "+%lld분";
+
+/* Button: cancel the sleep timer. Short. */
+"Turn off" = "끄기";
+
+/* Toast after cancelling the sleep timer. */
+"Sleep timer turned off" = "수면 타이머를 껐어요";
+
+/* Toast; %@ is a duration like "30 minutes", "2 hours" or "1h 30m". */
+"Sleep timer set for %@" = "수면 타이머를 %@ 후로 설정했어요";
+
+/* Bar action: add selected tracks to a playlist. Short. */
+"Add to playlist" = "플레이리스트에 추가";
+
+/* Queue action chip: like every song in the queue. Short. */
+"Like all" = "모두 좋아요";
+
+/* Toast after clearing the queue. */
+"Queue cleared" = "대기열을 비웠어요";
+
+/* Toast. */
+"All tracks in queue are already liked" = "대기열의 모든 곡에 이미 좋아요를 표시했어요";
+
+/* Toast after liking all songs in the queue. */
+"Added %lld tracks to Liked" = "좋아요 표시한 곡에 %lld곡을 추가했어요";
+
+/* Toast. */
+"Queue is already downloaded" = "대기열의 곡을 이미 모두 다운로드했어요";
+
+/* Hint under the Autoplay toggle in the queue. */
+"Turn on to keep the music going with similar songs when your queue ends." = "켜면 대기열이 끝난 뒤에도 비슷한 곡이 계속 재생돼요.";
+
+/* Queue section header: songs the user queued manually. Short. */
+"Next in queue" = "대기열의 다음 곡";
+
+/* Queue section header; %@ is the album, playlist or other source name. */
+"Next from %@" = "다음 재생: %@";
+
+/* Queue section header when shuffle is on. Short. */
+"Up next · Shuffling" = "다음 곡 · 셔플 중";
+
+/* Queue section header. Short. */
+"Up next" = "다음 곡";
+
+/* Subtitle under the Autoplay queue section. */
+"Similar to what you're playing" = "지금 재생 중인 곡과 비슷한 곡";
+
+/* Subtitle under the queue section when a radio station is playing. Short. */
+"Infinite radio" = "무한 라디오";
+
+/* Audio quality popover row label: where the stream comes from. Short. */
+"Source" = "소스";
+
+/* Audio quality popover value: source chosen automatically. Short. */
+"Auto" = "자동";
+
+/* Audio quality popover row label: audio codec/format. Short. */
+"Format" = "형식";
+
+/* Section title; %@ is an artist name. */
+"More from %@" = "%@의 다른 앨범";
+
+/* Section title; %@ is an artist name. */
+"EPs & Singles from %@" = "%@의 EP 및 싱글";
+
+/* Section title. Short. */
+"Similar artists" = "비슷한 아티스트";
+
+/* Section title. Short. */
+"Similar albums" = "비슷한 앨범";
+
+/* Appearance section header (shown uppercase). Short. */
+"Theme" = "테마";
+
+/* Appearance section header (shown uppercase). Short. */
+"Colors" = "색상";
+
+/* Appearance toggle: tint UI with artwork colors. Short. */
+"Dynamic colors" = "다이내믹 색상";
+
+/* Subtitle of Dynamic colors. */
+"Tint the player and pages with colors from the artwork" = "아트워크 색상으로 플레이어와 페이지에 색조 적용";
+
+/* Appearance section header (shown uppercase). Short. */
+"Text size" = "텍스트 크기";
+
+/* Label / accessibility label of the font size slider. Short. */
+"Font size" = "글꼴 크기";
+
+/* Sample letter shown at both ends of the font size slider (small and large). Use a typical letter of your script. Short. */
+"A" = "가";
+
+/* Font size preview text. */
+"Songs, albums and playlists will look like this." = "곡, 앨범, 플레이리스트가 이렇게 표시돼요.";
+
+/* Button: reset font size to the default. */
+"Reset to 100%" = "100%로 초기화";
+
+/* Appearance section header (shown uppercase). Short. */
+"Player" = "플레이어";
+
+/* Appearance toggle. Short. */
+"Square album cover" = "정사각형 앨범 커버";
+
+/* Subtitle of Square album cover. */
+"Show the cover without rounded corners in the full player" = "전체 플레이어에서 커버를 둥근 모서리 없이 표시";
+
+/* Settings row and screen title: theme, colors, text size. Short. */
+"Appearance" = "모양";
+
+/* Appearance setting: highlight color. Short. */
+"Accent color" = "강조 색상";
+
+/* Accent color explanation when dynamic colors are on. */
+"Used when there's no artwork. Turn off dynamic colors to use it everywhere." = "아트워크가 없을 때 사용돼요. 모든 곳에 사용하려면 다이내믹 색상을 끄세요.";
+
+/* Accent color explanation when dynamic colors are off. */
+"Used for the player, playing songs and highlights" = "플레이어, 재생 중인 곡 및 강조 표시에 사용";
+
+/* Accessibility label: use the theme's own accent color. */
+"Theme default" = "테마 기본값";
+
+/* Accessibility label of the custom color picker. */
+"Custom accent color" = "사용자 지정 강조 색상";
+
+/* Sample text in theme preview tiles. Use a typical sample of your script. Short. */
+"Aa" = "가나";
+
+/* Artist popularity percentage, e.g. "73% Popularity". Short. */
+"%lld%% Popularity" = "인기도 %lld%%";
+
+/* Button: opens the full artist biography. Short. */
+"Read more" = "더 읽기";
+
+/* Menu label grouping an artist's website links. Short. */
+"Websites" = "웹사이트";
+
+/* Accessibility label for the menu with more artist links. */
+"More links" = "링크 더보기";
+
+/* Sheet title. */
+"Artist Biography" = "아티스트 소개";
+
+/* Credit under an artist biography; %@ is the source name (e.g. Wikipedia). */
+"Source: %@" = "출처: %@";
+
+/* Section title: the artist's most popular tracks. Short. */
+"Popular" = "인기 곡";
+
+/* Button: shows more tracks. Short. */
+"Show more" = "더 보기";
+
+/* Button: loads more tracks. Short. */
+"Load more" = "더 불러오기";
+
+/* Button: shows fewer tracks. Short. */
+"Show less" = "간략히 보기";
+
+/* Section title on an artist page: their music in your library. */
+"In your library" = "내 보관함";
+
+/* Accessibility value of a collapsible section. Short. */
+"Expanded" = "펼쳐짐";
+
+/* Accessibility value of a collapsible section. Short. */
+"Collapsed" = "접힘";
+
+/* Button: opens the sheet to download all of an artist's releases. */
+"Download discography" = "디스코그래피 다운로드";
+
+/* Sheet title. */
+"Download Discography" = "디스코그래피 다운로드";
+
+/* %@ is an artist name. */
+"Select which releases to download for %@:" = "다운로드할 %@의 발매 유형을 선택하세요:";
+
+/* Section header (shown uppercase). Short. */
+"Albums" = "앨범";
+
+/* Checkbox label: release type. Short. */
+"EPs" = "EP";
+
+/* Checkbox label: release type. Short. */
+"Singles" = "싱글";
+
+/* Error in the discography sheet. */
+"Couldn't load releases." = "발매 목록을 불러오지 못했어요.";
+
+/* Button. Short. */
+"Cancel" = "취소";
+
+/* Button: starts downloading. Short. */
+"Download" = "다운로드";
+
+/* Toast. */
+"Please select at least one type of release to download." = "다운로드할 발매 유형을 하나 이상 선택하세요.";
+
+/* Toast. */
+"Nothing to download" = "다운로드할 항목이 없어요";
+
+/* Toast after starting downloads. */
+"Downloading %lld songs" = "%lld곡 다운로드 중";
+
+/* EQ band frequency; %@ is a number like "1k" or "250". Short. */
+"%@ Hz" = "%@ Hz";
+
+/* EQ band slider label. Short. */
+"Frequency" = "주파수";
+
+/* EQ band slider label: Q factor (filter width). Usually kept as "Q". Very short. */
+"Q" = "Q";
+
+/* Button. Short. */
+"Disable band" = "밴드 끄기";
+
+/* Button. Short. */
+"Enable band" = "밴드 켜기";
+
+/* Button. Short. */
+"Remove" = "제거";
+
+/* Abbreviation of "Peaking" EQ filter type. Very short (2-3 letters). */
+"PK" = "PK";
+
+/* Abbreviation of "Low shelf" EQ filter type. Very short (2-3 letters). */
+"LS" = "LS";
+
+/* Abbreviation of "High shelf" EQ filter type. Very short (2-3 letters). */
+"HS" = "HS";
+
+/* EQ filter type. Short. */
+"Peaking" = "피크";
+
+/* EQ filter type. Short. */
+"Low shelf" = "로우 셸프";
+
+/* EQ filter type. Short. */
+"High shelf" = "하이 셸프";
+
+/* Audio effects section header and toggle. Short. */
+"Equalizer" = "이퀄라이저";
+
+/* Subtitle of the Equalizer toggle. AutoEQ is a product name. */
+"Graphic and parametric EQ with presets and AutoEQ" = "프리셋과 AutoEQ를 지원하는 그래픽 및 파라메트릭 EQ";
+
+/* Equalizer toggle: automatically lower volume. Short. */
+"Auto preamp" = "자동 프리앰프";
+
+/* Subtitle of Auto preamp. */
+"Lower the volume to leave headroom for boosts" = "부스트를 위한 여유 공간을 확보하도록 볼륨 낮추기";
+
+/* Equalizer slider: gain before the EQ. Short. */
+"Preamp" = "프리앰프";
+
+/* Equalizer: number of EQ frequency bands. Short. */
+"Bands" = "밴드";
+
+/* Button: add an EQ band. Short. */
+"Add band" = "밴드 추가";
+
+/* Button: reset to default. Short. */
+"Reset" = "초기화";
+
+/* Section header for saved EQ profiles (shown uppercase). Short. */
+"Saved profiles" = "저장된 프로필";
+
+/* Saved EQ profile subtitle; %@ is a gain like "-3.5 dB". */
+"%lld bands · %@ preamp" = "밴드 %lld개 · 프리앰프 %@";
+
+/* Button: save the current EQ as a named profile. */
+"Save current as profile" = "현재 설정을 프로필로 저장";
+
+/* Audio effects section header (shown uppercase). Short. */
+"Channels" = "채널";
+
+/* Audio effects toggle. Short. */
+"Mono audio" = "모노 오디오";
+
+/* Subtitle of Mono audio. */
+"Combine left and right channels" = "왼쪽과 오른쪽 채널 합치기";
+
+/* Audio effects section header (shown uppercase). Short. */
+"Spatial" = "공간 음향";
+
+/* Audio effects toggle for headphone spatial processing. Short. */
+"Spatial DSP" = "공간 DSP";
+
+/* Subtitle of Spatial DSP. */
+"Crossfeed and stereo width for headphones" = "헤드폰용 크로스피드 및 스테레오 폭";
+
+/* Audio effects toggle: blend left and right channels like speakers. Short. */
+"Crossfeed" = "크로스피드";
+
+/* Subtitle of Crossfeed. */
+"Simulate speaker presentation on headphones" = "헤드폰에서 스피커로 듣는 듯한 효과 재현";
+
+/* Streaming quality option (about 320 kbps). Short. */
+"High" = "높음";
+
+/* Audio effects toggle. Short. */
+"Stereo width" = "스테레오 폭";
+
+/* Subtitle of Stereo width. */
+"Adjust spatial width (0 = mono, 1 = neutral, 2 = wide)" = "공간 폭 조절(0 = 모노, 1 = 기본, 2 = 넓게)";
+
+/* Slider label for stereo width. Short. */
+"Width amount" = "폭";
+
+/* Settings row / screen title for equalizer and DSP. Short. */
+"Audio effects" = "오디오 효과";
+
+/* Alert title: name a new EQ profile. */
+"Save profile" = "프로필 저장";
+
+/* Text field placeholder. Short. */
+"Profile name" = "프로필 이름";
+
+/* Button: save changes. Short. */
+"Save" = "저장";
+
+/* Toast after saving an EQ profile. */
+"Profile saved" = "프로필을 저장했어요";
+
+/* AutoEQ section explanation. AutoEq is a product name. */
+"Correct your headphones' frequency response to a target curve using AutoEq measurements." = "AutoEq 측정값을 사용해 헤드폰의 주파수 응답을 목표 곡선에 맞게 보정해요.";
+
+/* Headphone type (earbuds/IEMs). Short. */
+"In-ear" = "인이어";
+
+/* Headphone type. Short. */
+"Over-ear" = "오버이어";
+
+/* Button: apply the AutoEQ correction again. Short. */
+"Re-apply" = "다시 적용";
+
+/* AutoEQ option: target frequency curve (shown uppercase). Short. */
+"Target" = "목표";
+
+/* AutoEQ option: number of filters (shown uppercase). Short. */
+"Filter bands" = "필터 밴드";
+
+/* AutoEQ option: highest corrected frequency (shown uppercase). Short. */
+"Max Hz" = "최대 Hz";
+
+/* AutoEQ option (shown uppercase). Short. */
+"Sample rate" = "샘플레이트";
+
+/* Search field placeholder. */
+"Search headphone model" = "헤드폰 모델 검색";
+
+/* Filter chip: show all headphone types. Short. */
+"All" = "전체";
+
+/* List header for popular headphones (already uppercase). Short. */
+"POPULAR" = "인기";
+
+/* AutoEQ status; %@ is the headphone model. */
+"Loading %@…" = "%@ 불러오는 중…";
+
+/* AutoEQ status after applying a headphone correction; %@ is the headphone model. */
+"Applied %lld bands for %@" = "%@에 밴드 %lld개를 적용했어요";
+
+/* AutoEQ status. */
+"No correction needed" = "보정이 필요 없어요";
+
+/* AutoEQ error; %@ is the headphone model. */
+"Couldn't load measurements for %@" = "%@ 측정값을 불러오지 못했어요";
+
+/* Empty state title. */
+"No blocked content" = "차단한 콘텐츠 없음";
+
+/* Empty state message on the blocked content screen. */
+"Blocked artists, albums and tracks are hidden from search, recommendations and your queue." = "차단한 아티스트, 앨범, 곡은 검색, 추천 및 대기열에 표시되지 않아요.";
+
+/* Section header (shown uppercase). Short. */
+"Artists" = "아티스트";
+
+/* Section header (shown uppercase). Short. */
+"Tracks" = "곡";
+
+/* Settings row / screen title: artists, albums and tracks the user blocked. Short. */
+"Blocked content" = "차단한 콘텐츠";
+
+/* Toolbar button: unblock everything. Short. */
+"Clear all" = "모두 지우기";
+
+/* Alert title. */
+"Clear all blocked content?" = "차단한 콘텐츠를 모두 지울까요?";
+
+/* Destructive alert button. Short. */
+"Unblock all" = "모두 차단 해제";
+
+/* Toast. */
+"All content unblocked" = "모든 콘텐츠의 차단을 해제했어요";
+
+/* Alert message. */
+"Are you sure you want to unblock all artists, albums, and tracks?" = "모든 아티스트, 앨범, 곡의 차단을 해제할까요?";
+
+/* Button: unblock one item. Short. */
+"Unblock" = "차단 해제";
+
+/* Toast; %@ is the name of an artist, album or track. */
+"Unblocked %@" = "차단 해제했어요: %@";
+
+/* Data screen section header (shown uppercase). Short. */
+"Backups" = "백업";
+
+/* Data screen row. Short. */
+"Library Backup" = "보관함 백업";
+
+/* Subtitle of Library Backup. */
+"Export or import your library and history as JSON" = "보관함과 기록을 JSON으로 내보내거나 가져오기";
+
+/* Button. Short. */
+"Export" = "내보내기";
+
+/* Button. Short. */
+"Import" = "가져오기";
+
+/* Data screen row. Short. */
+"Settings Backup" = "설정 백업";
+
+/* Subtitle of Settings Backup. */
+"Export or import all app settings as JSON" = "모든 앱 설정을 JSON으로 내보내거나 가져오기";
+
+/* Data screen section header (shown uppercase). Short. */
+"Exported files" = "내보낸 파일";
+
+/* Hint below export formats. */
+"Lossless downloads are converted when you export them. Other downloads keep their format." = "무손실 다운로드는 내보낼 때 변환돼요. 다른 다운로드는 원래 형식을 유지해요.";
+
+/* Data screen row / picker: size of artwork embedded in exported files. Short. */
+"Cover Art Size" = "커버 아트 크기";
+
+/* Subtitle; the numbers are width and height in pixels. */
+"%dx%d · Size of embedded cover art" = "%dx%d · 삽입되는 커버 아트 크기";
+
+/* Data screen row. */
+"Export all downloads" = "모든 다운로드 내보내기";
+
+/* Subtitle when there are no downloads. */
+"No downloaded songs yet" = "아직 다운로드한 곡이 없어요";
+
+/* Data settings row subtitle: export every downloaded song to the Files app. */
+"Save %lld songs to Files, one folder per album" = "%lld곡을 앨범별 폴더로 나누어 파일 앱에 저장";
+
+/* Settings section header (shown uppercase). Short. */
+"Storage" = "저장 공간";
+
+/* Data screen row. Short. */
+"Cache" = "캐시";
+
+/* Cache row subtitle while measuring. */
+"Artwork and audio · Calculating…" = "아트워크 및 오디오 · 계산 중…";
+
+/* Cache row subtitle; %@ is a size like "12 MB". */
+"Artwork and audio · %@" = "아트워크 및 오디오 · %@";
+
+/* Button. Short. */
+"Clear Cache" = "캐시 지우기";
+
+/* Data screen row (destructive). */
+"Reset local data" = "로컬 데이터 초기화";
+
+/* Subtitle of Reset local data. */
+"Clear settings, cache, downloads and library on this device. Cloud-synced data will not be affected." = "이 기기의 설정, 캐시, 다운로드, 보관함을 지워요. 클라우드에 동기화된 데이터는 영향을 받지 않아요.";
+
+/* Settings row / screen title: backups, export and local data. Short. */
+"Data" = "데이터";
+
+/* Alert title. */
+"Reset Local Data" = "로컬 데이터 초기화";
+
+/* Alert message. */
+"This will clear all local data including settings, cache, and library. Cloud-synced data will not be affected.\n\nAre you sure you want to continue?" = "설정, 캐시, 보관함을 포함한 모든 로컬 데이터가 지워져요. 클라우드에 동기화된 데이터는 영향을 받지 않아요.\n\n계속할까요?";
+
+/* Toast. */
+"Library exported" = "보관함을 내보냈어요";
+
+/* Toast. */
+"Settings exported" = "설정을 내보냈어요";
+
+/* Toast. */
+"Couldn't create the backup" = "백업을 만들지 못했어요";
+
+/* Toast. */
+"Library imported successfully!" = "보관함을 가져왔어요!";
+
+/* Toast. */
+"Failed to import library. Please check the file format." = "보관함을 가져오지 못했어요. 파일 형식을 확인하세요.";
+
+/* Toast. */
+"Settings imported successfully!" = "설정을 가져왔어요!";
+
+/* Toast. */
+"Failed to import settings. Please check the file format." = "설정을 가져오지 못했어요. 파일 형식을 확인하세요.";
+
+/* Toast after clearing a cache. */
+"Cache cleared" = "캐시를 지웠어요";
+
+/* Toast. */
+"Local data reset" = "로컬 데이터를 초기화했어요";
+
+/* Export progress pill; %@ is a percentage like "40%". */
+"Preparing export · %@" = "내보내기 준비 중 · %@";
+
+/* Toast after exporting downloaded songs to Files. The singular form intentionally has no number. */
+"Exported %lld songs" = "%lld곡을 내보냈어요";
+
+/* Toast. */
+"Couldn't export downloads" = "다운로드한 곡을 내보내지 못했어요";
+
+/* Message shown under a load error. */
+"Check your connection and try again." = "인터넷 연결을 확인하고 다시 시도하세요.";
+
+/* Button. Short. */
+"Retry" = "다시 시도";
+
+/* Error title when an album page fails to load. */
+"Couldn't load this album" = "이 앨범을 불러오지 못했어요";
+
+/* Toast after removing an item from the library. */
+"Removed from Library" = "보관함에서 삭제했어요";
+
+/* Toast after saving an album and also liking its songs. */
+"Saved to Library and liked %lld songs" = "보관함에 저장하고 %lld곡에 좋아요를 표시했어요";
+
+/* Toast after saving an item to the library. */
+"Saved to Library" = "보관함에 저장했어요";
+
+/* Accessibility label for the saved-album button. */
+"Remove album from Library" = "보관함에서 앨범 삭제";
+
+/* Accessibility label for the save-album button. */
+"Save album to Library" = "보관함에 앨범 저장";
+
+/* Header above the tracks of one disc of a multi-disc album. Short. */
+"Disc %lld" = "디스크 %lld";
+
+/* Album page footer; %@ is a year. */
+"Originally released %@" = "최초 발매: %@";
+
+/* Error title when an artist page fails to load. */
+"Couldn't load this artist" = "이 아티스트를 불러오지 못했어요";
+
+/* Button state: you follow this artist. Short. */
+"Following" = "팔로잉";
+
+/* Button: follow this artist. Short. */
+"Follow" = "팔로우";
+
+/* Section title on an artist page. Short. */
+"Singles & EPs" = "싱글 및 EP";
+
+/* Section title on an artist page. Short. */
+"Compilations" = "컴필레이션";
+
+/* Title of the collection of songs the user liked. */
+"Liked Songs" = "좋아요 표시한 곡";
+
+/* Title of the listening-history collection. */
+"Recently played" = "최근 재생";
+
+/* Button: clear the cache. Short. */
+"Clear" = "지우기";
+
+/* Empty state title for liked songs. */
+"Songs you like will appear here" = "좋아요 표시한 곡이 여기에 표시돼요";
+
+/* Empty state hint for liked songs. */
+"Tap the heart in the player to save a song." = "플레이어에서 하트를 눌러 곡을 저장하세요.";
+
+/* Empty state title for listening history. */
+"Nothing played yet" = "아직 재생한 곡이 없어요";
+
+/* Empty state message for listening history. */
+"Your listening history stays on this device." = "감상 기록은 이 기기에만 저장돼요.";
+
+/* Error title when a playlist fails to load. */
+"Couldn't load playlist" = "플레이리스트를 불러오지 못했어요";
+
+/* Error title. */
+"Playlist not found" = "플레이리스트를 찾을 수 없음";
+
+/* Explains why a playlist was not found. */
+"It may be private or deleted." = "비공개이거나 삭제됐을 수 있어요.";
+
+/* Button: navigates back. Short. */
+"Go back" = "돌아가기";
+
+/* Empty state title. */
+"This playlist is empty" = "이 플레이리스트는 비어 있어요";
+
+/* "Add to playlist" is the name of a song menu action; translate it the same way. */
+"Long-press any song and choose Add to playlist." = "곡을 길게 누르고 플레이리스트에 추가를 선택하세요.";
+
+/* Noun: subtitle marking an item as a playlist. Short. */
+"Playlist" = "플레이리스트";
+
+/* Button: deletes the playlist. Short. */
+"Delete" = "삭제";
+
+/* Toast. */
+"Playlist deleted" = "플레이리스트를 삭제했어요";
+
+/* Button: makes the playlist public. Short. */
+"Make public" = "공개하기";
+
+/* Button / title: sign in to a Monochrome account. Short. */
+"Sign in" = "로그인";
+
+/* Delete-playlist alert message; %@ is the playlist name. */
+"\"%@\" will be removed from all your devices." = "‘%@’이(가) 모든 기기에서 삭제돼요.";
+
+/* Alert message before sharing a private playlist. */
+"Only public playlists can be opened from a link. Anyone with the link will be able to view it." = "공개 플레이리스트만 링크로 열 수 있어요. 링크가 있는 누구나 볼 수 있게 돼요.";
+
+/* Alert message when sharing while signed out. */
+"Playlists are shared from your Monochrome account. Sign in so the link works for others." = "플레이리스트는 Monochrome 계정에서 공유돼요. 다른 사람이 링크를 열 수 있도록 로그인하세요.";
+
+/* Alert title. */
+"Delete playlist?" = "플레이리스트를 삭제할까요?";
+
+/* Alert title. */
+"Make playlist public?" = "플레이리스트를 공개할까요?";
+
+/* Alert title. */
+"Sign in to share" = "로그인하고 공유하기";
+
+/* Playlist visibility: anyone can view it. Short. */
+"Public" = "공개";
+
+/* Playlist visibility: only you can view it. Short. */
+"Private" = "비공개";
+
+/* Accessibility label for the saved-playlist button. */
+"Remove from Library" = "보관함에서 삭제";
+
+/* Accessibility label for the save-playlist button. */
+"Save to Library" = "보관함에 저장";
+
+/* Toast after copying someone else's playlist into your playlists. */
+"Saved to your playlists" = "내 플레이리스트에 저장했어요";
+
+/* Button: finishes reordering tracks. Short. */
+"Done" = "완료";
+
+/* Home section / filter chip with curated albums. Short. */
+"Editor's picks" = "에디터 추천";
+
+/* Empty state of the Editor's picks section. */
+"No editor's picks available." = "에디터 추천이 없어요.";
+
+/* Error state of the Editor's picks section. */
+"Failed to load editor's picks." = "에디터 추천을 불러오지 못했어요.";
+
+/* Toast when an editor's pick could not be resolved. */
+"Couldn't find this in the catalog" = "카탈로그에서 찾을 수 없어요";
+
+/* Error state of a genre page. */
+"Failed to load genre content." = "장르 콘텐츠를 불러오지 못했어요.";
+
+/* Empty state of a genre page. */
+"No content available for this genre." = "이 장르에는 콘텐츠가 없어요.";
+
+/* Home/genre section title: new releases. Short. */
+"New & Noteworthy" = "주목할 만한 신곡";
+
+/* Empty state of the New & Noteworthy section. */
+"No new releases found." = "새로 발매된 음악이 없어요.";
+
+/* Error state of the New & Noteworthy section. */
+"Failed to load new releases." = "신규 발매작을 불러오지 못했어요.";
+
+/* Section title; also shown as playback source. Short. */
+"Trending Tracks" = "인기 곡";
+
+/* Empty state. */
+"No trending tracks found." = "인기 곡이 없어요.";
+
+/* Error state. */
+"Failed to load trending tracks." = "인기 곡을 불러오지 못했어요.";
+
+/* Section title. Short. */
+"Trending Albums" = "인기 앨범";
+
+/* Empty state. */
+"No trending albums found." = "인기 앨범이 없어요.";
+
+/* Error state. */
+"Failed to load trending albums." = "인기 앨범을 불러오지 못했어요.";
+
+/* Home page settings toggle. */
+"Show Recommended Songs" = "추천 곡 표시";
+
+/* Home page settings toggle subtitle. */
+"Display recommended songs section on home page" = "홈 화면에 추천 곡 섹션 표시";
+
+/* Home page settings toggle. */
+"Show Recommended Albums" = "추천 앨범 표시";
+
+/* Home page settings toggle subtitle. */
+"Display recommended albums section on home page" = "홈 화면에 추천 앨범 섹션 표시";
+
+/* Home page settings toggle. */
+"Show Recommended Artists" = "추천 아티스트 표시";
+
+/* Home page settings toggle subtitle. */
+"Display recommended artists section on home page" = "홈 화면에 추천 아티스트 섹션 표시";
+
+/* Home page settings toggle. "Jump Back In" is the name of a Home section. */
+"Show Jump Back In" = "다시 듣기 표시";
+
+/* Home page settings toggle subtitle. */
+"Display jump back in section on home page" = "홈 화면에 다시 듣기 섹션 표시";
+
+/* Home page settings toggle. "Editor's Picks" is the name of a Home section. */
+"Show Editor's Picks" = "에디터 추천 표시";
+
+/* Home page settings toggle subtitle. */
+"Display editor's picks section on home page" = "홈 화면에 에디터 추천 섹션 표시";
+
+/* Home page settings toggle. */
+"Shuffle Editor's Picks" = "에디터 추천 섞기";
+
+/* Home page settings toggle subtitle. */
+"Randomize the order of editor's picks" = "에디터 추천 순서를 무작위로 표시";
+
+/* Settings row / screen title: choose sections shown on the Home tab. Short. */
+"Home page" = "홈 화면";
+
+/* Home filter chip: explore genres and charts. Short. */
+"Explore" = "둘러보기";
+
+/* Home greeting (5–11 h). */
+"Good morning" = "좋은 아침이에요";
+
+/* Home greeting (12–17 h). */
+"Good afternoon" = "좋은 오후예요";
+
+/* Home greeting (evening and night). */
+"Good evening" = "좋은 저녁이에요";
+
+/* Home section title: recently played items. Short. */
+"Jump back in" = "다시 듣기";
+
+/* Home section title; also shown as playback source. Short. */
+"Recommended songs" = "추천 곡";
+
+/* Empty state. */
+"No song recommendations found." = "추천 곡을 찾지 못했어요.";
+
+/* Error state. */
+"Failed to load song recommendations." = "추천 곡을 불러오지 못했어요.";
+
+/* Home section title. Short. */
+"Recommended albums" = "추천 앨범";
+
+/* Empty state of the Recommended albums section. */
+"Tell us more about what you like so we can recommend albums!" = "좋아하는 음악을 더 알려 주시면 앨범을 추천해 드릴게요!";
+
+/* Error state. */
+"Failed to load album recommendations." = "추천 앨범을 불러오지 못했어요.";
+
+/* Home section title. Short. */
+"Recommended artists" = "추천 아티스트";
+
+/* Empty state of the Recommended artists section. */
+"Listen to more music to get artist recommendations." = "음악을 더 들으면 아티스트를 추천받을 수 있어요.";
+
+/* Error state. */
+"Failed to load artist recommendations." = "추천 아티스트를 불러오지 못했어요.";
+
+/* Noun: an auto-generated mix (header label and accessibility label of the button that opens a mix). Short. */
+"Mix" = "믹스";
+
+/* Home empty state title. */
+"Welcome to Monochrome" = "Monochrome에 오신 것을 환영해요";
+
+/* Home empty state message. */
+"You haven't listened to anything yet. Search for your favorite songs to get started!" = "아직 들은 음악이 없어요. 좋아하는 곡을 검색해서 시작해 보세요!";
+
+/* Placeholder of the search field. */
+"Artists, songs or albums" = "아티스트, 곡 또는 앨범";
+
+/* Shown as the source of the playing queue (the liked songs collection). */
+"Liked Tracks" = "좋아요 표시한 곡";
+
+/* Library tab. Short. */
+"Playlists and Mixes" = "플레이리스트 및 믹스";
+
+/* Settings row: downloaded songs on this device. Short. */
+"Downloads" = "다운로드";
+
+/* Empty state. */
+"No liked tracks yet." = "아직 좋아요 표시한 곡이 없어요.";
+
+/* Empty state hint. */
+"Tap the heart on any song to save it here." = "곡의 하트를 눌러 여기에 저장하세요.";
+
+/* Button: play in random order. Short. */
+"Shuffle" = "셔플";
+
+/* Button: start playback. Short. */
+"Play" = "재생";
+
+/* Empty state. */
+"No liked albums yet." = "아직 좋아요 표시한 앨범이 없어요.";
+
+/* Empty state hint. */
+"Save albums to find them here." = "앨범을 저장하면 여기에 표시돼요.";
+
+/* Button: open the full list of saved albums. Short. */
+"View list" = "목록 보기";
+
+/* Empty state. */
+"No liked artists yet." = "아직 좋아요 표시한 아티스트가 없어요.";
+
+/* Empty state hint. */
+"Follow artists to find them here." = "아티스트를 팔로우하면 여기에 표시돼요.";
+
+/* Button / sheet title: create a new playlist. Short. */
+"New playlist" = "새 플레이리스트";
+
+/* Button / sheet title: create a playlist folder. Short. */
+"New folder" = "새 폴더";
+
+/* Empty state. */
+"No liked playlists or mixes yet." = "아직 좋아요 표시한 플레이리스트나 믹스가 없어요.";
+
+/* Empty state hint. */
+"Create a playlist or save one to see it here." = "플레이리스트를 만들거나 저장하면 여기에 표시돼요.";
+
+/* Section header in the Library. Short. */
+"Saved playlists and mixes" = "저장한 플레이리스트 및 믹스";
+
+/* Button: delete every downloaded song. Short. */
+"Remove all" = "모두 삭제";
+
+/* Empty state. */
+"No downloads yet." = "아직 다운로드한 항목이 없어요.";
+
+/* Empty state hint. 'Download' refers to the menu action of the same name. */
+"Tap the download button on an album or playlist, or choose Download from a song's menu." = "앨범이나 플레이리스트의 다운로드 버튼을 누르거나, 곡 메뉴에서 다운로드를 선택하세요.";
+
+/* Section header in Downloads: downloads in progress and how many failed. */
+"Downloading · %lld failed" = "다운로드 중 · %lld개 실패";
+
+/* Alert title. */
+"Remove all downloads?" = "모든 다운로드를 삭제할까요?";
+
+/* Toast after deleting all downloads. */
+"Downloads removed" = "다운로드를 삭제했어요";
+
+/* Message of the 'Remove all downloads?' confirmation. */
+"%lld songs will be removed from this device. Your library isn't affected." = "%lld곡이 이 기기에서 삭제돼요. 보관함은 영향을 받지 않아요.";
+
+/* Free storage space; %@ is a size like 12.3 GB. Short. */
+"%@ free" = "%@ 남음";
+
+/* Subtitle of Offline mode. */
+"Only play downloaded songs" = "다운로드한 곡만 재생";
+
+/* Settings toggle: only play downloaded songs. Short. */
+"Offline mode" = "오프라인 모드";
+
+/* VoiceOver value: toggle is on. Short. */
+"On" = "켜짐";
+
+/* VoiceOver value: toggle is off. Short. */
+"Off" = "꺼짐";
+
+/* Item type label for a playlist folder. Short. */
+"Folder" = "폴더";
+
+/* Button: add playlists to this folder. Short. */
+"Add playlists" = "플레이리스트 추가";
+
+/* Empty state of a playlist folder. */
+"This folder is empty." = "이 폴더는 비어 있어요.";
+
+/* Empty state hint of a playlist folder. */
+"Add playlists here, or use a playlist's menu to move it into this folder." = "여기에 플레이리스트를 추가하거나, 플레이리스트 메뉴에서 이 폴더로 이동하세요.";
+
+/* Alert title. */
+"Delete folder?" = "폴더를 삭제할까요?";
+
+/* Delete-folder alert message; %@ is the folder name. */
+"\"%@\" will be deleted. Its playlists stay in your library." = "‘%@’ 폴더가 삭제돼요. 폴더 안의 플레이리스트는 보관함에 그대로 남아요.";
+
+/* Search field placeholder. */
+"Search liked songs" = "좋아요 표시한 곡 검색";
+
+/* Accessibility label for the button that clears a search field. */
+"Clear search" = "검색어 지우기";
+
+/* Accessibility label: switch to list layout. Short. */
+"List view" = "목록 보기";
+
+/* Accessibility label: switch to card layout. Short. */
+"Card view" = "카드 보기";
+
+/* Shown when filtering a list finds nothing. */
+"No matching songs" = "일치하는 곡 없음";
+
+/* Toast. */
+"All liked songs are downloaded" = "좋아요 표시한 곡을 모두 다운로드했어요";
+
+/* Button state while downloading; tapping cancels. Short. */
+"Downloading…" = "다운로드 중…";
+
+/* Button. Short. */
+"Download all" = "모두 다운로드";
+
+/* Toast. */
+"Could not start infinite radio: No tracks found" = "무한 라디오를 시작하지 못했어요: 곡을 찾을 수 없어요";
+
+/* Toast; %@ is the album title. */
+"Started radio based on album: %@" = "앨범 기반 라디오를 시작했어요: %@";
+
+/* Toast; %@ is the artist name. */
+"Started radio based on artist: %@" = "아티스트 기반 라디오를 시작했어요: %@";
+
+/* Toast; %@ is the playlist name. */
+"Started radio based on playlist: %@" = "플레이리스트 기반 라디오를 시작했어요: %@";
+
+/* Toast; %@ is the mix title. */
+"Started radio based on mix: %@" = "믹스 기반 라디오를 시작했어요: %@";
+
+/* Toast; %@ is the track title. */
+"Started radio based on track: %@" = "곡 기반 라디오를 시작했어요: %@";
+
+/* Toast while a radio station is prepared. */
+"Starting radio…" = "라디오 시작 중…";
+
+/* Shown while radio loads more songs. */
+"Finding more songs for you..." = "좋아할 만한 곡을 더 찾는 중…";
+
+/* Accessibility label of the button that starts a radio station. Short. */
+"Radio" = "라디오";
+
+/* Error title. */
+"Could not load mix details." = "믹스 정보를 불러오지 못했어요.";
+
+/* Accessibility label for the saved-mix button. */
+"Remove mix from Library" = "보관함에서 믹스 삭제";
+
+/* Accessibility label for the save-mix button. */
+"Save mix to Library" = "보관함에 믹스 저장";
+
+/* Playback speed subtitle; %@ is a speed like "1.5x". */
+"Currently %@" = "현재 %@";
+
+/* Playback settings row. Short. */
+"Playback Speed" = "재생 속도";
+
+/* Minimum playback speed label. Short. */
+"0.25x" = "0.25x";
+
+/* Maximum playback speed label. Short. */
+"4x" = "4x";
+
+/* Subtitle of Preserve Pitch. */
+"Keep the original pitch when changing speed" = "속도를 바꿔도 원래 음높이 유지";
+
+/* Playback settings toggle. Short. */
+"Preserve Pitch" = "음높이 유지";
+
+/* Playback settings section header (shown uppercase). Short. */
+"Transitions" = "전환";
+
+/* Subtitle of Gapless Playback. */
+"Start the next track with no silence in between" = "곡 사이에 공백 없이 다음 곡 시작";
+
+/* Playback settings toggle. Short. */
+"Gapless Playback" = "갭리스 재생";
+
+/* Subtitle of Crossfade. */
+"Overlap the end and start of tracks" = "곡의 끝과 다음 곡의 시작을 겹쳐 재생";
+
+/* Playback settings toggle: fade between tracks. Short. */
+"Crossfade" = "크로스페이드";
+
+/* Subtitle of Crossfade Duration. */
+"How long tracks overlap" = "곡이 겹치는 시간";
+
+/* Playback settings row / picker. Short. */
+"Crossfade Duration" = "크로스페이드 길이";
+
+/* Playback settings section header (shown uppercase). Short. */
+"Volume" = "볼륨";
+
+/* Subtitle of ReplayGain Mode. */
+"Normalize volume across tracks" = "곡 간 볼륨 균일화";
+
+/* Playback settings row / picker. ReplayGain is a technical name. Short. */
+"ReplayGain Mode" = "ReplayGain 모드";
+
+/* Subtitle of ReplayGain Pre-Amp. */
+"Extra gain in dB" = "추가 게인(dB)";
+
+/* Playback settings row: extra gain in decibels. Short. */
+"ReplayGain Pre-Amp" = "ReplayGain 프리앰프";
+
+/* Hint below the volume settings. */
+"ReplayGain is applied when the stream provides loudness data." = "ReplayGain은 스트림에 음량 데이터가 있을 때 적용돼요.";
+
+/* Settings section header / screen title for playback options. Short. */
+"Playback" = "재생";
+
+/* Crossfade duration option. Short. */
+"%lld seconds" = "%lld초";
+
+/* Button / sheet title. */
+"Import playlist" = "플레이리스트 가져오기";
+
+/* Progress text before the first track is processed. */
+"Preparing import..." = "가져오기 준비 중…";
+
+/* Sheet title shown above the list of tracks that could not be imported. Short. */
+"Note" = "참고";
+
+/* Field label: device name. Short. */
+"Name" = "이름";
+
+/* Field label: playlist description. Short. */
+"Description" = "설명";
+
+/* Description of the Public toggle. */
+"Anyone with the link can view it." = "링크가 있는 누구나 볼 수 있어요.";
+
+/* Section heading. */
+"Import tracks from a file" = "파일에서 곡 가져오기";
+
+/* Toggle title. */
+"Strict album matching" = "엄격한 앨범 일치";
+
+/* Toggle description. */
+"Only match tracks from the same album." = "같은 앨범의 곡만 일치시켜요.";
+
+/* Button. Short. */
+"Choose file" = "파일 선택";
+
+/* Button. Short. */
+"Change file" = "파일 변경";
+
+/* Hint under the import form. */
+"Matching isn't perfect, so check the playlist after importing." = "일치 결과가 완벽하지 않을 수 있으니 가져온 후 플레이리스트를 확인하세요.";
+
+/* Progress title; %@ is a file format name such as CSV. */
+"Importing Tracks from %@" = "%@에서 곡 가져오는 중";
+
+/* Progress message. */
+"This can take a while depending on your playlist size. Please be patient." = "플레이리스트 크기에 따라 시간이 걸릴 수 있어요. 잠시 기다려 주세요.";
+
+/* Shown after import when some tracks were not found. */
+"Unfortunately, some songs weren't able to be added. This could be an issue with our import system - try searching for the song and adding it. It could also be due to Monochrome not having the song :(" = "아쉽게도 일부 곡을 추가하지 못했어요. 가져오기 시스템의 문제일 수 있으니 곡을 직접 검색해서 추가해 보세요. Monochrome에 해당 곡이 없는 경우일 수도 있어요 :(";
+
+/* Heading above the list of tracks that were not found. */
+"Missing Tracks:" = "누락된 곡:";
+
+/* Button state after copying. Short. */
+"Copied!" = "복사됨!";
+
+/* Button. Short. */
+"Copy to Clipboard" = "클립보드에 복사";
+
+/* Menu item / button. Keep "CSV". */
+"Export as CSV" = "CSV로 내보내기";
+
+/* Toast. */
+"Couldn't export file" = "파일을 내보내지 못했어요";
+
+/* Button. Short. */
+"OK" = "확인";
+
+/* Import hint; keep the URL and ".csv" unchanged. */
+"Spotify: Export with Exportify (https://exportify.app/), then pick the .csv." = "Spotify: Exportify(https://exportify.app/)로 내보낸 다음 .csv 파일을 선택하세요.";
+
+/* Import hint; keep the URL and ".csv" unchanged. */
+"Apple Music: Export with TuneMyMusic (https://www.tunemymusic.com/transfer/spotify-to-apple-music), then pick the .csv. Apple Music exports match less reliably." = "Apple Music: TuneMyMusic(https://www.tunemymusic.com/transfer/spotify-to-apple-music)으로 내보낸 다음 .csv 파일을 선택하세요. Apple Music에서 내보낸 파일은 일치율이 낮을 수 있어요.";
+
+/* Import hint: column names in the CSV file must be English. */
+"CSV headers must be in English." = "CSV 헤더는 영어여야 해요.";
+
+/* Import hint for the JSPF format. */
+"JSON playlists, including MusicBrainz IDs." = "MusicBrainz ID를 포함한 JSON 플레이리스트.";
+
+/* Import hint for the XSPF format (app names). */
+"From VLC, Audacious, Clementine and others." = "VLC, Audacious, Clementine 등에서 내보낸 파일.";
+
+/* Import hint for the XML format. */
+"iTunes, Winamp and other XML playlists." = "iTunes, Winamp 등의 XML 플레이리스트.";
+
+/* Import hint for the M3U format. */
+"Extended M3U / M3U8 files." = "확장 M3U / M3U8 파일.";
+
+/* Error; %@ is a file format name such as CSV. */
+"Failed to parse %@ file! Couldn't read the file." = "%@ 파일을 분석하지 못했어요! 파일을 읽을 수 없어요.";
+
+/* Validation error. */
+"Please enter a playlist name." = "플레이리스트 이름을 입력하세요.";
+
+/* Fallback title while importing. */
+"Unknown track" = "알 수 없는 곡";
+
+/* Toast after a successful import. */
+"Imported %lld songs" = "%lld곡을 가져왔어요";
+
+/* Accessibility label / toast. */
+"Remove from playlist" = "플레이리스트에서 제거";
+
+/* Search field placeholder. */
+"Search in playlist" = "플레이리스트에서 검색";
+
+/* Picker label for the sort order. Short. */
+"Sort" = "정렬";
+
+/* Accessibility label; %@ is the current sort order. */
+"Sort: %@" = "정렬: %@";
+
+/* Section title under a playlist. */
+"Recommended Songs" = "추천 곡";
+
+/* Section subtitle. */
+"Suggested Songs From Your Playlist" = "플레이리스트 기반 추천 곡";
+
+/* Accessibility label. */
+"Refresh Recommendations" = "추천 새로고침";
+
+/* Empty text. */
+"No suggestions right now" = "지금은 추천할 곡이 없어요";
+
+/* Accessibility label of the add button on a suggested song. */
+"Add to this playlist" = "이 플레이리스트에 추가";
+
+/* Toast. */
+"Removed from playlist" = "플레이리스트에서 제거했어요";
+
+/* Toast; %@ is a track title. */
+"Added \"%@\" to playlist" = "플레이리스트에 ‘%@’을(를) 추가했어요";
+
+/* Toast. */
+"Already in playlist" = "이미 플레이리스트에 있어요";
+
+/* Menu item. Keep "JSON". */
+"Export as JSON" = "JSON으로 내보내기";
+
+/* Accessibility label of the export menu. */
+"Export playlist" = "플레이리스트 내보내기";
+
+/* Toast. */
+"Fetching track details for export…" = "내보낼 곡 정보를 가져오는 중…";
+
+/* Toast. */
+"Failed to export playlist." = "플레이리스트를 내보내지 못했어요.";
+
+/* Account row: edit the public profile. Short. */
+"Edit profile" = "프로필 편집";
+
+/* Button state while saving. Short. */
+"Saving…" = "저장 중…";
+
+/* Profile editor field label. */
+"Display name" = "표시 이름";
+
+/* Field label / placeholder. Short. */
+"Username" = "사용자 이름";
+
+/* Field validation hint. */
+"Username cannot be empty" = "사용자 이름을 입력하세요";
+
+/* Profile editor field label. */
+"Avatar image URL" = "아바타 이미지 URL";
+
+/* Field validation hint; keep "https://" as is. */
+"Use an https:// image link" = "https:// 이미지 링크를 사용하세요";
+
+/* Profile editor field label. */
+"Banner image URL" = "배너 이미지 URL";
+
+/* Profile editor field label. */
+"About me" = "자기소개";
+
+/* Profile editor field label. */
+"Website" = "웹사이트";
+
+/* Field validation hint; keep "https://" as is. */
+"Use an https:// link" = "https:// 링크를 사용하세요";
+
+/* Profile editor field label. */
+"Last.fm username" = "Last.fm 사용자 이름";
+
+/* Profile editor section heading. Short. */
+"Privacy" = "개인정보 보호";
+
+/* Section title on a profile page / privacy toggle title. */
+"Public playlists" = "공개 플레이리스트";
+
+/* Privacy toggle description. */
+"Show your public playlists on your profile" = "프로필에 공개 플레이리스트 표시";
+
+/* Privacy toggle title. */
+"Show Last.fm link & stats" = "Last.fm 링크 및 통계 표시";
+
+/* Privacy toggle description. */
+"Show your scrobbles and top music on your profile" = "프로필에 스크로블과 많이 들은 음악 표시";
+
+/* Field validation error. */
+"Username is already taken" = "이미 사용 중인 사용자 이름이에요";
+
+/* Profile editor field label: pick the song/album shown as your status. */
+"Status (Listening to…)" = "상태(듣는 중…)";
+
+/* Search field placeholder. */
+"Search for a song or album…" = "곡 또는 앨범 검색…";
+
+/* Search result subtitle; %@ is the artist name. */
+"Song · %@" = "곡 · %@";
+
+/* Search result subtitle; %@ is the artist name. */
+"Album · %@" = "앨범 · %@";
+
+/* Shown when a search finds nothing. Short. */
+"No results" = "결과 없음";
+
+/* Accessibility label. */
+"Clear status" = "상태 지우기";
+
+/* Profile editor field label; %lld is the maximum number of albums. */
+"Favorite albums (max %lld)" = "좋아하는 앨범(최대 %lld개)";
+
+/* Accessibility label; %@ is an album title. */
+"Remove %@" = "‘%@’ 삭제";
+
+/* Text field placeholder for a note about a favorite album. */
+"Why is this a favorite?" = "이 앨범을 좋아하는 이유는?";
+
+/* Accessibility label; %@ is an album title. */
+"Why is %@ a favorite?" = "‘%@’을(를) 좋아하는 이유는?";
+
+/* Shown when the favorite albums limit is reached. */
+"Max %lld albums reached" = "최대 %lld개에 도달했어요";
+
+/* Search field placeholder. */
+"Search for an album…" = "앨범 검색…";
+
+/* Shown when an album search finds nothing. */
+"No albums found" = "앨범을 찾을 수 없음";
+
+/* Error title on a profile page. */
+"User not found" = "사용자를 찾을 수 없음";
+
+/* %@ is a username (shown after @). */
+"@%@ doesn't exist." = "@%@ 사용자를 찾을 수 없어요.";
+
+/* Error title when a user profile fails to load. */
+"Couldn't load this profile" = "이 프로필을 불러오지 못했어요";
+
+/* Fallback display name when a profile has no name. Short. */
+"User" = "사용자";
+
+/* Section title on a profile page. */
+"Favorite albums" = "좋아하는 앨범";
+
+/* Empty text on a profile page. */
+"No public playlists." = "공개 플레이리스트가 없어요.";
+
+/* Toast when a Last.fm item can't be found in the catalog. */
+"Not available on Monochrome" = "Monochrome에서 사용할 수 없어요";
+
+/* Label above the track a user is currently listening to (profile status). Short. */
+"Listening to" = "듣는 중";
+
+/* Empty text on a profile page. */
+"No Last.fm stats yet." = "아직 Last.fm 통계가 없어요.";
+
+/* Section title: recently scrobbled tracks. */
+"Recent scrobbles" = "최근 스크로블";
+
+/* Section title. Short. */
+"Top artists" = "인기 아티스트";
+
+/* Section title. Short. */
+"Top albums" = "인기 앨범";
+
+/* Section title. Short. */
+"Top tracks" = "인기 곡";
+
+/* Shown next to the track being scrobbled right now. Short. */
+"Scrobbling now" = "지금 스크로블 중";
+
+/* Screen title. */
+"Saved albums" = "저장한 앨범";
+
+/* Empty state title. */
+"No saved albums" = "저장한 앨범 없음";
+
+/* Empty state hint. */
+"Tap + on any album to save it." = "앨범에서 +를 눌러 저장하세요.";
+
+/* Scrobbling section header (shown uppercase). Short. */
+"General" = "일반";
+
+/* Scrobbling setting. Short. */
+"Scrobble threshold" = "스크로블 기준";
+
+/* Subtitle of Scrobble threshold. */
+"How much of a track to play before scrobbling, up to 4 minutes" = "스크로블하기 전에 재생해야 하는 분량(최대 4분)";
+
+/* Scrobbling row: scrobbles queued offline. Short. */
+"Waiting to send" = "전송 대기 중";
+
+/* Scrobbling settings: number of scrobbles queued while offline. */
+"%lld items will be sent when you're online" = "온라인 상태가 되면 %lld개 항목이 전송돼요";
+
+/* ListenBrainz access token field / row. Short. */
+"User token" = "사용자 토큰";
+
+/* Hint where to find the ListenBrainz token. */
+"Found on your ListenBrainz profile page" = "ListenBrainz 프로필 페이지에서 확인할 수 있어요";
+
+/* ListenBrainz status when no user name is known. */
+"Token saved" = "토큰 저장됨";
+
+/* Toggle. ListenBrainz is a brand name. Short. */
+"ListenBrainz scrobbling" = "ListenBrainz 스크로블링";
+
+/* Subtitle of the ListenBrainz toggle. */
+"Submit listens to ListenBrainz" = "ListenBrainz에 감상 기록 전송";
+
+/* Toggle: mark a track as loved on the service when liked in the app. Short. */
+"Love on like" = "좋아요 시 러브 표시";
+
+/* Subtitle of Love on like. */
+"Love tracks on ListenBrainz when you like them" = "좋아요를 표시하면 ListenBrainz에서도 러브 표시";
+
+/* Button: disconnect a scrobbling service. Short. */
+"Disconnect" = "연결 해제";
+
+/* Subtitle of Disconnect. */
+"Remove your ListenBrainz token from this device" = "이 기기에서 ListenBrainz 토큰 삭제";
+
+/* Maloja server row. Short. */
+"Server" = "서버";
+
+/* Maloja row subtitle when not connected. */
+"Submit listens to a self-hosted Maloja server" = "자체 호스팅 Maloja 서버에 감상 기록 전송";
+
+/* Toggle. Maloja is a brand name. Short. */
+"Maloja scrobbling" = "Maloja 스크로블링";
+
+/* Subtitle of the Maloja toggle. */
+"Submit listens to your Maloja server" = "내 Maloja 서버에 감상 기록 전송";
+
+/* Subtitle of Disconnect for Maloja. */
+"Remove your Maloja API key from this device" = "이 기기에서 Maloja API 키 삭제";
+
+/* Settings row / screen title: sending listening history to Last.fm etc. Short. */
+"Scrobbling" = "스크로블링";
+
+/* Alert title; %@ is a service name (Last.fm, ListenBrainz, …). */
+"Disconnect from %@?" = "%@ 연결을 해제할까요?";
+
+/* Alert message. */
+"Unsent scrobbles for this service will be discarded." = "이 서비스로 전송되지 않은 스크로블은 삭제돼요.";
+
+/* Scrobbling status; %@ is the user name on the service. */
+"Connected as %@" = "%@(으)로 연결됨";
+
+/* Scrobbling status. Short. */
+"Not connected" = "연결 안 됨";
+
+/* Status subtitle; %@ is a service name. */
+"Scrobbles go to your %@ profile" = "스크로블이 %@ 프로필로 전송돼요";
+
+/* Status subtitle; %@ is a service name. */
+"Connect your %@ account to scrobble tracks" = "곡을 스크로블하려면 %@ 계정을 연결하세요";
+
+/* Button: connect a scrobbling service. Short. */
+"Connect" = "연결";
+
+/* Toggle. Short. */
+"Enable scrobbling" = "스크로블링 사용";
+
+/* Subtitle; %@ is a service name. */
+"Scrobble played tracks to %@" = "재생한 곡을 %@에 스크로블";
+
+/* Subtitle; %@ is a service name. */
+"Love tracks on %@ when you like them" = "좋아요를 표시하면 %@에서도 러브 표시";
+
+/* Last.fm row: sign in with username and password instead of the browser. */
+"Sign in with password" = "비밀번호로 로그인";
+
+/* Subtitle of Sign in with password. */
+"Use your Last.fm username and password instead" = "대신 Last.fm 사용자 이름과 비밀번호 사용";
+
+/* Last.fm row / editor title: use your own API key. */
+"Custom API credentials" = "사용자 지정 API 인증 정보";
+
+/* Status subtitle. */
+"Using your own API key" = "내 API 키 사용 중";
+
+/* Subtitle / explanation. */
+"Use your own Last.fm API key and secret" = "내 Last.fm API 키와 시크릿 사용";
+
+/* Toast; first %@ is the service name, second the user name. */
+"Connected to %@ as %@" = "%1$@에 %2$@(으)로 연결했어요";
+
+/* Error: the scrobbling session is no longer valid. */
+"Session expired" = "세션이 만료됐어요";
+
+/* Button label while signing in. Short. */
+"Signing in…" = "로그인 중…";
+
+/* Button: sign in to Last.fm. Short. */
+"Login" = "로그인";
+
+/* Last.fm sign-in explanation. */
+"Enter your Last.fm credentials. Your password is sent only to Last.fm." = "Last.fm 로그인 정보를 입력하세요. 비밀번호는 Last.fm으로만 전송돼요.";
+
+/* Text field placeholder / label. Short. */
+"Password" = "비밀번호";
+
+/* Toggle in the Last.fm credentials editor. */
+"Use custom API credentials" = "사용자 지정 API 인증 정보 사용";
+
+/* Field label / placeholder. Short. */
+"API key" = "API 키";
+
+/* Field label / placeholder. Short. */
+"API secret" = "API 시크릿";
+
+/* Hint below the API secret field. */
+"Reconnect after saving" = "저장 후 다시 연결하세요";
+
+/* Shown while validating a server or token. Short. */
+"Checking…" = "확인 중…";
+
+/* ListenBrainz editor explanation. */
+"Submit listens to ListenBrainz. Leave the token empty to disconnect." = "ListenBrainz에 감상 기록을 전송해요. 연결을 해제하려면 토큰을 비워 두세요.";
+
+/* Placeholder. Short. */
+"Enter token" = "토큰 입력";
+
+/* Editor title / field label: address of a self-hosted API server. Short. */
+"Custom API URL" = "사용자 지정 API URL";
+
+/* Hint below the custom ListenBrainz URL field. */
+"Optional; leave empty for the official server" = "선택 사항. 공식 서버를 사용하려면 비워 두세요";
+
+/* Maloja editor explanation. */
+"Submit listens to a self-hosted Maloja server." = "자체 호스팅 Maloja 서버에 감상 기록을 전송해요.";
+
+/* Field label. Short. */
+"Server URL" = "서버 URL";
+
+/* Hint below the Maloja URL field. */
+"Your Maloja instance URL" = "Maloja 인스턴스 URL";
+
+/* Placeholder. Short. */
+"Enter API key" = "API 키 입력";
+
+/* Hint below the Maloja API key field. */
+"Found in your Maloja settings" = "Maloja 설정에서 확인할 수 있어요";
+
+/* Search filter chip / section title. Short. */
+"Songs" = "곡";
+
+/* Search filter chip / section title. Short. */
+"Playlists" = "플레이리스트";
+
+/* Error when the search request failed. */
+"Search is unavailable right now" = "지금은 검색을 사용할 수 없어요";
+
+/* Toast for catalog playlists that the app cannot open. */
+"This playlist can't be opened in the app" = "이 플레이리스트는 앱에서 열 수 없어요";
+
+/* Toast when a linked track failed to load. */
+"Couldn't open this track" = "이 곡을 열 수 없어요";
+
+/* Search empty state; %@ is the search query. */
+"No results for “%@”" = "“%@”에 대한 결과 없음";
+
+/* Search empty state hint. */
+"Try a different spelling or fewer words." = "철자를 바꾸거나 단어 수를 줄여 보세요.";
+
+/* Search screen idle title. */
+"Find your music" = "음악 찾기";
+
+/* Search screen idle message. */
+"Search millions of songs in lossless quality." = "수백만 곡을 무손실 음질로 검색하세요.";
+
+/* Section header. Short. */
+"Recent searches" = "최근 검색";
+
+/* Search empty state for the Playlists filter. */
+"No playlists found." = "플레이리스트를 찾을 수 없어요.";
+
+/* Item type label for a track in the top search result. Short. */
+"Song" = "곡";
+
+/* Search section title: best match. Short. */
+"Top result" = "최상위 결과";
+
+/* Settings section header (shown uppercase). Short. */
+"Account" = "계정";
+
+/* Fallback name when the signed-in user has no display name. */
+"Your account" = "내 계정";
+
+/* Settings account row subtitle when signed out. */
+"Sync your library and playlists with monochrome.st" = "monochrome.st와 보관함 및 플레이리스트 동기화";
+
+/* Settings section header (shown uppercase). Short. */
+"Display" = "화면";
+
+/* Settings row subtitle for Appearance. */
+"Theme, colors and text size" = "테마, 색상 및 글자 크기";
+
+/* Settings row: app language. Opens the system Settings page for the app. Short. */
+"Language" = "언어";
+
+/* Settings section header (shown uppercase). Short. */
+"Streaming quality" = "스트리밍 음질";
+
+/* Hint below the streaming quality options. */
+"Applies to songs you start after changing it." = "변경 후 새로 재생하는 곡부터 적용돼요.";
+
+/* Subtitle of the Autoplay setting. */
+"Keep playing similar songs when your queue ends" = "대기열이 끝나면 비슷한 곡을 계속 재생";
+
+/* Settings toggle title. Short. */
+"Like album tracks" = "앨범 곡에 좋아요 표시";
+
+/* Subtitle of "Like album tracks". "Liked Songs" is the name of the user's liked songs list. */
+"Add every song to Liked Songs when you save an album" = "앨범을 저장하면 모든 곡을 좋아요 표시한 곡에 추가";
+
+/* Settings toggle name for remote control between the user's devices. Short. */
+"Sync Across Devices" = "기기 간 동기화";
+
+/* Subtitle of Sync Across Devices. */
+"Control and switch playback between your signed-in devices" = "로그인한 기기 간에 재생을 제어하고 전환";
+
+/* Settings row / editor title: name of this device shown to other devices. Short. */
+"Device Name" = "기기 이름";
+
+/* Settings row that opens playback options. */
+"Speed, crossfade & volume" = "속도, 크로스페이드 및 볼륨";
+
+/* Subtitle of the playback options row. ReplayGain is a technical name; keep it. */
+"Playback speed, gapless, crossfade and ReplayGain" = "재생 속도, 갭리스 재생, 크로스페이드 및 ReplayGain";
+
+/* Subtitle of Blocked content. */
+"Manage blocked artists, albums and tracks" = "차단한 아티스트, 앨범 및 곡 관리";
+
+/* Subtitle of Home page settings. */
+"Choose what shows on Home" = "홈에 표시할 항목 선택";
+
+/* Subtitle of Audio effects. AutoEQ is a product name. */
+"Equalizer, AutoEQ, mono and spatial audio" = "이퀄라이저, AutoEQ, 모노 및 공간 음향";
+
+/* Subtitle of Scrobbling; service names, do not translate them. */
+"Last.fm, ListenBrainz, Libre.fm and more" = "Last.fm, ListenBrainz, Libre.fm 등";
+
+/* Settings row / picker: audio quality used for downloads. Short. */
+"Download quality" = "다운로드 음질";
+
+/* Download quality option: use the streaming quality setting. */
+"Same as streaming" = "스트리밍과 동일";
+
+/* Settings toggle. Short. */
+"Download liked songs" = "좋아요 표시한 곡 다운로드";
+
+/* Subtitle of "Download liked songs". */
+"Keep every liked song available offline" = "좋아요 표시한 모든 곡을 오프라인에서 사용";
+
+/* Settings row: disk cache for cover images. Short. */
+"Artwork cache" = "아트워크 캐시";
+
+/* Shown while computing a storage size. Short. */
+"Calculating…" = "계산 중…";
+
+/* Artwork cache usage; %@ is a decimal number of megabytes. */
+"%@ MB of 256 MB used" = "256 MB 중 %@ MB 사용 중";
+
+/* Subtitle of the Data settings row. */
+"Backups, export formats, cache and local data" = "백업, 내보내기 형식, 캐시 및 로컬 데이터";
+
+/* Settings section header (shown uppercase). Short. */
+"Advanced" = "고급";
+
+/* Settings row: custom server address. Short. */
+"API URL" = "API URL";
+
+/* API URL value when no custom server is set. Short. */
+"Default" = "기본값";
+
+/* Settings section header (shown uppercase). Short. */
+"About" = "정보";
+
+/* About row subtitle; %@ is the app version number. */
+"Version %@ · monochrome.st" = "버전 %@ · monochrome.st";
+
+/* Settings row that opens the donation page. */
+"Support Monochrome" = "Monochrome 후원하기";
+
+/* Subtitle of Support Monochrome. */
+"Monochrome is free and runs on donations." = "Monochrome은 무료이며 후원으로 운영돼요.";
+
+/* Screen title / tab name. Short. */
+"Settings" = "설정";
+
+/* Alert message when removing all downloads. */
+"Downloaded songs will be removed from this device. Your library isn't affected." = "다운로드한 곡이 이 기기에서 삭제돼요. 보관함은 영향을 받지 않아요.";
+
+/* Custom API editor explanation. */
+"Point the app at your own Monochrome-compatible API. Search, albums, artists and streaming will use it." = "직접 운영하는 Monochrome 호환 API를 앱에서 사용하도록 설정하세요. 검색, 앨범, 아티스트, 스트리밍에 이 API가 사용돼요.";
+
+/* Button: go back to the default API server. */
+"Reset to default" = "기본값으로 초기화";
+
+/* Toast after resetting the API URL. */
+"Using default API" = "기본 API 사용 중";
+
+/* Validation error for the API URL field. */
+"Enter a valid URL" = "올바른 URL을 입력하세요";
+
+/* Toast. */
+"API URL saved" = "API URL을 저장했어요";
+
+/* Validation error for the API URL field. */
+"Couldn't reach a compatible API at that URL" = "해당 URL에서 호환되는 API에 연결할 수 없어요";
+
+/* Device name editor explanation. */
+"Shown to your other devices when switching where music plays." = "음악을 재생할 기기를 전환할 때 다른 기기에 표시되는 이름이에요.";
+
+/* Login screen title / button. Short. */
+"Create account" = "계정 만들기";
+
+/* Login screen title. Short. */
+"Reset password" = "비밀번호 재설정";
+
+/* Password reset explanation. */
+"Enter your email and we'll send you a link to set a new password." = "이메일을 입력하면 새 비밀번호를 설정할 수 있는 링크를 보내 드려요.";
+
+/* Login screen explanation. */
+"Your liked songs, albums, artists, history and playlists stay in sync with monochrome.st." = "좋아요 표시한 곡, 앨범, 아티스트, 기록, 플레이리스트가 monochrome.st와 동기화돼요.";
+
+/* Sign-in button. Discord is a brand name. */
+"Continue with Discord" = "Discord로 계속하기";
+
+/* Sign-in button; %@ is a provider brand name (Google, GitHub). */
+"Continue with %@" = "%@(으)로 계속하기";
+
+/* Divider between social sign-in buttons and the email form. Short. */
+"or" = "또는";
+
+/* Text field placeholder. Short. */
+"Email" = "이메일";
+
+/* Password requirement hint on sign-up. */
+"At least 8 characters" = "8자 이상";
+
+/* Button: send the password reset email. Short. */
+"Send reset link" = "재설정 링크 보내기";
+
+/* Link button on the login screen. */
+"Forgot password?" = "비밀번호를 잊으셨나요?";
+
+/* Link button on the login screen. */
+"New here? Create an account" = "처음이신가요? 계정 만들기";
+
+/* Link button on the sign-up screen. */
+"Already have an account? Sign in" = "이미 계정이 있으신가요? 로그인";
+
+/* Privacy hint below the login form. */
+"Your password is sent only to api.monochrome.st." = "비밀번호는 api.monochrome.st로만 전송돼요.";
+
+/* Notice after creating an account. */
+"Check your inbox to verify your email, then sign in." = "받은편지함에서 이메일을 인증한 다음 로그인하세요.";
+
+/* Notice after requesting a password reset. */
+"If an account exists for that email, a reset link is on its way." = "해당 이메일로 가입된 계정이 있으면 재설정 링크가 전송돼요.";
+
+/* Account screen section header (shown uppercase). Short. */
+"Profile" = "프로필";
+
+/* Subtitle of Edit profile. */
+"Name, avatar, banner, status, favorite albums and more" = "이름, 아바타, 배너, 상태, 좋아하는 앨범 등";
+
+/* Account row: open your public profile in the app. */
+"View my profile" = "내 프로필 보기";
+
+/* Account row: open your public profile in the browser. */
+"View profile on the web" = "웹에서 프로필 보기";
+
+/* Account screen section header (shown uppercase). Short. */
+"Sync" = "동기화";
+
+/* Account row: sync library with the server now. Short. */
+"Sync now" = "지금 동기화";
+
+/* Account row: delete synced data from the server. */
+"Clear cloud data" = "클라우드 데이터 지우기";
+
+/* Subtitle of Clear cloud data. */
+"Remove your synced library, history and playlists from the server" = "서버에서 동기화된 보관함, 기록, 플레이리스트 삭제";
+
+/* Account screen section header (shown uppercase). Short. */
+"Session" = "세션";
+
+/* Button / row: sign out of the account. Short. */
+"Sign out" = "로그아웃";
+
+/* Subtitle of Sign out. */
+"Your library stays on this device" = "보관함은 이 기기에 그대로 남아요";
+
+/* Alert title. */
+"Sign out?" = "로그아웃할까요?";
+
+/* Sign-out alert message. */
+"Your library and playlists stay on this device but stop syncing until you sign in again." = "보관함과 플레이리스트는 이 기기에 남지만, 다시 로그인할 때까지 동기화되지 않아요.";
+
+/* Toast. */
+"Cloud data cleared" = "클라우드 데이터를 지웠어요";
+
+/* Sync status. Short. */
+"Syncing…" = "동기화 중…";
+
+/* Sync status; %@ is a relative time such as "5 minutes ago". */
+"Last synced %@" = "마지막 동기화: %@";
+
+/* Sync status when never synced. */
+"Library, history and playlists sync automatically" = "보관함, 기록, 플레이리스트가 자동으로 동기화돼요";
+
+/* Sheet title. */
+"Clear cloud data?" = "클라우드 데이터를 지울까요?";
+
+/* Clear cloud data warning. */
+"This permanently removes your liked songs, albums, artists, history, playlists and folders from your Monochrome account, then signs you out. This can't be undone." = "Monochrome 계정에서 좋아요 표시한 곡, 앨범, 아티스트, 기록, 플레이리스트, 폴더가 영구적으로 삭제되고 로그아웃돼요. 이 작업은 되돌릴 수 없어요.";
+
+/* Checkbox: also delete local data. */
+"Also clear this device" = "이 기기의 데이터도 지우기";
+
+/* Error title when a track page fails to load. */
+"Couldn't load this track" = "이 곡을 불러오지 못했어요";
+
+/* Accessibility label for the button that opens lyrics. Short. */
+"Lyrics" = "가사";
+
+/* Section title: other tracks of the same album. */
+"More from album" = "이 앨범의 다른 곡";
+
+/* Section title. Short. */
+"Similar tracks" = "비슷한 곡";
+
+/* Toast when the saved sign-in is no longer valid. */
+"Your session expired. Sign in again." = "세션이 만료됐어요. 다시 로그인하세요.";
+
+/* Toast when signing in through a browser/provider failed. %@ is the reason returned by the sign-in provider (may be English). */
+"Sign in failed: %@" = "로그인 실패: %@";
+
+/* Toast after a successful sign-in when the account details could not be loaded. */
+"Signed in, but couldn't load your account. Check your connection." = "로그인했지만 계정 정보를 불러오지 못했어요. 연결을 확인하세요.";
+
+/* Error when the browser sign-in (Google, GitHub, …) could not be started. */
+"Couldn't start sign in. Try again." = "로그인을 시작하지 못했어요. 다시 시도하세요.";
+
+/* Sign-in error for a wrong email address or password. */
+"Invalid email or password" = "이메일 또는 비밀번호가 올바르지 않아요";
+
+/* Sign-in error when the server rate-limits the user. */
+"Too many attempts. Try again in a moment." = "시도 횟수가 너무 많아요. 잠시 후 다시 시도하세요.";
+
+/* Generic account error. %lld is the HTTP status code, e.g. 500. */
+"Something went wrong (%lld)" = "문제가 발생했어요(%lld)";
+
+/* Error when the server answered with data the app could not read. */
+"Malformed response" = "잘못된 응답";
+
+/* Error when the server sent unreadable song data. */
+"Malformed track" = "잘못된 곡 데이터";
+
+/* Error when the server sent unreadable album data. */
+"Malformed album" = "잘못된 앨범 데이터";
+
+/* Error when the server sent unreadable artist data. */
+"Malformed artist" = "잘못된 아티스트 데이터";
+
+/* Error when a network request took too long. */
+"Request timed out" = "요청 시간 초과";
+
+/* Error when the device could not reach the server. */
+"Couldn't connect. Check your connection." = "연결하지 못했어요. 연결을 확인하세요.";
+
+/* Generic network request error. */
+"Request failed" = "요청 실패";
+
+/* Network request error. %lld is the HTTP status code, e.g. 404. */
+"Request failed (%lld)" = "요청 실패(%lld)";
+
+/* Error when the playback session could not be set up. %lld is the HTTP status code. */
+"Session request failed (%lld)" = "세션 요청 실패(%lld)";
+
+/* Error when the music server is overloaded. */
+"Server busy" = "서버 사용량 많음";
+
+/* Sync error when the server returned nothing. */
+"Empty response from server" = "서버 응답 없음";
+
+/* Sync status when the library could not be synced with the account server. */
+"Couldn't reach the sync server" = "동기화 서버에 연결할 수 없어요";
+
+/* Error when the song a mix is based on no longer exists. */
+"Track not found" = "곡을 찾을 수 없음";
+
+/* Error when an auto-generated mix could not be built. */
+"Could not load mix details. No tracks found" = "믹스 정보를 불러오지 못했어요. 곡을 찾을 수 없어요";
+
+/* Error when a saved mix is gone. */
+"Could not load mix details. This mix is no longer available" = "믹스 정보를 불러오지 못했어요. 더 이상 사용할 수 없는 믹스예요";
+
+/* Error when a song cannot be streamed. %lld is the HTTP status code. */
+"No stream available (%lld)" = "사용 가능한 스트림 없음(%lld)";
+
+/* Download error: the download was restarted and this attempt dropped. */
+"Download restarted" = "다운로드 다시 시작됨";
+
+/* Download error: the connection dropped while downloading. */
+"Download interrupted" = "다운로드 중단됨";
+
+/* Download error. %lld is the HTTP status code. */
+"Download failed (%lld)" = "다운로드 실패(%lld)";
+
+/* Download error when the song's stream format cannot be saved. */
+"This stream can't be downloaded" = "이 스트림은 다운로드할 수 없어요";
+
+/* Playlist import error. The first %@ is the file format (CSV, JSPF, XSPF, XML, M3U), the second a technical detail (English). */
+"Failed to parse %@ file! %@" = "%1$@ 파일을 분석하지 못했어요! %2$@";
+
+/* Playlist import error. %@ is the file format (CSV, JSPF, XSPF, XML, M3U). */
+"No valid tracks found in the %@ file! Please check the format." = "%@ 파일에서 유효한 곡을 찾지 못했어요! 형식을 확인하세요.";
+
+/* AutoEQ error when headphone measurement data could not be downloaded. %@ is the headphone model name. */
+"Failed to fetch data for %@" = "%@ 데이터를 가져오지 못했어요";
+
+/* AutoEQ error when the chosen target curve is unknown. */
+"Invalid target curve" = "잘못된 목표 곡선";
+
+/* Scrobbling error when the user did not finish authorizing the app in the browser. */
+"Authorization was not completed" = "인증이 완료되지 않았어요";
+
+/* Scrobbling error when the entered ListenBrainz token is rejected. Keep "ListenBrainz". */
+"Invalid ListenBrainz token" = "잘못된 ListenBrainz 토큰";
+
+/* Title of an auto-generated mix based on a song or artist. %@ is the song title or artist name. */
+"%@ Mix" = "%@ 믹스";
+
+/* Separator placed between artist names in a list, e.g. "Artist A, Artist B". Keep the trailing space if your language uses one. */
+", " = ", ";
+
+/* Mix description listing some of its artists when there are more. %@ is a list of up to three artist names. */
+"%@ and more" = "%@ 외";
+
+/* Part of a saved playlist's subtitle naming its creator, e.g. "Playlist · by Ann · 12 songs". %@ is the user name. Short. */
+"by %@" = "%@님";
+
+/* Queue name of a radio station. %@ is the album/artist/song/playlist name it is based on. */
+"%@ Radio" = "%@ 라디오";
+
+/* First line of the copied list of songs that could not be imported. %@ is the playlist name. */
+"Missing songs from %@ import:" = "‘%@’ 가져오기에서 누락된 곡:";
+
+/* Playback speed, e.g. "1.25x". %@ is a localized number. Short. */
+"%@x" = "%@x";
+
+/* Codec name used when the lossy codec is unknown, e.g. in the player quality badge. Short. */
+"LOSSY" = "손실 압축";
+
+/* Value in the audio quality popup for lossless FLAC audio. FLAC is a format name; do not translate. */
+"FLAC (lossless)" = "FLAC(무손실)";
+
+/* Row label in the audio quality popup. Short. */
+"Bit depth" = "비트 심도";
+
+/* Bit depth value, e.g. "24-bit". %lld is the number of bits. Short. */
+"%lld-bit" = "%lld비트";
+
+/* Sample rate value. %@ is a localized number such as "44.1". Short. */
+"%@ kHz" = "%@ kHz";
+
+/* Value in the audio quality popup for compressed audio. %@ is a codec name such as AAC. */
+"%@ (lossy)" = "%@(손실 압축)";
+
+/* Row label in the audio quality popup. Short. */
+"Bitrate" = "비트레이트";
+
+/* Audio channel layout with two channels. Short. */
+"Stereo" = "스테레오";
+
+/* Audio channel layout with one channel (not the app name). Short. */
+"Mono" = "모노";
+
+/* Audio quality note: playback switched to another stream source after some failed. %lld is how many sources failed. */
+"Switched after %lld sources failed" = "소스 %lld개에서 실패해 전환됨";
+
+/* Theme name: follows the system light/dark setting. Short. */
+"System" = "시스템";
+
+/* Theme name: pure black theme. Short. */
+"Black" = "블랙";
+
+/* Theme name. Short. */
+"Dark" = "다크";
+
+/* Theme name: light theme. Short. */
+"White" = "화이트";
+
+/* Theme name: blue color theme. Short. */
+"Ocean" = "오션";
+
+/* Theme name: purple color theme. Short. */
+"Purple" = "퍼플";
+
+/* Theme name: green color theme. Short. */
+"Forest" = "포레스트";
+
+/* Accent color name. Short. */
+"Red" = "빨강";
+
+/* Accent color name. Short. */
+"Orange" = "주황";
+
+/* Accent color name. Short. */
+"Amber" = "호박색";
+
+/* Accent color name. Short. */
+"Lime" = "라임";
+
+/* Accent color name. Short. */
+"Green" = "초록";
+
+/* Accent color name. Short. */
+"Teal" = "청록";
+
+/* Accent color name (light blue). Short. */
+"Sky" = "하늘";
+
+/* Accent color name. Short. */
+"Blue" = "파랑";
+
+/* Accent color name. Short. */
+"Violet" = "보라";
+
+/* Accent color name. Short. */
+"Pink" = "분홍";
+
+/* Player error: the stream could not be verified (playback session check failed). */
+"Verification didn't complete" = "확인이 완료되지 않았어요";
+
+/* Player error: a downloaded file is missing from the device. */
+"Download missing" = "다운로드한 파일 없음";
+
+/* Player error for any other playback failure. */
+"Playback error" = "재생 오류";
+
+/* Sign-in error when the user closed the browser sign-in sheet. */
+"Sign-in was cancelled" = "로그인이 취소됐어요";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.low" = "낮음";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.medium" = "중간";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.high" = "높음";
+

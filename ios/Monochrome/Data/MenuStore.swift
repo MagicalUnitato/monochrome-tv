@@ -90,7 +90,7 @@ final class MenuStore {
         let blocked = isBlocked(track: t.id)
         if blocked { b.unblockTrack(id: t.id) } else { b.blockTrack(track: .init(t)) }
         refresh()
-        return blocked ? "Unblocked track: \(t.title)" : "Blocked track: \(t.title)"
+        return blocked ? String(localized: "Unblocked track: \(t.title)") : String(localized: "Blocked track: \(t.title)")
     }
 
     func toggleBlock(_ a: Album) -> String {
@@ -98,7 +98,7 @@ final class MenuStore {
         let blocked = isBlocked(album: a.id)
         if blocked { b.unblockAlbum(id: a.id) } else { b.blockAlbum(album: .init(a)) }
         refresh()
-        return blocked ? "Unblocked album: \(a.title)" : "Blocked album: \(a.title)"
+        return blocked ? String(localized: "Unblocked album: \(a.title)") : String(localized: "Blocked album: \(a.title)")
     }
 
     func toggleBlock(artist a: ArtistRef) -> String {
@@ -106,7 +106,7 @@ final class MenuStore {
         let blocked = isBlocked(artist: a.id)
         if blocked { b.unblockArtist(id: a.id) } else { b.blockArtist(artist: .init(a)) }
         refresh()
-        return blocked ? "Unblocked artist: \(a.name)" : "Blocked artist: \(a.name)"
+        return blocked ? String(localized: "Unblocked artist: \(a.name)") : String(localized: "Blocked artist: \(a.name)")
     }
 
     func unblock(track id: String) { core?.blocking().unblockTrack(id: id); refresh() }

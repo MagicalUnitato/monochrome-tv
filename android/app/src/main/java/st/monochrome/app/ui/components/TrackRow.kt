@@ -26,10 +26,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import st.monochrome.app.R
 import st.monochrome.app.data.Track
 import st.monochrome.app.data.artistLine
 import st.monochrome.app.data.byId
@@ -113,10 +115,10 @@ fun TrackRow(
                     Spacer(Modifier.width(5.dp))
                 }
                 when (download?.state) {
-                    DownloadState.COMPLETED -> Icon(Icons.Rounded.DownloadForOffline, "Downloaded", tint = accent, modifier = Modifier.size(13.dp))
+                    DownloadState.COMPLETED -> Icon(Icons.Rounded.DownloadForOffline, stringResource(R.string.track_row_downloaded), tint = accent, modifier = Modifier.size(13.dp))
                     DownloadState.DOWNLOADING -> DownloadProgressDot(track.id)
-                    DownloadState.QUEUED -> Icon(Icons.Rounded.Schedule, "Queued", tint = Mono.Muted, modifier = Modifier.size(13.dp))
-                    DownloadState.FAILED -> Icon(Icons.Rounded.ErrorOutline, "Download failed", tint = Mono.Muted, modifier = Modifier.size(13.dp))
+                    DownloadState.QUEUED -> Icon(Icons.Rounded.Schedule, stringResource(R.string.track_row_queued), tint = Mono.Muted, modifier = Modifier.size(13.dp))
+                    DownloadState.FAILED -> Icon(Icons.Rounded.ErrorOutline, stringResource(R.string.track_row_download_failed), tint = Mono.Muted, modifier = Modifier.size(13.dp))
                     null -> {}
                 }
                 if (download != null) Spacer(Modifier.width(5.dp))
@@ -135,7 +137,7 @@ fun TrackRow(
         }
         if (selecting) SelectionMark(TrackSelection.contains(track))
         else IconButton(onClick = openMenu) {
-            Icon(Icons.Rounded.MoreVert, "More", tint = Mono.Muted)
+            Icon(Icons.Rounded.MoreVert, stringResource(R.string.action_more), tint = Mono.Muted)
         }
     }
 }

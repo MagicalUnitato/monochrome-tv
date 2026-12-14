@@ -3,6 +3,8 @@ package st.monochrome.app.data
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import st.monochrome.app.R
+import st.monochrome.app.i18n.UiText
 import st.monochrome.core.BlockedContent
 import st.monochrome.core.LinkTarget
 import st.monochrome.core.MonoCore
@@ -41,25 +43,25 @@ class Menu internal constructor(private val core: MonoCore) {
 
     fun hides(t: Track): Boolean = _blocked.value.hides(t)
 
-    fun toggleBlock(t: Track): String {
+    fun toggleBlock(t: Track): UiText {
         val was = t.id in _blocked.value.trackIds
         if (was) blocking.unblockTrack(t.id) else blocking.blockTrack(t)
         refresh()
-        return if (was) "Unblocked track: ${t.title}" else "Blocked track: ${t.title}"
+        return UiText.Res(if (was) R.string.menu_unblocked_track else R.string.menu_blocked_track, t.title)
     }
 
-    fun toggleBlock(a: Album): String {
+    fun toggleBlock(a: Album): UiText {
         val was = a.id in _blocked.value.albumIds
         if (was) blocking.unblockAlbum(a.id) else blocking.blockAlbum(a)
         refresh()
-        return if (was) "Unblocked album: ${a.title}" else "Blocked album: ${a.title}"
+        return UiText.Res(if (was) R.string.menu_unblocked_album else R.string.menu_blocked_album, a.title)
     }
 
-    fun toggleBlock(a: ArtistRef): String {
+    fun toggleBlock(a: ArtistRef): UiText {
         val was = a.id in _blocked.value.artistIds
         if (was) blocking.unblockArtist(a.id) else blocking.blockArtist(a)
         refresh()
-        return if (was) "Unblocked artist: ${a.name}" else "Blocked artist: ${a.name}"
+        return UiText.Res(if (was) R.string.menu_unblocked_artist else R.string.menu_blocked_artist, a.name)
     }
 
     fun unblockTrack(id: String) {

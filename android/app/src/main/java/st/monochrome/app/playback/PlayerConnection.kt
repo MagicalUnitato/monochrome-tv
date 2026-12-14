@@ -2,6 +2,7 @@ package st.monochrome.app.playback
 
 import android.content.ComponentName
 import android.content.Context
+import androidx.annotation.StringRes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
@@ -21,6 +22,7 @@ import kotlinx.coroutines.guava.await
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.stateIn
 import st.monochrome.app.MonoApp
+import st.monochrome.app.R
 import st.monochrome.app.data.Library
 import st.monochrome.app.data.RadioSession
 import st.monochrome.app.data.StreamQuality
@@ -41,7 +43,7 @@ data class PlayerState(
     val durationMs: Long = 0,
     val hasNext: Boolean = false,
     val upcoming: List<QueueEntry> = emptyList(),
-    val error: String? = null,
+    @StringRes val error: Int? = null,
     val currentFrom: String? = null,
     val currentSource: QueueSource = QueueSource.Context,
     val previous: Track? = null,
@@ -140,11 +142,12 @@ class PlayerConnection(context: Context, private val library: Library) {
         )
     }
 
-    private fun friendlyError(code: String) = when {
-        "NETWORK" in code -> "Connection problem"
-        "BAD_HTTP_STATUS" in code -> "Stream unavailable"
-        "IO_UNSPECIFIED" in code -> "Couldn't load this track"
-        else -> "Playback error"
+    @StringRes
+    private fun friendlyError(code: String): Int = when {
+        "NETWORK" in code -> R.string.playback_error_connection
+        "BAD_HTTP_STATUS" in code -> R.string.playback_error_stream_unavailable
+        "IO_UNSPECIFIED" in code -> R.string.playback_error_load_track
+        else -> R.string.playback_error_generic
     }
 
     val position = flow {

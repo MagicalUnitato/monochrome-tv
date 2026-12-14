@@ -13,9 +13,9 @@ struct ProfileScreen: View {
             case .loading:
                 placeholder { LoadingState() }
             case .failed(let m):
-                placeholder { MessageState(icon: "wifi.exclamationmark", title: m, message: "Check your connection and try again.", action: "Retry") { attempt += 1 } }
+                placeholder { MessageState(icon: "wifi.exclamationmark", title: m, message: String(localized: "Check your connection and try again."), action: String(localized: "Retry")) { attempt += 1 } }
             case .ready(nil):
-                placeholder { MessageState(icon: "person.crop.circle.badge.questionmark", title: "User not found", message: "@\(username) doesn't exist.", action: "Go back") { dismiss() } }
+                placeholder { MessageState(icon: "person.crop.circle.badge.questionmark", title: String(localized: "User not found"), message: String(localized: "@\(username) doesn't exist."), action: String(localized: "Go back")) { dismiss() } }
             case .ready(let p?):
                 ProfileContent(page: p) { attempt += 1 }
             }
@@ -24,7 +24,7 @@ struct ProfileScreen: View {
         .hideNavBar()
         .task(id: attempt) {
             if case .ready(.some) = state {} else { state = .loading }
-            do { state = .ready(try await account.publicProfile(username)) } catch { state = .failed("Couldn't load this profile") }
+            do { state = .ready(try await account.publicProfile(username)) } catch { state = .failed(String(localized: "Couldn't load this profile")) }
         }
         .onChange(of: account.profile) { _, _ in
             if case .ready(let p?) = state, p.isOwner { attempt += 1 }
@@ -35,7 +35,7 @@ struct ProfileScreen: View {
         content()
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay(alignment: .topLeading) {
-                IconButton(icon: "chevron.left", size: 18, frame: 44, glass: true) { dismiss() }
+                IconButton(icon: "chevron.backward", size: 18, frame: 44, glass: true) { dismiss() }
                     .padding(.leading, 4)
             }
     }
@@ -60,14 +60,14 @@ private struct ProfileContent: View {
 
     var body: some View {
         let p = page.profile
-        let name = p.displayName?.nilIfEmpty ?? p.username ?? "User"
+        let name = p.displayName?.nilIfEmpty ?? p.username ?? String(localized: "User")
         let lastfm = page.showLastfm ? p.lastfmUsername?.nilIfEmpty : nil
         DetailScaffold(title: name, tint: accent, threshold: 200) {
             LazyVStack(alignment: .leading, spacing: 0) {
                 ProfileHeader(profile: p, name: name, accent: accent)
                 VStack(alignment: .leading, spacing: 14) {
                     if page.isOwner {
-                        PillButton(title: "Edit profile", icon: "pencil") { editing = true }
+                        PillButton(title: String(localized: "Edit profile"), icon: "pencil") { editing = true }
                     }
                     if let s = ProfileStatus.parse(p.status) {
                         StatusCard(status: s) { open(s) }
@@ -90,7 +90,7 @@ private struct ProfileContent: View {
                 .padding(.horizontal, 20)
                 .padding(.top, 12)
                 if !p.favoriteAlbums.isEmpty {
-                    SectionHeader(title: "Favorite albums")
+                    SectionHeader(title: String(localized: "Favorite albums"))
                     HScroller {
                         ForEach(p.favoriteAlbums) { a in
                             Button { router.open(.album(a.id)) } label: {
@@ -106,14 +106,14 @@ private struct ProfileContent: View {
                     }
                 }
                 if page.showPlaylists {
-                    SectionHeader(title: "Public playlists")
+                    SectionHeader(title: String(localized: "Public playlists"))
                     if page.playlists.isEmpty {
                         Text("No public playlists.").mono(.bodyMedium).foregroundStyle(Mono.muted).padding(.horizontal, 20)
                     } else {
                         HScroller {
                             ForEach(page.playlists) { pl in
                                 Button { router.open(.playlist(pl.id)) } label: {
-                                    MediaCard(artwork: pl.cover, title: pl.name, subtitle: plural(pl.trackCount, "track"))
+                                    MediaCard(artwork: pl.cover, title: pl.name, subtitle: trackCount(pl.trackCount))
                                 }
                                 .buttonStyle(PressStyle())
                             }
@@ -151,7 +151,7 @@ private struct ProfileContent: View {
             case .track(let t): player.play([t], from: t.title)
             case .album(let id): router.open(.album(id))
             case .artist(let id): router.open(.artist(id))
-            default: router.showToast("Not available on Monochrome")
+            default: router.showToast(String(localized: "Not available on Monochrome"))
             }
         }
     }
@@ -183,7 +183,7 @@ private struct ProfileHeader: View {
                 .padding(.horizontal, 20)
             VStack(alignment: .leading, spacing: 2) {
                 Text(name).mono(.headlineMedium).foregroundStyle(Mono.text).lineLimit(2)
-                if let u = profile.username { Text("@\(u)").mono(.bodyLarge).foregroundStyle(Mono.muted) }
+                if let u = profile.username { Text(verbatim: "@\(u)").mono(.bodyLarge).foregroundStyle(Mono.muted) }
             }
             .padding(.horizontal, 20)
             .padding(.top, 10)
@@ -205,7 +205,7 @@ private struct StatusCard: View {
                     if let sub = status.subtitle { Text(sub).mono(.bodySmall).foregroundStyle(Mono.muted).lineLimit(1) }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: status.kind == "album" ? "chevron.right" : "play.fill").font(.system(size: 13, weight: .semibold)).foregroundStyle(Mono.muted)
+                Image(systemName: status.kind == "album" ? "chevron.forward" : "play.fill").font(.system(size: 13, weight: .semibold)).foregroundStyle(Mono.muted)
             }
             .padding(10)
             .background(Mono.raised, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -243,13 +243,13 @@ private struct LastfmSections: View {
                 Text("No Last.fm stats yet.").mono(.bodyMedium).foregroundStyle(Mono.muted).padding(.horizontal, 20)
             } else {
                 if !stats.recent.isEmpty {
-                    SectionHeader(title: "Recent scrobbles")
+                    SectionHeader(title: String(localized: "Recent scrobbles"))
                     ForEach(stats.recent) { item in
                         LastfmRow(item: item, detail: recentDetail(item)) { select(.track, item.name, item.artist) }
                     }
                 }
                 if !stats.topArtists.isEmpty {
-                    SectionHeader(title: "Top artists")
+                    SectionHeader(title: String(localized: "Top artists"))
                     HScroller {
                         ForEach(stats.topArtists) { item in
                             Button { select(.artist, item.name, nil) } label: {
@@ -260,7 +260,7 @@ private struct LastfmSections: View {
                     }
                 }
                 if !stats.topAlbums.isEmpty {
-                    SectionHeader(title: "Top albums")
+                    SectionHeader(title: String(localized: "Top albums"))
                     HScroller {
                         ForEach(stats.topAlbums) { item in
                             Button { select(.album, item.name, item.artist) } label: {
@@ -271,7 +271,7 @@ private struct LastfmSections: View {
                     }
                 }
                 if !stats.topTracks.isEmpty {
-                    SectionHeader(title: "Top tracks")
+                    SectionHeader(title: String(localized: "Top tracks"))
                     ForEach(Array(stats.topTracks.enumerated()), id: \.offset) { _, item in
                         LastfmRow(item: item, detail: plays(item)) { select(.track, item.name, item.artist) }
                     }
@@ -284,11 +284,11 @@ private struct LastfmSections: View {
     }
 
     private func plays(_ item: LastfmItem) -> String? {
-        item.plays.map { plural(Int($0), "play") }
+        item.plays.map { playCount(Int($0)) }
     }
 
     private func recentDetail(_ item: LastfmItem) -> String? {
-        if item.nowPlaying { return "Scrobbling now" }
+        if item.nowPlaying { return String(localized: "Scrobbling now") }
         guard let d = item.playedAt else { return nil }
         let f = RelativeDateTimeFormatter()
         f.unitsStyle = .short

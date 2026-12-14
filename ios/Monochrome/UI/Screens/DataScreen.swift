@@ -4,10 +4,11 @@ import UIKit
 import UniformTypeIdentifiers
 
 private struct DataGroupTitle: View {
-    let title: String
+    let title: LocalizedStringKey
 
     var body: some View {
-        Text(title.uppercased())
+        Text(title)
+            .textCase(.uppercase)
             .mono(.labelSmall)
             .tracking(0.8)
             .foregroundStyle(Mono.muted)
@@ -72,7 +73,7 @@ private struct DataRadio: View {
 }
 
 private struct SmallButton: View {
-    let title: String
+    let title: LocalizedStringKey
     let action: () -> Void
 
     var body: some View {
@@ -107,11 +108,11 @@ struct DataSettingsScreen: View {
         ScrollView {
             VStack(spacing: 0) {
                 DataGroupTitle(title: "Backups")
-                DataRow(title: "Library Backup", subtitle: "Export or import your library and history as JSON") {
+                DataRow(title: String(localized: "Library Backup"), subtitle: String(localized: "Export or import your library and history as JSON")) {
                     SmallButton(title: "Export") { backup(.library) }
                     SmallButton(title: "Import") { importing = .library }
                 }
-                DataRow(title: "Settings Backup", subtitle: "Export or import all app settings as JSON") {
+                DataRow(title: String(localized: "Settings Backup"), subtitle: String(localized: "Export or import all app settings as JSON")) {
                     SmallButton(title: "Export") { backup(.settings) }
                     SmallButton(title: "Import") { importing = .settings }
                 }
@@ -126,10 +127,10 @@ struct DataSettingsScreen: View {
                     .mono(.bodySmall).foregroundStyle(Mono.faint)
                     .padding(.horizontal, 20).padding(.vertical, 4)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                DataRow(title: "Cover Art Size", subtitle: "\(settings.coverSize)x\(settings.coverSize) · Size of embedded cover art") {
+                DataRow(title: String(localized: "Cover Art Size"), subtitle: String(localized: "\(settings.coverSize)x\(settings.coverSize) · Size of embedded cover art")) {
                     Menu {
                         Picker("Cover Art Size", selection: Binding(get: { settings.coverSize }, set: { setCover($0) })) {
-                            ForEach(coverSizes, id: \.self) { Text("\($0)x\($0)").tag($0) }
+                            ForEach(coverSizes, id: \.self) { Text(verbatim: "\($0)x\($0)").tag($0) }
                         }
                     } label: {
                         Image(systemName: "chevron.up.chevron.down")
@@ -140,17 +141,17 @@ struct DataSettingsScreen: View {
                     }
                     .accessibilityLabel("Cover Art Size")
                 }
-                DataRow(title: "Export all downloads", subtitle: downloads.done.isEmpty ? "No downloaded songs yet" : "Save \(plural(downloads.done.count, "song")) to Files, one folder per album") {
+                DataRow(title: String(localized: "Export all downloads"), subtitle: downloads.done.isEmpty ? String(localized: "No downloaded songs yet") : String(localized: "Save \(downloads.done.count) songs to Files, one folder per album")) {
                     if !downloads.done.isEmpty {
                         SmallButton(title: "Export") { router.export = ExportRequest(ids: downloads.done.map(\.id), folders: true) }
                     }
                 }
                 DataDivider()
                 DataGroupTitle(title: "Storage")
-                DataRow(title: "Cache", subtitle: cacheBytes < 0 ? "Artwork and audio · Calculating…" : "Artwork and audio · " + formatBytes(Int64(cacheBytes))) {
+                DataRow(title: String(localized: "Cache"), subtitle: cacheBytes < 0 ? String(localized: "Artwork and audio · Calculating…") : String(localized: "Artwork and audio · \(formatBytes(Int64(cacheBytes)))")) {
                     SmallButton(title: "Clear Cache") { clearCache() }
                 }
-                DataRow(title: "Reset local data", subtitle: "Clear settings, cache, downloads and library on this device. Cloud-synced data will not be affected.", danger: true) {
+                DataRow(title: String(localized: "Reset local data"), subtitle: String(localized: "Clear settings, cache, downloads and library on this device. Cloud-synced data will not be affected."), danger: true) {
                     resetting = true
                 }
                 Color.clear.frame(height: 24)
@@ -202,9 +203,9 @@ struct DataSettingsScreen: View {
         guard let tools = DataTools(model.data) else { return }
         do {
             let url = try kind == .library ? tools.libraryBackup() : tools.settingsBackup()
-            files = ExportFiles(urls: [url], done: kind == .library ? "Library exported" : "Settings exported")
+            files = ExportFiles(urls: [url], done: kind == .library ? String(localized: "Library exported") : String(localized: "Settings exported"))
         } catch {
-            router.showToast("Couldn't create the backup")
+            router.showToast(String(localized: "Couldn't create the backup"))
         }
     }
 
@@ -214,17 +215,17 @@ struct DataSettingsScreen: View {
         case .library:
             do {
                 _ = try tools.importLibrary(url)
-                router.showToast("Library imported successfully!")
+                router.showToast(String(localized: "Library imported successfully!"))
             } catch {
-                router.showToast("Failed to import library. Please check the file format.")
+                router.showToast(String(localized: "Failed to import library. Please check the file format."))
             }
         case .settings:
             do {
                 _ = try tools.importSettings(url)
                 settings = tools.settings()
-                router.showToast("Settings imported successfully!")
+                router.showToast(String(localized: "Settings imported successfully!"))
             } catch {
-                router.showToast("Failed to import settings. Please check the file format.")
+                router.showToast(String(localized: "Failed to import settings. Please check the file format."))
             }
         }
     }
@@ -234,7 +235,7 @@ struct DataSettingsScreen: View {
         Task {
             await tools.clearCaches()
             await measure()
-            router.showToast("Cache cleared")
+            router.showToast(String(localized: "Cache cleared"))
         }
     }
 
@@ -246,7 +247,7 @@ struct DataSettingsScreen: View {
             settings = tools.settings()
             await measure()
             busy = false
-            router.showToast("Local data reset")
+            router.showToast(String(localized: "Local data reset"))
         }
     }
 }
@@ -288,7 +289,7 @@ private struct ExportHost: ViewModifier {
                 if let progress {
                     HStack(spacing: 8) {
                         ProgressRing(value: progress, lineWidth: 2).frame(width: 14, height: 14)
-                        Text("Preparing export · \(Int(progress * 100))%").mono(.labelMedium)
+                        Text("Preparing export · \(progress.formatted(.percent.precision(.fractionLength(0))))").mono(.labelMedium)
                     }
                     .foregroundStyle(Mono.text)
                     .padding(.horizontal, 12)
@@ -323,10 +324,10 @@ private struct ExportHost: ViewModifier {
                 let wait = 0.45 - Date.now.timeIntervalSince(started)
                 if wait > 0 { try? await Task.sleep(for: .seconds(wait)) }
                 progress = nil
-                files = ExportFiles(urls: urls, done: request.ids.count == 1 ? "Song exported" : "Exported \(plural(request.ids.count, "song"))")
+                files = ExportFiles(urls: urls, done: String(localized: "Exported \(request.ids.count) songs"))
             } catch {
                 progress = nil
-                router.showToast("Couldn't export downloads")
+                router.showToast(String(localized: "Couldn't export downloads"))
             }
         }
     }

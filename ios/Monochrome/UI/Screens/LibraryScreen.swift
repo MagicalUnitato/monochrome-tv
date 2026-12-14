@@ -33,7 +33,7 @@ struct LibraryScreen: View {
         .hideNavBar()
     }
 
-    private var libraryTabs: [String] {
+    private var libraryTabs: [LocalizedStringKey] {
         ["Liked Tracks", "Albums", "Artists", "Playlists and Mixes", "Downloads"]
     }
 
@@ -82,13 +82,13 @@ private struct LikedTracksPage: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
                 if tracks.isEmpty {
-                    MessageState(icon: "heart", title: "No liked tracks yet.", message: "Tap the heart on any song to save it here.")
+                    MessageState(icon: "heart", title: String(localized: "No liked tracks yet."), message: String(localized: "Tap the heart on any song to save it here."))
                         .padding(.top, 40)
                 } else {
                     HStack(spacing: 10) {
-                        Text(plural(tracks.count, "song")).mono(.bodyMedium).foregroundStyle(Mono.muted).frame(maxWidth: .infinity, alignment: .leading)
-                        PillButton(title: "Shuffle", icon: "shuffle") { player.play(tracks, shuffle: true, from: "Liked Tracks") }
-                        PillButton(title: "Play", icon: "play.fill", filled: true) { player.play(tracks, from: "Liked Tracks") }
+                        Text(songCount(tracks.count)).mono(.bodyMedium).foregroundStyle(Mono.muted).frame(maxWidth: .infinity, alignment: .leading)
+                        PillButton(title: String(localized: "Shuffle"), icon: "shuffle") { player.play(tracks, shuffle: true, from: String(localized: "Liked Tracks")) }
+                        PillButton(title: String(localized: "Play"), icon: "play.fill", filled: true) { player.play(tracks, from: String(localized: "Liked Tracks")) }
                     }
                     .padding(.horizontal, 20)
                     .padding(.top, 16)
@@ -107,14 +107,14 @@ private struct AlbumsPage: View {
     var body: some View {
         ScrollView {
             if library.state.albums.isEmpty {
-                MessageState(icon: "square.stack", title: "No liked albums yet.", message: "Save albums to find them here.").padding(.top, 40)
+                MessageState(icon: "square.stack", title: String(localized: "No liked albums yet."), message: String(localized: "Save albums to find them here.")).padding(.top, 40)
             } else {
                 Button { router.open(.collection(.albums)) } label: {
                     HStack(spacing: 6) {
-                        Text(plural(library.state.albums.count, "album")).mono(.bodyMedium).foregroundStyle(Mono.muted)
+                        Text(albumCount(library.state.albums.count)).mono(.bodyMedium).foregroundStyle(Mono.muted)
                         Spacer()
                         Text("View list").mono(.titleSmall).foregroundStyle(Mono.text)
-                        Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(Mono.faint)
+                        Image(systemName: "chevron.forward").font(.system(size: 12, weight: .semibold)).foregroundStyle(Mono.faint)
                     }
                     .padding(.horizontal, 20)
                     .padding(.top, 16)
@@ -135,7 +135,7 @@ private struct ArtistsPage: View {
     var body: some View {
         ScrollView {
             if library.state.artists.isEmpty {
-                MessageState(icon: "person", title: "No liked artists yet.", message: "Follow artists to find them here.").padding(.top, 40)
+                MessageState(icon: "person", title: String(localized: "No liked artists yet."), message: String(localized: "Follow artists to find them here.")).padding(.top, 40)
             } else {
                 AdaptiveCardGrid(minWidth: 104) { width in
                     ForEach(library.state.artists.map(\.value)) { ArtistCard(artist: $0, width: width) }
@@ -186,8 +186,8 @@ private struct PlaylistsPage: View {
             LazyVStack(alignment: .leading, spacing: 0) {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 10) {
-                        PillButton(title: "New playlist", icon: "plus") { creating = true }
-                        PillButton(title: "New folder", icon: "folder.badge.plus") { creatingFolder = true }
+                        PillButton(title: String(localized: "New playlist"), icon: "plus") { creating = true }
+                        PillButton(title: String(localized: "New folder"), icon: "folder.badge.plus") { creatingFolder = true }
                         ImportPlaylistButton()
                     }
                     .padding(.horizontal, 20)
@@ -195,7 +195,7 @@ private struct PlaylistsPage: View {
                 .padding(.top, 16)
                 .padding(.bottom, 8)
                 if empty {
-                    MessageState(icon: "music.note.list", title: "No liked playlists or mixes yet.", message: "Create a playlist or save one to see it here.")
+                    MessageState(icon: "music.note.list", title: String(localized: "No liked playlists or mixes yet."), message: String(localized: "Create a playlist or save one to see it here."))
                         .padding(.top, 24)
                 }
                 ForEach(folders) { f in FolderRow(folder: f) { router.open(.folder(f.id)) } }
@@ -209,13 +209,13 @@ private struct PlaylistsPage: View {
                     Text("Saved playlists and mixes").mono(.titleMedium).foregroundStyle(Mono.muted)
                         .padding(.horizontal, 20).padding(.top, 20).padding(.bottom, 4)
                     ForEach(s.saved) { item in
-                        ListRow(artwork: item.artwork, title: item.title, subtitle: item.subtitle ?? [item.owner, item.count.map { plural($0, "song") }].compactMap { $0 }.joined(separator: " · ")) {
+                        ListRow(artwork: item.artwork, title: item.kind == .mix ? savedMixTitle(id: item.id, title: item.title) : item.title, subtitle: item.kind == .playlist ? savedPlaylistSubtitle(item) : savedMixSubtitle(item.subtitle ?? "")) {
                             router.open(item.kind == .playlist ? .playlist(item.id) : .mix(item.id))
                         }
                         .contextMenu {
                             Button(role: .destructive) {
                                 library.setSaved(item, saved: false)
-                                router.showToast("Removed from Library")
+                                router.showToast(String(localized: "Removed from Library"))
                             } label: { Label("Remove from Library", systemImage: "minus.circle") }
                         }
                     }
@@ -261,8 +261,8 @@ private struct DownloadsPage: View {
                     .padding(.top, 16)
                 HStack(spacing: 10) {
                     if !done.isEmpty {
-                        PillButton(title: "Play", icon: "play.fill", filled: true) { player.play(done, from: "Downloads") }
-                        PillButton(title: "Shuffle", icon: "shuffle") { player.play(done, shuffle: true, from: "Downloads") }
+                        PillButton(title: String(localized: "Play"), icon: "play.fill", filled: true) { player.play(done, from: String(localized: "Downloads")) }
+                        PillButton(title: String(localized: "Shuffle"), icon: "shuffle") { player.play(done, shuffle: true, from: String(localized: "Downloads")) }
                     }
                     Spacer(minLength: 0)
                     if !done.isEmpty {
@@ -284,7 +284,7 @@ private struct DownloadsPage: View {
                 .padding(.top, 16)
                 .padding(.bottom, 8)
                 if downloads.entries.isEmpty {
-                    MessageState(icon: "arrow.down.circle", title: "No downloads yet.", message: "Tap the download button on an album or playlist, or choose Download from a song's menu.")
+                    MessageState(icon: "arrow.down.circle", title: String(localized: "No downloads yet."), message: String(localized: "Tap the download button on an album or playlist, or choose Download from a song's menu."))
                         .padding(.top, 8)
                 }
                 if !pending.isEmpty {
@@ -308,7 +308,7 @@ private struct DownloadsPage: View {
                     Text("Downloaded").mono(.titleMedium).foregroundStyle(Mono.muted)
                         .padding(.horizontal, 20).padding(.top, 16).padding(.bottom, 4)
                     ForEach(Array(done.enumerated()), id: \.element.id) { i, t in
-                        TrackRow(track: t) { player.play(done, start: i, from: "Downloads") }
+                        TrackRow(track: t) { player.play(done, start: i, from: String(localized: "Downloads")) }
                     }
                 }
                 Color.clear.frame(height: 8)
@@ -321,10 +321,10 @@ private struct DownloadsPage: View {
             Button("Cancel", role: .cancel) {}
             Button("Remove all", role: .destructive) {
                 downloads.removeAll()
-                router.showToast("Downloads removed")
+                router.showToast(String(localized: "Downloads removed"))
             }
         } message: {
-            Text("\(plural(downloads.entries.count, "song")) will be removed from this device. Your library isn't affected.")
+            Text("\(downloads.entries.count) songs will be removed from this device. Your library isn't affected.")
         }
     }
 
@@ -334,7 +334,7 @@ private struct DownloadsPage: View {
         return VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
                 Text(formatBytes(used)).mono(.headlineSmall).foregroundStyle(Mono.text)
-                Text("· \(plural(count, "song"))").mono(.bodyMedium).foregroundStyle(Mono.muted)
+                Text(verbatim: "· \(songCount(count))").mono(.bodyMedium).foregroundStyle(Mono.muted)
                 Spacer()
                 if let free { Text("\(formatBytes(free)) free").mono(.bodySmall).foregroundStyle(Mono.muted) }
             }
@@ -391,7 +391,7 @@ struct FolderScreen: View {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 0) {
                         HStack(spacing: 0) {
-                            IconButton(icon: "chevron.left", size: 18, frame: 44, glass: true) { dismiss() }
+                            IconButton(icon: "chevron.backward", size: 18, frame: 44, glass: true) { dismiss() }
                             Spacer()
                             IconButton(icon: "pencil", size: 18, color: Mono.muted, frame: 44) { editing = true }
                             IconButton(icon: "trash", size: 18, color: Mono.muted, frame: 44) { deleting = true }
@@ -403,18 +403,18 @@ struct FolderScreen: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Folder").mono(.labelLarge).foregroundStyle(Mono.muted)
                                 Text(folder.name).mono(.headlineMedium).foregroundStyle(Mono.text).lineLimit(2)
-                                Text(plural(lists.count, "playlist")).mono(.bodyMedium).foregroundStyle(Mono.muted)
+                                Text(playlistCount(lists.count)).mono(.bodyMedium).foregroundStyle(Mono.muted)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                         }
                         .padding(.horizontal, 20)
                         .padding(.vertical, 12)
-                        PillButton(title: "Add playlists", icon: "plus") { adding = true }
+                        PillButton(title: String(localized: "Add playlists"), icon: "plus") { adding = true }
                             .padding(.leading, 20)
                             .padding(.top, 4)
                             .padding(.bottom, 12)
                         if lists.isEmpty {
-                            MessageState(icon: "folder", title: "This folder is empty.", message: "Add playlists here, or use a playlist's menu to move it into this folder.")
+                            MessageState(icon: "folder", title: String(localized: "This folder is empty."), message: String(localized: "Add playlists here, or use a playlist's menu to move it into this folder."))
                                 .padding(.top, 24)
                         }
                         ForEach(lists) { p in

@@ -1,0 +1,2538 @@
+/* Tab bar item / filter chip: home screen. Short. Used in AppModel, HomeScreen. */
+"Home" = "Trang chủ";
+
+/* Tab bar item and screen title; also shown as the playback source ('Next from Search'). Short. Used in AppModel, SearchScreen. */
+"Search" = "Tìm kiếm";
+
+/* Tab bar item and screen title: the user's music library. Short. Used in AppModel, LibraryScreen. */
+"Library" = "Thư viện";
+
+/* Toast after signing in; %@ is the user's display name. Used in AppModel. */
+"Signed in as %@" = "Đã đăng nhập với tên %@";
+
+/* Toast after signing in. Used in AppModel. */
+"Signed in" = "Đã đăng nhập";
+
+/* Toast after signing out. Used in AppModel. */
+"Signed out" = "Đã đăng xuất";
+
+/* Error shown when the sign-in page could not be opened. Used in CoreData. */
+"Couldn't start sign-in" = "Không thể bắt đầu đăng nhập";
+
+/* VoiceOver label / error: the download failed. Used in CoreData, Downloads. */
+"Download failed" = "Tải xuống thất bại";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Original file · .flac" = "Tệp gốc · .flac";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Lossless · .m4a" = "Lossless · .m4a";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Lossy · .m4a" = "Nén có tổn hao · .m4a";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Lossy · .opus" = "Nén có tổn hao · .opus";
+
+/* Fallback album title when an offline track has no album name. Short. Used in DataTools, HomeScreen, Models, TrackMenuExtras. */
+"Album" = "Album";
+
+/* Toast; %@ is the track title. Used in MenuStore. */
+"Unblocked track: %@" = "Đã bỏ chặn bài hát: %@";
+
+/* Toast; %@ is the track title. Used in MenuStore. */
+"Blocked track: %@" = "Đã chặn bài hát: %@";
+
+/* Toast; %@ is the album title. Used in MenuStore. */
+"Unblocked album: %@" = "Đã bỏ chặn album: %@";
+
+/* Toast; %@ is the album title. Used in MenuStore. */
+"Blocked album: %@" = "Đã chặn album: %@";
+
+/* Toast; %@ is the artist name. Used in MenuStore. */
+"Unblocked artist: %@" = "Đã bỏ chặn nghệ sĩ: %@";
+
+/* Toast; %@ is the artist name. Used in MenuStore. */
+"Blocked artist: %@" = "Đã chặn nghệ sĩ: %@";
+
+/* Fallback when a track or album has no artist name. Used in Models. */
+"Unknown artist" = "Không rõ nghệ sĩ";
+
+/* Release type label: a single. Short. Used in Models. */
+"Single" = "Đĩa đơn";
+
+/* Release type label: an EP (extended play). Short. Used in Models. */
+"EP" = "EP";
+
+/* Release type label: a compilation album. Short. Used in Models. */
+"Compilation" = "Tuyển tập";
+
+/* Streaming quality option name. Short. Used in Models. */
+"Lossless" = "Lossless";
+
+/* Streaming quality option name (lowest bitrate). Short. Used in Models. */
+"Data saver" = "Tiết kiệm dữ liệu";
+
+/* Description of the Lossless streaming quality. Used in Models. */
+"FLAC, up to 24-bit" = "FLAC, tối đa 24-bit";
+
+/* Description of the High streaming quality. Used in Models. */
+"Compressed, about 320 kbps" = "Nén, khoảng 320 kbps";
+
+/* Description of the Data saver streaming quality. Used in Models. */
+"Compressed, lower bitrate" = "Nén, tốc độ bit thấp hơn";
+
+/* Error shown when the network request failed. Used in Models. */
+"Connection problem" = "Lỗi kết nối";
+
+/* Error shown when the requested item does not exist. Used in Models. */
+"Not found" = "Không tìm thấy";
+
+/* Error shown when the track cannot be streamed. Used in Models. */
+"Stream unavailable" = "Luồng phát không khả dụng";
+
+/* Error shown when the playback session expired. Used in Models. */
+"Playback session expired" = "Phiên phát đã hết hạn";
+
+/* Error shown in offline mode when a track is not downloaded. Used in Models. */
+"Not downloaded" = "Chưa tải xuống";
+
+/* Sort option: the playlist's own order. Used in PlaylistIO. */
+"Playlist Order" = "Thứ tự danh sách phát";
+
+/* Sort option. Used in PlaylistIO. */
+"Date Added (Newest)" = "Ngày thêm (mới nhất)";
+
+/* Sort option. Used in PlaylistIO. */
+"Date Added (Oldest)" = "Ngày thêm (cũ nhất)";
+
+/* Sort option. Used in PlaylistIO. */
+"Title (A-Z)" = "Tiêu đề (A-Z)";
+
+/* Sort option. Used in PlaylistIO. */
+"Artist (A-Z)" = "Nghệ sĩ (A-Z)";
+
+/* Sort option. Used in PlaylistIO. */
+"Album (A-Z)" = "Album (A-Z)";
+
+/* Total length of an album or playlist, hours and minutes. Short. Used in LocalizedFormat. */
+"%lld hr %lld min" = "%lld giờ %lld phút";
+
+/* Total length of an album or playlist in minutes. Short. Used in LocalizedFormat, PlaybackAudio. */
+"%lld min" = "%lld phút";
+
+/* Number of songs, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld songs" = "%lld bài hát";
+
+/* Number of tracks, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld tracks" = "%lld bài hát";
+
+/* Number of albums, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld albums" = "%lld album";
+
+/* Number of playlists, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld playlists" = "%lld danh sách phát";
+
+/* How many times a track was played (scrobble count). Short. Used in LocalizedFormat. */
+"%lld plays" = "%lld lượt phát";
+
+/* Duration in whole hours (sleep timer). Used in PlaybackAudio. */
+"%lld hours" = "%lld giờ";
+
+/* Sleep timer preset (90 minutes). Short. Used in PlaybackAudio. */
+"1.5 hours" = "1,5 giờ";
+
+/* Sleep timer badge next to the moon icon meaning playback stops at the end of the song. Very short (≤4 chars ideally). Used in PlaybackAudio. */
+"END" = "HẾT";
+
+/* Sleep timer status: playback stops after the current song. Used in PlaybackAudio. */
+"After this track" = "Sau bài này";
+
+/* Duration in minutes (sleep timer toast). Used in PlaybackAudio. */
+"%lld minutes" = "%lld phút";
+
+/* Compact duration, hours and minutes, e.g. "1h 30m". Very short. Used in PlaybackAudio. */
+"%lldh %lldm" = "%lld giờ %lld phút";
+
+/* Title of the playback verification banner when the check failed. Used in ChallengeHost. */
+"Couldn't verify playback" = "Không thể xác minh để phát";
+
+/* Title of the banner shown while a short anti-abuse check runs before playback. Used in ChallengeHost. */
+"Quick check before playback" = "Kiểm tra nhanh trước khi phát";
+
+/* Message shown when the playback verification check failed. Used in ChallengeHost. */
+"The check didn't complete. Try again in a moment." = "Quá trình kiểm tra chưa hoàn tất. Hãy thử lại sau giây lát.";
+
+/* Button: hide the verification banner. Short. Used in ChallengeHost. */
+"Dismiss" = "Đóng";
+
+/* Button: retry the verification check. Short. Used in ChallengeHost. */
+"Try again" = "Thử lại";
+
+/* Explicit-content badge shown next to a track. One letter. Short. Used in Components. */
+"E" = "E";
+
+/* Noun: subtitle marking an item as an artist. Short. Used in Components, DetailScreens, HomeScreen, SearchScreen, TrackMenuExtras. */
+"Artist" = "Nghệ sĩ";
+
+/* Button state: all songs are downloaded. Short. Used in Downloads, LibraryScreen, LikedTracksList. */
+"Downloaded" = "Đã tải xuống";
+
+/* Status / toast / section header: download in progress. Short. Used in Downloads, LibraryScreen, Sheets. */
+"Downloading" = "Đang tải xuống";
+
+/* VoiceOver label: track is queued for download. Used in Downloads. */
+"Waiting to download" = "Đang chờ tải xuống";
+
+/* Alert title: confirm removing downloaded files. Used in Downloads. */
+"Remove download?" = "Xóa bản tải xuống?";
+
+/* Button: export downloaded audio files to the iOS Files app. Short. Used in Downloads, Sheets. */
+"Export to Files" = "Xuất sang Tệp";
+
+/* Toast after deleting a downloaded file. Used in Downloads, Sheets. */
+"Download removed" = "Đã xóa bản tải xuống";
+
+/* Message of the 'Remove download?' alert. Used in Downloads. */
+"These songs won't be available offline anymore." = "Các bài hát này sẽ không còn nghe được khi ngoại tuyến.";
+
+/* VoiceOver label of the download button when some songs are downloaded. %1$lld = downloaded count, %2$lld = total. Used in Downloads. */
+"Download remaining, %lld of %lld downloaded" = "Tải xuống phần còn lại, đã tải %lld trên %lld";
+
+/* VoiceOver label of the download button while downloading; %lld is the percentage. Used in Downloads. */
+"Downloading, %lld percent. Tap to cancel" = "Đang tải xuống, %lld phần trăm. Nhấn để hủy";
+
+/* Banner at the top when offline mode is on. Used in Downloads. */
+"Offline mode · only downloads play" = "Chế độ ngoại tuyến · chỉ phát bài đã tải xuống";
+
+/* Banner at the top when there is no internet connection. Used in Downloads. */
+"No connection · only downloads play" = "Không có kết nối · chỉ phát bài đã tải xuống";
+
+/* Accessibility label for the like button when liked. Used in Sheets, TrackScreen. */
+"Remove from Liked Songs" = "Xóa khỏi Bài hát đã thích";
+
+/* Accessibility label for the like button. Used in Sheets, TrackScreen. */
+"Add to Liked Songs" = "Thêm vào Bài hát đã thích";
+
+/* Menu action: opens the add-to-playlist sheet. Short. Used in Sheets. */
+"Add to playlist…" = "Thêm vào danh sách phát…";
+
+/* Menu action: retry a failed download. Short. Used in Sheets. */
+"Retry download" = "Thử tải xuống lại";
+
+/* Menu action: delete the downloaded file. Short. Used in Sheets. */
+"Remove download" = "Xóa bản tải xuống";
+
+/* Menu action placeholder while the album loads. Short. Used in Sheets. */
+"Loading album…" = "Đang tải album…";
+
+/* Menu action: add the whole album to a playlist. Short. Used in Sheets. */
+"Add album to playlist…" = "Thêm album vào danh sách phát…";
+
+/* Toast when the album could not be loaded. Used in Sheets. */
+"Couldn't load album" = "Không thể tải album";
+
+/* Menu action: play this track right after the current one. Short. Used in Sheets. */
+"Play next" = "Phát tiếp theo";
+
+/* Toast after choosing 'Play next'. Used in Sheets. */
+"Playing next" = "Sẽ phát tiếp theo";
+
+/* Menu/bar action: add to the end of the play queue. Short. Used in Sheets, TrackSelection. */
+"Add to queue" = "Thêm vào danh sách chờ";
+
+/* Toast after adding a track to the queue. Used in Sheets. */
+"Added to queue" = "Đã thêm vào danh sách chờ";
+
+/* Menu action: start endless radio based on this item. Short. Used in Sheets. */
+"Start radio" = "Bật radio";
+
+/* Menu action: open an auto-generated mix based on this track. Short. Used in Sheets. */
+"Start mix" = "Mở mix";
+
+/* Menu action. Short. Used in Sheets. */
+"Go to album" = "Đi tới album";
+
+/* Menu action. Short. Used in Sheets. */
+"Go to artist" = "Đi tới nghệ sĩ";
+
+/* Accessibility label for the share button. Short. Used in Sheets, TrackMenuExtras, TrackScreen. */
+"Share" = "Chia sẻ";
+
+/* Menu action: stop the running download. Short. Used in Sheets. */
+"Cancel download" = "Hủy tải xuống";
+
+/* Menu action with progress; %@ is a percentage like 45%. Used in Sheets. */
+"Cancel download · %@" = "Hủy tải xuống · %@";
+
+/* Title of the add-to-playlist sheet. The singular form omits the number (one song is being added). Used in Sheets. */
+"Add %lld songs to playlist" = "Thêm %lld bài hát vào danh sách phát";
+
+/* Shown next to a playlist that already contains the song. Short. Used in Sheets. */
+"Already added" = "Đã có";
+
+/* Empty state in the add-to-playlist sheet. Used in Sheets. */
+"You don't have any playlists yet." = "Bạn chưa có danh sách phát nào.";
+
+/* Toast; %@ is the playlist name. Used in Sheets. */
+"Added to %@" = "Đã thêm vào %@";
+
+/* Toast when the songs were already in the playlist; %@ is the playlist name. Used in Sheets. */
+"Already in %@" = "Đã có trong %@";
+
+/* Toast after adding songs to a playlist. %1$lld = number of songs, %2$@ = playlist name. The singular form omits the number. Used in Sheets. */
+"Added %lld songs to %@" = "Đã thêm %lld bài hát vào %@";
+
+/* Sheet title. Short. Used in Sheets. */
+"Edit playlist" = "Sửa danh sách phát";
+
+/* Button: create the new playlist or folder. Short. Used in Sheets. */
+"Create" = "Tạo";
+
+/* Form field label: web address of a cover image. Used in Sheets. */
+"Cover image URL" = "URL ảnh bìa";
+
+/* Hint under the playlist cover URL field. Used in Sheets. */
+"Leave empty to use album covers" = "Để trống để dùng ảnh bìa album";
+
+/* Description of the 'Public' toggle. Used in Sheets. */
+"Anyone with the link can view it" = "Ai có liên kết đều có thể xem";
+
+/* Sheet title. Short. Used in Sheets. */
+"Edit folder" = "Sửa thư mục";
+
+/* Hint under an optional form field. Short. Used in Sheets. */
+"Optional" = "Không bắt buộc";
+
+/* Subtitle: the playlist is in the folder named %@. Short. Used in Sheets. */
+"In %@" = "Trong %@";
+
+/* Menu action: unpin the item from the Library. Short. Used in Sheets, TrackMenuExtras. */
+"Unpin" = "Bỏ ghim";
+
+/* Menu action: pin the playlist to the top of the Library. Short. Used in Sheets. */
+"Pin to top" = "Ghim lên đầu";
+
+/* Menu action / section header. Short. Used in Sheets. */
+"Move to folder" = "Chuyển vào thư mục";
+
+/* Menu action. Short. Used in Sheets. */
+"Move to another folder" = "Chuyển sang thư mục khác";
+
+/* Menu action; %@ is the folder name. Used in Sheets. */
+"Remove from %@" = "Xóa khỏi %@";
+
+/* Toast; %@ is the folder name. Used in Sheets. */
+"Removed from %@" = "Đã xóa khỏi %@";
+
+/* Toast; %@ is the folder name. Used in Sheets. */
+"Moved to %@" = "Đã chuyển vào %@";
+
+/* Sheet title; %@ is the folder name. Used in Sheets. */
+"Add to %@" = "Thêm vào %@";
+
+/* Button: add the selected playlists to the folder. Short. Used in Sheets. */
+"Add" = "Thêm";
+
+/* Empty state of the add-to-folder sheet. Used in Sheets. */
+"All your playlists are already in this folder." = "Tất cả danh sách phát của bạn đã có trong thư mục này.";
+
+/* Menu action: copy a share link. Short. Used in TrackMenuExtras. */
+"Copy link" = "Sao chép liên kết";
+
+/* Toast after copying a share link. Used in TrackMenuExtras. */
+"Link copied to clipboard!" = "Đã sao chép liên kết vào bộ nhớ tạm!";
+
+/* Menu action: show track details. Short. Used in TrackMenuExtras. */
+"Track info" = "Thông tin bài hát";
+
+/* Menu action: stop hiding this track. Short. Used in TrackMenuExtras. */
+"Unblock track" = "Bỏ chặn bài hát";
+
+/* Menu action: hide this track everywhere. Short. Used in TrackMenuExtras. */
+"Block track" = "Chặn bài hát";
+
+/* Menu action: stop hiding this album. Short. Used in TrackMenuExtras. */
+"Unblock album" = "Bỏ chặn album";
+
+/* Menu action: hide this album everywhere. Short. Used in TrackMenuExtras. */
+"Block album" = "Chặn album";
+
+/* Fallback when a track has no album title. Used in TrackMenuExtras. */
+"Unknown Album" = "Không rõ album";
+
+/* Menu action: stop hiding this artist. Short. Used in TrackMenuExtras. */
+"Unblock artist" = "Bỏ chặn nghệ sĩ";
+
+/* Menu action: hide this artist everywhere. Short. Used in TrackMenuExtras. */
+"Block artist" = "Chặn nghệ sĩ";
+
+/* Track info field label: track title. Short. Used in TrackMenuExtras. */
+"Title" = "Tiêu đề";
+
+/* Fallback value in the track info sheet when a field is missing. Short. Used in TrackMenuExtras. */
+"Unknown" = "Không rõ";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Album Artist" = "Nghệ sĩ album";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Track Number" = "Số thứ tự bài";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Disc Number" = "Số đĩa";
+
+/* Track info field label: track length. Short. Used in TrackMenuExtras. */
+"Duration" = "Thời lượng";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Release Date" = "Ngày phát hành";
+
+/* Track info value for 'Explicit'. Short. Used in TrackMenuExtras. */
+"Yes" = "Có";
+
+/* Track info value for 'Explicit'. Short. Used in TrackMenuExtras. */
+"No" = "Không";
+
+/* Track info field label: whether the track has explicit lyrics. Short. Used in TrackMenuExtras. */
+"Explicit" = "Nội dung phản cảm";
+
+/* Track info field label: audio quality. Short. Used in TrackMenuExtras. */
+"Quality" = "Chất lượng";
+
+/* Track info field label: internal identifier. Short. Used in TrackMenuExtras. */
+"Track ID" = "ID bài hát";
+
+/* Track info field label: internal identifier. Short. Used in TrackMenuExtras. */
+"Album ID" = "ID album";
+
+/* Audio bitrate in kilobits per second. Short. Used in TrackMenuExtras. */
+"%lld kbps" = "%lld kbps";
+
+/* VoiceOver label of the '…' menu button. Used in TrackMenuExtras. */
+"More options" = "Tùy chọn khác";
+
+/* Menu action: pin the item to the top of the Library. Short. Used in TrackMenuExtras. */
+"Pin" = "Ghim";
+
+/* Toast after pinning an item. Used in TrackMenuExtras. */
+"Pinned to Library" = "Đã ghim vào thư viện";
+
+/* Toast after unpinning an item. Used in TrackMenuExtras. */
+"Unpinned from Library" = "Đã bỏ ghim khỏi thư viện";
+
+/* Section header: pinned items in the Library. Short. Used in TrackMenuExtras. */
+"Pinned" = "Đã ghim";
+
+/* Header of the multi-select bar: number of selected tracks. Short. Used in TrackSelection. */
+"%lld selected" = "Đã chọn %lld";
+
+/* Toast after adding the selected tracks to the play queue. Used in TrackSelection. */
+"Added %lld tracks to queue" = "Đã thêm %lld bài hát vào danh sách chờ";
+
+/* Toast after starting downloads of the selected tracks. Used in TrackSelection. */
+"Downloading %lld tracks" = "Đang tải xuống %lld bài hát";
+
+/* Bar action: remove selected tracks from Liked Songs. Short. Used in TrackSelection. */
+"Unlike" = "Bỏ thích";
+
+/* Bar action (verb): add selected tracks to Liked Songs. Short. Used in TrackSelection. */
+"Like" = "Thích";
+
+/* Toast. 'Liked Songs' is the name of the user's liked-tracks collection. Used in TrackSelection. */
+"Removed from Liked Songs" = "Đã xóa khỏi Bài hát đã thích";
+
+/* Toast. 'Liked Songs' is the name of the user's liked-tracks collection. Used in TrackSelection. */
+"Added to Liked Songs" = "Đã thêm vào Bài hát đã thích";
+
+/* Sheet title: list of devices (phones, computers, speakers) the user can play music on. Short. Used in DevicesSheet. */
+"Devices" = "Thiết bị";
+
+/* Devices sheet hint when cross-device sync is off. "Sync Across Devices" is the name of a setting. Used in DevicesSheet. */
+"Turn on Sync Across Devices in Settings to control playback on your other devices." = "Bật Đồng bộ giữa các thiết bị trong Cài đặt để điều khiển việc phát nhạc trên các thiết bị khác của bạn.";
+
+/* Devices sheet hint while not connected/signed in. Used in DevicesSheet. */
+"Sign in to see your other devices. Connecting…" = "Đăng nhập để xem các thiết bị khác của bạn. Đang kết nối…";
+
+/* Devices sheet hint when only this device is available. Used in DevicesSheet. */
+"Open Monochrome on another device signed in to the same account." = "Mở Monochrome trên một thiết bị khác đã đăng nhập cùng tài khoản.";
+
+/* Device list row; %@ is the device name (e.g. iPhone). Marks the device the user is holding. Used in DevicesSheet. */
+"%@ (this device)" = "%@ (thiết bị này)";
+
+/* Device list: status under the device that is currently playing. Short. Used in DevicesSheet. */
+"Playing" = "Đang phát";
+
+/* Shown while music plays on another device; %@ is the device name or "another device". Used in DevicesSheet, MiniPlayer. */
+"Playing on %@" = "Đang phát trên %@";
+
+/* Fallback device name used in "Playing on %@" when the name is unknown. Used in DevicesSheet, MiniPlayer. */
+"another device" = "thiết bị khác";
+
+/* Button: move playback from the remote device to this device. Short. Used in DevicesSheet. */
+"Play here" = "Phát tại đây";
+
+/* Full player header label above the album/playlist name the music comes from. All caps in English. Short. Used in FullPlayer. */
+"PLAYING FROM" = "ĐANG PHÁT TỪ";
+
+/* Settings toggle: keep playing similar songs when the queue ends. Short. Used in FullPlayer, QueuePanel, SettingsScreens. */
+"Autoplay" = "Tự động phát";
+
+/* Full player header: music is playing from the user's manual queue. Short. Used in FullPlayer. */
+"Your queue" = "Danh sách chờ của bạn";
+
+/* Playback error line in the full player; %@ is the error message. Used in FullPlayer. */
+"%@ · tap play to retry" = "%@ · nhấn phát để thử lại";
+
+/* Credit under lyrics; %@ is the lyrics provider name (e.g. LRCLIB). Used in LyricsPanel. */
+"Lyrics from %@" = "Lời bài hát từ %@";
+
+/* Lyrics panel: the song has no vocals. Short. Used in LyricsPanel. */
+"Instrumental" = "Nhạc không lời";
+
+/* Lyrics panel message for instrumental songs. Used in LyricsPanel. */
+"Sit back and enjoy." = "Hãy thư giãn và thưởng thức.";
+
+/* Lyrics panel empty state title. Used in LyricsPanel. */
+"No lyrics for this song" = "Không có lời cho bài hát này";
+
+/* Lyrics panel empty state; lrc.red and LRCLIB are lyrics provider names, do not translate them. Used in LyricsPanel. */
+"lrc.red and LRCLIB don't have this one yet." = "lrc.red và LRCLIB chưa có lời cho bài này.";
+
+/* Lyrics chip: show romanized (Latin-script) lines. Short. Used in LyricsPanel. */
+"Romanization" = "Phiên âm Latinh";
+
+/* Lyrics chip: show English translation of lyric lines. Short. Used in LyricsPanel. */
+"Translate to English" = "Dịch sang tiếng Anh";
+
+/* Lyrics menu section title; %@ is a signed offset like +0.5s. Used in LyricsPanel. */
+"Sync offset %@" = "Độ lệch đồng bộ %@";
+
+/* Lyrics menu: shift lyric timing earlier by half a second. Used in LyricsPanel. */
+"Lyrics earlier (−0.5s)" = "Lời sớm hơn (−0.5s)";
+
+/* Lyrics menu: shift lyric timing later by half a second. Used in LyricsPanel. */
+"Lyrics later (+0.5s)" = "Lời muộn hơn (+0.5s)";
+
+/* Lyrics menu: reset lyric timing shift to zero. Used in LyricsPanel. */
+"Reset offset" = "Đặt lại độ lệch";
+
+/* Lyrics menu toggle: show Japanese lyrics in romaji (Latin letters). Used in LyricsPanel. */
+"Romaji lyrics" = "Lời bài hát romaji";
+
+/* Lyrics menu: share synced lyrics as an .lrc file. LRC is a file format, keep it. Used in LyricsPanel. */
+"Share LRC" = "Chia sẻ LRC";
+
+/* Lyrics menu: share lyrics as plain text. Used in LyricsPanel. */
+"Share text" = "Chia sẻ văn bản";
+
+/* Accessibility label for the lyrics "more" menu button. Used in LyricsPanel. */
+"Lyrics options" = "Tùy chọn lời bài hát";
+
+/* Playback settings section header (shown uppercase). Short. Used in PlaybackControls, PlaybackSettingsScreen. */
+"Speed" = "Tốc độ";
+
+/* Toggle in the playback speed menu: keep pitch unchanged when speed changes. Used in PlaybackControls. */
+"Preserve pitch" = "Giữ cao độ";
+
+/* Accessibility label for the playback speed button. Used in PlaybackControls. */
+"Playback speed" = "Tốc độ phát";
+
+/* Title of the sleep timer sheet and accessibility label of its button. Short. Used in PlaybackControls. */
+"Sleep timer" = "Hẹn giờ tắt";
+
+/* Sleep timer status; %@ is a countdown like 12:30. Used in PlaybackControls. */
+"%@ remaining" = "Còn %@";
+
+/* Sleep timer option: stop playback when the current song ends. Used in PlaybackControls. */
+"End of current track" = "Khi hết bài hiện tại";
+
+/* Toast after choosing "End of current track". Used in PlaybackControls. */
+"Playback will stop after this track" = "Sẽ dừng phát sau bài này";
+
+/* Placeholder of a number field for a custom sleep timer length in minutes. Used in PlaybackControls. */
+"Custom minutes" = "Số phút tùy chỉnh";
+
+/* Button: apply the custom sleep timer minutes. Short. Used in PlaybackControls. */
+"Set" = "Đặt";
+
+/* Sleep timer button: extend the timer by this many minutes. Short. Used in PlaybackControls. */
+"+%lld min" = "+%lld phút";
+
+/* Button: cancel the sleep timer. Short. Used in PlaybackControls. */
+"Turn off" = "Tắt";
+
+/* Toast after cancelling the sleep timer. Used in PlaybackControls. */
+"Sleep timer turned off" = "Đã tắt hẹn giờ tắt";
+
+/* Toast; %@ is a duration like "30 minutes", "2 hours" or "1h 30m". Used in PlaybackControls. */
+"Sleep timer set for %@" = "Đã hẹn giờ tắt sau %@";
+
+/* Bar action: add selected tracks to a playlist. Short. Used in QueueActions, TrackSelection. */
+"Add to playlist" = "Thêm vào danh sách phát";
+
+/* Queue action chip: like every song in the queue. Short. Used in QueueActions. */
+"Like all" = "Thích tất cả";
+
+/* Toast after clearing the queue. Used in QueueActions. */
+"Queue cleared" = "Đã xóa danh sách chờ";
+
+/* Toast. Used in QueueActions. */
+"All tracks in queue are already liked" = "Bạn đã thích tất cả bài hát trong danh sách chờ";
+
+/* Toast after liking all songs in the queue. Used in QueueActions. */
+"Added %lld tracks to Liked" = "Đã thêm %lld bài hát vào Đã thích";
+
+/* Toast. Used in QueueActions. */
+"Queue is already downloaded" = "Danh sách chờ đã được tải xuống hết";
+
+/* Hint under the Autoplay toggle in the queue. Used in QueuePanel. */
+"Turn on to keep the music going with similar songs when your queue ends." = "Bật để tiếp tục phát các bài hát tương tự khi hết danh sách chờ.";
+
+/* Queue section header: songs the user queued manually. Short. Used in QueuePanel. */
+"Next in queue" = "Tiếp theo trong danh sách chờ";
+
+/* Queue section header; %@ is the album, playlist or other source name. Used in QueuePanel. */
+"Next from %@" = "Tiếp theo từ %@";
+
+/* Queue section header when shuffle is on. Short. Used in QueuePanel. */
+"Up next · Shuffling" = "Tiếp theo · Đang trộn bài";
+
+/* Queue section header. Short. Used in QueuePanel. */
+"Up next" = "Tiếp theo";
+
+/* Subtitle under the Autoplay queue section. Used in QueuePanel. */
+"Similar to what you're playing" = "Tương tự bài bạn đang nghe";
+
+/* Subtitle under the queue section when a radio station is playing. Short. Used in QueuePanel. */
+"Infinite radio" = "Radio vô tận";
+
+/* Audio quality popover row label: where the stream comes from. Short. Used in SeekBar. */
+"Source" = "Nguồn";
+
+/* Audio quality popover value: source chosen automatically. Short. Used in SeekBar. */
+"Auto" = "Tự động";
+
+/* Audio quality popover row label: audio codec/format. Short. Used in SeekBar. */
+"Format" = "Định dạng";
+
+/* Section title; %@ is an artist name. Used in AlbumSections. */
+"More from %@" = "Nhạc khác của %@";
+
+/* Section title; %@ is an artist name. Used in AlbumSections. */
+"EPs & Singles from %@" = "EP & đĩa đơn của %@";
+
+/* Section title. Short. Used in AlbumSections, ArtistSections. */
+"Similar artists" = "Nghệ sĩ tương tự";
+
+/* Section title. Short. Used in AlbumSections. */
+"Similar albums" = "Album tương tự";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Theme" = "Chủ đề";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Colors" = "Màu sắc";
+
+/* Appearance toggle: tint UI with artwork colors. Short. Used in AppearanceScreen. */
+"Dynamic colors" = "Màu động";
+
+/* Subtitle of Dynamic colors. Used in AppearanceScreen. */
+"Tint the player and pages with colors from the artwork" = "Phủ màu trình phát và các trang theo màu của ảnh bìa";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Text size" = "Cỡ chữ";
+
+/* Label / accessibility label of the font size slider. Short. Used in AppearanceScreen. */
+"Font size" = "Cỡ chữ";
+
+/* Sample letter shown at both ends of the font size slider (small and large). Use a typical letter of your script. Short. Used in AppearanceScreen. */
+"A" = "A";
+
+/* Font size preview text. Used in AppearanceScreen. */
+"Songs, albums and playlists will look like this." = "Bài hát, album và danh sách phát sẽ hiển thị như thế này.";
+
+/* Button: reset font size to the default. Used in AppearanceScreen. */
+"Reset to 100%" = "Đặt lại về 100%";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Player" = "Trình phát";
+
+/* Appearance toggle. Short. Used in AppearanceScreen. */
+"Square album cover" = "Ảnh bìa vuông";
+
+/* Subtitle of Square album cover. Used in AppearanceScreen. */
+"Show the cover without rounded corners in the full player" = "Hiện ảnh bìa không bo góc trong trình phát toàn màn hình";
+
+/* Settings row and screen title: theme, colors, text size. Short. Used in AppearanceScreen, SettingsScreens. */
+"Appearance" = "Giao diện";
+
+/* Appearance setting: highlight color. Short. Used in AppearanceScreen. */
+"Accent color" = "Màu nhấn";
+
+/* Accent color explanation when dynamic colors are on. Used in AppearanceScreen. */
+"Used when there's no artwork. Turn off dynamic colors to use it everywhere." = "Dùng khi không có ảnh bìa. Tắt màu động để dùng màu này ở mọi nơi.";
+
+/* Accent color explanation when dynamic colors are off. Used in AppearanceScreen. */
+"Used for the player, playing songs and highlights" = "Dùng cho trình phát, bài đang phát và các điểm nhấn";
+
+/* Accessibility label: use the theme's own accent color. Used in AppearanceScreen. */
+"Theme default" = "Mặc định của chủ đề";
+
+/* Accessibility label of the custom color picker. Used in AppearanceScreen. */
+"Custom accent color" = "Màu nhấn tùy chỉnh";
+
+/* Sample text in theme preview tiles. Use a typical sample of your script. Short. Used in AppearanceScreen. */
+"Aa" = "Aa";
+
+/* Artist popularity percentage, e.g. "73% Popularity". Short. Used in ArtistSections. */
+"%lld%% Popularity" = "Độ phổ biến %lld%%";
+
+/* Button: opens the full artist biography. Short. Used in ArtistSections. */
+"Read more" = "Xem thêm";
+
+/* Menu label grouping an artist's website links. Short. Used in ArtistSections. */
+"Websites" = "Trang web";
+
+/* Accessibility label for the menu with more artist links. Used in ArtistSections. */
+"More links" = "Liên kết khác";
+
+/* Sheet title. Used in ArtistSections. */
+"Artist Biography" = "Tiểu sử nghệ sĩ";
+
+/* Credit under an artist biography; %@ is the source name (e.g. Wikipedia). Used in ArtistSections. */
+"Source: %@" = "Nguồn: %@";
+
+/* Section title: the artist's most popular tracks. Short. Used in ArtistSections. */
+"Popular" = "Phổ biến";
+
+/* Button: shows more tracks. Short. Used in ArtistSections. */
+"Show more" = "Hiện thêm";
+
+/* Button: loads more tracks. Short. Used in ArtistSections, SearchScreen. */
+"Load more" = "Tải thêm";
+
+/* Button: shows fewer tracks. Short. Used in ArtistSections. */
+"Show less" = "Ẩn bớt";
+
+/* Section title on an artist page: their music in your library. Used in ArtistSections. */
+"In your library" = "Trong thư viện của bạn";
+
+/* Accessibility value of a collapsible section. Short. Used in ArtistSections. */
+"Expanded" = "Đã mở rộng";
+
+/* Accessibility value of a collapsible section. Short. Used in ArtistSections. */
+"Collapsed" = "Đã thu gọn";
+
+/* Button: opens the sheet to download all of an artist's releases. Used in ArtistSections. */
+"Download discography" = "Tải xuống toàn bộ đĩa nhạc";
+
+/* Sheet title. Used in ArtistSections. */
+"Download Discography" = "Tải xuống toàn bộ đĩa nhạc";
+
+/* %@ is an artist name. Used in ArtistSections. */
+"Select which releases to download for %@:" = "Chọn các bản phát hành của %@ để tải xuống:";
+
+/* Section header (shown uppercase). Short. Used in ArtistSections, BlockedContentScreen, DetailScreens, LibraryScreen, SearchScreen. */
+"Albums" = "Album";
+
+/* Checkbox label: release type. Short. Used in ArtistSections. */
+"EPs" = "EP";
+
+/* Checkbox label: release type. Short. Used in ArtistSections. */
+"Singles" = "Đĩa đơn";
+
+/* Error in the discography sheet. Used in ArtistSections. */
+"Couldn't load releases." = "Không thể tải các bản phát hành.";
+
+/* Button. Short. Used in ArtistSections, AudioEffectsScreen, BlockedContentScreen, DataScreen, DetailScreens, Downloads, LibraryScreen, PlaylistImport, ScrobblingScreen, SettingsScreens, Sheets. */
+"Cancel" = "Hủy";
+
+/* Button: starts downloading. Short. Used in ArtistSections, Downloads, LyricsPanel, QueueActions, Sheets, TrackSelection. */
+"Download" = "Tải xuống";
+
+/* Toast. Used in ArtistSections. */
+"Please select at least one type of release to download." = "Vui lòng chọn ít nhất một loại bản phát hành để tải xuống.";
+
+/* Toast. Used in ArtistSections. */
+"Nothing to download" = "Không có gì để tải xuống";
+
+/* Toast after starting downloads. Used in ArtistSections, Downloads, LikedTracksList, QueueActions. */
+"Downloading %lld songs" = "Đang tải xuống %lld bài hát";
+
+/* EQ band frequency; %@ is a number like "1k" or "250". Short. Used in AudioEffectsScreen. */
+"%@ Hz" = "%@ Hz";
+
+/* EQ band slider label. Short. Used in AudioEffectsScreen. */
+"Frequency" = "Tần số";
+
+/* EQ band slider label: Q factor (filter width). Usually kept as "Q". Very short. Used in AudioEffectsScreen. */
+"Q" = "Q";
+
+/* Button. Short. Used in AudioEffectsScreen. */
+"Disable band" = "Tắt dải tần";
+
+/* Button. Short. Used in AudioEffectsScreen. */
+"Enable band" = "Bật dải tần";
+
+/* Button. Short. Used in AudioEffectsScreen, Downloads, QueuePanel. */
+"Remove" = "Xóa";
+
+/* Abbreviation of "Peaking" EQ filter type. Very short (2-3 letters). Used in AudioEffectsScreen. */
+"PK" = "PK";
+
+/* Abbreviation of "Low shelf" EQ filter type. Very short (2-3 letters). Used in AudioEffectsScreen. */
+"LS" = "LS";
+
+/* Abbreviation of "High shelf" EQ filter type. Very short (2-3 letters). Used in AudioEffectsScreen. */
+"HS" = "HS";
+
+/* EQ filter type. Short. Used in AudioEffectsScreen. */
+"Peaking" = "Đỉnh";
+
+/* EQ filter type. Short. Used in AudioEffectsScreen. */
+"Low shelf" = "Kệ thấp";
+
+/* EQ filter type. Short. Used in AudioEffectsScreen. */
+"High shelf" = "Kệ cao";
+
+/* Audio effects section header and toggle. Short. Used in AudioEffectsScreen. */
+"Equalizer" = "Bộ chỉnh âm";
+
+/* Subtitle of the Equalizer toggle. AutoEQ is a product name. Used in AudioEffectsScreen. */
+"Graphic and parametric EQ with presets and AutoEQ" = "EQ đồ họa và EQ tham số với cài đặt sẵn và AutoEQ";
+
+/* Equalizer toggle: automatically lower volume. Short. Used in AudioEffectsScreen. */
+"Auto preamp" = "Tự động tiền khuếch đại";
+
+/* Subtitle of Auto preamp. Used in AudioEffectsScreen. */
+"Lower the volume to leave headroom for boosts" = "Giảm âm lượng để chừa khoảng trống cho các mức tăng";
+
+/* Equalizer slider: gain before the EQ. Short. Used in AudioEffectsScreen. */
+"Preamp" = "Tiền khuếch đại";
+
+/* Equalizer: number of EQ frequency bands. Short. Used in AudioEffectsScreen. */
+"Bands" = "Dải tần";
+
+/* Button: add an EQ band. Short. Used in AudioEffectsScreen. */
+"Add band" = "Thêm dải tần";
+
+/* Button: reset to default. Short. Used in AudioEffectsScreen, DataScreen, PlaybackSettingsScreen. */
+"Reset" = "Đặt lại";
+
+/* Section header for saved EQ profiles (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Saved profiles" = "Cấu hình đã lưu";
+
+/* Saved EQ profile subtitle; %@ is a gain like "-3.5 dB". Used in AudioEffectsScreen. */
+"%lld bands · %@ preamp" = "%lld dải tần · tiền khuếch đại %@";
+
+/* Button: save the current EQ as a named profile. Used in AudioEffectsScreen. */
+"Save current as profile" = "Lưu thiết lập hiện tại thành cấu hình";
+
+/* Audio effects section header (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Channels" = "Kênh âm thanh";
+
+/* Audio effects toggle. Short. Used in AudioEffectsScreen. */
+"Mono audio" = "Âm thanh mono";
+
+/* Subtitle of Mono audio. Used in AudioEffectsScreen. */
+"Combine left and right channels" = "Gộp kênh trái và kênh phải";
+
+/* Audio effects section header (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Spatial" = "Không gian";
+
+/* Audio effects toggle for headphone spatial processing. Short. Used in AudioEffectsScreen. */
+"Spatial DSP" = "DSP không gian";
+
+/* Subtitle of Spatial DSP. Used in AudioEffectsScreen. */
+"Crossfeed and stereo width for headphones" = "Crossfeed và độ rộng stereo cho tai nghe";
+
+/* Audio effects toggle: blend left and right channels like speakers. Short. Used in AudioEffectsScreen. */
+"Crossfeed" = "Crossfeed";
+
+/* Subtitle of Crossfeed. Used in AudioEffectsScreen. */
+"Simulate speaker presentation on headphones" = "Mô phỏng âm thanh loa ngoài trên tai nghe";
+
+/* Streaming quality option (about 320 kbps). Short. */
+"High" = "Cao";
+
+/* Audio effects toggle. Short. Used in AudioEffectsScreen. */
+"Stereo width" = "Độ rộng stereo";
+
+/* Subtitle of Stereo width. Used in AudioEffectsScreen. */
+"Adjust spatial width (0 = mono, 1 = neutral, 2 = wide)" = "Điều chỉnh độ rộng không gian (0 = mono, 1 = trung tính, 2 = rộng)";
+
+/* Slider label for stereo width. Short. Used in AudioEffectsScreen. */
+"Width amount" = "Mức độ rộng";
+
+/* Settings row / screen title for equalizer and DSP. Short. Used in AudioEffectsScreen, SettingsScreens. */
+"Audio effects" = "Hiệu ứng âm thanh";
+
+/* Alert title: name a new EQ profile. Used in AudioEffectsScreen. */
+"Save profile" = "Lưu cấu hình";
+
+/* Text field placeholder. Short. Used in AudioEffectsScreen. */
+"Profile name" = "Tên cấu hình";
+
+/* Button: save changes. Short. Used in AudioEffectsScreen, ProfileEditor, ScrobblingScreen, SettingsScreens, Sheets. */
+"Save" = "Lưu";
+
+/* Toast after saving an EQ profile. Used in AudioEffectsScreen, ProfileEditor. */
+"Profile saved" = "Đã lưu";
+
+/* AutoEQ section explanation. AutoEq is a product name. Used in AudioEffectsScreen. */
+"Correct your headphones' frequency response to a target curve using AutoEq measurements." = "Hiệu chỉnh đáp tuyến tần số của tai nghe theo đường cong mục tiêu bằng dữ liệu đo của AutoEq.";
+
+/* Headphone type (earbuds/IEMs). Short. Used in AudioEffectsScreen. */
+"In-ear" = "Nhét tai";
+
+/* Headphone type. Short. Used in AudioEffectsScreen. */
+"Over-ear" = "Chụp tai";
+
+/* Button: apply the AutoEQ correction again. Short. Used in AudioEffectsScreen. */
+"Re-apply" = "Áp dụng lại";
+
+/* AutoEQ option: target frequency curve (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Target" = "Mục tiêu";
+
+/* AutoEQ option: number of filters (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Filter bands" = "Số dải lọc";
+
+/* AutoEQ option: highest corrected frequency (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Max Hz" = "Hz tối đa";
+
+/* AutoEQ option (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Sample rate" = "Tần số lấy mẫu";
+
+/* Search field placeholder. Used in AudioEffectsScreen. */
+"Search headphone model" = "Tìm mẫu tai nghe";
+
+/* Filter chip: show all headphone types. Short. Used in AudioEffectsScreen, HomeScreen, SearchScreen. */
+"All" = "Tất cả";
+
+/* List header for popular headphones (already uppercase). Short. Used in AudioEffectsScreen. */
+"POPULAR" = "PHỔ BIẾN";
+
+/* AutoEQ status; %@ is the headphone model. Used in AudioEffectsScreen. */
+"Loading %@…" = "Đang tải %@…";
+
+/* AutoEQ status after applying a headphone correction; %@ is the headphone model. Used in AudioEffectsScreen. */
+"Applied %lld bands for %@" = "Đã áp dụng %lld dải tần cho %@";
+
+/* AutoEQ status. Used in AudioEffectsScreen. */
+"No correction needed" = "Không cần hiệu chỉnh";
+
+/* AutoEQ error; %@ is the headphone model. Used in AudioEffectsScreen. */
+"Couldn't load measurements for %@" = "Không thể tải dữ liệu đo cho %@";
+
+/* Empty state title. Used in BlockedContentScreen. */
+"No blocked content" = "Không có nội dung bị chặn";
+
+/* Empty state message on the blocked content screen. Used in BlockedContentScreen. */
+"Blocked artists, albums and tracks are hidden from search, recommendations and your queue." = "Nghệ sĩ, album và bài hát bị chặn sẽ bị ẩn khỏi kết quả tìm kiếm, đề xuất và danh sách chờ của bạn.";
+
+/* Section header (shown uppercase). Short. Used in BlockedContentScreen, LibraryScreen, SearchScreen. */
+"Artists" = "Nghệ sĩ";
+
+/* Section header (shown uppercase). Short. Used in BlockedContentScreen. */
+"Tracks" = "Bài hát";
+
+/* Settings row / screen title: artists, albums and tracks the user blocked. Short. Used in BlockedContentScreen, SettingsScreens. */
+"Blocked content" = "Nội dung bị chặn";
+
+/* Toolbar button: unblock everything. Short. Used in BlockedContentScreen. */
+"Clear all" = "Xóa tất cả";
+
+/* Alert title. Used in BlockedContentScreen. */
+"Clear all blocked content?" = "Xóa tất cả nội dung bị chặn?";
+
+/* Destructive alert button. Short. Used in BlockedContentScreen. */
+"Unblock all" = "Bỏ chặn tất cả";
+
+/* Toast. Used in BlockedContentScreen. */
+"All content unblocked" = "Đã bỏ chặn tất cả nội dung";
+
+/* Alert message. Used in BlockedContentScreen. */
+"Are you sure you want to unblock all artists, albums, and tracks?" = "Bạn có chắc muốn bỏ chặn tất cả nghệ sĩ, album và bài hát?";
+
+/* Button: unblock one item. Short. Used in BlockedContentScreen. */
+"Unblock" = "Bỏ chặn";
+
+/* Toast; %@ is the name of an artist, album or track. Used in BlockedContentScreen. */
+"Unblocked %@" = "Đã bỏ chặn %@";
+
+/* Data screen section header (shown uppercase). Short. Used in DataScreen. */
+"Backups" = "Sao lưu";
+
+/* Data screen row. Short. Used in DataScreen. */
+"Library Backup" = "Sao lưu thư viện";
+
+/* Subtitle of Library Backup. Used in DataScreen. */
+"Export or import your library and history as JSON" = "Xuất hoặc nhập thư viện và lịch sử của bạn dưới dạng JSON";
+
+/* Button. Short. Used in DataScreen, LibraryScreen. */
+"Export" = "Xuất";
+
+/* Button. Short. Used in DataScreen, PlaylistImport. */
+"Import" = "Nhập";
+
+/* Data screen row. Short. Used in DataScreen. */
+"Settings Backup" = "Sao lưu cài đặt";
+
+/* Subtitle of Settings Backup. Used in DataScreen. */
+"Export or import all app settings as JSON" = "Xuất hoặc nhập toàn bộ cài đặt ứng dụng dưới dạng JSON";
+
+/* Data screen section header (shown uppercase). Short. Used in DataScreen. */
+"Exported files" = "Tệp đã xuất";
+
+/* Hint below export formats. Used in DataScreen. */
+"Lossless downloads are converted when you export them. Other downloads keep their format." = "Bản tải xuống lossless được chuyển đổi khi bạn xuất. Các bản tải xuống khác giữ nguyên định dạng.";
+
+/* Data screen row / picker: size of artwork embedded in exported files. Short. Used in DataScreen. */
+"Cover Art Size" = "Kích thước ảnh bìa";
+
+/* Subtitle; the numbers are width and height in pixels. Used in DataScreen. */
+"%dx%d · Size of embedded cover art" = "%dx%d · Kích thước ảnh bìa nhúng";
+
+/* Data screen row. Used in DataScreen. */
+"Export all downloads" = "Xuất tất cả bản tải xuống";
+
+/* Subtitle when there are no downloads. Used in DataScreen. */
+"No downloaded songs yet" = "Chưa có bài hát nào được tải xuống";
+
+/* Data settings row subtitle: export every downloaded song to the Files app. Used in DataScreen. */
+"Save %lld songs to Files, one folder per album" = "Lưu %lld bài hát vào Tệp, mỗi album một thư mục";
+
+/* Settings section header (shown uppercase). Short. Used in DataScreen, SettingsScreens. */
+"Storage" = "Bộ nhớ";
+
+/* Data screen row. Short. Used in DataScreen. */
+"Cache" = "Bộ nhớ đệm";
+
+/* Cache row subtitle while measuring. Used in DataScreen. */
+"Artwork and audio · Calculating…" = "Ảnh bìa và âm thanh · Đang tính…";
+
+/* Cache row subtitle; %@ is a size like "12 MB". Used in DataScreen. */
+"Artwork and audio · %@" = "Ảnh bìa và âm thanh · %@";
+
+/* Button. Short. Used in DataScreen. */
+"Clear Cache" = "Xóa bộ nhớ đệm";
+
+/* Data screen row (destructive). Used in DataScreen. */
+"Reset local data" = "Đặt lại dữ liệu cục bộ";
+
+/* Subtitle of Reset local data. Used in DataScreen. */
+"Clear settings, cache, downloads and library on this device. Cloud-synced data will not be affected." = "Xóa cài đặt, bộ nhớ đệm, bản tải xuống và thư viện trên thiết bị này. Dữ liệu đã đồng bộ lên đám mây sẽ không bị ảnh hưởng.";
+
+/* Settings row / screen title: backups, export and local data. Short. Used in DataScreen, SettingsScreens. */
+"Data" = "Dữ liệu";
+
+/* Alert title. Used in DataScreen. */
+"Reset Local Data" = "Đặt lại dữ liệu cục bộ";
+
+/* Alert message. Used in DataScreen. */
+"This will clear all local data including settings, cache, and library. Cloud-synced data will not be affected.\n\nAre you sure you want to continue?" = "Thao tác này sẽ xóa toàn bộ dữ liệu cục bộ, bao gồm cài đặt, bộ nhớ đệm và thư viện. Dữ liệu đã đồng bộ lên đám mây sẽ không bị ảnh hưởng.\n\nBạn có chắc muốn tiếp tục?";
+
+/* Toast. Used in DataScreen. */
+"Library exported" = "Đã xuất thư viện";
+
+/* Toast. Used in DataScreen. */
+"Settings exported" = "Đã xuất cài đặt";
+
+/* Toast. Used in DataScreen. */
+"Couldn't create the backup" = "Không thể tạo bản sao lưu";
+
+/* Toast. Used in DataScreen. */
+"Library imported successfully!" = "Đã nhập thư viện thành công!";
+
+/* Toast. Used in DataScreen. */
+"Failed to import library. Please check the file format." = "Không thể nhập thư viện. Vui lòng kiểm tra định dạng tệp.";
+
+/* Toast. Used in DataScreen. */
+"Settings imported successfully!" = "Đã nhập cài đặt thành công!";
+
+/* Toast. Used in DataScreen. */
+"Failed to import settings. Please check the file format." = "Không thể nhập cài đặt. Vui lòng kiểm tra định dạng tệp.";
+
+/* Toast after clearing a cache. Used in DataScreen, SettingsScreens. */
+"Cache cleared" = "Đã xóa bộ nhớ đệm";
+
+/* Toast. Used in DataScreen. */
+"Local data reset" = "Đã đặt lại dữ liệu cục bộ";
+
+/* Export progress pill; %@ is a percentage like "40%". Used in DataScreen. */
+"Preparing export · %@" = "Đang chuẩn bị xuất · %@";
+
+/* Toast after exporting downloaded songs to Files. The singular form intentionally has no number. Used in DataScreen. */
+"Exported %lld songs" = "Đã xuất %lld bài hát";
+
+/* Toast. Used in DataScreen. */
+"Couldn't export downloads" = "Không thể xuất bài đã tải xuống";
+
+/* Message shown under a load error. Used in DetailScreens, ProfileScreen, SearchScreen, TrackScreen. */
+"Check your connection and try again." = "Hãy kiểm tra kết nối rồi thử lại.";
+
+/* Button. Short. Used in DetailScreens, HomeExtras, LibraryScreen, MixScreen, ProfileScreen, ScrobblingScreen, SearchScreen, TrackScreen. */
+"Retry" = "Thử lại";
+
+/* Error title when an album page fails to load. Used in DetailScreens. */
+"Couldn't load this album" = "Không thể tải album này";
+
+/* Toast after removing an item from the library. Used in DetailScreens, LibraryScreen, MixScreen. */
+"Removed from Library" = "Đã xóa khỏi thư viện";
+
+/* Toast after saving an album and also liking its songs. Used in DetailScreens. */
+"Saved to Library and liked %lld songs" = "Đã lưu vào thư viện và thích %lld bài hát";
+
+/* Toast after saving an item to the library. Used in DetailScreens, MixScreen. */
+"Saved to Library" = "Đã lưu vào thư viện";
+
+/* Accessibility label for the saved-album button. Used in DetailScreens. */
+"Remove album from Library" = "Xóa album khỏi thư viện";
+
+/* Accessibility label for the save-album button. Used in DetailScreens. */
+"Save album to Library" = "Lưu album vào thư viện";
+
+/* Header above the tracks of one disc of a multi-disc album. Short. Used in DetailScreens. */
+"Disc %lld" = "Đĩa %lld";
+
+/* Album page footer; %@ is a year. Used in DetailScreens. */
+"Originally released %@" = "Phát hành lần đầu năm %@";
+
+/* Error title when an artist page fails to load. Used in DetailScreens. */
+"Couldn't load this artist" = "Không thể tải nghệ sĩ này";
+
+/* Button state: you follow this artist. Short. Used in DetailScreens. */
+"Following" = "Đang theo dõi";
+
+/* Button: follow this artist. Short. Used in DetailScreens. */
+"Follow" = "Theo dõi";
+
+/* Section title on an artist page. Short. Used in DetailScreens. */
+"Singles & EPs" = "Đĩa đơn & EP";
+
+/* Section title on an artist page. Short. Used in DetailScreens. */
+"Compilations" = "Tuyển tập";
+
+/* Title of the collection of songs the user liked. Used in DetailScreens, HomeScreen. */
+"Liked Songs" = "Bài hát đã thích";
+
+/* Title of the listening-history collection. Used in DetailScreens. */
+"Recently played" = "Đã phát gần đây";
+
+/* Button: clear the cache. Short. Used in DetailScreens, QueueActions, QueuePanel, SearchScreen, SettingsScreens, TrackSelection. */
+"Clear" = "Xóa";
+
+/* Empty state title for liked songs. Used in DetailScreens. */
+"Songs you like will appear here" = "Bài hát bạn thích sẽ xuất hiện ở đây";
+
+/* Empty state hint for liked songs. Used in DetailScreens. */
+"Tap the heart in the player to save a song." = "Nhấn biểu tượng trái tim trong trình phát để lưu bài hát.";
+
+/* Empty state title for listening history. Used in DetailScreens. */
+"Nothing played yet" = "Chưa phát bài nào";
+
+/* Empty state message for listening history. Used in DetailScreens. */
+"Your listening history stays on this device." = "Lịch sử nghe của bạn chỉ lưu trên thiết bị này.";
+
+/* Error title when a playlist fails to load. Used in DetailScreens. */
+"Couldn't load playlist" = "Không thể tải danh sách phát";
+
+/* Error title. Used in DetailScreens. */
+"Playlist not found" = "Không tìm thấy danh sách phát";
+
+/* Explains why a playlist was not found. Used in DetailScreens. */
+"It may be private or deleted." = "Danh sách phát có thể ở chế độ riêng tư hoặc đã bị xóa.";
+
+/* Button: navigates back. Short. Used in DetailScreens, ProfileScreen. */
+"Go back" = "Quay lại";
+
+/* Empty state title. Used in DetailScreens. */
+"This playlist is empty" = "Danh sách phát này trống";
+
+/* "Add to playlist" is the name of a song menu action; translate it the same way. Used in DetailScreens. */
+"Long-press any song and choose Add to playlist." = "Nhấn giữ bài hát bất kỳ rồi chọn Thêm vào danh sách phát.";
+
+/* Noun: subtitle marking an item as a playlist. Short. Used in DetailScreens, HomeScreen, SearchScreen, Sheets. */
+"Playlist" = "Danh sách phát";
+
+/* Button: deletes the playlist. Short. Used in DetailScreens, LibraryScreen. */
+"Delete" = "Xóa";
+
+/* Toast. Used in DetailScreens. */
+"Playlist deleted" = "Đã xóa danh sách phát";
+
+/* Button: makes the playlist public. Short. Used in DetailScreens. */
+"Make public" = "Công khai";
+
+/* Button / title: sign in to a Monochrome account. Short. Used in DetailScreens, SettingsScreens. */
+"Sign in" = "Đăng nhập";
+
+/* Delete-playlist alert message; %@ is the playlist name. Used in DetailScreens. */
+"\"%@\" will be removed from all your devices." = "“%@” sẽ bị xóa khỏi tất cả thiết bị của bạn.";
+
+/* Alert message before sharing a private playlist. Used in DetailScreens. */
+"Only public playlists can be opened from a link. Anyone with the link will be able to view it." = "Chỉ danh sách phát công khai mới mở được qua liên kết. Bất kỳ ai có liên kết đều có thể xem.";
+
+/* Alert message when sharing while signed out. Used in DetailScreens. */
+"Playlists are shared from your Monochrome account. Sign in so the link works for others." = "Danh sách phát được chia sẻ từ tài khoản Monochrome của bạn. Hãy đăng nhập để người khác mở được liên kết.";
+
+/* Alert title. Used in DetailScreens. */
+"Delete playlist?" = "Xóa danh sách phát?";
+
+/* Alert title. Used in DetailScreens. */
+"Make playlist public?" = "Công khai danh sách phát?";
+
+/* Alert title. Used in DetailScreens. */
+"Sign in to share" = "Đăng nhập để chia sẻ";
+
+/* Playlist visibility: anyone can view it. Short. Used in DetailScreens, PlaylistImport, Sheets. */
+"Public" = "Công khai";
+
+/* Playlist visibility: only you can view it. Short. Used in DetailScreens. */
+"Private" = "Riêng tư";
+
+/* Accessibility label for the saved-playlist button. Used in DetailScreens, LibraryScreen. */
+"Remove from Library" = "Xóa khỏi thư viện";
+
+/* Accessibility label for the save-playlist button. Used in DetailScreens. */
+"Save to Library" = "Lưu vào thư viện";
+
+/* Toast after copying someone else's playlist into your playlists. Used in DetailScreens. */
+"Saved to your playlists" = "Đã lưu vào danh sách phát của bạn";
+
+/* Button: finishes reordering tracks. Short. Used in DetailScreens. */
+"Done" = "Xong";
+
+/* Home section / filter chip with curated albums. Short. Used in HomeExtras, HomeScreen. */
+"Editor's picks" = "Biên tập viên chọn";
+
+/* Empty state of the Editor's picks section. Used in HomeExtras. */
+"No editor's picks available." = "Chưa có lựa chọn nào của biên tập viên.";
+
+/* Error state of the Editor's picks section. Used in HomeExtras. */
+"Failed to load editor's picks." = "Không thể tải mục Biên tập viên chọn.";
+
+/* Toast when an editor's pick could not be resolved. Used in HomeExtras. */
+"Couldn't find this in the catalog" = "Không tìm thấy mục này trong kho nhạc";
+
+/* Error state of a genre page. Used in HomeExtras. */
+"Failed to load genre content." = "Không thể tải nội dung thể loại.";
+
+/* Empty state of a genre page. Used in HomeExtras. */
+"No content available for this genre." = "Thể loại này chưa có nội dung.";
+
+/* Home/genre section title: new releases. Short. Used in HomeExtras, HomeScreen. */
+"New & Noteworthy" = "Mới & đáng chú ý";
+
+/* Empty state of the New & Noteworthy section. Used in HomeExtras, HomeScreen. */
+"No new releases found." = "Không có bản phát hành mới nào.";
+
+/* Error state of the New & Noteworthy section. Used in HomeExtras, HomeScreen. */
+"Failed to load new releases." = "Không thể tải bản phát hành mới.";
+
+/* Section title; also shown as playback source. Short. Used in HomeExtras, HomeScreen. */
+"Trending Tracks" = "Bài hát thịnh hành";
+
+/* Empty state. Used in HomeExtras, HomeScreen. */
+"No trending tracks found." = "Không có bài hát thịnh hành nào.";
+
+/* Error state. Used in HomeExtras, HomeScreen. */
+"Failed to load trending tracks." = "Không thể tải bài hát thịnh hành.";
+
+/* Section title. Short. Used in HomeExtras, HomeScreen. */
+"Trending Albums" = "Album thịnh hành";
+
+/* Empty state. Used in HomeExtras, HomeScreen. */
+"No trending albums found." = "Không có album thịnh hành nào.";
+
+/* Error state. Used in HomeExtras, HomeScreen. */
+"Failed to load trending albums." = "Không thể tải album thịnh hành.";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Show Recommended Songs" = "Hiện bài hát đề xuất";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display recommended songs section on home page" = "Hiển thị mục bài hát đề xuất trên trang chủ";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Show Recommended Albums" = "Hiện album đề xuất";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display recommended albums section on home page" = "Hiển thị mục album đề xuất trên trang chủ";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Show Recommended Artists" = "Hiện nghệ sĩ đề xuất";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display recommended artists section on home page" = "Hiển thị mục nghệ sĩ đề xuất trên trang chủ";
+
+/* Home page settings toggle. "Jump Back In" is the name of a Home section. Used in HomePageSettings. */
+"Show Jump Back In" = "Hiện mục Nghe lại";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display jump back in section on home page" = "Hiển thị mục Nghe lại trên trang chủ";
+
+/* Home page settings toggle. "Editor's Picks" is the name of a Home section. Used in HomePageSettings. */
+"Show Editor's Picks" = "Hiện mục Biên tập viên chọn";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display editor's picks section on home page" = "Hiển thị mục Biên tập viên chọn trên trang chủ";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Shuffle Editor's Picks" = "Trộn mục Biên tập viên chọn";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Randomize the order of editor's picks" = "Sắp xếp ngẫu nhiên thứ tự mục Biên tập viên chọn";
+
+/* Settings row / screen title: choose sections shown on the Home tab. Short. Used in HomePageSettings, SettingsScreens. */
+"Home page" = "Trang chủ";
+
+/* Home filter chip: explore genres and charts. Short. Used in HomeScreen. */
+"Explore" = "Khám phá";
+
+/* Home greeting (5–11 h). Used in HomeScreen. */
+"Good morning" = "Chào buổi sáng";
+
+/* Home greeting (12–17 h). Used in HomeScreen. */
+"Good afternoon" = "Chào buổi chiều";
+
+/* Home greeting (evening and night). Used in HomeScreen. */
+"Good evening" = "Chào buổi tối";
+
+/* Home section title: recently played items. Short. Used in HomeScreen. */
+"Jump back in" = "Nghe lại";
+
+/* Home section title; also shown as playback source. Short. Used in HomeScreen. */
+"Recommended songs" = "Bài hát đề xuất";
+
+/* Empty state. Used in HomeScreen. */
+"No song recommendations found." = "Không tìm thấy bài hát đề xuất nào.";
+
+/* Error state. Used in HomeScreen. */
+"Failed to load song recommendations." = "Không thể tải bài hát đề xuất.";
+
+/* Home section title. Short. Used in HomeScreen. */
+"Recommended albums" = "Album đề xuất";
+
+/* Empty state of the Recommended albums section. Used in HomeScreen. */
+"Tell us more about what you like so we can recommend albums!" = "Hãy cho chúng mình biết thêm về gu nhạc của bạn để đề xuất album nhé!";
+
+/* Error state. Used in HomeScreen. */
+"Failed to load album recommendations." = "Không thể tải album đề xuất.";
+
+/* Home section title. Short. Used in HomeScreen. */
+"Recommended artists" = "Nghệ sĩ đề xuất";
+
+/* Empty state of the Recommended artists section. Used in HomeScreen. */
+"Listen to more music to get artist recommendations." = "Nghe thêm nhạc để nhận đề xuất nghệ sĩ.";
+
+/* Error state. Used in HomeScreen. */
+"Failed to load artist recommendations." = "Không thể tải nghệ sĩ đề xuất.";
+
+/* Noun: an auto-generated mix (header label and accessibility label of the button that opens a mix). Short. Used in HomeScreen, MixScreen. */
+"Mix" = "Mix";
+
+/* Home empty state title. Used in HomeScreen. */
+"Welcome to Monochrome" = "Chào mừng bạn đến với Monochrome";
+
+/* Home empty state message. Used in HomeScreen. */
+"You haven't listened to anything yet. Search for your favorite songs to get started!" = "Bạn chưa nghe bài nào. Hãy tìm những bài hát yêu thích để bắt đầu!";
+
+/* Placeholder of the search field. Used in HomeScreen, SearchScreen. */
+"Artists, songs or albums" = "Nghệ sĩ, bài hát hoặc album";
+
+/* Shown as the source of the playing queue (the liked songs collection). Used in LibraryScreen, LikedTracksList. */
+"Liked Tracks" = "Bài hát đã thích";
+
+/* Library tab. Short. Used in LibraryScreen. */
+"Playlists and Mixes" = "Danh sách phát & mix";
+
+/* Settings row: downloaded songs on this device. Short. Used in LibraryScreen, SettingsScreens. */
+"Downloads" = "Tải xuống";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked tracks yet." = "Chưa có bài hát đã thích.";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Tap the heart on any song to save it here." = "Nhấn biểu tượng trái tim trên bài hát bất kỳ để lưu vào đây.";
+
+/* Button: play in random order. Short. Used in LibraryScreen. */
+"Shuffle" = "Trộn bài";
+
+/* Button: start playback. Short. Used in LibraryScreen, TrackSelection. */
+"Play" = "Phát";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked albums yet." = "Chưa có album đã lưu.";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Save albums to find them here." = "Lưu album để xem chúng tại đây.";
+
+/* Button: open the full list of saved albums. Short. Used in LibraryScreen. */
+"View list" = "Xem danh sách";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked artists yet." = "Chưa theo dõi nghệ sĩ nào.";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Follow artists to find them here." = "Theo dõi nghệ sĩ để xem họ tại đây.";
+
+/* Button / sheet title: create a new playlist. Short. Used in LibraryScreen, Sheets. */
+"New playlist" = "Danh sách phát mới";
+
+/* Button / sheet title: create a playlist folder. Short. Used in LibraryScreen, Sheets. */
+"New folder" = "Thư mục mới";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked playlists or mixes yet." = "Chưa có danh sách phát hay mix nào.";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Create a playlist or save one to see it here." = "Tạo hoặc lưu một danh sách phát để xem tại đây.";
+
+/* Section header in the Library. Short. Used in LibraryScreen. */
+"Saved playlists and mixes" = "Danh sách phát và mix đã lưu";
+
+/* Button: delete every downloaded song. Short. Used in LibraryScreen, SettingsScreens. */
+"Remove all" = "Xóa tất cả";
+
+/* Empty state. Used in LibraryScreen. */
+"No downloads yet." = "Chưa có bản tải xuống.";
+
+/* Empty state hint. 'Download' refers to the menu action of the same name. Used in LibraryScreen. */
+"Tap the download button on an album or playlist, or choose Download from a song's menu." = "Nhấn nút tải xuống trên album hoặc danh sách phát, hoặc chọn Tải xuống trong menu của bài hát.";
+
+/* Section header in Downloads: downloads in progress and how many failed. Used in LibraryScreen. */
+"Downloading · %lld failed" = "Đang tải xuống · %lld lỗi";
+
+/* Alert title. Used in LibraryScreen, SettingsScreens. */
+"Remove all downloads?" = "Xóa tất cả bản tải xuống?";
+
+/* Toast after deleting all downloads. Used in LibraryScreen, SettingsScreens. */
+"Downloads removed" = "Đã xóa bản tải xuống";
+
+/* Message of the 'Remove all downloads?' confirmation. Used in LibraryScreen. */
+"%lld songs will be removed from this device. Your library isn't affected." = "%lld bài hát sẽ bị xóa khỏi thiết bị này. Thư viện của bạn không bị ảnh hưởng.";
+
+/* Free storage space; %@ is a size like 12.3 GB. Short. Used in LibraryScreen. */
+"%@ free" = "Còn trống %@";
+
+/* Subtitle of Offline mode. Used in LibraryScreen, SettingsScreens. */
+"Only play downloaded songs" = "Chỉ phát bài hát đã tải xuống";
+
+/* Settings toggle: only play downloaded songs. Short. Used in LibraryScreen, SettingsScreens. */
+"Offline mode" = "Chế độ ngoại tuyến";
+
+/* VoiceOver value: toggle is on. Short. Used in LibraryScreen. */
+"On" = "Bật";
+
+/* VoiceOver value: toggle is off. Short. Used in LibraryScreen, PlaybackControls. */
+"Off" = "Tắt";
+
+/* Item type label for a playlist folder. Short. Used in LibraryScreen, Sheets. */
+"Folder" = "Thư mục";
+
+/* Button: add playlists to this folder. Short. Used in LibraryScreen. */
+"Add playlists" = "Thêm danh sách phát";
+
+/* Empty state of a playlist folder. Used in LibraryScreen. */
+"This folder is empty." = "Thư mục này trống.";
+
+/* Empty state hint of a playlist folder. Used in LibraryScreen. */
+"Add playlists here, or use a playlist's menu to move it into this folder." = "Thêm danh sách phát vào đây, hoặc dùng menu của danh sách phát để chuyển nó vào thư mục này.";
+
+/* Alert title. Used in LibraryScreen. */
+"Delete folder?" = "Xóa thư mục?";
+
+/* Delete-folder alert message; %@ is the folder name. Used in LibraryScreen. */
+"\"%@\" will be deleted. Its playlists stay in your library." = "“%@” sẽ bị xóa. Các danh sách phát trong đó vẫn còn trong thư viện của bạn.";
+
+/* Search field placeholder. Used in LikedTracksList. */
+"Search liked songs" = "Tìm trong bài hát đã thích";
+
+/* Accessibility label for the button that clears a search field. Used in LikedTracksList, PlaylistTools, ProfileEditor. */
+"Clear search" = "Xóa tìm kiếm";
+
+/* Accessibility label: switch to list layout. Short. Used in LikedTracksList. */
+"List view" = "Danh sách";
+
+/* Accessibility label: switch to card layout. Short. Used in LikedTracksList. */
+"Card view" = "Thẻ";
+
+/* Shown when filtering a list finds nothing. Used in LikedTracksList, PlaylistTools. */
+"No matching songs" = "Không có bài hát phù hợp";
+
+/* Toast. Used in LikedTracksList. */
+"All liked songs are downloaded" = "Đã tải xuống tất cả bài hát đã thích";
+
+/* Button state while downloading; tapping cancels. Short. Used in LikedTracksList. */
+"Downloading…" = "Đang tải xuống…";
+
+/* Button. Short. Used in LikedTracksList. */
+"Download all" = "Tải xuống tất cả";
+
+/* Toast. Used in MixScreen. */
+"Could not start infinite radio: No tracks found" = "Không thể bật Radio vô tận: Không tìm thấy bài hát nào";
+
+/* Toast; %@ is the album title. Used in MixScreen. */
+"Started radio based on album: %@" = "Đã bật radio dựa trên album: %@";
+
+/* Toast; %@ is the artist name. Used in MixScreen. */
+"Started radio based on artist: %@" = "Đã bật radio dựa trên nghệ sĩ: %@";
+
+/* Toast; %@ is the playlist name. Used in MixScreen. */
+"Started radio based on playlist: %@" = "Đã bật radio dựa trên danh sách phát: %@";
+
+/* Toast; %@ is the mix title. Used in MixScreen. */
+"Started radio based on mix: %@" = "Đã bật radio dựa trên mix: %@";
+
+/* Toast; %@ is the track title. Used in MixScreen. */
+"Started radio based on track: %@" = "Đã bật radio dựa trên bài hát: %@";
+
+/* Toast while a radio station is prepared. Used in MixScreen. */
+"Starting radio…" = "Đang bật radio…";
+
+/* Shown while radio loads more songs. Used in MixScreen. */
+"Finding more songs for you..." = "Đang tìm thêm bài hát cho bạn…";
+
+/* Accessibility label of the button that starts a radio station. Short. Used in MixScreen. */
+"Radio" = "Radio";
+
+/* Error title. Used in MixScreen. */
+"Could not load mix details." = "Không thể tải thông tin mix.";
+
+/* Accessibility label for the saved-mix button. Used in MixScreen. */
+"Remove mix from Library" = "Xóa mix khỏi thư viện";
+
+/* Accessibility label for the save-mix button. Used in MixScreen. */
+"Save mix to Library" = "Lưu mix vào thư viện";
+
+/* Playback speed subtitle; %@ is a speed like "1.5x". Used in PlaybackSettingsScreen. */
+"Currently %@" = "Hiện tại: %@";
+
+/* Playback settings row. Short. Used in PlaybackSettingsScreen. */
+"Playback Speed" = "Tốc độ phát";
+
+/* Minimum playback speed label. Short. Used in PlaybackSettingsScreen. */
+"0.25x" = "0.25x";
+
+/* Maximum playback speed label. Short. Used in PlaybackSettingsScreen. */
+"4x" = "4x";
+
+/* Subtitle of Preserve Pitch. Used in PlaybackSettingsScreen. */
+"Keep the original pitch when changing speed" = "Giữ nguyên cao độ gốc khi thay đổi tốc độ";
+
+/* Playback settings toggle. Short. Used in PlaybackSettingsScreen. */
+"Preserve Pitch" = "Giữ cao độ";
+
+/* Playback settings section header (shown uppercase). Short. Used in PlaybackSettingsScreen. */
+"Transitions" = "Chuyển tiếp";
+
+/* Subtitle of Gapless Playback. Used in PlaybackSettingsScreen. */
+"Start the next track with no silence in between" = "Bắt đầu bài tiếp theo mà không có khoảng lặng";
+
+/* Playback settings toggle. Short. Used in PlaybackSettingsScreen. */
+"Gapless Playback" = "Phát liền mạch";
+
+/* Subtitle of Crossfade. Used in PlaybackSettingsScreen. */
+"Overlap the end and start of tracks" = "Chồng phần cuối bài này lên phần đầu bài sau";
+
+/* Playback settings toggle: fade between tracks. Short. Used in PlaybackSettingsScreen. */
+"Crossfade" = "Chuyển tiếp mượt";
+
+/* Subtitle of Crossfade Duration. Used in PlaybackSettingsScreen. */
+"How long tracks overlap" = "Thời gian các bài hát chồng lên nhau";
+
+/* Playback settings row / picker. Short. Used in PlaybackSettingsScreen. */
+"Crossfade Duration" = "Thời lượng chuyển tiếp";
+
+/* Playback settings section header (shown uppercase). Short. Used in PlaybackSettingsScreen. */
+"Volume" = "Âm lượng";
+
+/* Subtitle of ReplayGain Mode. Used in PlaybackSettingsScreen. */
+"Normalize volume across tracks" = "Cân bằng âm lượng giữa các bài hát";
+
+/* Playback settings row / picker. ReplayGain is a technical name. Short. Used in PlaybackSettingsScreen. */
+"ReplayGain Mode" = "Chế độ ReplayGain";
+
+/* Subtitle of ReplayGain Pre-Amp. Used in PlaybackSettingsScreen. */
+"Extra gain in dB" = "Mức tăng bổ sung tính bằng dB";
+
+/* Playback settings row: extra gain in decibels. Short. Used in PlaybackSettingsScreen. */
+"ReplayGain Pre-Amp" = "Tiền khuếch đại ReplayGain";
+
+/* Hint below the volume settings. Used in PlaybackSettingsScreen. */
+"ReplayGain is applied when the stream provides loudness data." = "ReplayGain được áp dụng khi luồng phát có dữ liệu độ lớn âm thanh.";
+
+/* Settings section header / screen title for playback options. Short. Used in PlaybackSettingsScreen, SettingsScreens. */
+"Playback" = "Phát nhạc";
+
+/* Crossfade duration option. Short. Used in PlaybackSettingsScreen. */
+"%lld seconds" = "%lld giây";
+
+/* Button / sheet title. Used in PlaylistImport. */
+"Import playlist" = "Nhập danh sách phát";
+
+/* Progress text before the first track is processed. Used in PlaylistImport. */
+"Preparing import..." = "Đang chuẩn bị nhập…";
+
+/* Sheet title shown above the list of tracks that could not be imported. Short. Used in PlaylistImport. */
+"Note" = "Ghi chú";
+
+/* Field label: device name. Short. Used in PlaylistImport, SettingsScreens, Sheets. */
+"Name" = "Tên";
+
+/* Field label: playlist description. Short. Used in PlaylistImport, Sheets. */
+"Description" = "Mô tả";
+
+/* Description of the Public toggle. Used in PlaylistImport. */
+"Anyone with the link can view it." = "Ai có liên kết đều có thể xem.";
+
+/* Section heading. Used in PlaylistImport. */
+"Import tracks from a file" = "Nhập bài hát từ tệp";
+
+/* Toggle title. Used in PlaylistImport. */
+"Strict album matching" = "Khớp album nghiêm ngặt";
+
+/* Toggle description. Used in PlaylistImport. */
+"Only match tracks from the same album." = "Chỉ khớp bài hát từ cùng một album.";
+
+/* Button. Short. Used in PlaylistImport. */
+"Choose file" = "Chọn tệp";
+
+/* Button. Short. Used in PlaylistImport. */
+"Change file" = "Đổi tệp";
+
+/* Hint under the import form. Used in PlaylistImport. */
+"Matching isn't perfect, so check the playlist after importing." = "Việc khớp bài hát không hoàn hảo, vì vậy hãy kiểm tra lại danh sách phát sau khi nhập.";
+
+/* Progress title; %@ is a file format name such as CSV. Used in PlaylistImport. */
+"Importing Tracks from %@" = "Đang nhập bài hát từ %@";
+
+/* Progress message. Used in PlaylistImport. */
+"This can take a while depending on your playlist size. Please be patient." = "Quá trình này có thể mất một lúc tùy theo độ dài danh sách phát. Vui lòng chờ.";
+
+/* Shown after import when some tracks were not found. Used in PlaylistImport. */
+"Unfortunately, some songs weren't able to be added. This could be an issue with our import system - try searching for the song and adding it. It could also be due to Monochrome not having the song :(" = "Rất tiếc, một số bài hát không thể thêm vào. Có thể do lỗi trong hệ thống nhập của chúng mình – hãy thử tìm bài hát đó rồi thêm thủ công. Cũng có thể Monochrome chưa có bài hát này :(";
+
+/* Heading above the list of tracks that were not found. Used in PlaylistImport. */
+"Missing Tracks:" = "Bài hát bị thiếu:";
+
+/* Button state after copying. Short. Used in PlaylistImport. */
+"Copied!" = "Đã sao chép!";
+
+/* Button. Short. Used in PlaylistImport. */
+"Copy to Clipboard" = "Sao chép vào bộ nhớ tạm";
+
+/* Menu item / button. Keep "CSV". Used in PlaylistImport, PlaylistTools. */
+"Export as CSV" = "Xuất dưới dạng CSV";
+
+/* Toast. Used in PlaylistImport. */
+"Couldn't export file" = "Không thể xuất tệp";
+
+/* Button. Short. Used in PlaylistImport. */
+"OK" = "OK";
+
+/* Import hint; keep the URL and ".csv" unchanged. Used in PlaylistImport. */
+"Spotify: Export with Exportify (https://exportify.app/), then pick the .csv." = "Spotify: Xuất bằng Exportify (https://exportify.app/), rồi chọn tệp .csv.";
+
+/* Import hint; keep the URL and ".csv" unchanged. Used in PlaylistImport. */
+"Apple Music: Export with TuneMyMusic (https://www.tunemymusic.com/transfer/spotify-to-apple-music), then pick the .csv. Apple Music exports match less reliably." = "Apple Music: Xuất bằng TuneMyMusic (https://www.tunemymusic.com/transfer/spotify-to-apple-music), rồi chọn tệp .csv. Bản xuất từ Apple Music khớp kém chính xác hơn.";
+
+/* Import hint: column names in the CSV file must be English. Used in PlaylistImport. */
+"CSV headers must be in English." = "Tiêu đề cột CSV phải bằng tiếng Anh.";
+
+/* Import hint for the JSPF format. Used in PlaylistImport. */
+"JSON playlists, including MusicBrainz IDs." = "Danh sách phát JSON, bao gồm cả ID MusicBrainz.";
+
+/* Import hint for the XSPF format (app names). Used in PlaylistImport. */
+"From VLC, Audacious, Clementine and others." = "Từ VLC, Audacious, Clementine và các ứng dụng khác.";
+
+/* Import hint for the XML format. Used in PlaylistImport. */
+"iTunes, Winamp and other XML playlists." = "Danh sách phát XML từ iTunes, Winamp và các ứng dụng khác.";
+
+/* Import hint for the M3U format. Used in PlaylistImport. */
+"Extended M3U / M3U8 files." = "Tệp M3U / M3U8 mở rộng.";
+
+/* Error; %@ is a file format name such as CSV. Used in PlaylistImport. */
+"Failed to parse %@ file! Couldn't read the file." = "Không thể phân tích tệp %@! Không đọc được tệp.";
+
+/* Validation error. Used in PlaylistImport. */
+"Please enter a playlist name." = "Vui lòng nhập tên danh sách phát.";
+
+/* Fallback title while importing. Used in PlaylistImport. */
+"Unknown track" = "Không rõ bài hát";
+
+/* Toast after a successful import. Used in PlaylistImport. */
+"Imported %lld songs" = "Đã nhập %lld bài hát";
+
+/* Accessibility label / toast. Used in PlaylistTools, TrackMenuExtras. */
+"Remove from playlist" = "Xóa khỏi danh sách phát";
+
+/* Search field placeholder. Used in PlaylistTools. */
+"Search in playlist" = "Tìm trong danh sách phát";
+
+/* Picker label for the sort order. Short. Used in PlaylistTools. */
+"Sort" = "Sắp xếp";
+
+/* Accessibility label; %@ is the current sort order. Used in PlaylistTools. */
+"Sort: %@" = "Sắp xếp: %@";
+
+/* Section title under a playlist. Used in PlaylistTools. */
+"Recommended Songs" = "Bài hát đề xuất";
+
+/* Section subtitle. Used in PlaylistTools. */
+"Suggested Songs From Your Playlist" = "Gợi ý dựa trên danh sách phát của bạn";
+
+/* Accessibility label. Used in PlaylistTools. */
+"Refresh Recommendations" = "Làm mới đề xuất";
+
+/* Empty text. Used in PlaylistTools. */
+"No suggestions right now" = "Hiện chưa có gợi ý nào";
+
+/* Accessibility label of the add button on a suggested song. Used in PlaylistTools. */
+"Add to this playlist" = "Thêm vào danh sách phát này";
+
+/* Toast. Used in PlaylistTools, TrackMenuExtras. */
+"Removed from playlist" = "Đã xóa khỏi danh sách phát";
+
+/* Toast; %@ is a track title. Used in PlaylistTools. */
+"Added \"%@\" to playlist" = "Đã thêm “%@” vào danh sách phát";
+
+/* Toast. Used in PlaylistTools. */
+"Already in playlist" = "Đã có trong danh sách phát";
+
+/* Menu item. Keep "JSON". Used in PlaylistTools. */
+"Export as JSON" = "Xuất dưới dạng JSON";
+
+/* Accessibility label of the export menu. Used in PlaylistTools. */
+"Export playlist" = "Xuất danh sách phát";
+
+/* Toast. Used in PlaylistTools. */
+"Fetching track details for export…" = "Đang lấy thông tin bài hát để xuất…";
+
+/* Toast. Used in PlaylistTools. */
+"Failed to export playlist." = "Không thể xuất danh sách phát.";
+
+/* Account row: edit the public profile. Short. Used in ProfileEditor, ProfileScreen, SettingsScreens. */
+"Edit profile" = "Sửa hồ sơ";
+
+/* Button state while saving. Short. Used in ProfileEditor. */
+"Saving…" = "Đang lưu…";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Display name" = "Tên hiển thị";
+
+/* Field label / placeholder. Short. Used in ProfileEditor, ScrobblingScreen. */
+"Username" = "Tên người dùng";
+
+/* Field validation hint. Used in ProfileEditor. */
+"Username cannot be empty" = "Tên người dùng không được để trống";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Avatar image URL" = "URL ảnh đại diện";
+
+/* Field validation hint; keep "https://" as is. Used in ProfileEditor, Sheets. */
+"Use an https:// image link" = "Dùng liên kết ảnh https://";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Banner image URL" = "URL ảnh bìa hồ sơ";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"About me" = "Giới thiệu bản thân";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Website" = "Trang web";
+
+/* Field validation hint; keep "https://" as is. Used in ProfileEditor. */
+"Use an https:// link" = "Dùng liên kết https://";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Last.fm username" = "Tên người dùng Last.fm";
+
+/* Profile editor section heading. Short. Used in ProfileEditor. */
+"Privacy" = "Quyền riêng tư";
+
+/* Section title on a profile page / privacy toggle title. Used in ProfileEditor, ProfileScreen. */
+"Public playlists" = "Danh sách phát công khai";
+
+/* Privacy toggle description. Used in ProfileEditor. */
+"Show your public playlists on your profile" = "Hiển thị danh sách phát công khai trên hồ sơ của bạn";
+
+/* Privacy toggle title. Used in ProfileEditor. */
+"Show Last.fm link & stats" = "Hiện liên kết & thống kê Last.fm";
+
+/* Privacy toggle description. Used in ProfileEditor. */
+"Show your scrobbles and top music on your profile" = "Hiển thị scrobble và nhạc nghe nhiều nhất trên hồ sơ của bạn";
+
+/* Field validation error. Used in ProfileEditor. */
+"Username is already taken" = "Tên người dùng này đã được sử dụng";
+
+/* Profile editor field label: pick the song/album shown as your status. Used in ProfileEditor. */
+"Status (Listening to…)" = "Trạng thái (Đang nghe…)";
+
+/* Search field placeholder. Used in ProfileEditor. */
+"Search for a song or album…" = "Tìm bài hát hoặc album…";
+
+/* Search result subtitle; %@ is the artist name. Used in ProfileEditor. */
+"Song · %@" = "Bài hát · %@";
+
+/* Search result subtitle; %@ is the artist name. Used in ProfileEditor. */
+"Album · %@" = "Album · %@";
+
+/* Shown when a search finds nothing. Short. Used in ProfileEditor. */
+"No results" = "Không có kết quả";
+
+/* Accessibility label. Used in ProfileEditor. */
+"Clear status" = "Xóa trạng thái";
+
+/* Profile editor field label; %lld is the maximum number of albums. Used in ProfileEditor. */
+"Favorite albums (max %lld)" = "Album yêu thích (tối đa %lld)";
+
+/* Accessibility label; %@ is an album title. Used in ProfileEditor. */
+"Remove %@" = "Xóa %@";
+
+/* Text field placeholder for a note about a favorite album. Used in ProfileEditor. */
+"Why is this a favorite?" = "Vì sao bạn yêu thích album này?";
+
+/* Accessibility label; %@ is an album title. Used in ProfileEditor. */
+"Why is %@ a favorite?" = "Vì sao bạn yêu thích %@?";
+
+/* Shown when the favorite albums limit is reached. Used in ProfileEditor. */
+"Max %lld albums reached" = "Đã đạt tối đa %lld album";
+
+/* Search field placeholder. Used in ProfileEditor. */
+"Search for an album…" = "Tìm album…";
+
+/* Shown when an album search finds nothing. Used in ProfileEditor. */
+"No albums found" = "Không tìm thấy album nào";
+
+/* Error title on a profile page. Used in ProfileScreen. */
+"User not found" = "Không tìm thấy người dùng";
+
+/* %@ is a username (shown after @). Used in ProfileScreen. */
+"@%@ doesn't exist." = "@%@ không tồn tại.";
+
+/* Error title when a user profile fails to load. Used in ProfileScreen. */
+"Couldn't load this profile" = "Không thể tải hồ sơ này";
+
+/* Fallback display name when a profile has no name. Short. Used in ProfileScreen. */
+"User" = "Người dùng";
+
+/* Section title on a profile page. Used in ProfileScreen. */
+"Favorite albums" = "Album yêu thích";
+
+/* Empty text on a profile page. Used in ProfileScreen. */
+"No public playlists." = "Không có danh sách phát công khai.";
+
+/* Toast when a Last.fm item can't be found in the catalog. Used in ProfileScreen. */
+"Not available on Monochrome" = "Không có trên Monochrome";
+
+/* Label above the track a user is currently listening to (profile status). Short. Used in ProfileScreen. */
+"Listening to" = "Đang nghe";
+
+/* Empty text on a profile page. Used in ProfileScreen. */
+"No Last.fm stats yet." = "Chưa có thống kê Last.fm.";
+
+/* Section title: recently scrobbled tracks. Used in ProfileScreen. */
+"Recent scrobbles" = "Scrobble gần đây";
+
+/* Section title. Short. Used in ProfileScreen. */
+"Top artists" = "Nghệ sĩ hàng đầu";
+
+/* Section title. Short. Used in ProfileScreen. */
+"Top albums" = "Album hàng đầu";
+
+/* Section title. Short. Used in ProfileScreen. */
+"Top tracks" = "Bài hát hàng đầu";
+
+/* Shown next to the track being scrobbled right now. Short. Used in ProfileScreen. */
+"Scrobbling now" = "Đang scrobble";
+
+/* Screen title. Used in SavedAlbumsScreen. */
+"Saved albums" = "Album đã lưu";
+
+/* Empty state title. Used in SavedAlbumsScreen. */
+"No saved albums" = "Chưa có album đã lưu";
+
+/* Empty state hint. Used in SavedAlbumsScreen. */
+"Tap + on any album to save it." = "Nhấn + trên album bất kỳ để lưu.";
+
+/* Scrobbling section header (shown uppercase). Short. Used in ScrobblingScreen. */
+"General" = "Chung";
+
+/* Scrobbling setting. Short. Used in ScrobblingScreen. */
+"Scrobble threshold" = "Ngưỡng scrobble";
+
+/* Subtitle of Scrobble threshold. Used in ScrobblingScreen. */
+"How much of a track to play before scrobbling, up to 4 minutes" = "Thời lượng cần phát của một bài hát trước khi scrobble, tối đa 4 phút";
+
+/* Scrobbling row: scrobbles queued offline. Short. Used in ScrobblingScreen. */
+"Waiting to send" = "Đang chờ gửi";
+
+/* Scrobbling settings: number of scrobbles queued while offline. Used in ScrobblingScreen. */
+"%lld items will be sent when you're online" = "%lld mục sẽ được gửi khi bạn trực tuyến";
+
+/* ListenBrainz access token field / row. Short. Used in ScrobblingScreen. */
+"User token" = "Token người dùng";
+
+/* Hint where to find the ListenBrainz token. Used in ScrobblingScreen. */
+"Found on your ListenBrainz profile page" = "Có trên trang hồ sơ ListenBrainz của bạn";
+
+/* ListenBrainz status when no user name is known. Used in ScrobblingScreen. */
+"Token saved" = "Đã lưu token";
+
+/* Toggle. ListenBrainz is a brand name. Short. Used in ScrobblingScreen. */
+"ListenBrainz scrobbling" = "Scrobble lên ListenBrainz";
+
+/* Subtitle of the ListenBrainz toggle. Used in ScrobblingScreen. */
+"Submit listens to ListenBrainz" = "Gửi lượt nghe lên ListenBrainz";
+
+/* Toggle: mark a track as loved on the service when liked in the app. Short. Used in ScrobblingScreen. */
+"Love on like" = "Love khi thích";
+
+/* Subtitle of Love on like. Used in ScrobblingScreen. */
+"Love tracks on ListenBrainz when you like them" = "Đánh dấu Love trên ListenBrainz khi bạn thích bài hát";
+
+/* Button: disconnect a scrobbling service. Short. Used in ScrobblingScreen. */
+"Disconnect" = "Ngắt kết nối";
+
+/* Subtitle of Disconnect. Used in ScrobblingScreen. */
+"Remove your ListenBrainz token from this device" = "Xóa token ListenBrainz khỏi thiết bị này";
+
+/* Maloja server row. Short. Used in ScrobblingScreen. */
+"Server" = "Máy chủ";
+
+/* Maloja row subtitle when not connected. Used in ScrobblingScreen. */
+"Submit listens to a self-hosted Maloja server" = "Gửi lượt nghe lên máy chủ Maloja tự lưu trữ";
+
+/* Toggle. Maloja is a brand name. Short. Used in ScrobblingScreen. */
+"Maloja scrobbling" = "Scrobble lên Maloja";
+
+/* Subtitle of the Maloja toggle. Used in ScrobblingScreen. */
+"Submit listens to your Maloja server" = "Gửi lượt nghe lên máy chủ Maloja của bạn";
+
+/* Subtitle of Disconnect for Maloja. Used in ScrobblingScreen. */
+"Remove your Maloja API key from this device" = "Xóa khóa API Maloja khỏi thiết bị này";
+
+/* Settings row / screen title: sending listening history to Last.fm etc. Short. Used in ScrobblingScreen, SettingsScreens. */
+"Scrobbling" = "Scrobble";
+
+/* Alert title; %@ is a service name (Last.fm, ListenBrainz, …). Used in ScrobblingScreen. */
+"Disconnect from %@?" = "Ngắt kết nối khỏi %@?";
+
+/* Alert message. Used in ScrobblingScreen. */
+"Unsent scrobbles for this service will be discarded." = "Các scrobble chưa gửi của dịch vụ này sẽ bị hủy.";
+
+/* Scrobbling status; %@ is the user name on the service. Used in ScrobblingScreen. */
+"Connected as %@" = "Đã kết nối: %@";
+
+/* Scrobbling status. Short. Used in ScrobblingScreen. */
+"Not connected" = "Chưa kết nối";
+
+/* Status subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Scrobbles go to your %@ profile" = "Scrobble được gửi tới hồ sơ %@ của bạn";
+
+/* Status subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Connect your %@ account to scrobble tracks" = "Kết nối tài khoản %@ của bạn để scrobble bài hát";
+
+/* Button: connect a scrobbling service. Short. Used in ScrobblingScreen. */
+"Connect" = "Kết nối";
+
+/* Toggle. Short. Used in ScrobblingScreen. */
+"Enable scrobbling" = "Bật scrobble";
+
+/* Subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Scrobble played tracks to %@" = "Scrobble các bài đã phát lên %@";
+
+/* Subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Love tracks on %@ when you like them" = "Đánh dấu Love trên %@ khi bạn thích bài hát";
+
+/* Last.fm row: sign in with username and password instead of the browser. Used in ScrobblingScreen. */
+"Sign in with password" = "Đăng nhập bằng mật khẩu";
+
+/* Subtitle of Sign in with password. Used in ScrobblingScreen. */
+"Use your Last.fm username and password instead" = "Dùng tên người dùng và mật khẩu Last.fm thay thế";
+
+/* Last.fm row / editor title: use your own API key. Used in ScrobblingScreen. */
+"Custom API credentials" = "Thông tin xác thực API tùy chỉnh";
+
+/* Status subtitle. Used in ScrobblingScreen. */
+"Using your own API key" = "Đang dùng khóa API của riêng bạn";
+
+/* Subtitle / explanation. Used in ScrobblingScreen. */
+"Use your own Last.fm API key and secret" = "Dùng khóa API và secret Last.fm của riêng bạn";
+
+/* Toast; first %@ is the service name, second the user name. Used in ScrobblingScreen. */
+"Connected to %@ as %@" = "Đã kết nối với %@ dưới tên %@";
+
+/* Error: the scrobbling session is no longer valid. Used in ScrobblingScreen. */
+"Session expired" = "Phiên đã hết hạn";
+
+/* Button label while signing in. Short. Used in ScrobblingScreen. */
+"Signing in…" = "Đang đăng nhập…";
+
+/* Button: sign in to Last.fm. Short. Used in ScrobblingScreen. */
+"Login" = "Đăng nhập";
+
+/* Last.fm sign-in explanation. Used in ScrobblingScreen. */
+"Enter your Last.fm credentials. Your password is sent only to Last.fm." = "Nhập thông tin đăng nhập Last.fm của bạn. Mật khẩu chỉ được gửi tới Last.fm.";
+
+/* Text field placeholder / label. Short. Used in ScrobblingScreen, SettingsScreens. */
+"Password" = "Mật khẩu";
+
+/* Toggle in the Last.fm credentials editor. Used in ScrobblingScreen. */
+"Use custom API credentials" = "Dùng thông tin xác thực API tùy chỉnh";
+
+/* Field label / placeholder. Short. Used in ScrobblingScreen. */
+"API key" = "Khóa API";
+
+/* Field label / placeholder. Short. Used in ScrobblingScreen. */
+"API secret" = "API secret";
+
+/* Hint below the API secret field. Used in ScrobblingScreen. */
+"Reconnect after saving" = "Kết nối lại sau khi lưu";
+
+/* Shown while validating a server or token. Short. Used in ScrobblingScreen, SeekBar, SettingsScreens. */
+"Checking…" = "Đang kiểm tra…";
+
+/* ListenBrainz editor explanation. Used in ScrobblingScreen. */
+"Submit listens to ListenBrainz. Leave the token empty to disconnect." = "Gửi lượt nghe lên ListenBrainz. Để trống token để ngắt kết nối.";
+
+/* Placeholder. Short. Used in ScrobblingScreen. */
+"Enter token" = "Nhập token";
+
+/* Editor title / field label: address of a self-hosted API server. Short. Used in ScrobblingScreen, SettingsScreens. */
+"Custom API URL" = "URL API tùy chỉnh";
+
+/* Hint below the custom ListenBrainz URL field. Used in ScrobblingScreen. */
+"Optional; leave empty for the official server" = "Không bắt buộc; để trống để dùng máy chủ chính thức";
+
+/* Maloja editor explanation. Used in ScrobblingScreen. */
+"Submit listens to a self-hosted Maloja server." = "Gửi lượt nghe lên máy chủ Maloja tự lưu trữ.";
+
+/* Field label. Short. Used in ScrobblingScreen. */
+"Server URL" = "URL máy chủ";
+
+/* Hint below the Maloja URL field. Used in ScrobblingScreen. */
+"Your Maloja instance URL" = "URL phiên bản Maloja của bạn";
+
+/* Placeholder. Short. Used in ScrobblingScreen. */
+"Enter API key" = "Nhập khóa API";
+
+/* Hint below the Maloja API key field. Used in ScrobblingScreen. */
+"Found in your Maloja settings" = "Có trong phần cài đặt Maloja của bạn";
+
+/* Search filter chip / section title. Short. Used in SearchScreen. */
+"Songs" = "Bài hát";
+
+/* Search filter chip / section title. Short. Used in SearchScreen. */
+"Playlists" = "Danh sách phát";
+
+/* Error when the search request failed. Used in SearchScreen. */
+"Search is unavailable right now" = "Hiện không thể tìm kiếm";
+
+/* Toast for catalog playlists that the app cannot open. Used in SearchScreen. */
+"This playlist can't be opened in the app" = "Không thể mở danh sách phát này trong ứng dụng";
+
+/* Toast when a linked track failed to load. Used in SearchScreen. */
+"Couldn't open this track" = "Không thể mở bài hát này";
+
+/* Search empty state; %@ is the search query. Used in SearchScreen. */
+"No results for “%@”" = "Không có kết quả cho “%@”";
+
+/* Search empty state hint. Used in SearchScreen. */
+"Try a different spelling or fewer words." = "Hãy thử cách viết khác hoặc ít từ hơn.";
+
+/* Search screen idle title. Used in SearchScreen. */
+"Find your music" = "Tìm nhạc của bạn";
+
+/* Search screen idle message. Used in SearchScreen. */
+"Search millions of songs in lossless quality." = "Tìm kiếm trong hàng triệu bài hát chất lượng lossless.";
+
+/* Section header. Short. Used in SearchScreen. */
+"Recent searches" = "Tìm kiếm gần đây";
+
+/* Search empty state for the Playlists filter. Used in SearchScreen. */
+"No playlists found." = "Không tìm thấy danh sách phát nào.";
+
+/* Item type label for a track in the top search result. Short. Used in SearchScreen. */
+"Song" = "Bài hát";
+
+/* Search section title: best match. Short. Used in SearchScreen. */
+"Top result" = "Kết quả hàng đầu";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Account" = "Tài khoản";
+
+/* Fallback name when the signed-in user has no display name. Used in SettingsScreens. */
+"Your account" = "Tài khoản của bạn";
+
+/* Settings account row subtitle when signed out. Used in SettingsScreens. */
+"Sync your library and playlists with monochrome.st" = "Đồng bộ thư viện và danh sách phát với monochrome.st";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Display" = "Hiển thị";
+
+/* Settings row subtitle for Appearance. Used in SettingsScreens. */
+"Theme, colors and text size" = "Chủ đề, màu sắc và cỡ chữ";
+
+/* Settings row: app language. Opens the system Settings page for the app. Short. Used in SettingsScreens. */
+"Language" = "Ngôn ngữ";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Streaming quality" = "Chất lượng phát trực tuyến";
+
+/* Hint below the streaming quality options. Used in SettingsScreens. */
+"Applies to songs you start after changing it." = "Áp dụng cho các bài hát bạn phát sau khi thay đổi.";
+
+/* Subtitle of the Autoplay setting. Used in SettingsScreens. */
+"Keep playing similar songs when your queue ends" = "Tiếp tục phát các bài hát tương tự khi hết danh sách chờ";
+
+/* Settings toggle title. Short. Used in SettingsScreens. */
+"Like album tracks" = "Thích các bài trong album";
+
+/* Subtitle of "Like album tracks". "Liked Songs" is the name of the user's liked songs list. Used in SettingsScreens. */
+"Add every song to Liked Songs when you save an album" = "Thêm mọi bài hát vào Bài hát đã thích khi bạn lưu một album";
+
+/* Settings toggle name for remote control between the user's devices. Short. Used in SettingsScreens. */
+"Sync Across Devices" = "Đồng bộ giữa các thiết bị";
+
+/* Subtitle of Sync Across Devices. Used in SettingsScreens. */
+"Control and switch playback between your signed-in devices" = "Điều khiển và chuyển việc phát nhạc giữa các thiết bị đã đăng nhập của bạn";
+
+/* Settings row / editor title: name of this device shown to other devices. Short. Used in SettingsScreens. */
+"Device Name" = "Tên thiết bị";
+
+/* Settings row that opens playback options. Used in SettingsScreens. */
+"Speed, crossfade & volume" = "Tốc độ, chuyển tiếp mượt & âm lượng";
+
+/* Subtitle of the playback options row. ReplayGain is a technical name; keep it. Used in SettingsScreens. */
+"Playback speed, gapless, crossfade and ReplayGain" = "Tốc độ phát, phát liền mạch, chuyển tiếp mượt và ReplayGain";
+
+/* Subtitle of Blocked content. Used in SettingsScreens. */
+"Manage blocked artists, albums and tracks" = "Quản lý nghệ sĩ, album và bài hát bị chặn";
+
+/* Subtitle of Home page settings. Used in SettingsScreens. */
+"Choose what shows on Home" = "Chọn nội dung hiển thị trên Trang chủ";
+
+/* Subtitle of Audio effects. AutoEQ is a product name. Used in SettingsScreens. */
+"Equalizer, AutoEQ, mono and spatial audio" = "Bộ chỉnh âm, AutoEQ, mono và âm thanh không gian";
+
+/* Subtitle of Scrobbling; service names, do not translate them. Used in SettingsScreens. */
+"Last.fm, ListenBrainz, Libre.fm and more" = "Last.fm, ListenBrainz, Libre.fm và các dịch vụ khác";
+
+/* Settings row / picker: audio quality used for downloads. Short. Used in SettingsScreens. */
+"Download quality" = "Chất lượng tải xuống";
+
+/* Download quality option: use the streaming quality setting. Used in SettingsScreens. */
+"Same as streaming" = "Giống phát trực tuyến";
+
+/* Settings toggle. Short. Used in SettingsScreens. */
+"Download liked songs" = "Tải xuống bài hát đã thích";
+
+/* Subtitle of "Download liked songs". Used in SettingsScreens. */
+"Keep every liked song available offline" = "Luôn giữ mọi bài hát đã thích để nghe ngoại tuyến";
+
+/* Settings row: disk cache for cover images. Short. Used in SettingsScreens. */
+"Artwork cache" = "Bộ nhớ đệm ảnh bìa";
+
+/* Shown while computing a storage size. Short. Used in SettingsScreens. */
+"Calculating…" = "Đang tính…";
+
+/* Artwork cache usage; %@ is a decimal number of megabytes. Used in SettingsScreens. */
+"%@ MB of 256 MB used" = "Đã dùng %@ MB / 256 MB";
+
+/* Subtitle of the Data settings row. Used in SettingsScreens. */
+"Backups, export formats, cache and local data" = "Sao lưu, định dạng xuất, bộ nhớ đệm và dữ liệu cục bộ";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Advanced" = "Nâng cao";
+
+/* Settings row: custom server address. Short. Used in SettingsScreens. */
+"API URL" = "URL API";
+
+/* API URL value when no custom server is set. Short. Used in SettingsScreens. */
+"Default" = "Mặc định";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"About" = "Giới thiệu";
+
+/* About row subtitle; %@ is the app version number. Used in SettingsScreens. */
+"Version %@ · monochrome.st" = "Phiên bản %@ · monochrome.st";
+
+/* Settings row that opens the donation page. Used in SettingsScreens. */
+"Support Monochrome" = "Ủng hộ Monochrome";
+
+/* Subtitle of Support Monochrome. Used in SettingsScreens. */
+"Monochrome is free and runs on donations." = "Monochrome miễn phí và hoạt động nhờ tiền ủng hộ.";
+
+/* Screen title / tab name. Short. Used in SettingsScreens. */
+"Settings" = "Cài đặt";
+
+/* Alert message when removing all downloads. Used in SettingsScreens. */
+"Downloaded songs will be removed from this device. Your library isn't affected." = "Các bài hát đã tải xuống sẽ bị xóa khỏi thiết bị này. Thư viện của bạn không bị ảnh hưởng.";
+
+/* Custom API editor explanation. Used in SettingsScreens. */
+"Point the app at your own Monochrome-compatible API. Search, albums, artists and streaming will use it." = "Trỏ ứng dụng đến API tương thích Monochrome của riêng bạn. Tìm kiếm, album, nghệ sĩ và phát trực tuyến sẽ dùng API này.";
+
+/* Button: go back to the default API server. Used in SettingsScreens. */
+"Reset to default" = "Đặt lại về mặc định";
+
+/* Toast after resetting the API URL. Used in SettingsScreens. */
+"Using default API" = "Đang dùng API mặc định";
+
+/* Validation error for the API URL field. Used in SettingsScreens. */
+"Enter a valid URL" = "Nhập URL hợp lệ";
+
+/* Toast. Used in SettingsScreens. */
+"API URL saved" = "Đã lưu URL API";
+
+/* Validation error for the API URL field. Used in SettingsScreens. */
+"Couldn't reach a compatible API at that URL" = "Không thể kết nối tới API tương thích tại URL đó";
+
+/* Device name editor explanation. Used in SettingsScreens. */
+"Shown to your other devices when switching where music plays." = "Hiển thị trên các thiết bị khác của bạn khi chuyển nơi phát nhạc.";
+
+/* Login screen title / button. Short. Used in SettingsScreens. */
+"Create account" = "Tạo tài khoản";
+
+/* Login screen title. Short. Used in SettingsScreens. */
+"Reset password" = "Đặt lại mật khẩu";
+
+/* Password reset explanation. Used in SettingsScreens. */
+"Enter your email and we'll send you a link to set a new password." = "Nhập email của bạn, chúng mình sẽ gửi liên kết để đặt mật khẩu mới.";
+
+/* Login screen explanation. Used in SettingsScreens. */
+"Your liked songs, albums, artists, history and playlists stay in sync with monochrome.st." = "Bài hát, album, nghệ sĩ đã thích, lịch sử và danh sách phát của bạn luôn được đồng bộ với monochrome.st.";
+
+/* Sign-in button. Discord is a brand name. Used in SettingsScreens. */
+"Continue with Discord" = "Tiếp tục với Discord";
+
+/* Sign-in button; %@ is a provider brand name (Google, GitHub). Used in SettingsScreens. */
+"Continue with %@" = "Tiếp tục với %@";
+
+/* Divider between social sign-in buttons and the email form. Short. Used in SettingsScreens. */
+"or" = "hoặc";
+
+/* Text field placeholder. Short. Used in SettingsScreens. */
+"Email" = "Email";
+
+/* Password requirement hint on sign-up. Used in SettingsScreens. */
+"At least 8 characters" = "Ít nhất 8 ký tự";
+
+/* Button: send the password reset email. Short. Used in SettingsScreens. */
+"Send reset link" = "Gửi liên kết đặt lại";
+
+/* Link button on the login screen. Used in SettingsScreens. */
+"Forgot password?" = "Quên mật khẩu?";
+
+/* Link button on the login screen. Used in SettingsScreens. */
+"New here? Create an account" = "Bạn mới dùng? Tạo tài khoản";
+
+/* Link button on the sign-up screen. Used in SettingsScreens. */
+"Already have an account? Sign in" = "Đã có tài khoản? Đăng nhập";
+
+/* Privacy hint below the login form. Used in SettingsScreens. */
+"Your password is sent only to api.monochrome.st." = "Mật khẩu của bạn chỉ được gửi tới api.monochrome.st.";
+
+/* Notice after creating an account. Used in SettingsScreens. */
+"Check your inbox to verify your email, then sign in." = "Hãy kiểm tra hộp thư để xác minh email, sau đó đăng nhập.";
+
+/* Notice after requesting a password reset. Used in SettingsScreens. */
+"If an account exists for that email, a reset link is on its way." = "Nếu có tài khoản dùng email đó, liên kết đặt lại mật khẩu đang được gửi tới.";
+
+/* Account screen section header (shown uppercase). Short. Used in SettingsScreens. */
+"Profile" = "Hồ sơ";
+
+/* Subtitle of Edit profile. Used in SettingsScreens. */
+"Name, avatar, banner, status, favorite albums and more" = "Tên, ảnh đại diện, ảnh bìa, trạng thái, album yêu thích và hơn thế nữa";
+
+/* Account row: open your public profile in the app. Used in SettingsScreens. */
+"View my profile" = "Xem hồ sơ của tôi";
+
+/* Account row: open your public profile in the browser. Used in SettingsScreens. */
+"View profile on the web" = "Xem hồ sơ trên web";
+
+/* Account screen section header (shown uppercase). Short. Used in SettingsScreens. */
+"Sync" = "Đồng bộ";
+
+/* Account row: sync library with the server now. Short. Used in SettingsScreens. */
+"Sync now" = "Đồng bộ ngay";
+
+/* Account row: delete synced data from the server. Used in SettingsScreens. */
+"Clear cloud data" = "Xóa dữ liệu đám mây";
+
+/* Subtitle of Clear cloud data. Used in SettingsScreens. */
+"Remove your synced library, history and playlists from the server" = "Xóa thư viện, lịch sử và danh sách phát đã đồng bộ khỏi máy chủ";
+
+/* Account screen section header (shown uppercase). Short. Used in SettingsScreens. */
+"Session" = "Phiên đăng nhập";
+
+/* Button / row: sign out of the account. Short. Used in SettingsScreens. */
+"Sign out" = "Đăng xuất";
+
+/* Subtitle of Sign out. Used in SettingsScreens. */
+"Your library stays on this device" = "Thư viện của bạn vẫn được giữ trên thiết bị này";
+
+/* Alert title. Used in SettingsScreens. */
+"Sign out?" = "Đăng xuất?";
+
+/* Sign-out alert message. Used in SettingsScreens. */
+"Your library and playlists stay on this device but stop syncing until you sign in again." = "Thư viện và danh sách phát vẫn được giữ trên thiết bị này nhưng sẽ ngừng đồng bộ cho đến khi bạn đăng nhập lại.";
+
+/* Toast. Used in SettingsScreens. */
+"Cloud data cleared" = "Đã xóa dữ liệu đám mây";
+
+/* Sync status. Short. Used in SettingsScreens. */
+"Syncing…" = "Đang đồng bộ…";
+
+/* Sync status; %@ is a relative time such as "5 minutes ago". Used in SettingsScreens. */
+"Last synced %@" = "Đồng bộ lần cuối %@";
+
+/* Sync status when never synced. Used in SettingsScreens. */
+"Library, history and playlists sync automatically" = "Thư viện, lịch sử và danh sách phát được đồng bộ tự động";
+
+/* Sheet title. Used in SettingsScreens. */
+"Clear cloud data?" = "Xóa dữ liệu đám mây?";
+
+/* Clear cloud data warning. Used in SettingsScreens. */
+"This permanently removes your liked songs, albums, artists, history, playlists and folders from your Monochrome account, then signs you out. This can't be undone." = "Thao tác này sẽ xóa vĩnh viễn bài hát, album, nghệ sĩ đã thích, lịch sử, danh sách phát và thư mục khỏi tài khoản Monochrome của bạn, sau đó đăng xuất. Không thể hoàn tác thao tác này.";
+
+/* Checkbox: also delete local data. Used in SettingsScreens. */
+"Also clear this device" = "Xóa cả dữ liệu trên thiết bị này";
+
+/* Error title when a track page fails to load. Used in TrackScreen. */
+"Couldn't load this track" = "Không thể tải bài hát này";
+
+/* Accessibility label for the button that opens lyrics. Short. Used in TrackScreen. */
+"Lyrics" = "Lời bài hát";
+
+/* Section title: other tracks of the same album. Used in TrackScreen. */
+"More from album" = "Các bài khác trong album";
+
+/* Section title. Short. Used in TrackScreen. */
+"Similar tracks" = "Bài hát tương tự";
+
+/* Toast when the saved sign-in is no longer valid. Used in CoreText. */
+"Your session expired. Sign in again." = "Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.";
+
+/* Toast when signing in through a browser/provider failed. %@ is the reason returned by the sign-in provider (may be English). Used in CoreText. */
+"Sign in failed: %@" = "Đăng nhập thất bại: %@";
+
+/* Toast after a successful sign-in when the account details could not be loaded. Used in CoreText. */
+"Signed in, but couldn't load your account. Check your connection." = "Đã đăng nhập nhưng không thể tải tài khoản. Hãy kiểm tra kết nối.";
+
+/* Error when the browser sign-in (Google, GitHub, …) could not be started. Used in CoreText. */
+"Couldn't start sign in. Try again." = "Không thể bắt đầu đăng nhập. Hãy thử lại.";
+
+/* Sign-in error for a wrong email address or password. Used in CoreText. */
+"Invalid email or password" = "Email hoặc mật khẩu không đúng";
+
+/* Sign-in error when the server rate-limits the user. Used in CoreText. */
+"Too many attempts. Try again in a moment." = "Quá nhiều lần thử. Hãy thử lại sau giây lát.";
+
+/* Generic account error. %lld is the HTTP status code, e.g. 500. Used in CoreText. */
+"Something went wrong (%lld)" = "Đã xảy ra lỗi (%lld)";
+
+/* Error when the server answered with data the app could not read. Used in CoreText. */
+"Malformed response" = "Phản hồi không hợp lệ";
+
+/* Error when the server sent unreadable song data. Used in CoreText. */
+"Malformed track" = "Dữ liệu bài hát không hợp lệ";
+
+/* Error when the server sent unreadable album data. Used in CoreText. */
+"Malformed album" = "Dữ liệu album không hợp lệ";
+
+/* Error when the server sent unreadable artist data. Used in CoreText. */
+"Malformed artist" = "Dữ liệu nghệ sĩ không hợp lệ";
+
+/* Error when a network request took too long. Used in CoreText. */
+"Request timed out" = "Yêu cầu đã hết thời gian chờ";
+
+/* Error when the device could not reach the server. Used in CoreText. */
+"Couldn't connect. Check your connection." = "Không thể kết nối. Hãy kiểm tra kết nối mạng.";
+
+/* Generic network request error. Used in CoreText. */
+"Request failed" = "Yêu cầu thất bại";
+
+/* Network request error. %lld is the HTTP status code, e.g. 404. Used in CoreText. */
+"Request failed (%lld)" = "Yêu cầu thất bại (%lld)";
+
+/* Error when the playback session could not be set up. %lld is the HTTP status code. Used in CoreText. */
+"Session request failed (%lld)" = "Yêu cầu phiên phát thất bại (%lld)";
+
+/* Error when the music server is overloaded. Used in CoreText. */
+"Server busy" = "Máy chủ đang bận";
+
+/* Sync error when the server returned nothing. Used in CoreText. */
+"Empty response from server" = "Máy chủ không trả về dữ liệu";
+
+/* Sync status when the library could not be synced with the account server. Used in CoreText. */
+"Couldn't reach the sync server" = "Không thể kết nối tới máy chủ đồng bộ";
+
+/* Error when the song a mix is based on no longer exists. Used in CoreText. */
+"Track not found" = "Không tìm thấy bài hát";
+
+/* Error when an auto-generated mix could not be built. Used in CoreText. */
+"Could not load mix details. No tracks found" = "Không thể tải thông tin mix. Không tìm thấy bài hát nào";
+
+/* Error when a saved mix is gone. Used in CoreText. */
+"Could not load mix details. This mix is no longer available" = "Không thể tải thông tin mix. Mix này không còn khả dụng";
+
+/* Error when a song cannot be streamed. %lld is the HTTP status code. Used in CoreText. */
+"No stream available (%lld)" = "Không có luồng phát (%lld)";
+
+/* Download error: the download was restarted and this attempt dropped. Used in CoreText. */
+"Download restarted" = "Đã bắt đầu tải xuống lại";
+
+/* Download error: the connection dropped while downloading. Used in CoreText. */
+"Download interrupted" = "Tải xuống bị gián đoạn";
+
+/* Download error. %lld is the HTTP status code. Used in CoreText. */
+"Download failed (%lld)" = "Tải xuống thất bại (%lld)";
+
+/* Download error when the song's stream format cannot be saved. Used in CoreText. */
+"This stream can't be downloaded" = "Không thể tải xuống luồng phát này";
+
+/* Playlist import error. The first %@ is the file format (CSV, JSPF, XSPF, XML, M3U), the second a technical detail (English). Used in CoreText. */
+"Failed to parse %@ file! %@" = "Không thể phân tích tệp %1$@! %2$@";
+
+/* Playlist import error. %@ is the file format (CSV, JSPF, XSPF, XML, M3U). Used in CoreText. */
+"No valid tracks found in the %@ file! Please check the format." = "Không tìm thấy bài hát hợp lệ nào trong tệp %@! Vui lòng kiểm tra định dạng.";
+
+/* AutoEQ error when headphone measurement data could not be downloaded. %@ is the headphone model name. Used in CoreText. */
+"Failed to fetch data for %@" = "Không thể lấy dữ liệu cho %@";
+
+/* AutoEQ error when the chosen target curve is unknown. Used in CoreText. */
+"Invalid target curve" = "Đường cong mục tiêu không hợp lệ";
+
+/* Scrobbling error when the user did not finish authorizing the app in the browser. Used in CoreText. */
+"Authorization was not completed" = "Chưa hoàn tất cấp quyền";
+
+/* Scrobbling error when the entered ListenBrainz token is rejected. Keep "ListenBrainz". Used in CoreText. */
+"Invalid ListenBrainz token" = "Token ListenBrainz không hợp lệ";
+
+/* Title of an auto-generated mix based on a song or artist. %@ is the song title or artist name. Used in CoreText. */
+"%@ Mix" = "Mix %@";
+
+/* Separator placed between artist names in a list, e.g. "Artist A, Artist B". Keep the trailing space if your language uses one. Used in CoreText. */
+", " = ", ";
+
+/* Mix description listing some of its artists when there are more. %@ is a list of up to three artist names. Used in CoreText. */
+"%@ and more" = "%@ và nhiều nghệ sĩ khác";
+
+/* Part of a saved playlist's subtitle naming its creator, e.g. "Playlist · by Ann · 12 songs". %@ is the user name. Short. Used in CoreText. */
+"by %@" = "của %@";
+
+/* Queue name of a radio station. %@ is the album/artist/song/playlist name it is based on. Used in CoreText. */
+"%@ Radio" = "Radio %@";
+
+/* First line of the copied list of songs that could not be imported. %@ is the playlist name. Used in CoreText. */
+"Missing songs from %@ import:" = "Bài hát bị thiếu khi nhập %@:";
+
+/* Playback speed, e.g. "1.25x". %@ is a localized number. Short. Used in CoreText. */
+"%@x" = "%@x";
+
+/* Codec name used when the lossy codec is unknown, e.g. in the player quality badge. Short. Used in CoreText. */
+"LOSSY" = "LOSSY";
+
+/* Value in the audio quality popup for lossless FLAC audio. FLAC is a format name; do not translate. Used in CoreText. */
+"FLAC (lossless)" = "FLAC (lossless)";
+
+/* Row label in the audio quality popup. Short. Used in CoreText. */
+"Bit depth" = "Độ sâu bit";
+
+/* Bit depth value, e.g. "24-bit". %lld is the number of bits. Short. Used in CoreText. */
+"%lld-bit" = "%lld-bit";
+
+/* Sample rate value. %@ is a localized number such as "44.1". Short. Used in CoreText. */
+"%@ kHz" = "%@ kHz";
+
+/* Value in the audio quality popup for compressed audio. %@ is a codec name such as AAC. Used in CoreText. */
+"%@ (lossy)" = "%@ (nén có tổn hao)";
+
+/* Row label in the audio quality popup. Short. Used in CoreText. */
+"Bitrate" = "Tốc độ bit";
+
+/* Audio channel layout with two channels. Short. Used in CoreText. */
+"Stereo" = "Stereo";
+
+/* Audio channel layout with one channel (not the app name). Short. Used in CoreText. */
+"Mono" = "Mono";
+
+/* Audio quality note: playback switched to another stream source after some failed. %lld is how many sources failed. Used in CoreText. */
+"Switched after %lld sources failed" = "Đã chuyển nguồn sau khi %lld nguồn bị lỗi";
+
+/* Theme name: follows the system light/dark setting. Short. Used in AppearanceScreen. */
+"System" = "Hệ thống";
+
+/* Theme name: pure black theme. Short. Used in AppearanceScreen. */
+"Black" = "Đen";
+
+/* Theme name. Short. Used in AppearanceScreen. */
+"Dark" = "Tối";
+
+/* Theme name: light theme. Short. Used in AppearanceScreen. */
+"White" = "Trắng";
+
+/* Theme name: blue color theme. Short. Used in AppearanceScreen. */
+"Ocean" = "Đại dương";
+
+/* Theme name: purple color theme. Short. Used in AppearanceScreen. */
+"Purple" = "Tím";
+
+/* Theme name: green color theme. Short. Used in AppearanceScreen. */
+"Forest" = "Rừng xanh";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Red" = "Đỏ";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Orange" = "Cam";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Amber" = "Hổ phách";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Lime" = "Xanh chanh";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Green" = "Xanh lá";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Teal" = "Xanh mòng két";
+
+/* Accent color name (light blue). Short. Used in AppearanceScreen. */
+"Sky" = "Xanh da trời";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Blue" = "Xanh dương";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Violet" = "Tím";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Pink" = "Hồng";
+
+/* Player error: the stream could not be verified (playback session check failed). Used in PlayerEngine. */
+"Verification didn't complete" = "Chưa hoàn tất xác minh";
+
+/* Player error: a downloaded file is missing from the device. Used in PlayerEngine. */
+"Download missing" = "Thiếu tệp tải xuống";
+
+/* Player error for any other playback failure. Used in PlayerEngine. */
+"Playback error" = "Lỗi phát nhạc";
+
+/* Sign-in error when the user closed the browser sign-in sheet. Used in AccountStore. */
+"Sign-in was cancelled" = "Đã hủy đăng nhập";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.low" = "Thấp";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.medium" = "Vừa";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.high" = "Cao";
+

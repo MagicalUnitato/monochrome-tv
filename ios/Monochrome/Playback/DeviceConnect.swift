@@ -166,7 +166,7 @@ final class DeviceConnect {
     fileprivate func onRelease(_ by: String?) {
         guard enabled else { return }
         quietly { player.pause() }
-        if let by { router.showToast("Playing on \(by)") }
+        if let by { router.showToast(String(localized: "Playing on \(by)")) }
     }
 
     fileprivate func onCommand(_ action: String, _ value: Double?) {

@@ -1,5 +1,6 @@
 package st.monochrome.app.data
 
+import st.monochrome.app.i18n.AppText
 import st.monochrome.core.albumArtistLine
 import st.monochrome.core.albumTypeLabel
 import st.monochrome.core.albumYear
@@ -9,6 +10,9 @@ import st.monochrome.core.probeLabel
 import st.monochrome.core.qualityInfo
 import st.monochrome.core.streamInfoLabel
 import st.monochrome.core.trackArtistLine
+import androidx.annotation.StringRes
+import java.util.Locale
+import st.monochrome.app.R
 
 typealias ArtistRef = st.monochrome.core.ArtistRef
 typealias Track = st.monochrome.core.Track
@@ -38,12 +42,20 @@ typealias StreamInfo = st.monochrome.core.StreamInfo
 typealias StreamProbe = st.monochrome.core.StreamProbe
 typealias AuthEvent = st.monochrome.core.AuthEvent
 
-val Track.artistLine: String get() = trackArtistLine(this)
+val Track.artistLine: String
+    get() = if (artists.all { it.name.isBlank() }) AppText.string(R.string.common_unknown_artist) else trackArtistLine(this)
 
 val Album.artistLine: String get() = albumArtistLine(this)
 val Album.year: String? get() = albumYear(this)
 val Album.typeLabel: String get() = albumTypeLabel(this)
 val Album.type: String? get() = releaseType
+@get:StringRes val Album.typeLabelRes: Int
+    get() = when (releaseType?.uppercase(Locale.ROOT)) {
+        "SINGLE" -> R.string.album_type_single
+        "EP" -> R.string.album_type_ep
+        "COMPILATION" -> R.string.album_type_compilation
+        else -> R.string.album_type_album
+    }
 
 val AlbumPage.totalDurationMs: Long get() = tracks.sumOf { it.durationMs }
 
@@ -54,6 +66,18 @@ val Lyrics.wordSynced: Boolean get() = synced?.any { it.words.isNotEmpty() } == 
 val StreamQuality.param: String get() = qualityInfo(this).param
 val StreamQuality.label: String get() = qualityInfo(this).label
 val StreamQuality.detail: String get() = qualityInfo(this).detail
+@get:StringRes val StreamQuality.labelRes: Int
+    get() = when (this) {
+        StreamQuality.LOSSLESS -> R.string.quality_lossless
+        StreamQuality.HIGH -> R.string.quality_high
+        StreamQuality.LOW -> R.string.quality_low
+    }
+@get:StringRes val StreamQuality.detailRes: Int
+    get() = when (this) {
+        StreamQuality.LOSSLESS -> R.string.quality_lossless_detail
+        StreamQuality.HIGH -> R.string.quality_high_detail
+        StreamQuality.LOW -> R.string.quality_low_detail
+    }
 
 val StreamProbe.label: String get() = probeLabel(this)
 fun StreamProbe.details(excluded: Int): List<Pair<String, String>> = probeDetails(this, excluded).map { it.name to it.value }

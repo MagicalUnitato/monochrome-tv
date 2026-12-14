@@ -38,7 +38,7 @@ class DownloadFolder(private val context: Context, private val core: MonoCore, p
 
     fun reset() = downloads.setFolder(null)
 
-    fun label(tree: String): String {
+    fun label(tree: String): String? {
         val uri = Uri.parse(tree)
         val root = runCatching { DocumentsContract.buildDocumentUriUsingTree(uri, DocumentsContract.getTreeDocumentId(uri)) }.getOrNull()
         val name = root?.let {
@@ -48,7 +48,7 @@ class DownloadFolder(private val context: Context, private val core: MonoCore, p
                 }
             }.getOrNull()
         }
-        return name ?: runCatching { DocumentsContract.getTreeDocumentId(uri).substringAfter(':') }.getOrNull()?.ifEmpty { null } ?: "Selected folder"
+        return name ?: runCatching { DocumentsContract.getTreeDocumentId(uri).substringAfter(':') }.getOrNull()?.ifEmpty { null }
     }
 
     private fun pending(s: DownloadsState) = s.items.filter { it.done && it.uri == null && it.track.id !in skipped }

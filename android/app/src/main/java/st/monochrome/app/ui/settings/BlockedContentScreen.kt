@@ -41,6 +41,10 @@ import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.ConfirmDialog
 import st.monochrome.app.ui.components.MessageState
 import st.monochrome.app.ui.theme.Mono
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalConfiguration
+import st.monochrome.app.R
 
 private data class BlockedRow(val id: String, val title: String, val artist: String, val at: Long)
 
@@ -57,58 +61,59 @@ fun BlockedContentScreen(contentPadding: PaddingValues) {
 
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.statusBarsPadding().fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back", tint = Mono.Text) }
-            Text("Blocked content", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+            IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text) }
+            Text(stringResource(R.string.settings_blocked_title), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
             if (!blocked.isEmpty) TextButton(onClick = { clearing = true }) {
-                Text("Clear all", color = MaterialTheme.colorScheme.error)
+                Text(stringResource(R.string.blocked_clear_all), color = MaterialTheme.colorScheme.error)
             }
         }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = contentPadding) {
             if (blocked.isEmpty) item {
                 Spacer(Modifier.height(40.dp))
                 MessageState(
-                    "No blocked content",
-                    "Blocked artists, albums and tracks are hidden from search, recommendations and your queue.",
+                    stringResource(R.string.blocked_empty_title),
+                    stringResource(R.string.blocked_empty_detail),
                     icon = Icons.Rounded.Block,
                 )
             }
-            section("Artists", artists) { menu.unblockArtist(it.id) }
-            section("Albums", albums) { menu.unblockAlbum(it.id) }
-            section("Tracks", tracks) { menu.unblockTrack(it.id) }
+            section("artists", R.string.blocked_section_artists, artists) { menu.unblockArtist(it.id) }
+            section("albums", R.string.blocked_section_albums, albums) { menu.unblockAlbum(it.id) }
+            section("tracks", R.string.blocked_section_tracks, tracks) { menu.unblockTrack(it.id) }
         }
     }
 
     if (clearing) ConfirmDialog(
-        title = "Clear all blocked content?",
-        body = "Are you sure you want to unblock all artists, albums, and tracks?",
-        confirm = "Unblock all",
+        title = stringResource(R.string.blocked_clear_dialog_title),
+        body = stringResource(R.string.blocked_clear_dialog_body),
+        confirm = stringResource(R.string.blocked_clear_dialog_confirm),
         destructive = true,
         onConfirm = {
             menu.unblockAll()
-            mono.toast("All content unblocked")
+            mono.toast(mono.str(R.string.blocked_toast_all_unblocked))
             clearing = false
         },
         onDismiss = { clearing = false },
     )
 }
 
-private fun LazyListScope.section(title: String, rows: List<BlockedRow>, unblock: (BlockedRow) -> Unit) {
+private fun LazyListScope.section(key: String, @StringRes title: Int, rows: List<BlockedRow>, unblock: (BlockedRow) -> Unit) {
     if (rows.isEmpty()) return
-    item(key = "h-$title") {
+    item(key = "h-$key") {
         Text(
-            "${title.uppercase()} (${rows.size})",
+            stringResource(R.string.blocked_section_header, stringResource(title).uppercase(LocalConfiguration.current.locales[0]), rows.size),
             style = MaterialTheme.typography.labelSmall,
             color = Mono.Muted,
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 8.dp),
         )
     }
-    items(rows, key = { "$title-${it.id}" }) { row -> BlockedItem(row) { unblock(row) } }
+    items(rows, key = { "$key-${it.id}" }) { row -> BlockedItem(row) { unblock(row) } }
 }
 
 @Composable
 private fun BlockedItem(row: BlockedRow, onUnblock: () -> Unit) {
     val mono = LocalMono.current
-    val date = remember(row.at) { if (row.at > 0) DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(row.at)) else null }
+    val locale = LocalConfiguration.current.locales[0]
+    val date = remember(row.at, locale) { if (row.at > 0) DateFormat.getDateInstance(DateFormat.MEDIUM, locale).format(Date(row.at)) else null }
     Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text(row.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -122,12 +127,12 @@ private fun BlockedItem(row: BlockedRow, onUnblock: () -> Unit) {
         }
         Spacer(Modifier.width(12.dp))
         Text(
-            "Unblock",
+            stringResource(R.string.blocked_unblock),
             style = MaterialTheme.typography.labelLarge,
             color = Mono.Text,
             modifier = Modifier.clip(CircleShape).border(1.dp, Mono.Line, CircleShape).clickable {
                 onUnblock()
-                mono.toast("Unblocked ${row.title}")
+                mono.toast(mono.str(R.string.blocked_toast_unblocked, row.title))
             }.padding(horizontal = 14.dp, vertical = 7.dp),
         )
     }

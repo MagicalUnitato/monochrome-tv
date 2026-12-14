@@ -26,7 +26,6 @@ import st.monochrome.app.data.Album
 import st.monochrome.app.data.Artist
 import st.monochrome.app.data.artistLine
 import st.monochrome.app.data.type
-import st.monochrome.app.data.typeLabel
 import st.monochrome.app.data.year
 import st.monochrome.app.ui.theme.Mono
 
@@ -70,7 +69,7 @@ fun MediaCard(
 fun AlbumCard(album: Album, onClick: () -> Unit, modifier: Modifier = Modifier, width: Dp = 150.dp, showArtist: Boolean = true) {
     val sub = listOfNotNull(
         if (showArtist) album.artistLine.ifBlank { null } else album.year,
-        if (showArtist) null else album.typeLabel.takeIf { album.type != null && album.typeLabel != "Album" },
+        if (showArtist) null else album.typeName().takeIf { album.type?.uppercase() in setOf("SINGLE", "EP", "COMPILATION") },
     ).joinToString(" · ")
     MediaCard(album.title, sub, album.artwork, onClick, modifier, width)
 }

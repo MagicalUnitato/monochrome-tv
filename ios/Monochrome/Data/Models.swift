@@ -20,7 +20,7 @@ struct Track: Codable, Hashable, Identifiable, Sendable {
     var isrc: String?
 
     var artistLine: String {
-        artists.isEmpty ? "Unknown artist" : artists.map(\.name).joined(separator: ", ")
+        artists.isEmpty ? String(localized: "Unknown artist") : artists.map(\.name).joined(separator: ", ")
     }
 }
 
@@ -35,14 +35,17 @@ struct Album: Codable, Hashable, Identifiable, Sendable {
     var label: String?
     var trackCount: Int?
 
-    var artistLine: String { artists.isEmpty ? "Unknown artist" : artists.map(\.name).joined(separator: ", ") }
+    var artistLine: String { artists.isEmpty ? String(localized: "Unknown artist") : artists.map(\.name).joined(separator: ", ") }
     var year: String? { releaseDate.map { String($0.prefix(4)) } }
+    var isPlainAlbum: Bool {
+        !["SINGLE", "EP", "COMPILATION"].contains(type?.uppercased() ?? "")
+    }
     var typeLabel: String {
         switch type?.uppercased() {
-        case "SINGLE": "Single"
-        case "EP": "EP"
-        case "COMPILATION": "Compilation"
-        default: "Album"
+        case "SINGLE": String(localized: "Single")
+        case "EP": String(localized: "EP")
+        case "COMPILATION": String(localized: "Compilation")
+        default: String(localized: "Album")
         }
     }
 }
@@ -88,17 +91,17 @@ enum StreamQuality: String, Codable, CaseIterable, Sendable {
 
     var label: String {
         switch self {
-        case .lossless: "Lossless"
-        case .high: "High"
-        case .low: "Data saver"
+        case .lossless: String(localized: "Lossless")
+        case .high: String(localized: "High")
+        case .low: String(localized: "Data saver")
         }
     }
 
     var detail: String {
         switch self {
-        case .lossless: "FLAC, up to 24-bit"
-        case .high: "Compressed, about 320 kbps"
-        case .low: "Compressed, lower bitrate"
+        case .lossless: String(localized: "FLAC, up to 24-bit")
+        case .high: String(localized: "Compressed, about 320 kbps")
+        case .low: String(localized: "Compressed, lower bitrate")
         }
     }
 }
@@ -238,12 +241,12 @@ enum MonoError: LocalizedError, Sendable {
 
     var errorDescription: String? {
         switch self {
-        case .network: "Connection problem"
-        case .notFound: "Not found"
-        case .unavailable: "Stream unavailable"
-        case .session: "Playback session expired"
-        case .offline: "Not downloaded"
-        case .server(let m): m
+        case .network: String(localized: "Connection problem")
+        case .notFound: String(localized: "Not found")
+        case .unavailable: String(localized: "Stream unavailable")
+        case .session: String(localized: "Playback session expired")
+        case .offline: String(localized: "Not downloaded")
+        case .server(let m): coreText(m)
         }
     }
 }

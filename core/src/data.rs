@@ -1,4 +1,5 @@
 use crate::error::{CoreError, Result};
+use crate::messages::CoreMessage;
 use crate::json::{double_of, obj_of, str_of, Obj};
 use crate::library::{saved_subtitle, ItemRef, LibraryState, SavedAlbum, SavedArtist, SavedTrack};
 use crate::models::*;
@@ -177,7 +178,7 @@ pub(crate) struct ParsedLibrary {
 }
 
 pub(crate) fn parse_library(json: &str) -> Result<ParsedLibrary> {
-    let bad = || CoreError::Malformed("Failed to import library. Please check the file format.".into());
+    let bad = || CoreError::Malformed(CoreMessage::LibraryImportFailed.into());
     let root: Value = serde_json::from_str(json).map_err(|_| bad())?;
     let Value::Object(root) = root else { return Err(bad()) };
     let keys = ["favorites_tracks", "favorites_albums", "favorites_artists", "favorites_playlists", "favorites_mixes", "history_tracks", "user_playlists", "user_folders"];
@@ -392,7 +393,7 @@ impl MonoCore {
     }
 
     pub fn import_settings_json(self: Arc<Self>, json: String) -> Result<i32> {
-        let bad = || CoreError::Malformed("Failed to import settings. Please check the file format.".into());
+        let bad = || CoreError::Malformed(CoreMessage::SettingsImportFailed.into());
         let Ok(Value::Object(root)) = serde_json::from_str::<Value>(&json) else { return Err(bad()) };
         let mut prefs = DataPrefs::load(&self.ctx.data_dir);
         let mut applied = 0;

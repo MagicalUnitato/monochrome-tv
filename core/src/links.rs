@@ -1,5 +1,6 @@
 use crate::catalog::parse_track;
 use crate::error::{CoreError, Result};
+use crate::messages::CoreMessage;
 use crate::http::enc_component;
 use crate::models::*;
 use crate::rt::run;
@@ -118,10 +119,10 @@ impl MonoCore {
             let res = self.ctx.http.get(&url).header("Accept", "application/json").send().await?;
             let code = res.status().as_u16();
             if !res.status().is_success() {
-                return Err(CoreError::api(code, format!("Request failed ({code})")));
+                return Err(CoreError::api(code, CoreMessage::RequestFailedCode { code }));
             }
             let v: serde_json::Value = serde_json::from_str(&res.text().await?)?;
-            let mut track = v.as_object().and_then(parse_track).ok_or_else(|| CoreError::Malformed("Malformed track".into()))?;
+            let mut track = v.as_object().and_then(parse_track).ok_or_else(|| CoreError::Malformed(CoreMessage::MalformedTrack.into()))?;
             let album = match track.album_id.clone() {
                 Some(a) => self.catalog.album_inner(&a).await.ok(),
                 None => None,

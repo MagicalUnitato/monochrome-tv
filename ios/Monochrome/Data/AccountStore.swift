@@ -140,7 +140,7 @@ enum WebAuth {
         try await withCheckedThrowingContinuation { cont in
             let handler: ASWebAuthenticationSession.CompletionHandler = { callback, error in
                 if let callback { cont.resume(returning: callback) }
-                else { cont.resume(throwing: error ?? MonoError.server("Sign-in was cancelled")) }
+                else { cont.resume(throwing: error ?? MonoError.server(String(localized: "Sign-in was cancelled", comment: "Sign-in error when the user closed the browser sign-in sheet."))) }
             }
             let session: ASWebAuthenticationSession
             if #available(iOS 17.4, *) {

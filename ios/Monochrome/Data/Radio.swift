@@ -7,6 +7,9 @@ struct Mix: Hashable, Sendable {
     var subtitle: String
     var cover: String?
     var kind: String
+    var seed: String? = nil
+    var summaryArtists: [String] = []
+    var summaryMore = false
 }
 
 struct MixPage: Sendable {
@@ -25,8 +28,6 @@ enum MixIds {
     static func artist(_ id: String) -> String { mixId(kind: "artist", id: id) }
 }
 
-func radioName(_ title: String) -> String { radioTitle(title: title) }
-
 extension CoreData {
     func radioBatch(seeds: [Track], queue: [String], limit: Int) async -> [Track] {
         await core.radioBatch(seeds: seeds.map(MonochromeCore.Track.init), queueIds: queue, limit: UInt32(limit)).map(Track.init)
@@ -38,6 +39,6 @@ extension CoreData {
 
     func mix(_ id: String, title: String?, subtitle: String?) async throws -> MixPage {
         let p = try await mapped { try await self.core.mix(id: id, title: title, subtitle: subtitle) }
-        return MixPage(mix: Mix(id: p.mix.id, title: p.mix.title, subtitle: p.mix.subtitle, cover: p.mix.cover, kind: p.mix.kind), tracks: p.tracks.map(Track.init))
+        return MixPage(mix: Mix(id: p.mix.id, title: p.mix.title, subtitle: p.mix.subtitle, cover: p.mix.cover, kind: p.mix.kind, seed: p.mix.seed, summaryArtists: p.mix.summaryArtists, summaryMore: p.mix.summaryMore), tracks: p.tracks.map(Track.init))
     }
 }

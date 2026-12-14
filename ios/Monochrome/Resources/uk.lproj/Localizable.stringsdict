@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld albums</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld альбом</string>
+			<key>few</key>
+			<string>%lld альбоми</string>
+			<key>many</key>
+			<string>%lld альбомів</string>
+			<key>other</key>
+			<string>%lld альбому</string>
+		</dict>
+	</dict>
+	<key>%lld bands · %@ preamp</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld смуга · передпідсилення %2$@</string>
+			<key>few</key>
+			<string>%1$lld смуги · передпідсилення %2$@</string>
+			<key>many</key>
+			<string>%1$lld смуг · передпідсилення %2$@</string>
+			<key>other</key>
+			<string>%1$lld смуги · передпідсилення %2$@</string>
+		</dict>
+	</dict>
+	<key>%lld hours</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld година</string>
+			<key>few</key>
+			<string>%lld години</string>
+			<key>many</key>
+			<string>%lld годин</string>
+			<key>other</key>
+			<string>%lld години</string>
+		</dict>
+	</dict>
+	<key>%lld hr %lld min</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@hours@ %2$#@minutes@</string>
+		<key>hours</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld год</string>
+			<key>few</key>
+			<string>%1$lld год</string>
+			<key>many</key>
+			<string>%1$lld год</string>
+			<key>other</key>
+			<string>%1$lld год</string>
+		</dict>
+		<key>minutes</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%2$lld хв</string>
+			<key>few</key>
+			<string>%2$lld хв</string>
+			<key>many</key>
+			<string>%2$lld хв</string>
+			<key>other</key>
+			<string>%2$lld хв</string>
+		</dict>
+	</dict>
+	<key>%lld items will be sent when you're online</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld запис буде надіслано, коли ви будете онлайн</string>
+			<key>few</key>
+			<string>%lld записи буде надіслано, коли ви будете онлайн</string>
+			<key>many</key>
+			<string>%lld записів буде надіслано, коли ви будете онлайн</string>
+			<key>other</key>
+			<string>%lld запису буде надіслано, коли ви будете онлайн</string>
+		</dict>
+	</dict>
+	<key>%lld min</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld хв</string>
+			<key>few</key>
+			<string>%lld хв</string>
+			<key>many</key>
+			<string>%lld хв</string>
+			<key>other</key>
+			<string>%lld хв</string>
+		</dict>
+	</dict>
+	<key>%lld minutes</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld хвилина</string>
+			<key>few</key>
+			<string>%lld хвилини</string>
+			<key>many</key>
+			<string>%lld хвилин</string>
+			<key>other</key>
+			<string>%lld хвилини</string>
+		</dict>
+	</dict>
+	<key>%lld playlists</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld плейлист</string>
+			<key>few</key>
+			<string>%lld плейлисти</string>
+			<key>many</key>
+			<string>%lld плейлистів</string>
+			<key>other</key>
+			<string>%lld плейлиста</string>
+		</dict>
+	</dict>
+	<key>%lld plays</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld прослуховування</string>
+			<key>few</key>
+			<string>%lld прослуховування</string>
+			<key>many</key>
+			<string>%lld прослуховувань</string>
+			<key>other</key>
+			<string>%lld прослуховування</string>
+		</dict>
+	</dict>
+	<key>%lld seconds</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld секунда</string>
+			<key>few</key>
+			<string>%lld секунди</string>
+			<key>many</key>
+			<string>%lld секунд</string>
+			<key>other</key>
+			<string>%lld секунди</string>
+		</dict>
+	</dict>
+	<key>%lld selected</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Вибрано: %lld</string>
+			<key>few</key>
+			<string>Вибрано: %lld</string>
+			<key>many</key>
+			<string>Вибрано: %lld</string>
+			<key>other</key>
+			<string>Вибрано: %lld</string>
+		</dict>
+	</dict>
+	<key>%lld songs</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld пісня</string>
+			<key>few</key>
+			<string>%lld пісні</string>
+			<key>many</key>
+			<string>%lld пісень</string>
+			<key>other</key>
+			<string>%lld пісні</string>
+		</dict>
+	</dict>
+	<key>%lld songs will be removed from this device. Your library isn't affected.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld пісню буде видалено з цього пристрою. Медіатека залишиться без змін.</string>
+			<key>few</key>
+			<string>%lld пісні буде видалено з цього пристрою. Медіатека залишиться без змін.</string>
+			<key>many</key>
+			<string>%lld пісень буде видалено з цього пристрою. Медіатека залишиться без змін.</string>
+			<key>other</key>
+			<string>%lld пісні буде видалено з цього пристрою. Медіатека залишиться без змін.</string>
+		</dict>
+	</dict>
+	<key>%lld tracks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld трек</string>
+			<key>few</key>
+			<string>%lld треки</string>
+			<key>many</key>
+			<string>%lld треків</string>
+			<key>other</key>
+			<string>%lld трека</string>
+		</dict>
+	</dict>
+	<key>+%lld min</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>+%lld хв</string>
+			<key>few</key>
+			<string>+%lld хв</string>
+			<key>many</key>
+			<string>+%lld хв</string>
+			<key>other</key>
+			<string>+%lld хв</string>
+		</dict>
+	</dict>
+	<key>Add %lld songs to playlist</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Додати в плейлист</string>
+			<key>few</key>
+			<string>Додати %lld пісні в плейлист</string>
+			<key>many</key>
+			<string>Додати %lld пісень у плейлист</string>
+			<key>other</key>
+			<string>Додати %lld пісні в плейлист</string>
+		</dict>
+	</dict>
+	<key>Added %lld songs to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Додано в «%2$@»</string>
+			<key>few</key>
+			<string>Додано %1$lld пісні в «%2$@»</string>
+			<key>many</key>
+			<string>Додано %1$lld пісень у «%2$@»</string>
+			<key>other</key>
+			<string>Додано %1$lld пісні в «%2$@»</string>
+		</dict>
+	</dict>
+	<key>Added %lld tracks to Liked</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Додано до вподобаних %lld трек</string>
+			<key>few</key>
+			<string>Додано до вподобаних %lld треки</string>
+			<key>many</key>
+			<string>Додано до вподобаних %lld треків</string>
+			<key>other</key>
+			<string>Додано до вподобаних %lld трека</string>
+		</dict>
+	</dict>
+	<key>Added %lld tracks to queue</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Додано в чергу %lld трек</string>
+			<key>few</key>
+			<string>Додано в чергу %lld треки</string>
+			<key>many</key>
+			<string>Додано в чергу %lld треків</string>
+			<key>other</key>
+			<string>Додано в чергу %lld трека</string>
+		</dict>
+	</dict>
+	<key>Applied %lld bands for %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Застосовано %1$lld смугу для %2$@</string>
+			<key>few</key>
+			<string>Застосовано %1$lld смуги для %2$@</string>
+			<key>many</key>
+			<string>Застосовано %1$lld смуг для %2$@</string>
+			<key>other</key>
+			<string>Застосовано %1$lld смуги для %2$@</string>
+		</dict>
+	</dict>
+	<key>Downloading %lld songs</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Завантаження %lld пісні</string>
+			<key>few</key>
+			<string>Завантаження %lld пісень</string>
+			<key>many</key>
+			<string>Завантаження %lld пісень</string>
+			<key>other</key>
+			<string>Завантаження %lld пісні</string>
+		</dict>
+	</dict>
+	<key>Downloading %lld tracks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Завантаження %lld треку</string>
+			<key>few</key>
+			<string>Завантаження %lld треків</string>
+			<key>many</key>
+			<string>Завантаження %lld треків</string>
+			<key>other</key>
+			<string>Завантаження %lld трека</string>
+		</dict>
+	</dict>
+	<key>Downloading · %lld failed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Завантаження · %lld помилка</string>
+			<key>few</key>
+			<string>Завантаження · %lld помилки</string>
+			<key>many</key>
+			<string>Завантаження · %lld помилок</string>
+			<key>other</key>
+			<string>Завантаження · %lld помилки</string>
+		</dict>
+	</dict>
+	<key>Downloading, %lld percent. Tap to cancel</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Завантаження, %lld відсоток. Натисніть, щоб скасувати</string>
+			<key>few</key>
+			<string>Завантаження, %lld відсотки. Натисніть, щоб скасувати</string>
+			<key>many</key>
+			<string>Завантаження, %lld відсотків. Натисніть, щоб скасувати</string>
+			<key>other</key>
+			<string>Завантаження, %lld відсотка. Натисніть, щоб скасувати</string>
+		</dict>
+	</dict>
+	<key>Exported %lld songs</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Пісню експортовано</string>
+			<key>few</key>
+			<string>Експортовано %lld пісні</string>
+			<key>many</key>
+			<string>Експортовано %lld пісень</string>
+			<key>other</key>
+			<string>Експортовано %lld пісні</string>
+		</dict>
+	</dict>
+	<key>Imported %lld songs</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Імпортовано %lld пісню</string>
+			<key>few</key>
+			<string>Імпортовано %lld пісні</string>
+			<key>many</key>
+			<string>Імпортовано %lld пісень</string>
+			<key>other</key>
+			<string>Імпортовано %lld пісні</string>
+		</dict>
+	</dict>
+	<key>Max %lld albums reached</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Досягнуто максимуму: %lld альбом</string>
+			<key>few</key>
+			<string>Досягнуто максимуму: %lld альбоми</string>
+			<key>many</key>
+			<string>Досягнуто максимуму: %lld альбомів</string>
+			<key>other</key>
+			<string>Досягнуто максимуму: %lld альбому</string>
+		</dict>
+	</dict>
+	<key>Save %lld songs to Files, one folder per album</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Зберегти %lld пісню у Файли, окрема папка для кожного альбому</string>
+			<key>few</key>
+			<string>Зберегти %lld пісні у Файли, окрема папка для кожного альбому</string>
+			<key>many</key>
+			<string>Зберегти %lld пісень у Файли, окрема папка для кожного альбому</string>
+			<key>other</key>
+			<string>Зберегти %lld пісні у Файли, окрема папка для кожного альбому</string>
+		</dict>
+	</dict>
+	<key>Saved to Library and liked %lld songs</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Збережено в медіатеку й вподобано %lld пісню</string>
+			<key>few</key>
+			<string>Збережено в медіатеку й вподобано %lld пісні</string>
+			<key>many</key>
+			<string>Збережено в медіатеку й вподобано %lld пісень</string>
+			<key>other</key>
+			<string>Збережено в медіатеку й вподобано %lld пісні</string>
+		</dict>
+	</dict>
+	<key>Switched after %lld sources failed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Перемкнуто після збою %lld джерела</string>
+			<key>few</key>
+			<string>Перемкнуто після збою %lld джерел</string>
+			<key>many</key>
+			<string>Перемкнуто після збою %lld джерел</string>
+			<key>other</key>
+			<string>Перемкнуто після збою %lld джерела</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

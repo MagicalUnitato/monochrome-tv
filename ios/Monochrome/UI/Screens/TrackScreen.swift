@@ -16,7 +16,7 @@ struct TrackScreen: View {
             switch state {
             case .loading: pending { LoadingState() }
             case .failed(let m):
-                pending { MessageState(icon: "wifi.exclamationmark", title: m, message: "Check your connection and try again.", action: "Retry") { attempt += 1 } }
+                pending { MessageState(icon: "wifi.exclamationmark", title: m, message: String(localized: "Check your connection and try again."), action: String(localized: "Retry")) { attempt += 1 } }
             case .ready(let p): TrackContent(track: p.track, album: p.album)
             }
         }
@@ -29,7 +29,7 @@ struct TrackScreen: View {
                 let (t, a) = try await MenuStore.shared.trackPage(id)
                 state = .ready(TrackPageData(track: t, album: a))
             } catch {
-                state = .failed("Couldn't load this track")
+                state = .failed(String(localized: "Couldn't load this track"))
             }
         }
     }
@@ -38,7 +38,7 @@ struct TrackScreen: View {
         content()
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay(alignment: .topLeading) {
-                IconButton(icon: "chevron.left", size: 18, frame: 44, glass: true) { dismiss() }
+                IconButton(icon: "chevron.backward", size: 18, frame: 44, glass: true) { dismiss() }
                     .padding(.leading, 4)
             }
     }
@@ -114,7 +114,7 @@ private struct TrackContent: View {
                     IconButton(icon: liked ? "heart.fill" : "heart", size: 24, color: liked ? accent : Mono.muted, frame: 48) {
                         library.toggleLike(track)
                     }
-                    .accessibilityLabel(liked ? "Remove from Liked Songs" : "Add to Liked Songs")
+                    .accessibilityLabel(liked ? String(localized: "Remove from Liked Songs") : String(localized: "Add to Liked Songs"))
                     DownloadButton(tracks: [track], size: 26, tint: accent)
                     ShareLink(item: MenuStore.link("track", track.id)) {
                         Image(systemName: "square.and.arrow.up").font(.system(size: 22)).foregroundStyle(Mono.muted).frame(width: 48, height: 48)
@@ -134,13 +134,13 @@ private struct TrackContent: View {
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
                 if !more.isEmpty {
-                    SectionHeader(title: "More from album")
+                    SectionHeader(title: String(localized: "More from album"))
                     ForEach(Array(more.prefix(8).enumerated()), id: \.element.id) { i, t in
                         TrackRow(track: t) { player.play(more, start: i, from: album?.album.title) }
                     }
                 }
                 if !similar.isEmpty {
-                    SectionHeader(title: "Similar tracks")
+                    SectionHeader(title: String(localized: "Similar tracks"))
                     ForEach(Array(similar.enumerated()), id: \.element.id) { i, t in
                         TrackRow(track: t) { player.play(similar, start: i, from: track.title) }
                     }

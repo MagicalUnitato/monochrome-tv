@@ -1,4 +1,5 @@
 use super::md5::md5_hex;
+use crate::messages::CoreMessage;
 use crate::models::Track;
 use regex::Regex;
 use serde::{Deserialize, Serialize};
@@ -215,14 +216,14 @@ impl SendError {
 
     fn status(status: u16, text: &str) -> Self {
         let retry = status >= 500 || status == 429 || status == 408;
-        let message = if text.trim().is_empty() { format!("Request failed ({status})") } else { text.chars().take(200).collect() };
+        let message = if text.trim().is_empty() { CoreMessage::RequestFailedCode { code: status }.text() } else { text.chars().take(200).collect() };
         SendError { retry, code: Some(status as i64), message }
     }
 }
 
 pub fn as_error(v: &Value) -> Option<SendError> {
     let code = v.get("error")?.as_i64().or_else(|| v.get("error")?.as_str()?.parse().ok())?;
-    let message = v.get("message").and_then(Value::as_str).unwrap_or("Request failed").to_string();
+    let message = v.get("message").and_then(Value::as_str).map(String::from).unwrap_or_else(|| CoreMessage::RequestFailed.text());
     Some(SendError { retry: matches!(code, 8 | 11 | 16 | 29), code: Some(code), message })
 }
 
@@ -242,7 +243,7 @@ pub async fn as_call(http: &reqwest::Client, api_url: &str, params: &[(String, S
             None if status >= 400 => Err(SendError::status(status, &text)),
             None => Ok(v),
         },
-        Err(_) if status < 400 => Err(SendError { retry: true, code: None, message: "Malformed response".into() }),
+        Err(_) if status < 400 => Err(SendError { retry: true, code: None, message: CoreMessage::MalformedResponse.text() }),
         Err(_) => Err(SendError::status(status, &text)),
     }
 }
@@ -305,7 +306,7 @@ pub async fn lb_validate(http: &reqwest::Client, base: &str, token: &str) -> Res
     let text = check(res).await?;
     let v: Value = serde_json::from_str(&text).unwrap_or(Value::Null);
     if v.get("valid").and_then(Value::as_bool) == Some(false) {
-        return Err(SendError { retry: false, code: Some(401), message: "Invalid ListenBrainz token".into() });
+        return Err(SendError { retry: false, code: Some(401), message: CoreMessage::InvalidListenBrainzToken.text() });
     }
     Ok(v.get("user_name").and_then(Value::as_str).map(String::from))
 }

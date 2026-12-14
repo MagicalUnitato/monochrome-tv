@@ -11,13 +11,13 @@ struct AlbumMoreSections: View {
     var body: some View {
         let name = album.artists.first?.name ?? album.artistLine
         VStack(alignment: .leading, spacing: 0) {
-            ReleaseShelf(title: "More from \(name)", albums: extras.moreAlbums)
-            ReleaseShelf(title: "EPs & Singles from \(name)", albums: extras.epsSingles)
+            ReleaseShelf(title: String(localized: "More from \(name)"), albums: extras.moreAlbums)
+            ReleaseShelf(title: String(localized: "EPs & Singles from \(name)"), albums: extras.epsSingles)
             if !artists.isEmpty {
-                SectionHeader(title: "Similar artists")
+                SectionHeader(title: String(localized: "Similar artists"))
                 HScroller { ForEach(artists) { ArtistCard(artist: $0) } }
             }
-            ReleaseShelf(title: "Similar albums", albums: albums, showArtist: true)
+            ReleaseShelf(title: String(localized: "Similar albums"), albums: albums, showArtist: true)
         }
         .task(id: album.id) {
             guard let pages = model.pages, let artist = album.artists.first else { return }

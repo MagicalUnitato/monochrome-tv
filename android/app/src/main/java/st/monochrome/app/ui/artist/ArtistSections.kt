@@ -52,9 +52,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import java.text.NumberFormat
 import kotlinx.coroutines.launch
+import st.monochrome.app.R
 import st.monochrome.app.data.Album
 import st.monochrome.app.data.Artist
 import st.monochrome.app.data.ArtistExtras
@@ -131,7 +134,7 @@ internal fun LazyListScope.artistAbout(extras: ArtistExtras?, onReadMore: () -> 
     if (extras == null) return
     extras.popularity?.let { p ->
         item(key = "popularity") {
-            Text("$p% Popularity", style = MaterialTheme.typography.labelMedium, color = Mono.Muted, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp))
+            Text(stringResource(R.string.artist_popularity, NumberFormat.getPercentInstance().format(p / 100.0)), style = MaterialTheme.typography.labelMedium, color = Mono.Muted, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp))
         }
     }
     extras.bio?.let { bio ->
@@ -144,7 +147,7 @@ internal fun LazyListScope.artistAbout(extras: ArtistExtras?, onReadMore: () -> 
                     color = Mono.Muted,
                 )
                 if (long) Text(
-                    "Read more",
+                    stringResource(R.string.artist_read_more),
                     style = MaterialTheme.typography.labelLarge,
                     color = Mono.Text,
                     modifier = Modifier.padding(top = 6.dp).clip(CircleShape).clickable(onClick = onReadMore).padding(vertical = 4.dp),
@@ -182,7 +185,7 @@ private fun LinksRow(links: List<SocialLink>) {
                 Box(
                     Modifier.height(34.dp).width(40.dp).clip(CircleShape).background(Mono.Elevated).clickable { expanded = true },
                     contentAlignment = Alignment.Center,
-                ) { Icon(Icons.Rounded.MoreHoriz, "More links", tint = Mono.Text) }
+                ) { Icon(Icons.Rounded.MoreHoriz, stringResource(R.string.artist_more_links), tint = Mono.Text) }
                 DropdownMenu(expanded, onDismissRequest = { expanded = false }, containerColor = Mono.Raised) {
                     rest.flatten().forEach { l ->
                         DropdownMenuItem(
@@ -214,7 +217,7 @@ private fun LinkChip(label: String, count: Int, onClick: () -> Unit) {
 
 internal fun LazyListScope.popularTracks(state: PopularState, from: String, mono: MonoActions) {
     if (state.tracks.isEmpty()) return
-    item(key = "popularHeader") { SectionHeader("Popular") }
+    item(key = "popularHeader") { SectionHeader(stringResource(R.string.artist_popular)) }
     itemsIndexed(state.tracks.take(state.count), key = { _, t -> "top" + t.id }) { i, t ->
         TrackRow(t, onClick = { mono.player.play(state.tracks, i, from = from) }, leading = Leading.Index, index = i)
     }
@@ -222,11 +225,11 @@ internal fun LazyListScope.popularTracks(state: PopularState, from: String, mono
         Row(Modifier.padding(start = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (state.tracks.size > state.count || state.hasMore) {
                 TextButton(onClick = state.more, enabled = !state.loading) {
-                    Text(if (state.count < 10) "Show more" else "Load more", color = Mono.Muted, style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(if (state.count < 10) R.string.artist_show_more else R.string.artist_load_more), color = Mono.Muted, style = MaterialTheme.typography.labelLarge)
                 }
             }
             if (state.count > 5) {
-                TextButton(onClick = state.less) { Text("Show less", color = Mono.Muted, style = MaterialTheme.typography.labelLarge) }
+                TextButton(onClick = state.less) { Text(stringResource(R.string.artist_show_less), color = Mono.Muted, style = MaterialTheme.typography.labelLarge) }
             }
             if (state.loading) CircularProgressIndicator(color = Mono.Muted, strokeWidth = 2.dp, modifier = Modifier.padding(start = 8.dp).size(16.dp))
         }
@@ -243,12 +246,12 @@ internal fun LazyListScope.inLibrary(artist: Artist, lib: LibraryState, open: Bo
             Modifier.fillMaxWidth().clickable(onClick = onToggle).padding(start = 20.dp, end = 20.dp, top = 28.dp, bottom = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("In your library", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.artist_in_your_library), style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.width(8.dp))
             Text("${albums.size + tracks.size}", style = MaterialTheme.typography.labelLarge, color = Mono.Muted, modifier = Modifier.weight(1f))
             Icon(
                 Icons.Rounded.ExpandMore,
-                if (open) "Collapse" else "Expand",
+                stringResource(if (open) R.string.artist_collapse else R.string.artist_expand),
                 tint = Mono.Muted,
                 modifier = Modifier.rotate(if (open) 180f else 0f),
             )
@@ -271,13 +274,13 @@ internal fun LazyListScope.inLibrary(artist: Artist, lib: LibraryState, open: Bo
 
 internal fun LazyListScope.similarArtists(list: List<Artist>, mono: MonoActions) {
     if (list.isEmpty()) return
-    item(key = "similarHeader") { SectionHeader("Similar artists") }
+    item(key = "similarHeader") { SectionHeader(stringResource(R.string.common_similar_artists)) }
     item(key = "similar") { ArtistRow(list, { mono.open(it) }) }
 }
 
 internal fun LazyListScope.discographyButton(onClick: () -> Unit) {
     item(key = "discography") {
-        PillButton("Download discography", Modifier.padding(start = 20.dp, end = 20.dp, top = 28.dp), icon = Icons.Rounded.Download, onClick = onClick)
+        PillButton(stringResource(R.string.artist_download_discography), Modifier.padding(start = 20.dp, end = 20.dp, top = 28.dp), icon = Icons.Rounded.Download, onClick = onClick)
     }
 }
 
@@ -287,14 +290,14 @@ internal fun BioSheet(name: String, bio: String, source: String?, onDismiss: () 
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet, containerColor = Mono.Raised) {
         Column(Modifier.navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
-            Text("Artist Biography", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.artist_biography), style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(16.dp))
             Text(name, style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.height(12.dp))
             Text(bio, style = MaterialTheme.typography.bodyLarge)
             if (source != null) {
                 Spacer(Modifier.height(12.dp))
-                Text("Source: $source", style = MaterialTheme.typography.bodySmall, color = Mono.Faint)
+                Text(stringResource(R.string.artist_bio_source, source), style = MaterialTheme.typography.bodySmall, color = Mono.Faint)
             }
         }
     }
@@ -319,32 +322,32 @@ internal fun DiscographySheet(artist: Artist, onDismiss: () -> Unit) {
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet, containerColor = Mono.Raised) {
         Column(Modifier.navigationBarsPadding().padding(horizontal = 20.dp).padding(bottom = 16.dp)) {
-            Text("Download Discography", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.artist_discography_title), style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(6.dp))
-            Text("Select which releases to download for ${artist.name}:", style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
+            Text(stringResource(R.string.artist_discography_body, artist.name), style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
             Spacer(Modifier.height(12.dp))
             val d = disco
             when {
                 d != null -> {
-                    CheckRow("Albums", d.albums.size, albums) { albums = it }
-                    CheckRow("EPs", d.eps.size, eps) { eps = it }
-                    CheckRow("Singles", d.singles.size, singles) { singles = it }
+                    CheckRow(stringResource(R.string.artist_discography_albums), d.albums.size, albums) { albums = it }
+                    CheckRow(stringResource(R.string.artist_discography_eps), d.eps.size, eps) { eps = it }
+                    CheckRow(stringResource(R.string.artist_discography_singles), d.singles.size, singles) { singles = it }
                 }
-                failed -> Text("Couldn't load releases.", color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(vertical = 24.dp))
+                failed -> Text(stringResource(R.string.artist_discography_failed), color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(vertical = 24.dp))
                 else -> Box(Modifier.fillMaxWidth().heightIn(min = 120.dp), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator(color = Mono.Muted, strokeWidth = 2.dp, modifier = Modifier.size(28.dp))
                 }
             }
             Spacer(Modifier.height(16.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                PillButton("Cancel", onClick = onDismiss)
+                PillButton(stringResource(R.string.action_cancel), onClick = onDismiss)
                 Spacer(Modifier.weight(1f))
                 if (working) CircularProgressIndicator(color = Mono.Text, strokeWidth = 2.dp, modifier = Modifier.padding(end = 12.dp).size(20.dp))
-                PillButton("Download", filled = true, icon = Icons.Rounded.Download) {
+                PillButton(stringResource(R.string.action_download), filled = true, icon = Icons.Rounded.Download) {
                     val ready = disco ?: return@PillButton
                     if (working) return@PillButton
                     if (!albums && !eps && !singles) {
-                        mono.toast("Please select at least one type of release to download.")
+                        mono.toast(mono.str(R.string.artist_discography_select_one))
                         return@PillButton
                     }
                     val picked: List<Album> = (if (albums) ready.albums else emptyList()) +
@@ -357,7 +360,7 @@ internal fun DiscographySheet(artist: Artist, onDismiss: () -> Unit) {
                     scope.launch {
                         val tracks = runCatching { mono.container.pages.releaseTracks(picked) }.getOrDefault(emptyList())
                         working = false
-                        if (tracks.isEmpty()) mono.toast("Nothing to download") else mono.download(tracks)
+                        if (tracks.isEmpty()) mono.toast(mono.str(R.string.artist_discography_nothing)) else mono.download(tracks)
                         onDismiss()
                     }
                 }

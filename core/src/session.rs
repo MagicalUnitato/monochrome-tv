@@ -1,4 +1,5 @@
 use crate::error::{CoreError, Result};
+use crate::messages::CoreMessage;
 use crate::http::Ctx;
 use crate::json::*;
 use crate::rt::{now_ms, now_s, run_ok};
@@ -123,10 +124,10 @@ impl Session {
             .await?;
         let code = res.status().as_u16();
         if !res.status().is_success() {
-            return Err(CoreError::api(code, format!("Session request failed ({code})")));
+            return Err(CoreError::api(code, CoreMessage::SessionRequestFailed { code }));
         }
         let v: serde_json::Value = serde_json::from_str(&res.text().await?)?;
-        let o = v.as_object().ok_or_else(|| CoreError::Malformed("Malformed response".into()))?;
+        let o = v.as_object().ok_or_else(|| CoreError::Malformed(CoreMessage::MalformedResponse.into()))?;
         let s = content_of(o, "session").unwrap_or_default();
         let exp = if s.is_empty() { now_s() + RENEW_MARGIN + 600 } else { long_of(o, "expires").unwrap_or(0) };
         self.data.set(SessionData { session: s, expires: exp });

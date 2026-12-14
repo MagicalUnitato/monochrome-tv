@@ -1,9 +1,14 @@
 package st.monochrome.app.data
 
 import android.content.Context
+import android.content.res.Resources
 import android.net.Uri
 import android.provider.DocumentsContract
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalResources
+import java.text.NumberFormat
 import kotlinx.coroutines.flow.StateFlow
+import st.monochrome.app.R
 import st.monochrome.core.DownloadProgress
 import st.monochrome.core.DownloadState
 import st.monochrome.core.DownloadSummary
@@ -96,12 +101,22 @@ fun DownloadsState.offlineAlbum(id: String): AlbumPage? {
     val tracks = items.filter { it.done && it.track.albumId == id }.map { it.track }
         .sortedWith(compareBy({ it.discNumber ?: 1 }, { it.trackNumber ?: 0 }))
     val first = tracks.firstOrNull() ?: return null
-    return AlbumPage(Album(id = id, title = first.albumTitle ?: "Album", artists = first.artists, artwork = first.artwork), tracks, null)
+    return AlbumPage(Album(id = id, title = first.albumTitle.orEmpty(), artists = first.artists, artwork = first.artwork), tracks, null)
 }
 
-fun formatBytes(bytes: Long): String = when {
-    bytes >= 1L shl 30 -> "%.1f GB".format(bytes / (1L shl 30).toDouble())
-    bytes >= 1L shl 20 -> "%.0f MB".format(bytes / (1L shl 20).toDouble())
-    bytes >= 1L shl 10 -> "%.0f KB".format(bytes / (1L shl 10).toDouble())
-    else -> "$bytes B"
+fun formatBytes(res: Resources, bytes: Long): String {
+    val locale = res.configuration.locales[0]
+    fun num(v: Double, digits: Int) = NumberFormat.getNumberInstance(locale).apply {
+        minimumFractionDigits = digits
+        maximumFractionDigits = digits
+    }.format(v)
+    return when {
+        bytes >= 1L shl 30 -> res.getString(R.string.size_gb, num(bytes / (1L shl 30).toDouble(), 1))
+        bytes >= 1L shl 20 -> res.getString(R.string.size_mb, num(bytes / (1L shl 20).toDouble(), 0))
+        bytes >= 1L shl 10 -> res.getString(R.string.size_kb, num(bytes / (1L shl 10).toDouble(), 0))
+        else -> res.getString(R.string.size_bytes, num(bytes.toDouble(), 0))
+    }
 }
+
+@Composable
+fun formatBytes(bytes: Long): String = formatBytes(LocalResources.current, bytes)

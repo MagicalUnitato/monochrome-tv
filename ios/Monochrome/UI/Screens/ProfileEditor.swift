@@ -25,16 +25,16 @@ struct ProfileEditor: View {
         let bannerInvalid = invalidURL(banner)
         let websiteInvalid = invalidURL(website)
         let canSave = !busy && !username.trimmingCharacters(in: .whitespaces).isEmpty && !avatarInvalid && !bannerInvalid && !websiteInvalid
-        EditorScaffold(title: "Edit profile", confirm: busy ? "Saving…" : "Save", canSave: canSave) { save() } content: {
-            EditorField(label: "Display name", text: Binding(get: { displayName }, set: { displayName = String($0.prefix(64)) }))
-            EditorField(label: "Username", text: Binding(get: { username }, set: { username = String($0.replacingOccurrences(of: " ", with: "").prefix(32)); usernameError = nil }), keyboard: .asciiCapable, error: usernameError != nil, hint: usernameError ?? (username.isEmpty ? "Username cannot be empty" : nil))
-            EditorField(label: "Avatar image URL", text: $avatar, keyboard: .URL, error: avatarInvalid, hint: avatarInvalid ? "Use an https:// image link" : nil)
-            EditorField(label: "Banner image URL", text: $banner, keyboard: .URL, error: bannerInvalid, hint: bannerInvalid ? "Use an https:// image link" : nil)
+        EditorScaffold(title: String(localized: "Edit profile"), confirm: busy ? String(localized: "Saving…") : String(localized: "Save"), canSave: canSave) { save() } content: {
+            EditorField(label: String(localized: "Display name"), text: Binding(get: { displayName }, set: { displayName = String($0.prefix(64)) }))
+            EditorField(label: String(localized: "Username"), text: Binding(get: { username }, set: { username = String($0.replacingOccurrences(of: " ", with: "").prefix(32)); usernameError = nil }), keyboard: .asciiCapable, error: usernameError != nil, hint: usernameError ?? (username.isEmpty ? String(localized: "Username cannot be empty") : nil))
+            EditorField(label: String(localized: "Avatar image URL"), text: $avatar, keyboard: .URL, error: avatarInvalid, hint: avatarInvalid ? String(localized: "Use an https:// image link") : nil)
+            EditorField(label: String(localized: "Banner image URL"), text: $banner, keyboard: .URL, error: bannerInvalid, hint: bannerInvalid ? String(localized: "Use an https:// image link") : nil)
             StatusPicker(status: $status)
             FavoriteAlbumsPicker(albums: $albums)
-            EditorField(label: "About me", text: Binding(get: { about }, set: { about = String($0.prefix(500)) }), axis: .vertical)
-            EditorField(label: "Website", text: $website, keyboard: .URL, error: websiteInvalid, hint: websiteInvalid ? "Use an https:// link" : nil)
-            EditorField(label: "Last.fm username", text: Binding(get: { lastfm }, set: { lastfm = $0.replacingOccurrences(of: " ", with: "") }), keyboard: .URL)
+            EditorField(label: String(localized: "About me"), text: Binding(get: { about }, set: { about = String($0.prefix(500)) }), axis: .vertical)
+            EditorField(label: String(localized: "Website"), text: $website, keyboard: .URL, error: websiteInvalid, hint: websiteInvalid ? String(localized: "Use an https:// link") : nil)
+            EditorField(label: String(localized: "Last.fm username"), text: Binding(get: { lastfm }, set: { lastfm = $0.replacingOccurrences(of: " ", with: "") }), keyboard: .URL)
             Text("Privacy").mono(.labelMedium).foregroundStyle(Mono.muted).padding(.top, 4)
             PrivacyToggle(title: "Public playlists", subtitle: "Show your public playlists on your profile", isOn: $publicPlaylists)
             PrivacyToggle(title: "Show Last.fm link & stats", subtitle: "Show your scrobbles and top music on your profile", isOn: $publicLastfm)
@@ -88,11 +88,11 @@ struct ProfileEditor: View {
             defer { busy = false }
             do {
                 if newName != account.profile?.username, try await account.isUsernameTaken(newName) {
-                    usernameError = "Username is already taken"
+                    usernameError = String(localized: "Username is already taken")
                     return
                 }
                 try await account.saveProfile(profile)
-                router.showToast("Profile saved")
+                router.showToast(String(localized: "Profile saved"))
                 dismiss()
             } catch {
                 self.error = error.localizedDescription
@@ -102,8 +102,8 @@ struct ProfileEditor: View {
 }
 
 private struct PrivacyToggle: View {
-    let title: String
-    let subtitle: String
+    let title: LocalizedStringKey
+    let subtitle: LocalizedStringKey
     @Binding var isOn: Bool
 
     var body: some View {
@@ -119,7 +119,7 @@ private struct PrivacyToggle: View {
 }
 
 private struct SearchField: View {
-    let placeholder: String
+    let placeholder: LocalizedStringKey
     @Binding var text: String
 
     var body: some View {
@@ -192,10 +192,10 @@ private struct StatusPicker: View {
             if let results, !query.isEmpty {
                 SearchResultsBox {
                     ForEach(results.tracks.prefix(3)) { t in
-                        PickerRow(artwork: t.artwork, title: t.title, subtitle: "Song · \(t.artistLine)") { pick(ProfileStatus.json(for: t)) }
+                        PickerRow(artwork: t.artwork, title: t.title, subtitle: String(localized: "Song · \(t.artistLine)")) { pick(ProfileStatus.json(for: t)) }
                     }
                     ForEach(results.albums.prefix(3)) { a in
-                        PickerRow(artwork: a.artwork, title: a.title, subtitle: "Album · \(a.artistLine)") { pick(ProfileStatus.json(for: a)) }
+                        PickerRow(artwork: a.artwork, title: a.title, subtitle: String(localized: "Album · \(a.artistLine)")) { pick(ProfileStatus.json(for: a)) }
                     }
                     if results.tracks.isEmpty && results.albums.isEmpty {
                         Text("No results").mono(.bodySmall).foregroundStyle(Mono.faint).padding(12)
@@ -248,10 +248,10 @@ private struct FavoriteAlbumsPicker: View {
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         IconButton(icon: "xmark", size: 13, color: Mono.muted, frame: 32) { albums.removeAll { $0.id == album.id } }
-                            .accessibilityLabel("Remove \(album.title)")
+                            .accessibilityLabel(String(localized: "Remove \(album.title)"))
                     }
                     TextField("", text: Binding(get: { album.description }, set: { album.description = String($0.prefix(200)) }), prompt: Text("Why is this a favorite?").foregroundStyle(Mono.faint), axis: .vertical)
-                        .accessibilityLabel("Why is \(album.title) a favorite?")
+                        .accessibilityLabel(String(localized: "Why is \(album.title) a favorite?"))
                         .font(.system(size: 14))
                         .foregroundStyle(Mono.text)
                         .tint(Mono.text)

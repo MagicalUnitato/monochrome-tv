@@ -60,6 +60,11 @@ import st.monochrome.app.ui.components.ConfirmDialog
 import st.monochrome.app.ui.components.monoSwitchColors
 import st.monochrome.app.ui.theme.Mono
 import st.monochrome.core.DownloadFormat
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.platform.LocalConfiguration
+import st.monochrome.app.R
 
 private val coverSizes = listOf(80, 160, 320, 640, 1280)
 
@@ -71,12 +76,12 @@ private val DownloadFormat.label: String
         DownloadFormat.OPUS -> "Opus 256kbps"
     }
 
-private val DownloadFormat.detail: String
-    get() = when (this) {
-        DownloadFormat.ORIGINAL -> "Original file · .flac"
-        DownloadFormat.ALAC -> "Lossless · .m4a"
-        DownloadFormat.AAC -> "Lossy · .m4a"
-        DownloadFormat.OPUS -> "Lossy · .opus"
+private val DownloadFormat.detail: Int
+    @StringRes get() = when (this) {
+        DownloadFormat.ORIGINAL -> R.string.data_settings_format_original_detail
+        DownloadFormat.ALAC -> R.string.data_settings_format_alac_detail
+        DownloadFormat.AAC -> R.string.data_settings_format_aac_detail
+        DownloadFormat.OPUS -> R.string.data_settings_format_opus_detail
     }
 
 private enum class Backup { Library, Settings }
@@ -111,7 +116,7 @@ fun DataSettingsScreen(contentPadding: PaddingValues) {
                     context.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(json.toByteArray()) }
                 }.isSuccess
             }
-            mono.toast(if (!ok) "Couldn't create the backup" else if (kind == Backup.Library) "Library exported" else "Settings exported")
+            mono.toast(mono.str(if (!ok) R.string.data_settings_toast_backup_failed else if (kind == Backup.Library) R.string.data_settings_toast_library_exported else R.string.data_settings_toast_settings_exported))
         }
     }
     val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -126,10 +131,10 @@ fun DataSettingsScreen(contentPadding: PaddingValues) {
                 }.isSuccess
             }
             if (kind == Backup.Library) {
-                mono.toast(if (ok) "Library imported successfully!" else "Failed to import library. Please check the file format.")
+                mono.toast(mono.str(if (ok) R.string.data_settings_toast_library_imported else R.string.data_settings_toast_library_import_failed))
             } else {
                 settings = core.dataSettings()
-                mono.toast(if (ok) "Settings imported successfully!" else "Failed to import settings. Please check the file format.")
+                mono.toast(mono.str(if (ok) R.string.data_settings_toast_settings_imported else R.string.data_settings_toast_settings_import_failed))
             }
         }
     }
@@ -147,26 +152,26 @@ fun DataSettingsScreen(contentPadding: PaddingValues) {
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState(), enabled = !busy).padding(contentPadding)) {
         Row(Modifier.statusBarsPadding().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back", tint = Mono.Text) }
-            Text("Data", style = MaterialTheme.typography.titleLarge)
+            IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text) }
+            Text(stringResource(R.string.data_settings_title), style = MaterialTheme.typography.titleLarge)
         }
-        DataGroup("Backups")
-        DataRow("Library Backup", "Export or import your library and history as JSON") {
-            SmallButton("Export") { backup(Backup.Library) }
-            SmallButton("Import") { restore(Backup.Library) }
+        DataGroup(stringResource(R.string.data_settings_group_backups))
+        DataRow(stringResource(R.string.data_settings_library_backup_title), stringResource(R.string.data_settings_library_backup_detail)) {
+            SmallButton(stringResource(R.string.data_settings_export)) { backup(Backup.Library) }
+            SmallButton(stringResource(R.string.data_settings_import)) { restore(Backup.Library) }
         }
-        DataRow("Settings Backup", "Export or import all app settings as JSON") {
-            SmallButton("Export") { backup(Backup.Settings) }
-            SmallButton("Import") { restore(Backup.Settings) }
+        DataRow(stringResource(R.string.data_settings_settings_backup_title), stringResource(R.string.data_settings_settings_backup_detail)) {
+            SmallButton(stringResource(R.string.data_settings_export)) { backup(Backup.Settings) }
+            SmallButton(stringResource(R.string.data_settings_import)) { restore(Backup.Settings) }
         }
         DataDivider()
-        DataGroup("Exported files")
+        DataGroup(stringResource(R.string.data_settings_group_exported_files))
         formats.forEach { f ->
             val pick = {
                 core.setDownloadFormat(f)
                 settings = core.dataSettings()
             }
-            DataRow(f.label, f.detail, onClick = pick) {
+            DataRow(f.label, stringResource(f.detail), onClick = pick) {
                 RadioButton(
                     selected = settings.format == f,
                     onClick = pick,
@@ -175,18 +180,18 @@ fun DataSettingsScreen(contentPadding: PaddingValues) {
             }
         }
         Text(
-            "Lossless downloads are converted when you export them. Other downloads keep their format.",
+            stringResource(R.string.data_settings_formats_note),
             style = MaterialTheme.typography.bodySmall,
             color = Mono.Faint,
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
         )
-        DataRow("Cover Art Size", "${settings.coverSize}x${settings.coverSize} · Size of embedded cover art", onClick = { pickingCover = true }) {
+        DataRow(stringResource(R.string.data_settings_cover_size_title), stringResource(R.string.data_settings_cover_size_detail, settings.coverSize), onClick = { pickingCover = true }) {
             Box {
-                IconButton(onClick = { pickingCover = true }) { Icon(Icons.Rounded.UnfoldMore, "Cover Art Size", tint = Mono.Muted) }
+                IconButton(onClick = { pickingCover = true }) { Icon(Icons.Rounded.UnfoldMore, stringResource(R.string.data_settings_cover_size_title), tint = Mono.Muted) }
                 DropdownMenu(pickingCover, onDismissRequest = { pickingCover = false }, containerColor = Mono.Raised) {
                     coverSizes.forEach { s ->
                         DropdownMenuItem(
-                            text = { Text("${s}x$s", color = if (s == settings.coverSize) Mono.Text else Mono.Muted) },
+                            text = { Text(stringResource(R.string.data_settings_cover_size_value, s), color = if (s == settings.coverSize) Mono.Text else Mono.Muted) },
                             onClick = {
                                 pickingCover = false
                                 core.setCoverSize(s)
@@ -198,25 +203,25 @@ fun DataSettingsScreen(contentPadding: PaddingValues) {
             }
         }
         DataRow(
-            "Export all downloads",
-            if (done.isEmpty()) "No downloaded songs yet" else "Save ${done.size} ${if (done.size == 1) "song" else "songs"} to a folder, one folder per album",
+            stringResource(R.string.data_settings_export_all_title),
+            if (done.isEmpty()) stringResource(R.string.data_settings_export_all_empty) else pluralStringResource(R.plurals.data_settings_export_all_detail, done.size, done.size),
         ) {
-            if (done.isNotEmpty()) SmallButton("Export") { mono.container.exporter.request(done, true) }
+            if (done.isNotEmpty()) SmallButton(stringResource(R.string.data_settings_export)) { mono.container.exporter.request(done, true) }
         }
         DataDivider()
-        DataGroup("Storage")
-        DataRow("Cache", "Artwork and audio · " + if (cacheBytes < 0) "Calculating…" else formatBytes(cacheBytes)) {
-            SmallButton("Clear Cache") {
+        DataGroup(stringResource(R.string.settings_group_storage))
+        DataRow(stringResource(R.string.data_settings_cache_title), stringResource(R.string.data_settings_cache_detail, if (cacheBytes < 0) stringResource(R.string.settings_audio_cache_calculating) else formatBytes(cacheBytes))) {
+            SmallButton(stringResource(R.string.data_settings_clear_cache)) {
                 scope.launch {
                     clearCaches(context, mono.container)
                     cacheBytes = cacheSize(context, mono.container)
-                    mono.toast("Cache cleared")
+                    mono.toast(mono.str(R.string.settings_toast_cache_cleared))
                 }
             }
         }
         DataRow(
-            "Reset local data",
-            "Clear settings, cache, downloads and library on this device. Cloud-synced data will not be affected.",
+            stringResource(R.string.data_settings_reset_title),
+            stringResource(R.string.data_settings_reset_detail),
             danger = true,
             onClick = { resetting = true },
         )
@@ -224,9 +229,9 @@ fun DataSettingsScreen(contentPadding: PaddingValues) {
     }
 
     if (resetting) ConfirmDialog(
-        "Reset Local Data",
-        "This will clear all local data including settings, cache, and library. Cloud-synced data will not be affected.\n\nAre you sure you want to continue?",
-        "Reset",
+        stringResource(R.string.data_settings_reset_dialog_title),
+        stringResource(R.string.data_settings_reset_dialog_body),
+        stringResource(R.string.action_reset),
         onConfirm = {
             resetting = false
             busy = true
@@ -240,7 +245,7 @@ fun DataSettingsScreen(contentPadding: PaddingValues) {
                 settings = core.dataSettings()
                 cacheBytes = cacheSize(context, mono.container)
                 busy = false
-                mono.toast("Local data reset")
+                mono.toast(mono.str(R.string.data_settings_toast_reset))
             }
         },
         onDismiss = { resetting = false },
@@ -252,7 +257,7 @@ fun DataSettingsScreen(contentPadding: PaddingValues) {
 fun OfflineModeRow() {
     val mono = LocalMono.current
     val on by mono.container.offline.mode.collectAsStateWithLifecycle()
-    DataRow("Offline mode", "Only play downloaded songs", onClick = { mono.container.offline.setMode(!on) }) {
+    DataRow(stringResource(R.string.data_settings_offline_title), stringResource(R.string.data_settings_offline_detail), onClick = { mono.container.offline.setMode(!on) }) {
         Switch(checked = on, onCheckedChange = mono.container.offline::setMode, colors = monoSwitchColors())
     }
 }
@@ -263,17 +268,17 @@ fun RemoveDownloadsRow() {
     val state by mono.downloads.state.collectAsStateWithLifecycle()
     var confirm by remember { mutableStateOf(false) }
     if (state.items.isEmpty()) return
-    DataRow("Remove all downloads", "${state.completed} ${if (state.completed == 1) "song" else "songs"} · ${formatBytes(state.totalBytes)}") {
-        SmallButton("Remove all", danger = true) { confirm = true }
+    DataRow(stringResource(R.string.data_settings_remove_downloads_title), pluralStringResource(R.plurals.data_settings_remove_downloads_detail, state.completed, state.completed, formatBytes(state.totalBytes))) {
+        SmallButton(stringResource(R.string.data_settings_remove_all), danger = true) { confirm = true }
     }
     if (confirm) ConfirmDialog(
-        "Remove all downloads?",
-        "Downloaded songs will be removed from this device. Your library isn't affected.",
-        "Remove all",
+        stringResource(R.string.data_settings_remove_downloads_dialog_title),
+        stringResource(R.string.data_settings_remove_downloads_dialog_body),
+        stringResource(R.string.data_settings_remove_all),
         onConfirm = {
             confirm = false
             mono.downloads.removeAll()
-            mono.toast("Downloads removed")
+            mono.toast(mono.str(R.string.data_settings_toast_downloads_removed))
         },
         onDismiss = { confirm = false },
         destructive = true,
@@ -286,29 +291,30 @@ fun DownloadLocationRow() {
     val state by mono.downloads.state.collectAsStateWithLifecycle()
     val mover = mono.container.downloadFolder
     val folder = state.settings.folder
-    val name = remember(folder) { folder?.let(mover::label) }
+    val selected = stringResource(R.string.data_settings_selected_folder)
+    val name = remember(folder, selected) { folder?.let { mover.label(it) ?: selected } }
     val inFolder = state.items.count { it.uri != null }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree ->
         if (tree != null) {
             mover.choose(tree)
-            mono.toast("Downloads will be saved to ${mover.label(tree.toString())}")
+            mono.toast(mono.str(R.string.data_settings_toast_location_set, mover.label(tree.toString()) ?: mono.str(R.string.data_settings_selected_folder)))
         }
     }
     val choose = { runCatching { pick.launch(null) }; Unit }
     DataRow(
-        "Download location",
-        if (name == null) "Inside the app · only Monochrome can see these files" else "$name · Artist/Album/Track, visible to other apps",
+        stringResource(R.string.data_settings_location_title),
+        if (name == null) stringResource(R.string.data_settings_location_in_app) else stringResource(R.string.data_settings_location_folder, name),
         onClick = choose,
     ) {
-        if (folder != null) SmallButton("In app") {
+        if (folder != null) SmallButton(stringResource(R.string.data_settings_location_reset)) {
             mover.reset()
-            mono.toast("New downloads stay inside the app")
+            mono.toast(mono.str(R.string.data_settings_toast_location_in_app))
         }
-        SmallButton(if (folder == null) "Choose" else "Change", onClick = choose)
+        SmallButton(stringResource(if (folder == null) R.string.data_settings_location_choose else R.string.data_settings_location_change), onClick = choose)
     }
     if (folder != null || inFolder > 0) Text(
-        if (folder != null) "Songs you already downloaded move there too. Removing a download deletes its file."
-        else "$inFolder ${if (inFolder == 1) "song stays" else "songs stay"} in the folder you picked before.",
+        if (folder != null) stringResource(R.string.data_settings_location_note)
+        else pluralStringResource(R.plurals.data_settings_location_left_behind, inFolder, inFolder),
         style = MaterialTheme.typography.bodySmall,
         color = Mono.Faint,
         modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
@@ -318,7 +324,7 @@ fun DownloadLocationRow() {
 @Composable
 fun DataLinkRow() {
     val mono = LocalMono.current
-    DataRow("Data", "Backups, export formats, cache and local data", onClick = mono.openData)
+    DataRow(stringResource(R.string.data_settings_title), stringResource(R.string.data_settings_link_detail), onClick = mono.openData)
 }
 
 private suspend fun cacheSize(context: Context, container: AppContainer): Long = withContext(Dispatchers.IO) {
@@ -344,7 +350,7 @@ private suspend fun clearCaches(context: Context, container: AppContainer) {
 @Composable
 private fun DataGroup(title: String) {
     Text(
-        title.uppercase(),
+        title.uppercase(LocalConfiguration.current.locales[0]),
         style = MaterialTheme.typography.labelSmall,
         color = Mono.Muted,
         modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 8.dp),

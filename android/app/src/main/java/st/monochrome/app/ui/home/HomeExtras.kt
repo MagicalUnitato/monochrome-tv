@@ -50,6 +50,8 @@ import st.monochrome.app.ui.components.Loadable
 import st.monochrome.app.ui.components.LoadingState
 import st.monochrome.app.ui.components.MessageState
 import st.monochrome.app.ui.theme.Mono
+import androidx.compose.ui.res.stringResource
+import st.monochrome.app.R
 
 @Composable
 internal fun rememberEditorsPicks(active: Boolean): Loadable<List<EditorPick>> {
@@ -61,19 +63,19 @@ internal fun rememberEditorsPicks(active: Boolean): Loadable<List<EditorPick>> {
         if (!active || loaded == shuffle) return@LaunchedEffect
         state = runCatching { mono.container.pages.editorsPicks() }
             .map { Loadable.Ready(if (shuffle) it.shuffled() else it) }
-            .getOrElse { Loadable.Failed("Failed to load editor's picks.") }
+            .getOrElse { Loadable.Failed(mono.str(R.string.home_picks_failed)) }
         if (state is Loadable.Ready) loaded = shuffle
     }
     return state
 }
 
 internal fun LazyListScope.editorsPicks(state: Loadable<List<EditorPick>>) {
-    item(key = "picksHeader") { ShelfHeader("Editor's picks") }
+    item(key = "picksHeader") { ShelfHeader(stringResource(R.string.home_tab_editors_picks)) }
     when (state) {
         Loadable.Loading -> item(key = "picksLoading") { LoadingState(Modifier.height(200.dp)) }
         is Loadable.Failed -> item(key = "picksFailed") { Placeholder(state.message) }
         is Loadable.Ready -> if (state.value.isEmpty()) {
-            item(key = "picksEmpty") { Placeholder("No editor's picks available.") }
+            item(key = "picksEmpty") { Placeholder(stringResource(R.string.home_picks_empty)) }
         } else {
             state.value.chunked(2).forEachIndexed { i, pair ->
                 item(key = "picks$i") {
@@ -107,7 +109,7 @@ private fun PickCard(pick: EditorPick, modifier: Modifier) {
                 val id = runCatching { mono.container.pages.resolvePick(pick) }.getOrNull()
                 busy = false
                 when {
-                    id == null -> mono.toast("Couldn't find this in the catalog")
+                    id == null -> mono.toast(mono.str(R.string.home_pick_not_found))
                     circle -> mono.openArtist(id)
                     else -> mono.openAlbum(id)
                 }
@@ -153,22 +155,22 @@ fun GenreScreen(id: Int, name: String, contentPadding: PaddingValues) {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = contentPadding) {
         item(key = "bar") {
             Row(Modifier.statusBarsPadding().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back", tint = Mono.Text) }
+                IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text) }
                 Text(name, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         when {
             failed -> item(key = "failed") {
-                MessageState("Failed to load genre content.", action = "Retry", onAction = { feed.ensureExplore(id, force = true) })
+                MessageState(stringResource(R.string.home_genre_failed), action = stringResource(R.string.action_retry), onAction = { feed.ensureExplore(id, force = true) })
             }
-            empty -> item(key = "empty") { MessageState("No content available for this genre.", icon = Icons.Rounded.MusicNote) }
+            empty -> item(key = "empty") { MessageState(stringResource(R.string.home_genre_empty), icon = Icons.Rounded.MusicNote) }
             else -> {
-                item(key = "newHeader") { ShelfHeader("New & Noteworthy") }
-                item(key = "new") { AlbumsShelf(data.newAlbums, "No new releases found.", "Failed to load new releases.") }
-                item(key = "tracksHeader") { ShelfHeader("Trending Tracks") }
-                item(key = "tracks") { SongsShelf(data.tracks, "No trending tracks found.", "Failed to load trending tracks.", name) }
-                item(key = "topHeader") { ShelfHeader("Trending Albums") }
-                item(key = "top") { AlbumsShelf(data.albums, "No trending albums found.", "Failed to load trending albums.") }
+                item(key = "newHeader") { ShelfHeader(stringResource(R.string.home_new_noteworthy)) }
+                item(key = "new") { AlbumsShelf(data.newAlbums, stringResource(R.string.home_new_empty), stringResource(R.string.home_new_failed)) }
+                item(key = "tracksHeader") { ShelfHeader(stringResource(R.string.home_trending_tracks)) }
+                item(key = "tracks") { SongsShelf(data.tracks, stringResource(R.string.home_trending_tracks_empty), stringResource(R.string.home_trending_tracks_failed), name) }
+                item(key = "topHeader") { ShelfHeader(stringResource(R.string.home_trending_albums)) }
+                item(key = "top") { AlbumsShelf(data.albums, stringResource(R.string.home_trending_albums_empty), stringResource(R.string.home_trending_albums_failed)) }
             }
         }
         item(key = "end") { Spacer(Modifier.height(24.dp)) }

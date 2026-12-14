@@ -1,5 +1,6 @@
 use crate::downloads::DownloadIndex;
 use crate::error::{CoreError, Result};
+use crate::messages::CoreMessage;
 use crate::http::{android_uri_encode, enc, host_of, read_prefix, Ctx};
 use crate::rt::{now_ms, run, run_ok};
 use crate::session::Session;
@@ -290,7 +291,7 @@ impl Streams {
             return Err(CoreError::SessionRequired);
         }
         if !res.status().is_success() {
-            return Err(CoreError::api(code, format!("No stream available ({code})")));
+            return Err(CoreError::api(code, CoreMessage::NoStream { code }));
         }
         let header = |k: &str| res.headers().get(k).and_then(|h| h.to_str().ok()).map(str::to_string);
         let source = header("x-source").unwrap_or_default();

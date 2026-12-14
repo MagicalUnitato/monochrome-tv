@@ -6,9 +6,9 @@ enum Tab: Hashable, CaseIterable {
 
     var title: String {
         switch self {
-        case .home: "Home"
-        case .search: "Search"
-        case .library: "Library"
+        case .home: String(localized: "Home")
+        case .search: String(localized: "Search")
+        case .library: String(localized: "Library")
         }
     }
 
@@ -153,7 +153,7 @@ final class AppModel {
         case .library(let c, let r): library.apply(c, revision: r)
         case .playlists(let c, let r): library.apply(c, revision: r)
         case .account(let c): account.apply(c)
-        case .accountMessage(let m): router.showToast(m)
+        case .accountMessage(let m): router.showToast(coreText(m))
         case .sync(let s): account.apply(s)
         case .apiRoot(let root): library.applyAPIRoot(root)
         case .home(let c): home.apply(c)
@@ -163,8 +163,8 @@ final class AppModel {
         case .auth(let e, let c):
             account.apply(e, c)
             switch e {
-            case .signedIn(restored: false): router.showToast((c.profile?.displayName ?? c.user?.name).map { "Signed in as \($0)" } ?? "Signed in")
-            case .signedOut(expired: false): router.showToast("Signed out")
+            case .signedIn(restored: false): router.showToast((c.profile?.displayName ?? c.user?.name).map { String(localized: "Signed in as \($0)") } ?? String(localized: "Signed in"))
+            case .signedOut(expired: false): router.showToast(String(localized: "Signed out"))
             case .signedIn, .signedOut, .profileUpdated: break
             }
         }

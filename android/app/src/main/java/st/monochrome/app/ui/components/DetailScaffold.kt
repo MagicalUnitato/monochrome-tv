@@ -30,8 +30,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import st.monochrome.app.R
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.theme.Appearance
 import st.monochrome.app.ui.theme.Mono
@@ -64,7 +66,7 @@ fun DetailScaffold(
                         Modifier.size(36.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.35f * (1 - barAlpha))),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back", tint = if (barAlpha > 0.5f) Mono.Text else Color.White)
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = if (barAlpha > 0.5f) Mono.Text else Color.White)
                     }
                 }
                 Spacer(Modifier.width(4.dp))

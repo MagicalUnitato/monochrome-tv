@@ -41,6 +41,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
@@ -52,6 +53,11 @@ import st.monochrome.app.playback.ReplayGainMode
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.monoSwitchColors
 import st.monochrome.app.ui.theme.Mono
+import android.content.res.Resources
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalConfiguration
+import java.text.NumberFormat
+import st.monochrome.app.R
 
 @Composable
 fun PlaybackSettingsScreen(contentPadding: PaddingValues) {
@@ -61,15 +67,15 @@ fun PlaybackSettingsScreen(contentPadding: PaddingValues) {
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(contentPadding)) {
         Row(Modifier.statusBarsPadding().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back", tint = Mono.Text) }
-            Text("Playback", style = MaterialTheme.typography.titleLarge)
+            IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text) }
+            Text(stringResource(R.string.settings_group_playback), style = MaterialTheme.typography.titleLarge)
         }
-        Title("Speed")
-        Option("Playback Speed", "Currently ${PlaybackSettings.speedLabel(c.speed)}") {
-            if (c.speed != 1f) TextButton(onClick = { settings.update { it.copy(speed = 1f) } }) { Text("Reset", color = Mono.Text) }
+        Title(stringResource(R.string.playback_settings_group_speed))
+        Option(stringResource(R.string.playback_settings_speed_title), stringResource(R.string.settings_download_quality_current, PlaybackSettings.speedLabel(c.speed))) {
+            if (c.speed != 1f) TextButton(onClick = { settings.update { it.copy(speed = 1f) } }) { Text(stringResource(R.string.action_reset), color = Mono.Text) }
         }
         Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("0.25x", style = MaterialTheme.typography.bodySmall, color = Mono.Faint)
+            Text(speedText(0.25f), style = MaterialTheme.typography.bodySmall, color = Mono.Faint)
             Slider(
                 value = c.speed,
                 onValueChange = { v -> settings.update { it.copy(speed = Math.round(v * 100) / 100f) } },
@@ -77,52 +83,53 @@ fun PlaybackSettingsScreen(contentPadding: PaddingValues) {
                 colors = SliderDefaults.colors(thumbColor = Mono.Text, activeTrackColor = Mono.Text, inactiveTrackColor = Mono.Line),
                 modifier = Modifier.weight(1f).padding(horizontal = 12.dp),
             )
-            Text("4x", style = MaterialTheme.typography.bodySmall, color = Mono.Faint)
+            Text(speedText(4f), style = MaterialTheme.typography.bodySmall, color = Mono.Faint)
         }
-        Option("Preserve Pitch", "Keep the original pitch when changing speed", onClick = { settings.update { it.copy(preservePitch = !it.preservePitch) } }) {
+        Option(stringResource(R.string.playback_settings_pitch_title), stringResource(R.string.playback_settings_pitch_detail), onClick = { settings.update { it.copy(preservePitch = !it.preservePitch) } }) {
             Switch(c.preservePitch, { on -> settings.update { it.copy(preservePitch = on) } }, colors = monoSwitchColors())
         }
         Line()
-        Title("Transitions")
-        Option("Gapless Playback", "Start the next track with no silence in between", onClick = { settings.update { it.copy(gapless = !it.gapless) } }) {
+        Title(stringResource(R.string.playback_settings_group_transitions))
+        Option(stringResource(R.string.playback_settings_gapless_title), stringResource(R.string.playback_settings_gapless_detail), onClick = { settings.update { it.copy(gapless = !it.gapless) } }) {
             Switch(c.gapless, { on -> settings.update { it.copy(gapless = on) } }, colors = monoSwitchColors())
         }
-        Option("Crossfade", "Overlap the end and start of tracks", onClick = { settings.update { it.copy(crossfade = !it.crossfade) } }) {
+        Option(stringResource(R.string.playback_settings_crossfade_title), stringResource(R.string.playback_settings_crossfade_detail), onClick = { settings.update { it.copy(crossfade = !it.crossfade) } }) {
             Switch(c.crossfade, { on -> settings.update { it.copy(crossfade = on) } }, colors = monoSwitchColors())
         }
-        Option("Crossfade Duration", "How long tracks overlap", enabled = c.crossfade) {
-            Choice(seconds(c.crossfadeSeconds), PlaybackSettings.CROSSFADE_OPTIONS, ::seconds, enabled = c.crossfade) { n ->
+        Option(stringResource(R.string.playback_settings_crossfade_duration_title), stringResource(R.string.playback_settings_crossfade_duration_detail), enabled = c.crossfade) {
+            val res = LocalResources.current
+            Choice(seconds(c.crossfadeSeconds, res), PlaybackSettings.CROSSFADE_OPTIONS, { seconds(it, res) }, enabled = c.crossfade) { n ->
                 settings.update { it.copy(crossfadeSeconds = n) }
             }
         }
         Line()
-        Title("Volume")
-        Option("ReplayGain Mode", "Normalize volume across tracks") {
-            Choice(c.replayGain.label, ReplayGainMode.entries, { it.label }) { m -> settings.update { it.copy(replayGain = m) } }
+        Title(stringResource(R.string.playback_settings_group_volume))
+        Option(stringResource(R.string.playback_settings_replaygain_title), stringResource(R.string.playback_settings_replaygain_detail)) {
+            LocalResources.current.let { r -> Choice(r.getString(c.replayGain.label), ReplayGainMode.entries, { r.getString(it.label) }) { m -> settings.update { it.copy(replayGain = m) } } }
         }
-        Option("ReplayGain Pre-Amp", "Extra gain in dB", enabled = c.replayGain != ReplayGainMode.Off) {
+        Option(stringResource(R.string.playback_settings_preamp_title), stringResource(R.string.playback_settings_preamp_detail), enabled = c.replayGain != ReplayGainMode.Off) {
             val on = c.replayGain != ReplayGainMode.Off
             IconButton(enabled = on, onClick = { settings.update { it.copy(preamp = (it.preamp - 0.5f).coerceAtLeast(-15f)) } }) {
-                Icon(Icons.Rounded.Remove, "Decrease", tint = Mono.Text)
+                Icon(Icons.Rounded.Remove, stringResource(R.string.playback_settings_decrease), tint = Mono.Text)
             }
             Text(
-                "%+.1f dB".format(c.preamp),
+                stringResource(R.string.playback_settings_db_value, c.preamp),
                 style = MaterialTheme.typography.labelLarge,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.widthIn(min = 64.dp),
             )
             IconButton(enabled = on, onClick = { settings.update { it.copy(preamp = (it.preamp + 0.5f).coerceAtMost(15f)) } }) {
-                Icon(Icons.Rounded.Add, "Increase", tint = Mono.Text)
+                Icon(Icons.Rounded.Add, stringResource(R.string.playback_settings_increase), tint = Mono.Text)
             }
         }
         Text(
-            "ReplayGain is applied when the stream provides loudness data.",
+            stringResource(R.string.playback_settings_replaygain_note),
             style = MaterialTheme.typography.bodySmall,
             color = Mono.Faint,
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
         )
         Line()
-        Title("Devices")
+        Title(stringResource(R.string.playback_settings_group_devices))
         val connect = mono.container.connect
         val syncOn by connect.enabled.collectAsStateWithLifecycle()
         val savedName by connect.name.collectAsStateWithLifecycle()
@@ -132,8 +139,8 @@ fun PlaybackSettingsScreen(contentPadding: PaddingValues) {
             connect.setName(name)
         }
         Option(
-            "Sync Across Devices",
-            "See and control playback on your other signed-in devices",
+            stringResource(R.string.playback_settings_sync_title),
+            stringResource(R.string.playback_settings_sync_detail),
             onClick = { connect.setEnabled(!syncOn) },
         ) {
             Switch(syncOn, connect::setEnabled, colors = monoSwitchColors())
@@ -141,7 +148,7 @@ fun PlaybackSettingsScreen(contentPadding: PaddingValues) {
         OutlinedTextField(
             value = name,
             onValueChange = { name = it.take(64) },
-            label = { Text("Device Name") },
+            label = { Text(stringResource(R.string.playback_settings_device_name)) },
             singleLine = true,
             enabled = syncOn,
             colors = OutlinedTextFieldDefaults.colors(
@@ -157,12 +164,18 @@ fun PlaybackSettingsScreen(contentPadding: PaddingValues) {
     }
 }
 
-private fun seconds(n: Int) = if (n == 1) "1 second" else "$n seconds"
+private fun seconds(n: Int, res: Resources) = res.getQuantityString(R.plurals.playback_settings_seconds, n, n)
+
+@Composable
+private fun speedText(s: Float): String {
+    val locale = LocalConfiguration.current.locales[0]
+    return stringResource(R.string.playback_settings_speed_value, NumberFormat.getNumberInstance(locale).apply { maximumFractionDigits = 2 }.format(s))
+}
 
 @Composable
 private fun Title(title: String) {
     Text(
-        title.uppercase(),
+        title.uppercase(LocalConfiguration.current.locales[0]),
         style = MaterialTheme.typography.labelSmall,
         color = Mono.Muted,
         modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 8.dp),

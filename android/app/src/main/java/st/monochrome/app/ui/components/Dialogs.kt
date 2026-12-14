@@ -10,7 +10,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.VisualTransformation
+import st.monochrome.app.R
 import st.monochrome.app.ui.theme.Mono
 
 @Composable
@@ -40,7 +42,7 @@ fun ConfirmDialog(
                 Text(confirm, color = if (destructive) MaterialTheme.colorScheme.error else Mono.Text)
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel", color = Mono.Muted) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel), color = Mono.Muted) } },
     )
 }
 

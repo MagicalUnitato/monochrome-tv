@@ -98,9 +98,9 @@ struct LyricsPanel: View {
                     }
                     .scrollIndicators(.hidden)
                 } else if lyrics.instrumental {
-                    MessageState(icon: "music.note", title: "Instrumental", message: "Sit back and enjoy.")
+                    MessageState(icon: "music.note", title: String(localized: "Instrumental"), message: String(localized: "Sit back and enjoy."))
                 } else {
-                    MessageState(icon: "quote.bubble", title: "No lyrics for this song", message: "lrc.red and LRCLIB don't have this one yet.")
+                    MessageState(icon: "quote.bubble", title: String(localized: "No lyrics for this song"), message: String(localized: "lrc.red and LRCLIB don't have this one yet."))
                 }
                 if lyrics.synced?.isEmpty == false || lyrics.plain != nil {
                     controls(lyrics)
@@ -224,7 +224,7 @@ private struct SharedLyrics: Identifiable {
 }
 
 private struct LyricsChip: View {
-    let title: String
+    let title: LocalizedStringKey
     let on: Bool
     let action: () -> Void
 

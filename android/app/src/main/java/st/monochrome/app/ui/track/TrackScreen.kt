@@ -55,16 +55,19 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
+import st.monochrome.app.R
 import st.monochrome.app.data.AlbumPage
 import st.monochrome.app.data.Menu
 import st.monochrome.app.data.Track
 import st.monochrome.app.data.likedIds
 import st.monochrome.app.data.year
+import st.monochrome.app.i18n.UiText
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.Artwork
 import st.monochrome.app.ui.components.DetailScaffold
@@ -90,12 +93,12 @@ fun TrackScreen(id: String, contentPadding: PaddingValues) {
         state = Loadable.Loading
         state = runCatching { mono.container.menu.trackPage(id) }
             .map { Loadable.Ready(it.track to it.album) }
-            .getOrElse { Loadable.Failed("Couldn't load this track") }
+            .getOrElse { Loadable.Failed(UiText.Res(R.string.track_load_failed)) }
     }
     when (val s = state) {
         Loadable.Loading -> Pending { LoadingState() }
         is Loadable.Failed -> Pending {
-            MessageState(s.message, "Check your connection and try again.", action = "Retry", onAction = { attempt++ })
+            MessageState(s.message, stringResource(R.string.error_check_connection), action = stringResource(R.string.action_retry), onAction = { attempt++ })
         }
         is Loadable.Ready -> TrackContent(s.value.first, s.value.second, contentPadding)
     }
@@ -107,7 +110,7 @@ private fun Pending(content: @Composable () -> Unit) {
     Box(Modifier.fillMaxSize().background(Mono.Black).statusBarsPadding(), contentAlignment = Alignment.Center) {
         content()
         IconButton(onClick = mono.back, modifier = Modifier.align(Alignment.TopStart).padding(4.dp)) {
-            Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back", tint = Mono.Text)
+            Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text)
         }
     }
 }
@@ -164,7 +167,7 @@ private fun TrackContent(track: Track, album: AlbumPage?, contentPadding: Paddin
                             Row(horizontalArrangement = Arrangement.Center) {
                                 track.artists.forEachIndexed { i, a ->
                                     Text(
-                                        a.name + if (i < track.artists.lastIndex) ", " else "",
+                                        a.name + if (i < track.artists.lastIndex) stringResource(R.string.common_list_separator) else "",
                                         style = MaterialTheme.typography.titleMedium,
                                         color = accent,
                                         modifier = Modifier.clickable(enabled = a.id.isNotEmpty()) { mono.openArtist(a.id) },
@@ -194,21 +197,21 @@ private fun TrackContent(track: Track, album: AlbumPage?, contentPadding: Paddin
                     ) {
                         IconButton(onClick = {
                             mono.library.toggleLike(track)
-                            mono.toast(if (liked) "Removed from Liked Songs" else "Added to Liked Songs")
+                            mono.toast(mono.str(if (liked) R.string.common_removed_from_liked else R.string.common_added_to_liked))
                         }) {
                             Icon(
                                 if (liked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
-                                if (liked) "Remove from Liked Songs" else "Add to Liked Songs",
+                                stringResource(if (liked) R.string.common_remove_from_liked else R.string.common_add_to_liked),
                                 tint = if (liked) accent else Mono.Muted,
                                 modifier = Modifier.size(28.dp),
                             )
                         }
                         if (track.playable) DownloadButton(listOf(track), track.title)
                         IconButton(onClick = { shareLink(context, Menu.link("track", track.id)) }) {
-                            Icon(Icons.Rounded.Share, "Share", tint = Mono.Muted, modifier = Modifier.size(24.dp))
+                            Icon(Icons.Rounded.Share, stringResource(R.string.action_share), tint = Mono.Muted, modifier = Modifier.size(24.dp))
                         }
                         IconButton(onClick = { lyrics = true }) {
-                            Icon(Icons.Rounded.Lyrics, "Lyrics", tint = Mono.Muted, modifier = Modifier.size(24.dp))
+                            Icon(Icons.Rounded.Lyrics, stringResource(R.string.track_lyrics), tint = Mono.Muted, modifier = Modifier.size(24.dp))
                         }
                         Spacer(Modifier.weight(1f))
                         Box(
@@ -219,7 +222,7 @@ private fun TrackContent(track: Track, album: AlbumPage?, contentPadding: Paddin
                         ) {
                             Icon(
                                 if (current && player.playWhenReady) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                                "Play",
+                                stringResource(R.string.action_play),
                                 tint = Color.Black,
                                 modifier = Modifier.size(30.dp),
                             )
@@ -227,13 +230,13 @@ private fun TrackContent(track: Track, album: AlbumPage?, contentPadding: Paddin
                     }
                 }
                 if (more.isNotEmpty()) {
-                    item { SectionHeader("More from album") }
+                    item { SectionHeader(stringResource(R.string.track_more_from_album)) }
                     itemsIndexed(more.take(8), key = { _, t -> "a" + t.id }) { i, t ->
                         TrackRow(t, onClick = { mono.player.play(more, i, from = album?.album?.title) })
                     }
                 }
                 if (similar.isNotEmpty()) {
-                    item { SectionHeader("Similar tracks") }
+                    item { SectionHeader(stringResource(R.string.track_similar_tracks)) }
                     itemsIndexed(similar, key = { _, t -> "s" + t.id }) { i, t ->
                         TrackRow(t, onClick = { mono.player.play(similar, i, from = track.title) })
                     }

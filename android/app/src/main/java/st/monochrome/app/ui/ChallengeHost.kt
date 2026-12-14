@@ -33,6 +33,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -40,6 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import kotlinx.coroutines.launch
+import st.monochrome.app.R
 import st.monochrome.app.data.PlaybackSession
 import st.monochrome.app.data.PlaybackSession.Challenge
 import st.monochrome.app.ui.theme.Mono
@@ -106,26 +108,26 @@ fun ChallengeHost(session: PlaybackSession, onRetried: () -> Unit, modifier: Mod
                     Icon(Icons.Rounded.VerifiedUser, null, tint = Mono.Muted, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        if (state == Challenge.Failed) "Couldn't verify playback" else "Quick check before playback",
+                        stringResource(if (state == Challenge.Failed) R.string.challenge_failed_title else R.string.challenge_title),
                         style = MaterialTheme.typography.titleSmall,
                     )
                 }
                 if (state == Challenge.Failed) {
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        "The check didn't complete. Try again in a moment.",
+                        stringResource(R.string.challenge_failed_body),
                         style = MaterialTheme.typography.bodySmall,
                         color = Mono.Muted,
                     )
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                        TextButton(onClick = { session.dismissFailure() }) { Text("Dismiss", color = Mono.Muted) }
+                        TextButton(onClick = { session.dismissFailure() }) { Text(stringResource(R.string.challenge_dismiss), color = Mono.Muted) }
                         TextButton(onClick = {
                             session.retry()
                             scope.launch {
                                 session.ensure()
                                 if (session.isFresh()) onRetried()
                             }
-                        }) { Text("Try again", color = Mono.Text) }
+                        }) { Text(stringResource(R.string.challenge_try_again), color = Mono.Text) }
                     }
                 } else {
                     Spacer(Modifier.height(10.dp + 65.dp))

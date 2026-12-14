@@ -1,0 +1,2538 @@
+/* Shown when a search finds nothing. Short. Used in ProfileEditor. */
+"No results" = "لا توجد نتائج";
+
+/* Scrobbling section header (shown uppercase). Short. Used in ScrobblingScreen. */
+"General" = "عام";
+
+/* Toast; %@ is the playlist name. Used in MixScreen. */
+"Started radio based on playlist: %@" = "بدأ الراديو بناءً على قائمة التشغيل: %@";
+
+/* Download error when the song's stream format cannot be saved. Used in CoreText. */
+"This stream can't be downloaded" = "لا يمكن تنزيل هذا البث";
+
+/* Section subtitle. Used in PlaylistTools. */
+"Suggested Songs From Your Playlist" = "أغانٍ مقترحة بناءً على قائمة التشغيل";
+
+/* Empty state of the New & Noteworthy section. Used in HomeExtras, HomeScreen. */
+"No new releases found." = "لم يتم العثور على إصدارات جديدة.";
+
+/* Menu action. Short. Used in Sheets. */
+"Go to artist" = "الانتقال إلى الفنان";
+
+/* Empty state title. Used in DetailScreens. */
+"This playlist is empty" = "قائمة التشغيل هذه فارغة";
+
+/* Toggle in the Last.fm credentials editor. Used in ScrobblingScreen. */
+"Use custom API credentials" = "استخدام بيانات اعتماد API مخصصة";
+
+/* AutoEQ error; %@ is the headphone model. Used in AudioEffectsScreen. */
+"Couldn't load measurements for %@" = "تعذّر تحميل قياسات %@";
+
+/* Settings row: app language. Opens the system Settings page for the app. Short. Used in SettingsScreens. */
+"Language" = "اللغة";
+
+/* Slider label for stereo width. Short. Used in AudioEffectsScreen. */
+"Width amount" = "مقدار الاتساع";
+
+/* Button / sheet title: create a new playlist. Short. Used in LibraryScreen, Sheets. */
+"New playlist" = "قائمة تشغيل جديدة";
+
+/* Empty state in the add-to-playlist sheet. Used in Sheets. */
+"You don't have any playlists yet." = "ليس لديك أي قوائم تشغيل بعد.";
+
+/* Value in the audio quality popup for compressed audio. %@ is a codec name such as AAC. Used in CoreText. */
+"%@ (lossy)" = "%@ (مع فقدان)";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Create a playlist or save one to see it here." = "أنشئ قائمة تشغيل أو احفظ واحدة لتظهر هنا.";
+
+/* Button: create the new playlist or folder. Short. Used in Sheets. */
+"Create" = "إنشاء";
+
+/* Screen title / tab name. Short. Used in SettingsScreens. */
+"Settings" = "الإعدادات";
+
+/* Section title: other tracks of the same album. Used in TrackScreen. */
+"More from album" = "المزيد من الألبوم";
+
+/* Lyrics menu: shift lyric timing later by half a second. Used in LyricsPanel. */
+"Lyrics later (+0.5s)" = "تأخير الكلمات (+0.5 ث)";
+
+/* Toast; %@ is the artist name. Used in MenuStore. */
+"Blocked artist: %@" = "تم حظر الفنان: %@";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Tap the heart on any song to save it here." = "اضغط على القلب في أي أغنية لحفظها هنا.";
+
+/* Cache row subtitle while measuring. Used in DataScreen. */
+"Artwork and audio · Calculating…" = "الصور والصوت · جارٍ الحساب…";
+
+/* Alert title: name a new EQ profile. Used in AudioEffectsScreen. */
+"Save profile" = "حفظ ملف التعريف";
+
+/* Subtitle of ReplayGain Mode. Used in PlaybackSettingsScreen. */
+"Normalize volume across tracks" = "توحيد مستوى الصوت بين الأغاني";
+
+/* Alert message. Used in BlockedContentScreen. */
+"Are you sure you want to unblock all artists, albums, and tracks?" = "هل تريد بالتأكيد إلغاء حظر كل الفنانين والألبومات والأغاني؟";
+
+/* Error when the device could not reach the server. Used in CoreText. */
+"Couldn't connect. Check your connection." = "تعذّر الاتصال. تحقّق من اتصالك.";
+
+/* Button: finishes reordering tracks. Short. Used in DetailScreens. */
+"Done" = "تم";
+
+/* Release type label: an EP (extended play). Short. Used in Models. */
+"EP" = "EP";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Colors" = "الألوان";
+
+/* Empty state hint. 'Download' refers to the menu action of the same name. Used in LibraryScreen. */
+"Tap the download button on an album or playlist, or choose Download from a song's menu." = "اضغط على زر التنزيل في ألبوم أو قائمة تشغيل، أو اختر «تنزيل» من قائمة الأغنية.";
+
+/* Fallback when a track or album has no artist name. Used in Models. */
+"Unknown artist" = "فنان غير معروف";
+
+/* Shown after import when some tracks were not found. Used in PlaylistImport. */
+"Unfortunately, some songs weren't able to be added. This could be an issue with our import system - try searching for the song and adding it. It could also be due to Monochrome not having the song :(" = "للأسف، تعذّرت إضافة بعض الأغاني. قد تكون المشكلة في نظام الاستيراد لدينا - جرّب البحث عن الأغنية وإضافتها. وقد يكون السبب أيضًا أن الأغنية غير متوفرة على Monochrome :(";
+
+/* Sleep timer preset (90 minutes). Short. Used in PlaybackAudio. */
+"1.5 hours" = "1.5 ساعة";
+
+/* Toast; %@ is the folder name. Used in Sheets. */
+"Moved to %@" = "تم النقل إلى %@";
+
+/* Home greeting (12–17 h). Used in HomeScreen. */
+"Good afternoon" = "مساء الخير";
+
+/* Alert message. Used in DataScreen. */
+"This will clear all local data including settings, cache, and library. Cloud-synced data will not be affected.\n\nAre you sure you want to continue?" = "سيؤدي هذا إلى مسح كل البيانات المحلية، بما في ذلك الإعدادات وذاكرة التخزين المؤقت والمكتبة. لن تتأثر البيانات المتزامنة مع السحابة.\n\nهل تريد بالتأكيد المتابعة؟";
+
+/* Button. Short. Used in PlaylistImport. */
+"Choose file" = "اختيار ملف";
+
+/* Home section title. Short. Used in HomeScreen. */
+"Recommended albums" = "ألبومات مقترحة";
+
+/* Section title on a profile page / privacy toggle title. Used in ProfileEditor, ProfileScreen. */
+"Public playlists" = "قوائم التشغيل العامة";
+
+/* Home greeting (evening and night). Used in HomeScreen. */
+"Good evening" = "مساء الخير";
+
+/* Download error. %lld is the HTTP status code. Used in CoreText. */
+"Download failed (%lld)" = "فشل التنزيل (%lld)";
+
+/* Section header for saved EQ profiles (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Saved profiles" = "ملفات التعريف المحفوظة";
+
+/* Accessibility label / toast. Used in PlaylistTools, TrackMenuExtras. */
+"Remove from playlist" = "إزالة من قائمة التشغيل";
+
+/* Description of the Public toggle. Used in PlaylistImport. */
+"Anyone with the link can view it." = "يمكن لأي شخص لديه الرابط عرضها.";
+
+/* Status subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Scrobbles go to your %@ profile" = "يتم تسجيل الاستماعات في ملفك الشخصي على %@";
+
+/* Hint below the custom ListenBrainz URL field. Used in ScrobblingScreen. */
+"Optional; leave empty for the official server" = "اختياري؛ اتركه فارغًا لاستخدام الخادم الرسمي";
+
+/* Scrobbling status. Short. Used in ScrobblingScreen. */
+"Not connected" = "غير متصل";
+
+/* Accessibility label; %@ is an album title. Used in ProfileEditor. */
+"Why is %@ a favorite?" = "لماذا %@ من المفضلة؟";
+
+/* Button. Short. Used in AudioEffectsScreen. */
+"Enable band" = "تفعيل النطاق";
+
+/* Playback settings toggle. Short. Used in PlaybackSettingsScreen. */
+"Preserve Pitch" = "الحفاظ على طبقة الصوت";
+
+/* Subtitle of "Download liked songs". Used in SettingsScreens. */
+"Keep every liked song available offline" = "إبقاء كل الأغاني المفضلة متاحة بلا اتصال";
+
+/* Sort option. Used in PlaylistIO. */
+"Date Added (Oldest)" = "تاريخ الإضافة (الأقدم)";
+
+/* Accessibility label of the custom color picker. Used in AppearanceScreen. */
+"Custom accent color" = "لون تمييز مخصص";
+
+/* Validation error for the API URL field. Used in SettingsScreens. */
+"Enter a valid URL" = "أدخل عنوان URL صالحًا";
+
+/* Accessibility label for the save-mix button. Used in MixScreen. */
+"Save mix to Library" = "حفظ المزيج في المكتبة";
+
+/* Free storage space; %@ is a size like 12.3 GB. Short. Used in LibraryScreen. */
+"%@ free" = "%@ متاحة";
+
+/* Button: send the password reset email. Short. Used in SettingsScreens. */
+"Send reset link" = "إرسال رابط إعادة التعيين";
+
+/* Subtitle / explanation. Used in ScrobblingScreen. */
+"Use your own Last.fm API key and secret" = "استخدام مفتاح API والسر الخاصين بك على Last.fm";
+
+/* Settings row: downloaded songs on this device. Short. Used in LibraryScreen, SettingsScreens. */
+"Downloads" = "التنزيلات";
+
+/* Form field label: web address of a cover image. Used in Sheets. */
+"Cover image URL" = "رابط صورة الغلاف";
+
+/* Number of playlists, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld playlists" = "%lld قائمة تشغيل";
+
+/* Toast after saving an item to the library. Used in DetailScreens, MixScreen. */
+"Saved to Library" = "تم الحفظ في المكتبة";
+
+/* Toast. Used in PlaylistTools, TrackMenuExtras. */
+"Removed from playlist" = "تمت الإزالة من قائمة التشغيل";
+
+/* Search field placeholder. Used in AudioEffectsScreen. */
+"Search headphone model" = "البحث عن طراز سماعة الرأس";
+
+/* Subtitle under the Autoplay queue section. Used in QueuePanel. */
+"Similar to what you're playing" = "مشابهة لما تستمع إليه";
+
+/* Menu label grouping an artist's website links. Short. Used in ArtistSections. */
+"Websites" = "المواقع الإلكترونية";
+
+/* Section title. Short. Used in TrackScreen. */
+"Similar tracks" = "أغانٍ مشابهة";
+
+/* First line of the copied list of songs that could not be imported. %@ is the playlist name. Used in CoreText. */
+"Missing songs from %@ import:" = "الأغاني المفقودة من استيراد %@:";
+
+/* Track info field label: track length. Short. Used in TrackMenuExtras. */
+"Duration" = "المدة";
+
+/* Home page settings toggle. "Jump Back In" is the name of a Home section. Used in HomePageSettings. */
+"Show Jump Back In" = "عرض «تابع الاستماع»";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Red" = "أحمر";
+
+/* Delete-playlist alert message; %@ is the playlist name. Used in DetailScreens. */
+"\"%@\" will be removed from all your devices." = "ستتم إزالة «%@» من كل أجهزتك.";
+
+/* Profile editor field label; %lld is the maximum number of albums. Used in ProfileEditor. */
+"Favorite albums (max %lld)" = "الألبومات المفضلة (%lld كحد أقصى)";
+
+/* Button: export downloaded audio files to the iOS Files app. Short. Used in Downloads, Sheets. */
+"Export to Files" = "تصدير إلى «الملفات»";
+
+/* Error title when a user profile fails to load. Used in ProfileScreen. */
+"Couldn't load this profile" = "تعذّر تحميل هذا الملف الشخصي";
+
+/* Validation error for the API URL field. Used in SettingsScreens. */
+"Couldn't reach a compatible API at that URL" = "تعذّر الوصول إلى واجهة API متوافقة على هذا العنوان";
+
+/* Empty state. Used in HomeScreen. */
+"No song recommendations found." = "لم يتم العثور على أغانٍ مقترحة.";
+
+/* Alert message. Used in ScrobblingScreen. */
+"Unsent scrobbles for this service will be discarded." = "سيتم حذف الاستماعات غير المرسلة لهذه الخدمة.";
+
+/* Error state of a genre page. Used in HomeExtras. */
+"Failed to load genre content." = "تعذّر تحميل محتوى هذا النوع.";
+
+/* Validation error. Used in PlaylistImport. */
+"Please enter a playlist name." = "يُرجى إدخال اسم لقائمة التشغيل.";
+
+/* Subtitle of Sync Across Devices. Used in SettingsScreens. */
+"Control and switch playback between your signed-in devices" = "التحكم في التشغيل والتبديل بين أجهزتك المسجّل الدخول إليها";
+
+/* Toast when the album could not be loaded. Used in Sheets. */
+"Couldn't load album" = "تعذّر تحميل الألبوم";
+
+/* Error shown when the sign-in page could not be opened. Used in CoreData. */
+"Couldn't start sign-in" = "تعذّر بدء تسجيل الدخول";
+
+/* Button. Short. Used in LikedTracksList. */
+"Download all" = "تنزيل الكل";
+
+/* Error title when an artist page fails to load. Used in DetailScreens. */
+"Couldn't load this artist" = "تعذّر تحميل هذا الفنان";
+
+/* Sample text in theme preview tiles. Use a typical sample of your script. Short. Used in AppearanceScreen. */
+"Aa" = "أب";
+
+/* Settings toggle name for remote control between the user's devices. Short. Used in SettingsScreens. */
+"Sync Across Devices" = "المزامنة بين الأجهزة";
+
+/* API URL value when no custom server is set. Short. Used in SettingsScreens. */
+"Default" = "الافتراضي";
+
+/* Accessibility label for the like button when liked. Used in Sheets, TrackScreen. */
+"Remove from Liked Songs" = "إزالة من الأغاني المفضلة";
+
+/* Account screen section header (shown uppercase). Short. Used in SettingsScreens. */
+"Sync" = "المزامنة";
+
+/* Value in the audio quality popup for lossless FLAC audio. FLAC is a format name; do not translate. Used in CoreText. */
+"FLAC (lossless)" = "FLAC (بلا فقدان)";
+
+/* Screen title. Used in SavedAlbumsScreen. */
+"Saved albums" = "الألبومات المحفوظة";
+
+/* Crossfade duration option. Short. Used in PlaybackSettingsScreen. */
+"%lld seconds" = "%lld ثانية";
+
+/* Button. Short. Used in AudioEffectsScreen, Downloads, QueuePanel. */
+"Remove" = "إزالة";
+
+/* Subtitle of Auto preamp. Used in AudioEffectsScreen. */
+"Lower the volume to leave headroom for boosts" = "خفض مستوى الصوت لترك هامش للتعزيز";
+
+/* Fallback name when the signed-in user has no display name. Used in SettingsScreens. */
+"Your account" = "حسابك";
+
+/* Search result subtitle; %@ is the artist name. Used in ProfileEditor. */
+"Song · %@" = "أغنية · %@";
+
+/* Lyrics chip: show English translation of lyric lines. Short. Used in LyricsPanel. */
+"Translate to English" = "الترجمة إلى الإنجليزية";
+
+/* Toast. Used in DataScreen. */
+"Settings exported" = "تم تصدير الإعدادات";
+
+/* Field validation error. Used in ProfileEditor. */
+"Username is already taken" = "اسم المستخدم مستخدم بالفعل";
+
+/* Playback settings row / picker. Short. Used in PlaybackSettingsScreen. */
+"Crossfade Duration" = "مدة التلاشي المتداخل";
+
+/* Title of the add-to-playlist sheet. The singular form omits the number (one song is being added). Used in Sheets. */
+"Add %lld songs to playlist" = "إضافة %lld أغنية إلى قائمة تشغيل";
+
+/* Button: apply the AutoEQ correction again. Short. Used in AudioEffectsScreen. */
+"Re-apply" = "إعادة التطبيق";
+
+/* Track info field label: internal identifier. Short. Used in TrackMenuExtras. */
+"Album ID" = "معرّف الألبوم";
+
+/* Error state. Used in HomeExtras, HomeScreen. */
+"Failed to load trending tracks." = "تعذّر تحميل الأغاني الرائجة.";
+
+/* Toast. 'Liked Songs' is the name of the user's liked-tracks collection. Used in TrackSelection. */
+"Removed from Liked Songs" = "تمت الإزالة من الأغاني المفضلة";
+
+/* Button: opens the sheet to download all of an artist's releases. Used in ArtistSections. */
+"Download discography" = "تنزيل كل الأعمال";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display editor's picks section on home page" = "عرض قسم اختيارات المحررين في الصفحة الرئيسية";
+
+/* Section header: pinned items in the Library. Short. Used in TrackMenuExtras. */
+"Pinned" = "المثبّتة";
+
+/* Equalizer slider: gain before the EQ. Short. Used in AudioEffectsScreen. */
+"Preamp" = "التضخيم المسبق";
+
+/* Data screen row. Short. Used in DataScreen. */
+"Library Backup" = "النسخ الاحتياطي للمكتبة";
+
+/* Data settings row subtitle: export every downloaded song to the Files app. Used in DataScreen. */
+"Save %lld songs to Files, one folder per album" = "حفظ %lld أغنية في «الملفات»، بمجلد لكل ألبوم";
+
+/* AutoEQ status. Used in AudioEffectsScreen. */
+"No correction needed" = "لا حاجة إلى تصحيح";
+
+/* Subtitle of the ListenBrainz toggle. Used in ScrobblingScreen. */
+"Submit listens to ListenBrainz" = "إرسال الاستماعات إلى ListenBrainz";
+
+/* Theme name: purple color theme. Short. Used in AppearanceScreen. */
+"Purple" = "بنفسجي";
+
+/* Text field placeholder / label. Short. Used in ScrobblingScreen, SettingsScreens. */
+"Password" = "كلمة المرور";
+
+/* Settings row: custom server address. Short. Used in SettingsScreens. */
+"API URL" = "عنوان URL لواجهة API";
+
+/* Toast; %@ is a duration like "30 minutes", "2 hours" or "1h 30m". Used in PlaybackControls. */
+"Sleep timer set for %@" = "تم ضبط مؤقت النوم على %@";
+
+/* Title of the collection of songs the user liked. Used in DetailScreens, HomeScreen. */
+"Liked Songs" = "الأغاني المفضلة";
+
+/* Shown while validating a server or token. Short. Used in ScrobblingScreen, SeekBar, SettingsScreens. */
+"Checking…" = "جارٍ التحقق…";
+
+/* Text field placeholder. Short. Used in AudioEffectsScreen. */
+"Profile name" = "اسم ملف التعريف";
+
+/* Empty state. Used in HomeExtras, HomeScreen. */
+"No trending tracks found." = "لم يتم العثور على أغانٍ رائجة.";
+
+/* Button: unblock one item. Short. Used in BlockedContentScreen. */
+"Unblock" = "إلغاء الحظر";
+
+/* Error when the server sent unreadable artist data. Used in CoreText. */
+"Malformed artist" = "بيانات فنان غير صالحة";
+
+/* Playback settings row: extra gain in decibels. Short. Used in PlaybackSettingsScreen. */
+"ReplayGain Pre-Amp" = "التضخيم المسبق لـ ReplayGain";
+
+/* Error state. Used in HomeScreen. */
+"Failed to load song recommendations." = "تعذّر تحميل الأغاني المقترحة.";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Orange" = "برتقالي";
+
+/* Button state after copying. Short. Used in PlaylistImport. */
+"Copied!" = "تم النسخ!";
+
+/* Scrobbling error when the entered ListenBrainz token is rejected. Keep "ListenBrainz". Used in CoreText. */
+"Invalid ListenBrainz token" = "رمز ListenBrainz غير صالح";
+
+/* Fallback value in the track info sheet when a field is missing. Short. Used in TrackMenuExtras. */
+"Unknown" = "غير معروف";
+
+/* Accessibility label for the lyrics "more" menu button. Used in LyricsPanel. */
+"Lyrics options" = "خيارات الكلمات";
+
+/* Accessibility label for the saved-mix button. Used in MixScreen. */
+"Remove mix from Library" = "إزالة المزيج من المكتبة";
+
+/* Subtitle of Blocked content. Used in SettingsScreens. */
+"Manage blocked artists, albums and tracks" = "إدارة الفنانين والألبومات والأغاني المحظورة";
+
+/* Settings section header / screen title for playback options. Short. Used in PlaybackSettingsScreen, SettingsScreens. */
+"Playback" = "التشغيل";
+
+/* Sheet title. Used in SettingsScreens. */
+"Clear cloud data?" = "مسح البيانات السحابية؟";
+
+/* Device list: status under the device that is currently playing. Short. Used in DevicesSheet. */
+"Playing" = "قيد التشغيل";
+
+/* Button: apply the custom sleep timer minutes. Short. Used in PlaybackControls. */
+"Set" = "ضبط";
+
+/* Menu action: play this track right after the current one. Short. Used in Sheets. */
+"Play next" = "تشغيل تاليًا";
+
+/* Settings row and screen title: theme, colors, text size. Short. Used in AppearanceScreen, SettingsScreens. */
+"Appearance" = "المظهر";
+
+/* Button / row: sign out of the account. Short. Used in SettingsScreens. */
+"Sign out" = "تسجيل الخروج";
+
+/* Empty state title. Used in BlockedContentScreen. */
+"No blocked content" = "لا يوجد محتوى محظور";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Randomize the order of editor's picks" = "ترتيب اختيارات المحررين عشوائيًا";
+
+/* Alert title: confirm removing downloaded files. Used in Downloads. */
+"Remove download?" = "إزالة التنزيل؟";
+
+/* Sort option. Used in PlaylistIO. */
+"Artist (A-Z)" = "الفنان (أ-ي)";
+
+/* Banner at the top when there is no internet connection. Used in Downloads. */
+"No connection · only downloads play" = "لا يوجد اتصال · يتم تشغيل التنزيلات فقط";
+
+/* Subtitle of Reset local data. Used in DataScreen. */
+"Clear settings, cache, downloads and library on this device. Cloud-synced data will not be affected." = "مسح الإعدادات وذاكرة التخزين المؤقت والتنزيلات والمكتبة على هذا الجهاز. لن تتأثر البيانات المتزامنة مع السحابة.";
+
+/* Track info value for 'Explicit'. Short. Used in TrackMenuExtras. */
+"Yes" = "نعم";
+
+/* Full player header: music is playing from the user's manual queue. Short. Used in FullPlayer. */
+"Your queue" = "قائمة انتظارك";
+
+/* Lyrics panel: the song has no vocals. Short. Used in LyricsPanel. */
+"Instrumental" = "موسيقى بلا غناء";
+
+/* Button: go back to the default API server. Used in SettingsScreens. */
+"Reset to default" = "إعادة التعيين إلى الافتراضي";
+
+/* Toast. Used in SettingsScreens. */
+"API URL saved" = "تم حفظ عنوان URL لواجهة API";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Show Recommended Artists" = "عرض الفنانين المقترحين";
+
+/* Message shown under a load error. Used in DetailScreens, ProfileScreen, SearchScreen, TrackScreen. */
+"Check your connection and try again." = "تحقّق من اتصالك وحاول مرة أخرى.";
+
+/* VoiceOver label: track is queued for download. Used in Downloads. */
+"Waiting to download" = "في انتظار التنزيل";
+
+/* Section title. Short. Used in ProfileScreen. */
+"Top tracks" = "أبرز الأغاني";
+
+/* Toast when signing in through a browser/provider failed. %@ is the reason returned by the sign-in provider (may be English). Used in CoreText. */
+"Sign in failed: %@" = "فشل تسجيل الدخول: %@";
+
+/* Button: disconnect a scrobbling service. Short. Used in ScrobblingScreen. */
+"Disconnect" = "قطع الاتصال";
+
+/* Accessibility label: switch to list layout. Short. Used in LikedTracksList. */
+"List view" = "عرض القائمة";
+
+/* Shown when filtering a list finds nothing. Used in LikedTracksList, PlaylistTools. */
+"No matching songs" = "لا توجد أغانٍ مطابقة";
+
+/* AutoEQ option: number of filters (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Filter bands" = "نطاقات المرشّح";
+
+/* Field label / placeholder. Short. Used in ScrobblingScreen. */
+"API key" = "مفتاح API";
+
+/* Link button on the login screen. Used in SettingsScreens. */
+"New here? Create an account" = "جديد هنا؟ أنشئ حسابًا";
+
+/* Error title. Used in MixScreen. */
+"Could not load mix details." = "تعذّر تحميل تفاصيل المزيج.";
+
+/* Audio effects section header (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Spatial" = "الصوت المكاني";
+
+/* Subtitle of Home page settings. Used in SettingsScreens. */
+"Choose what shows on Home" = "اختر ما يظهر في «الرئيسية»";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked albums yet." = "لا توجد ألبومات مفضلة بعد.";
+
+/* Menu action placeholder while the album loads. Short. Used in Sheets. */
+"Loading album…" = "جارٍ تحميل الألبوم…";
+
+/* Error title. Used in DetailScreens. */
+"Playlist not found" = "لم يتم العثور على قائمة التشغيل";
+
+/* Menu action: copy a share link. Short. Used in TrackMenuExtras. */
+"Copy link" = "نسخ الرابط";
+
+/* Progress text before the first track is processed. Used in PlaylistImport. */
+"Preparing import..." = "جارٍ التحضير للاستيراد…";
+
+/* Minimum playback speed label. Short. Used in PlaybackSettingsScreen. */
+"0.25x" = "0.25x";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Advanced" = "متقدّم";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked playlists or mixes yet." = "لا توجد قوائم تشغيل أو مزيجات مفضلة بعد.";
+
+/* Toast after choosing 'Play next'. Used in Sheets. */
+"Playing next" = "سيتم تشغيلها تاليًا";
+
+/* Lyrics panel empty state title. Used in LyricsPanel. */
+"No lyrics for this song" = "لا توجد كلمات لهذه الأغنية";
+
+/* Toast. Used in DataScreen. */
+"Library imported successfully!" = "تم استيراد المكتبة بنجاح!";
+
+/* Last.fm sign-in explanation. Used in ScrobblingScreen. */
+"Enter your Last.fm credentials. Your password is sent only to Last.fm." = "أدخل بيانات اعتمادك على Last.fm. تُرسَل كلمة المرور إلى Last.fm فقط.";
+
+/* Subtitle of the Autoplay setting. Used in SettingsScreens. */
+"Keep playing similar songs when your queue ends" = "مواصلة تشغيل أغانٍ مشابهة عند انتهاء قائمة الانتظار";
+
+/* Settings row that opens playback options. Used in SettingsScreens. */
+"Speed, crossfade & volume" = "السرعة والتلاشي المتداخل ومستوى الصوت";
+
+/* Abbreviation of "Peaking" EQ filter type. Very short (2-3 letters). Used in AudioEffectsScreen. */
+"PK" = "PK";
+
+/* %@ is an artist name. Used in ArtistSections. */
+"Select which releases to download for %@:" = "اختر الإصدارات التي تريد تنزيلها لـ %@:";
+
+/* Theme name: green color theme. Short. Used in AppearanceScreen. */
+"Forest" = "غابة";
+
+/* Toast. Used in DetailScreens. */
+"Playlist deleted" = "تم حذف قائمة التشغيل";
+
+/* Home section title: recently played items. Short. Used in HomeScreen. */
+"Jump back in" = "تابع الاستماع";
+
+/* Delete-folder alert message; %@ is the folder name. Used in LibraryScreen. */
+"\"%@\" will be deleted. Its playlists stay in your library." = "سيتم حذف «%@». تبقى قوائم التشغيل الموجودة فيه في مكتبتك.";
+
+/* Accessibility value of a collapsible section. Short. Used in ArtistSections. */
+"Collapsed" = "مطوي";
+
+/* Button state while downloading; tapping cancels. Short. Used in LikedTracksList. */
+"Downloading…" = "جارٍ التنزيل…";
+
+/* VoiceOver label of the download button while downloading; %lld is the percentage. Used in Downloads. */
+"Downloading, %lld percent. Tap to cancel" = "جارٍ التنزيل، %lld بالمئة. اضغط للإلغاء";
+
+/* Button: deletes the playlist. Short. Used in DetailScreens, LibraryScreen. */
+"Delete" = "حذف";
+
+/* Toast; %@ is a track title. Used in PlaylistTools. */
+"Added \"%@\" to playlist" = "تمت إضافة «%@» إلى قائمة التشغيل";
+
+/* Settings toggle title. Short. Used in SettingsScreens. */
+"Like album tracks" = "إضافة أغاني الألبوم إلى المفضلة";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display jump back in section on home page" = "عرض قسم «تابع الاستماع» في الصفحة الرئيسية";
+
+/* Accessibility label for the saved-album button. Used in DetailScreens. */
+"Remove album from Library" = "إزالة الألبوم من المكتبة";
+
+/* Lyrics menu section title; %@ is a signed offset like +0.5s. Used in LyricsPanel. */
+"Sync offset %@" = "إزاحة المزامنة %@";
+
+/* Menu action: stop hiding this artist. Short. Used in TrackMenuExtras. */
+"Unblock artist" = "إلغاء حظر الفنان";
+
+/* Empty text. Used in PlaylistTools. */
+"No suggestions right now" = "لا توجد اقتراحات حاليًا";
+
+/* Toast after adding a track to the queue. Used in Sheets. */
+"Added to queue" = "تمت الإضافة إلى قائمة الانتظار";
+
+/* Button: makes the playlist public. Short. Used in DetailScreens. */
+"Make public" = "جعلها عامة";
+
+/* Accessibility label for the playback speed button. Used in PlaybackControls. */
+"Playback speed" = "سرعة التشغيل";
+
+/* Menu item / button. Keep "CSV". Used in PlaylistImport, PlaylistTools. */
+"Export as CSV" = "تصدير بصيغة CSV";
+
+/* Home section / filter chip with curated albums. Short. Used in HomeExtras, HomeScreen. */
+"Editor's picks" = "اختيارات المحررين";
+
+/* Empty text on a profile page. Used in ProfileScreen. */
+"No public playlists." = "لا توجد قوائم تشغيل عامة.";
+
+/* Audio quality popover row label: audio codec/format. Short. Used in SeekBar. */
+"Format" = "الصيغة";
+
+/* Search field placeholder. Used in ProfileEditor. */
+"Search for a song or album…" = "ابحث عن أغنية أو ألبوم…";
+
+/* Devices sheet hint when only this device is available. Used in DevicesSheet. */
+"Open Monochrome on another device signed in to the same account." = "افتح Monochrome على جهاز آخر مسجّل الدخول إلى الحساب نفسه.";
+
+/* Section header. Short. Used in SearchScreen. */
+"Recent searches" = "عمليات البحث الأخيرة";
+
+/* Toast when an editor's pick could not be resolved. Used in HomeExtras. */
+"Couldn't find this in the catalog" = "تعذّر العثور على هذا العنصر في الكتالوج";
+
+/* Privacy toggle description. Used in ProfileEditor. */
+"Show your public playlists on your profile" = "عرض قوائم التشغيل العامة في ملفك الشخصي";
+
+/* Button: save changes. Short. Used in AudioEffectsScreen, ProfileEditor, ScrobblingScreen, SettingsScreens, Sheets. */
+"Save" = "حفظ";
+
+/* Login screen title. Short. Used in SettingsScreens. */
+"Reset password" = "إعادة تعيين كلمة المرور";
+
+/* Separator placed between artist names in a list, e.g. "Artist A, Artist B". Keep the trailing space if your language uses one. Used in CoreText. */
+", " = "، ";
+
+/* Accent color name (light blue). Short. Used in AppearanceScreen. */
+"Sky" = "سماوي";
+
+/* Import hint: column names in the CSV file must be English. Used in PlaylistImport. */
+"CSV headers must be in English." = "يجب أن تكون عناوين أعمدة CSV بالإنجليزية.";
+
+/* Toast after a successful sign-in when the account details could not be loaded. Used in CoreText. */
+"Signed in, but couldn't load your account. Check your connection." = "تم تسجيل الدخول، لكن تعذّر تحميل حسابك. تحقّق من اتصالك.";
+
+/* Search filter chip / section title. Short. Used in SearchScreen. */
+"Songs" = "الأغاني";
+
+/* Sheet title: list of devices (phones, computers, speakers) the user can play music on. Short. Used in DevicesSheet. */
+"Devices" = "الأجهزة";
+
+/* Menu action: hide this track everywhere. Short. Used in TrackMenuExtras. */
+"Block track" = "حظر الأغنية";
+
+/* Toast. Used in QueueActions. */
+"All tracks in queue are already liked" = "كل الأغاني في قائمة الانتظار موجودة في المفضلة بالفعل";
+
+/* Bar action: remove selected tracks from Liked Songs. Short. Used in TrackSelection. */
+"Unlike" = "إزالة من المفضلة";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked artists yet." = "لا يوجد فنانون مفضلون بعد.";
+
+/* Hint under the import form. Used in PlaylistImport. */
+"Matching isn't perfect, so check the playlist after importing." = "المطابقة ليست مثالية، لذا راجع قائمة التشغيل بعد الاستيراد.";
+
+/* Accessibility label of the add button on a suggested song. Used in PlaylistTools. */
+"Add to this playlist" = "إضافة إلى قائمة التشغيل هذه";
+
+/* Sleep timer option: stop playback when the current song ends. Used in PlaybackControls. */
+"End of current track" = "نهاية الأغنية الحالية";
+
+/* Abbreviation of "Low shelf" EQ filter type. Very short (2-3 letters). Used in AudioEffectsScreen. */
+"LS" = "LS";
+
+/* Alert title. Used in DetailScreens. */
+"Sign in to share" = "سجّل الدخول للمشاركة";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Streaming quality" = "جودة البث";
+
+/* Accessibility label: use the theme's own accent color. Used in AppearanceScreen. */
+"Theme default" = "لون السمة الافتراضي";
+
+/* Empty state of the add-to-folder sheet. Used in Sheets. */
+"All your playlists are already in this folder." = "كل قوائم التشغيل لديك موجودة في هذا المجلد بالفعل.";
+
+/* Toast; %@ is the album title. Used in MixScreen. */
+"Started radio based on album: %@" = "بدأ الراديو بناءً على الألبوم: %@";
+
+/* Empty state of a genre page. Used in HomeExtras. */
+"No content available for this genre." = "لا يتوفر محتوى لهذا النوع.";
+
+/* Notice after requesting a password reset. Used in SettingsScreens. */
+"If an account exists for that email, a reset link is on its way." = "إذا كان هناك حساب مرتبط بهذا البريد الإلكتروني، فسيصلك رابط إعادة التعيين قريبًا.";
+
+/* EQ band slider label. Short. Used in AudioEffectsScreen. */
+"Frequency" = "التردد";
+
+/* Home empty state title. Used in HomeScreen. */
+"Welcome to Monochrome" = "مرحبًا بك في Monochrome";
+
+/* Toast. Used in DataScreen. */
+"Failed to import library. Please check the file format." = "تعذّر استيراد المكتبة. يُرجى التحقق من صيغة الملف.";
+
+/* Subtitle of Library Backup. Used in DataScreen. */
+"Export or import your library and history as JSON" = "تصدير مكتبتك وسجلك أو استيرادهما بصيغة JSON";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Website" = "الموقع الإلكتروني";
+
+/* Audio bitrate in kilobits per second. Short. Used in TrackMenuExtras. */
+"%lld kbps" = "%lld kbps";
+
+/* Button: clear the cache. Short. Used in DetailScreens, QueueActions, QueuePanel, SearchScreen, SettingsScreens, TrackSelection. */
+"Clear" = "مسح";
+
+/* Home greeting (5–11 h). Used in HomeScreen. */
+"Good morning" = "صباح الخير";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Original file · .flac" = "الملف الأصلي · .flac";
+
+/* Abbreviation of "High shelf" EQ filter type. Very short (2-3 letters). Used in AudioEffectsScreen. */
+"HS" = "HS";
+
+/* Generic network request error. Used in CoreText. */
+"Request failed" = "فشل الطلب";
+
+/* Sort option. Used in PlaylistIO. */
+"Album (A-Z)" = "الألبوم (أ-ي)";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display recommended artists section on home page" = "عرض قسم الفنانين المقترحين في الصفحة الرئيسية";
+
+/* Sync status when never synced. Used in SettingsScreens. */
+"Library, history and playlists sync automatically" = "تتم مزامنة المكتبة والسجل وقوائم التشغيل تلقائيًا";
+
+/* Menu action: add the whole album to a playlist. Short. Used in Sheets. */
+"Add album to playlist…" = "إضافة الألبوم إلى قائمة تشغيل…";
+
+/* Toast. Used in SettingsScreens. */
+"Cloud data cleared" = "تم مسح البيانات السحابية";
+
+/* Toggle. Short. Used in ScrobblingScreen. */
+"Enable scrobbling" = "تفعيل تسجيل الاستماعات";
+
+/* Scrobbling row: scrobbles queued offline. Short. Used in ScrobblingScreen. */
+"Waiting to send" = "في انتظار الإرسال";
+
+/* Playback settings section header (shown uppercase). Short. Used in PlaybackControls, PlaybackSettingsScreen. */
+"Speed" = "السرعة";
+
+/* Login screen title / button. Short. Used in SettingsScreens. */
+"Create account" = "إنشاء حساب";
+
+/* Button. Short. Used in PlaylistImport. */
+"Change file" = "تغيير الملف";
+
+/* Artist popularity percentage, e.g. "73% Popularity". Short. Used in ArtistSections. */
+"%lld%% Popularity" = "الشعبية: %lld%%";
+
+/* Release type label: a compilation album. Short. Used in Models. */
+"Compilation" = "ألبوم تجميعي";
+
+/* Subtitle of Disconnect. Used in ScrobblingScreen. */
+"Remove your ListenBrainz token from this device" = "إزالة رمز ListenBrainz من هذا الجهاز";
+
+/* Full player header label above the album/playlist name the music comes from. All caps in English. Short. Used in FullPlayer. */
+"PLAYING FROM" = "يتم التشغيل من";
+
+/* Toggle. ListenBrainz is a brand name. Short. Used in ScrobblingScreen. */
+"ListenBrainz scrobbling" = "تسجيل الاستماعات على ListenBrainz";
+
+/* Section title on a profile page. Used in ProfileScreen. */
+"Favorite albums" = "الألبومات المفضلة";
+
+/* Error title on a profile page. Used in ProfileScreen. */
+"User not found" = "لم يتم العثور على المستخدم";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Player" = "المشغّل";
+
+/* Scrobbling settings: number of scrobbles queued while offline. Used in ScrobblingScreen. */
+"%lld items will be sent when you're online" = "سيتم إرسال %lld عنصر عند اتصالك بالإنترنت";
+
+/* Error when a song cannot be streamed. %lld is the HTTP status code. Used in CoreText. */
+"No stream available (%lld)" = "لا يتوفر بث (%lld)";
+
+/* Accessibility label for the button that clears a search field. Used in LikedTracksList, PlaylistTools, ProfileEditor. */
+"Clear search" = "مسح البحث";
+
+/* Toast. Used in QueueActions. */
+"Queue is already downloaded" = "تم تنزيل قائمة الانتظار بالفعل";
+
+/* Search field placeholder. Used in LikedTracksList. */
+"Search liked songs" = "البحث في الأغاني المفضلة";
+
+/* Menu action: hide this artist everywhere. Short. Used in TrackMenuExtras. */
+"Block artist" = "حظر الفنان";
+
+/* Menu action: stop hiding this track. Short. Used in TrackMenuExtras. */
+"Unblock track" = "إلغاء حظر الأغنية";
+
+/* Field label: device name. Short. Used in PlaylistImport, SettingsScreens, Sheets. */
+"Name" = "الاسم";
+
+/* Search empty state; %@ is the search query. Used in SearchScreen. */
+"No results for “%@”" = "لا توجد نتائج لـ «%@»";
+
+/* Theme name: light theme. Short. Used in AppearanceScreen. */
+"White" = "أبيض";
+
+/* Audio quality popover value: source chosen automatically. Short. Used in SeekBar. */
+"Auto" = "تلقائي";
+
+/* Button / sheet title. Used in PlaylistImport. */
+"Import playlist" = "استيراد قائمة تشغيل";
+
+/* Settings row subtitle for Appearance. Used in SettingsScreens. */
+"Theme, colors and text size" = "السمة والألوان وحجم النص";
+
+/* Button state while saving. Short. Used in ProfileEditor. */
+"Saving…" = "جارٍ الحفظ…";
+
+/* Import hint for the M3U format. Used in PlaylistImport. */
+"Extended M3U / M3U8 files." = "ملفات M3U / M3U8 الموسّعة.";
+
+/* About row subtitle; %@ is the app version number. Used in SettingsScreens. */
+"Version %@ · monochrome.st" = "الإصدار %@ · monochrome.st";
+
+/* Button: open the full list of saved albums. Short. Used in LibraryScreen. */
+"View list" = "عرض القائمة";
+
+/* Settings row / screen title: choose sections shown on the Home tab. Short. Used in HomePageSettings, SettingsScreens. */
+"Home page" = "الصفحة الرئيسية";
+
+/* Toggle. Maloja is a brand name. Short. Used in ScrobblingScreen. */
+"Maloja scrobbling" = "تسجيل الاستماعات على Maloja";
+
+/* Total length of an album or playlist in minutes. Short. Used in LocalizedFormat, PlaybackAudio. */
+"%lld min" = "%lld د";
+
+/* Hint where to find the ListenBrainz token. Used in ScrobblingScreen. */
+"Found on your ListenBrainz profile page" = "تجده في صفحة ملفك الشخصي على ListenBrainz";
+
+/* Button. Short. Used in DataScreen. */
+"Clear Cache" = "مسح ذاكرة التخزين المؤقت";
+
+/* Subtitle of Offline mode. Used in LibraryScreen, SettingsScreens. */
+"Only play downloaded songs" = "تشغيل الأغاني المنزَّلة فقط";
+
+/* Toast. Used in DataScreen. */
+"Failed to import settings. Please check the file format." = "تعذّر استيراد الإعدادات. يُرجى التحقق من صيغة الملف.";
+
+/* Alert title. Used in SettingsScreens. */
+"Sign out?" = "تسجيل الخروج؟";
+
+/* Error when the browser sign-in (Google, GitHub, …) could not be started. Used in CoreText. */
+"Couldn't start sign in. Try again." = "تعذّر بدء تسجيل الدخول. حاول مرة أخرى.";
+
+/* Track info field label: track title. Short. Used in TrackMenuExtras. */
+"Title" = "العنوان";
+
+/* Field label: playlist description. Short. Used in PlaylistImport, Sheets. */
+"Description" = "الوصف";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Pink" = "وردي";
+
+/* Button: navigates back. Short. Used in DetailScreens, ProfileScreen. */
+"Go back" = "رجوع";
+
+/* Button: reset to default. Short. Used in AudioEffectsScreen, DataScreen, PlaybackSettingsScreen. */
+"Reset" = "إعادة تعيين";
+
+/* Player error: the stream could not be verified (playback session check failed). Used in PlayerEngine. */
+"Verification didn't complete" = "لم يكتمل التحقق";
+
+/* Credit under an artist biography; %@ is the source name (e.g. Wikipedia). Used in ArtistSections. */
+"Source: %@" = "المصدر: %@";
+
+/* Field label. Short. Used in ScrobblingScreen. */
+"Server URL" = "عنوان URL للخادم";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Violet" = "بنفسجي فاتح";
+
+/* Empty state. Used in LibraryScreen. */
+"No downloads yet." = "لا توجد تنزيلات بعد.";
+
+/* ListenBrainz access token field / row. Short. Used in ScrobblingScreen. */
+"User token" = "رمز المستخدم";
+
+/* Bit depth value, e.g. "24-bit". %lld is the number of bits. Short. Used in CoreText. */
+"%lld-bit" = "%lld بت";
+
+/* Button: loads more tracks. Short. Used in ArtistSections, SearchScreen. */
+"Load more" = "تحميل المزيد";
+
+/* Audio channel layout with one channel (not the app name). Short. Used in CoreText. */
+"Mono" = "أحادي";
+
+/* Maloja row subtitle when not connected. Used in ScrobblingScreen. */
+"Submit listens to a self-hosted Maloja server" = "إرسال الاستماعات إلى خادم Maloja مستضاف ذاتيًا";
+
+/* Toast after clearing a cache. Used in DataScreen, SettingsScreens. */
+"Cache cleared" = "تم مسح ذاكرة التخزين المؤقت";
+
+/* Toast after saving an EQ profile. Used in AudioEffectsScreen, ProfileEditor. */
+"Profile saved" = "تم حفظ الملف الشخصي";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"About me" = "نبذة عني";
+
+/* AutoEQ option (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Sample rate" = "معدل العينة";
+
+/* Lyrics menu toggle: show Japanese lyrics in romaji (Latin letters). Used in LyricsPanel. */
+"Romaji lyrics" = "كلمات بالروماجي";
+
+/* Font size preview text. Used in AppearanceScreen. */
+"Songs, albums and playlists will look like this." = "ستظهر الأغاني والألبومات وقوائم التشغيل بهذا الشكل.";
+
+/* Hint below the API secret field. Used in ScrobblingScreen. */
+"Reconnect after saving" = "أعد الاتصال بعد الحفظ";
+
+/* Part of a saved playlist's subtitle naming its creator, e.g. "Playlist · by Ann · 12 songs". %@ is the user name. Short. Used in CoreText. */
+"by %@" = "من إنشاء %@";
+
+/* Data screen row. Short. Used in DataScreen. */
+"Cache" = "ذاكرة التخزين المؤقت";
+
+/* Shown next to a playlist that already contains the song. Short. Used in Sheets. */
+"Already added" = "مضافة بالفعل";
+
+/* Toast when the songs were already in the playlist; %@ is the playlist name. Used in Sheets. */
+"Already in %@" = "موجودة بالفعل في %@";
+
+/* Playback speed, e.g. "1.25x". %@ is a localized number. Short. Used in CoreText. */
+"%@x" = "%@x";
+
+/* Profile editor field label: pick the song/album shown as your status. Used in ProfileEditor. */
+"Status (Listening to…)" = "الحالة (أستمع إلى…)";
+
+/* Settings account row subtitle when signed out. Used in SettingsScreens. */
+"Sync your library and playlists with monochrome.st" = "زامن مكتبتك وقوائم التشغيل مع monochrome.st";
+
+/* Toast when a linked track failed to load. Used in SearchScreen. */
+"Couldn't open this track" = "تعذّر فتح هذه الأغنية";
+
+/* Library tab. Short. Used in LibraryScreen. */
+"Playlists and Mixes" = "قوائم التشغيل والمزيجات";
+
+/* Button: cancel the sleep timer. Short. Used in PlaybackControls. */
+"Turn off" = "إيقاف";
+
+/* Streaming quality option (about 320 kbps). Short. */
+"High" = "عالية";
+
+/* Appearance toggle. Short. Used in AppearanceScreen. */
+"Square album cover" = "غلاف ألبوم مربّع";
+
+/* Menu action; %@ is the folder name. Used in Sheets. */
+"Remove from %@" = "إزالة من %@";
+
+/* Search screen idle title. Used in SearchScreen. */
+"Find your music" = "اعثر على موسيقاك";
+
+/* Toast after resetting the API URL. Used in SettingsScreens. */
+"Using default API" = "يتم استخدام واجهة API الافتراضية";
+
+/* Error when the music server is overloaded. Used in CoreText. */
+"Server busy" = "الخادم مشغول";
+
+/* Player error: a downloaded file is missing from the device. Used in PlayerEngine. */
+"Download missing" = "الملف المنزَّل مفقود";
+
+/* Toast. Used in PlaylistImport. */
+"Couldn't export file" = "تعذّر تصدير الملف";
+
+/* VoiceOver label of the download button when some songs are downloaded. %1$lld = downloaded count, %2$lld = total. Used in Downloads. */
+"Download remaining, %lld of %lld downloaded" = "تنزيل الباقي، تم تنزيل %lld من %lld";
+
+/* Number of songs, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld songs" = "%lld أغنية";
+
+/* Section header in Downloads: downloads in progress and how many failed. Used in LibraryScreen. */
+"Downloading · %lld failed" = "جارٍ التنزيل · فشل %lld";
+
+/* Row label in the audio quality popup. Short. Used in CoreText. */
+"Bit depth" = "عمق البت";
+
+/* Empty state title. Used in SavedAlbumsScreen. */
+"No saved albums" = "لا توجد ألبومات محفوظة";
+
+/* Alert title. Used in DataScreen. */
+"Reset Local Data" = "إعادة تعيين البيانات المحلية";
+
+/* Section header (shown uppercase). Short. Used in BlockedContentScreen, LibraryScreen, SearchScreen. */
+"Artists" = "الفنانون";
+
+/* Sleep timer button: extend the timer by this many minutes. Short. Used in PlaybackControls. */
+"+%lld min" = "+%lld د";
+
+/* Menu action. Short. Used in Sheets. */
+"Go to album" = "الانتقال إلى الألبوم";
+
+/* Accent color explanation when dynamic colors are on. Used in AppearanceScreen. */
+"Used when there's no artwork. Turn off dynamic colors to use it everywhere." = "يُستخدم عند عدم توفر غلاف. أوقف الألوان الديناميكية لاستخدامه في كل مكان.";
+
+/* Subtitle of Preserve Pitch. Used in PlaybackSettingsScreen. */
+"Keep the original pitch when changing speed" = "الحفاظ على طبقة الصوت الأصلية عند تغيير السرعة";
+
+/* EQ filter type. Short. Used in AudioEffectsScreen. */
+"Peaking" = "ذروة";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"About" = "حول";
+
+/* Row label in the audio quality popup. Short. Used in CoreText. */
+"Bitrate" = "معدل البت";
+
+/* Toast after copying a share link. Used in TrackMenuExtras. */
+"Link copied to clipboard!" = "تم نسخ الرابط إلى الحافظة!";
+
+/* Field validation hint; keep "https://" as is. Used in ProfileEditor. */
+"Use an https:// link" = "استخدم رابطًا يبدأ بـ https://";
+
+/* Status subtitle. Used in ScrobblingScreen. */
+"Using your own API key" = "يتم استخدام مفتاح API الخاص بك";
+
+/* Error shown in offline mode when a track is not downloaded. Used in Models. */
+"Not downloaded" = "غير منزَّلة";
+
+/* Placeholder of a number field for a custom sleep timer length in minutes. Used in PlaybackControls. */
+"Custom minutes" = "دقائق مخصصة";
+
+/* Heading above the list of tracks that were not found. Used in PlaylistImport. */
+"Missing Tracks:" = "الأغاني المفقودة:";
+
+/* Toggle title. Used in PlaylistImport. */
+"Strict album matching" = "مطابقة صارمة للألبوم";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Album Artist" = "فنان الألبوم";
+
+/* Playback settings row / picker. ReplayGain is a technical name. Short. Used in PlaybackSettingsScreen. */
+"ReplayGain Mode" = "وضع ReplayGain";
+
+/* Field validation hint; keep "https://" as is. Used in ProfileEditor, Sheets. */
+"Use an https:// image link" = "استخدم رابط صورة يبدأ بـ https://";
+
+/* Toast for catalog playlists that the app cannot open. Used in SearchScreen. */
+"This playlist can't be opened in the app" = "لا يمكن فتح قائمة التشغيل هذه في التطبيق";
+
+/* Accessibility label. Used in PlaylistTools. */
+"Refresh Recommendations" = "تحديث الاقتراحات";
+
+/* Accessibility label; %@ is an album title. Used in ProfileEditor. */
+"Remove %@" = "إزالة %@";
+
+/* Number of albums, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld albums" = "%lld ألبوم";
+
+/* Section title on an artist page. Short. Used in DetailScreens. */
+"Singles & EPs" = "الأغاني المنفردة وأسطوانات EP";
+
+/* Item type label for a track in the top search result. Short. Used in SearchScreen. */
+"Song" = "أغنية";
+
+/* Subtitle of Crossfade. Used in PlaybackSettingsScreen. */
+"Overlap the end and start of tracks" = "تداخل نهاية الأغاني مع بدايتها";
+
+/* Menu action: stop the running download. Short. Used in Sheets. */
+"Cancel download" = "إلغاء التنزيل";
+
+/* Toast after a successful import. Used in PlaylistImport. */
+"Imported %lld songs" = "تم استيراد %lld أغنية";
+
+/* Home empty state message. Used in HomeScreen. */
+"You haven't listened to anything yet. Search for your favorite songs to get started!" = "لم تستمع إلى أي شيء بعد. ابحث عن أغانيك المفضلة للبدء!";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Avatar image URL" = "رابط الصورة الرمزية";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Lossless · .m4a" = "بلا فقدان · .m4a";
+
+/* Empty state of the Recommended artists section. Used in HomeScreen. */
+"Listen to more music to get artist recommendations." = "استمع إلى المزيد من الموسيقى لتحصل على اقتراحات فنانين.";
+
+/* Settings section header (shown uppercase). Short. Used in DataScreen, SettingsScreens. */
+"Storage" = "التخزين";
+
+/* Credit under lyrics; %@ is the lyrics provider name (e.g. LRCLIB). Used in LyricsPanel. */
+"Lyrics from %@" = "الكلمات من %@";
+
+/* Toast after adding songs to a playlist. %1$lld = number of songs, %2$@ = playlist name. The singular form omits the number. Used in Sheets. */
+"Added %lld songs to %@" = "تمت إضافة %lld أغنية إلى %@";
+
+/* Toast. Used in PlaylistTools. */
+"Fetching track details for export…" = "جارٍ جلب تفاصيل الأغاني للتصدير…";
+
+/* Title of the banner shown while a short anti-abuse check runs before playback. Used in ChallengeHost. */
+"Quick check before playback" = "تحقّق سريع قبل التشغيل";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Show Recommended Songs" = "عرض الأغاني المقترحة";
+
+/* Error shown when the playback session expired. Used in Models. */
+"Playback session expired" = "انتهت جلسة التشغيل";
+
+/* Button. Short. Used in PlaylistImport. */
+"Copy to Clipboard" = "نسخ إلى الحافظة";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Display" = "العرض";
+
+/* Error when the playback session could not be set up. %lld is the HTTP status code. Used in CoreText. */
+"Session request failed (%lld)" = "فشل طلب الجلسة (%lld)";
+
+/* VoiceOver value: toggle is off. Short. Used in LibraryScreen, PlaybackControls. */
+"Off" = "متوقف";
+
+/* Accent color explanation when dynamic colors are off. Used in AppearanceScreen. */
+"Used for the player, playing songs and highlights" = "يُستخدم للمشغّل والأغاني قيد التشغيل والعناصر المميزة";
+
+/* Error shown when the network request failed. Used in Models. */
+"Connection problem" = "مشكلة في الاتصال";
+
+/* Settings row / editor title: name of this device shown to other devices. Short. Used in SettingsScreens. */
+"Device Name" = "اسم الجهاز";
+
+/* Track info field label: internal identifier. Short. Used in TrackMenuExtras. */
+"Track ID" = "معرّف الأغنية";
+
+/* Checkbox: also delete local data. Used in SettingsScreens. */
+"Also clear this device" = "مسح هذا الجهاز أيضًا";
+
+/* Search empty state for the Playlists filter. Used in SearchScreen. */
+"No playlists found." = "لم يتم العثور على قوائم تشغيل.";
+
+/* Menu action: unpin the item from the Library. Short. Used in Sheets, TrackMenuExtras. */
+"Unpin" = "إلغاء التثبيت";
+
+/* Fallback display name when a profile has no name. Short. Used in ProfileScreen. */
+"User" = "مستخدم";
+
+/* Empty state title for listening history. Used in DetailScreens. */
+"Nothing played yet" = "لم يتم تشغيل أي شيء بعد";
+
+/* Button. Short. Used in DetailScreens, HomeExtras, LibraryScreen, MixScreen, ProfileScreen, ScrobblingScreen, SearchScreen, TrackScreen. */
+"Retry" = "إعادة المحاولة";
+
+/* Empty state message on the blocked content screen. Used in BlockedContentScreen. */
+"Blocked artists, albums and tracks are hidden from search, recommendations and your queue." = "يتم إخفاء الفنانين والألبومات والأغاني المحظورة من البحث والاقتراحات وقائمة الانتظار.";
+
+/* Subtitle; the numbers are width and height in pixels. Used in DataScreen. */
+"%dx%d · Size of embedded cover art" = "%dx%d · حجم صورة الغلاف المضمّنة";
+
+/* Toast; %@ is the album title. Used in MenuStore. */
+"Unblocked album: %@" = "تم إلغاء حظر الألبوم: %@";
+
+/* Toast. Used in DataScreen. */
+"Couldn't export downloads" = "تعذّر تصدير التنزيلات";
+
+/* Menu item. Keep "JSON". Used in PlaylistTools. */
+"Export as JSON" = "تصدير بصيغة JSON";
+
+/* Duration in whole hours (sleep timer). Used in PlaybackAudio. */
+"%lld hours" = "%lld ساعة";
+
+/* Shown while radio loads more songs. Used in MixScreen. */
+"Finding more songs for you..." = "جارٍ البحث عن مزيد من الأغاني لك…";
+
+/* Headphone type (earbuds/IEMs). Short. Used in AudioEffectsScreen. */
+"In-ear" = "داخل الأذن";
+
+/* Toast. Used in DataScreen. */
+"Settings imported successfully!" = "تم استيراد الإعدادات بنجاح!";
+
+/* Text field placeholder. Short. Used in SettingsScreens. */
+"Email" = "البريد الإلكتروني";
+
+/* Toast after pinning an item. Used in TrackMenuExtras. */
+"Pinned to Library" = "تم التثبيت في المكتبة";
+
+/* Divider between social sign-in buttons and the email form. Short. Used in SettingsScreens. */
+"or" = "أو";
+
+/* Privacy toggle description. Used in ProfileEditor. */
+"Show your scrobbles and top music on your profile" = "عرض استماعاتك المسجّلة وموسيقاك الأكثر استماعًا في ملفك الشخصي";
+
+/* Section header in the Library. Short. Used in LibraryScreen. */
+"Saved playlists and mixes" = "قوائم التشغيل والمزيجات المحفوظة";
+
+/* Filter chip: show all headphone types. Short. Used in AudioEffectsScreen, HomeScreen, SearchScreen. */
+"All" = "الكل";
+
+/* Search field placeholder. Used in ProfileEditor. */
+"Search for an album…" = "ابحث عن ألبوم…";
+
+/* Toggle: mark a track as loved on the service when liked in the app. Short. Used in ScrobblingScreen. */
+"Love on like" = "تمييز بإعجاب عند الإضافة إلى المفضلة";
+
+/* Subtitle of Disconnect for Maloja. Used in ScrobblingScreen. */
+"Remove your Maloja API key from this device" = "إزالة مفتاح API الخاص بـ Maloja من هذا الجهاز";
+
+/* Toast. 'Liked Songs' is the name of the user's liked-tracks collection. Used in TrackSelection. */
+"Added to Liked Songs" = "تمت الإضافة إلى الأغاني المفضلة";
+
+/* Field validation hint. Used in ProfileEditor. */
+"Username cannot be empty" = "لا يمكن أن يكون اسم المستخدم فارغًا";
+
+/* Tab bar item and screen title: the user's music library. Short. Used in AppModel, LibraryScreen. */
+"Library" = "المكتبة";
+
+/* Account row: edit the public profile. Short. Used in ProfileEditor, ProfileScreen, SettingsScreens. */
+"Edit profile" = "تعديل الملف الشخصي";
+
+/* Playlist visibility: anyone can view it. Short. Used in DetailScreens, PlaylistImport, Sheets. */
+"Public" = "عامة";
+
+/* Maximum playback speed label. Short. Used in PlaybackSettingsScreen. */
+"4x" = "4x";
+
+/* Empty state of the Editor's picks section. Used in HomeExtras. */
+"No editor's picks available." = "لا تتوفر اختيارات للمحررين.";
+
+/* Button. Short. Used in PlaylistImport. */
+"OK" = "حسنًا";
+
+/* Button state: you follow this artist. Short. Used in DetailScreens. */
+"Following" = "تتم المتابعة";
+
+/* Lyrics menu: share lyrics as plain text. Used in LyricsPanel. */
+"Share text" = "مشاركة النص";
+
+/* Data screen row. Used in DataScreen. */
+"Export all downloads" = "تصدير كل التنزيلات";
+
+/* Settings row that opens the donation page. Used in SettingsScreens. */
+"Support Monochrome" = "ادعم Monochrome";
+
+/* Privacy toggle title. Used in ProfileEditor. */
+"Show Last.fm link & stats" = "عرض رابط Last.fm والإحصاءات";
+
+/* Audio channel layout with two channels. Short. Used in CoreText. */
+"Stereo" = "ستيريو";
+
+/* Sheet title shown above the list of tracks that could not be imported. Short. Used in PlaylistImport. */
+"Note" = "ملاحظة";
+
+/* Toast when the saved sign-in is no longer valid. Used in CoreText. */
+"Your session expired. Sign in again." = "انتهت جلستك. سجّل الدخول مرة أخرى.";
+
+/* Home page settings toggle. "Editor's Picks" is the name of a Home section. Used in HomePageSettings. */
+"Show Editor's Picks" = "عرض اختيارات المحررين";
+
+/* Sample rate value. %@ is a localized number such as "44.1". Short. Used in CoreText. */
+"%@ kHz" = "%@ kHz";
+
+/* Toast after copying someone else's playlist into your playlists. Used in DetailScreens. */
+"Saved to your playlists" = "تم الحفظ في قوائم التشغيل الخاصة بك";
+
+/* Accessibility label: switch to card layout. Short. Used in LikedTracksList. */
+"Card view" = "عرض البطاقات";
+
+/* Sync error when the server returned nothing. Used in CoreText. */
+"Empty response from server" = "استجابة فارغة من الخادم";
+
+/* Playback speed subtitle; %@ is a speed like "1.5x". Used in PlaybackSettingsScreen. */
+"Currently %@" = "حاليًا: %@";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Track Number" = "رقم الأغنية";
+
+/* Audio quality popover row label: where the stream comes from. Short. Used in SeekBar. */
+"Source" = "المصدر";
+
+/* Toast after liking all songs in the queue. Used in QueueActions. */
+"Added %lld tracks to Liked" = "تمت إضافة %lld أغنية إلى المفضلة";
+
+/* Section title. Short. Used in ProfileScreen. */
+"Top artists" = "أبرز الفنانين";
+
+/* Playlist visibility: only you can view it. Short. Used in DetailScreens. */
+"Private" = "خاصة";
+
+/* Mix description listing some of its artists when there are more. %@ is a list of up to three artist names. Used in CoreText. */
+"%@ and more" = "%@ وغيرهم";
+
+/* Menu action: pin the item to the top of the Library. Short. Used in TrackMenuExtras. */
+"Pin" = "تثبيت";
+
+/* Lyrics menu: share synced lyrics as an .lrc file. LRC is a file format, keep it. Used in LyricsPanel. */
+"Share LRC" = "مشاركة LRC";
+
+/* Toast. Used in ArtistSections. */
+"Nothing to download" = "لا يوجد ما يمكن تنزيله";
+
+/* Alert title; %@ is a service name (Last.fm, ListenBrainz, …). Used in ScrobblingScreen. */
+"Disconnect from %@?" = "قطع الاتصال بـ %@؟";
+
+/* Menu action: delete the downloaded file. Short. Used in Sheets. */
+"Remove download" = "إزالة التنزيل";
+
+/* AutoEQ error when headphone measurement data could not be downloaded. %@ is the headphone model name. Used in CoreText. */
+"Failed to fetch data for %@" = "تعذّر جلب بيانات %@";
+
+/* Hint below the Maloja URL field. Used in ScrobblingScreen. */
+"Your Maloja instance URL" = "عنوان URL لخادم Maloja الخاص بك";
+
+/* Alert title. Used in LibraryScreen, SettingsScreens. */
+"Remove all downloads?" = "إزالة كل التنزيلات؟";
+
+/* Menu action with progress; %@ is a percentage like 45%. Used in Sheets. */
+"Cancel download · %@" = "إلغاء التنزيل · %@";
+
+/* Section title; %@ is an artist name. Used in AlbumSections. */
+"More from %@" = "المزيد من %@";
+
+/* Progress message. Used in PlaylistImport. */
+"This can take a while depending on your playlist size. Please be patient." = "قد يستغرق هذا بعض الوقت حسب حجم قائمة التشغيل. يُرجى الانتظار.";
+
+/* Section title. Short. Used in ProfileScreen. */
+"Top albums" = "أبرز الألبومات";
+
+/* Message shown when the playback verification check failed. Used in ChallengeHost. */
+"The check didn't complete. Try again in a moment." = "لم يكتمل التحقق. حاول مرة أخرى بعد قليل.";
+
+/* Home filter chip: explore genres and charts. Short. Used in HomeScreen. */
+"Explore" = "استكشاف";
+
+/* Toast; %@ is the artist name. Used in MenuStore. */
+"Unblocked artist: %@" = "تم إلغاء حظر الفنان: %@";
+
+/* Subtitle of Mono audio. Used in AudioEffectsScreen. */
+"Combine left and right channels" = "دمج القناتين اليسرى واليمنى";
+
+/* Queue section header: songs the user queued manually. Short. Used in QueuePanel. */
+"Next in queue" = "التالي في قائمة الانتظار";
+
+/* Button: play in random order. Short. Used in LibraryScreen. */
+"Shuffle" = "تشغيل عشوائي";
+
+/* Button: move playback from the remote device to this device. Short. Used in DevicesSheet. */
+"Play here" = "التشغيل هنا";
+
+/* AutoEQ option: target frequency curve (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Target" = "الهدف";
+
+/* Import hint for the XSPF format (app names). Used in PlaylistImport. */
+"From VLC, Audacious, Clementine and others." = "من VLC وAudacious وClementine وغيرها.";
+
+/* Error in the discography sheet. Used in ArtistSections. */
+"Couldn't load releases." = "تعذّر تحميل الإصدارات.";
+
+/* Button: sign in to Last.fm. Short. Used in ScrobblingScreen. */
+"Login" = "تسجيل الدخول";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Amber" = "كهرماني";
+
+/* Sleep timer status: playback stops after the current song. Used in PlaybackAudio. */
+"After this track" = "بعد هذه الأغنية";
+
+/* Button: start playback. Short. Used in LibraryScreen, TrackSelection. */
+"Play" = "تشغيل";
+
+/* Error shown when the requested item does not exist. Used in Models. */
+"Not found" = "غير موجود";
+
+/* Alert title. Used in DetailScreens. */
+"Make playlist public?" = "جعل قائمة التشغيل عامة؟";
+
+/* Toggle in the playback speed menu: keep pitch unchanged when speed changes. Used in PlaybackControls. */
+"Preserve pitch" = "الحفاظ على طبقة الصوت";
+
+/* Toast after signing out. Used in AppModel. */
+"Signed out" = "تم تسجيل الخروج";
+
+/* Settings toggle: only play downloaded songs. Short. Used in LibraryScreen, SettingsScreens. */
+"Offline mode" = "وضع عدم الاتصال";
+
+/* Playback settings toggle. Short. Used in PlaybackSettingsScreen. */
+"Gapless Playback" = "تشغيل بلا فواصل";
+
+/* Noun: an auto-generated mix (header label and accessibility label of the button that opens a mix). Short. Used in HomeScreen, MixScreen. */
+"Mix" = "مزيج";
+
+/* Error when the server sent unreadable album data. Used in CoreText. */
+"Malformed album" = "بيانات ألبوم غير صالحة";
+
+/* Description of the High streaming quality. Used in Models. */
+"Compressed, about 320 kbps" = "مضغوط، نحو 320 kbps";
+
+/* Home section title; also shown as playback source. Short. Used in HomeScreen. */
+"Recommended songs" = "أغانٍ مقترحة";
+
+/* Total length of an album or playlist, hours and minutes. Short. Used in LocalizedFormat. */
+"%lld hr %lld min" = "%lld س %lld د";
+
+/* Scrobbling setting. Short. Used in ScrobblingScreen. */
+"Scrobble threshold" = "حد تسجيل الاستماع";
+
+/* Editor title / field label: address of a self-hosted API server. Short. Used in ScrobblingScreen, SettingsScreens. */
+"Custom API URL" = "عنوان URL مخصص لواجهة API";
+
+/* Artwork cache usage; %@ is a decimal number of megabytes. Used in SettingsScreens. */
+"%@ MB of 256 MB used" = "تم استخدام %@ MB من 256 MB";
+
+/* Account row: sync library with the server now. Short. Used in SettingsScreens. */
+"Sync now" = "المزامنة الآن";
+
+/* Account row: delete synced data from the server. Used in SettingsScreens. */
+"Clear cloud data" = "مسح البيانات السحابية";
+
+/* Subtitle of Support Monochrome. Used in SettingsScreens. */
+"Monochrome is free and runs on donations." = "Monochrome مجاني ويعتمد على التبرعات.";
+
+/* Playback settings toggle: fade between tracks. Short. Used in PlaybackSettingsScreen. */
+"Crossfade" = "التلاشي المتداخل";
+
+/* Toast. Used in PlaylistTools. */
+"Already in playlist" = "موجودة بالفعل في قائمة التشغيل";
+
+/* Menu action: pin the playlist to the top of the Library. Short. Used in Sheets. */
+"Pin to top" = "تثبيت في الأعلى";
+
+/* Section heading. Used in PlaylistImport. */
+"Import tracks from a file" = "استيراد أغانٍ من ملف";
+
+/* Button: shows fewer tracks. Short. Used in ArtistSections. */
+"Show less" = "عرض أقل";
+
+/* Error state. Used in HomeScreen. */
+"Failed to load artist recommendations." = "تعذّر تحميل الفنانين المقترحين.";
+
+/* Toast; %@ is the track title. Used in MenuStore. */
+"Unblocked track: %@" = "تم إلغاء حظر الأغنية: %@";
+
+/* Accessibility label for the save-album button. Used in DetailScreens. */
+"Save album to Library" = "حفظ الألبوم في المكتبة";
+
+/* Error when the server answered with data the app could not read. Used in CoreText. */
+"Malformed response" = "استجابة غير صالحة";
+
+/* Playlist import error. The first %@ is the file format (CSV, JSPF, XSPF, XML, M3U), the second a technical detail (English). Used in CoreText. */
+"Failed to parse %@ file! %@" = "تعذّر تحليل ملف %1$@! %2$@";
+
+/* Playback error line in the full player; %@ is the error message. Used in FullPlayer. */
+"%@ · tap play to retry" = "%@ · اضغط على تشغيل لإعادة المحاولة";
+
+/* Audio effects toggle: blend left and right channels like speakers. Short. Used in AudioEffectsScreen. */
+"Crossfeed" = "التغذية المتقاطعة";
+
+/* Text field placeholder for a note about a favorite album. Used in ProfileEditor. */
+"Why is this a favorite?" = "لماذا هذا من مفضلاتك؟";
+
+/* Lyrics menu: reset lyric timing shift to zero. Used in LyricsPanel. */
+"Reset offset" = "إعادة تعيين الإزاحة";
+
+/* Headphone type. Short. Used in AudioEffectsScreen. */
+"Over-ear" = "فوق الأذن";
+
+/* Sample letter shown at both ends of the font size slider (small and large). Use a typical letter of your script. Short. Used in AppearanceScreen. */
+"A" = "أ";
+
+/* Sheet title. Used in ArtistSections. */
+"Artist Biography" = "سيرة الفنان";
+
+/* Empty state message for listening history. Used in DetailScreens. */
+"Your listening history stays on this device." = "يبقى سجل استماعك على هذا الجهاز.";
+
+/* Placeholder. Short. Used in ScrobblingScreen. */
+"Enter token" = "أدخل الرمز";
+
+/* VoiceOver label of the '…' menu button. Used in TrackMenuExtras. */
+"More options" = "المزيد من الخيارات";
+
+/* Codec name used when the lossy codec is unknown, e.g. in the player quality badge. Short. Used in CoreText. */
+"LOSSY" = "مع فقدان";
+
+/* Error when a saved mix is gone. Used in CoreText. */
+"Could not load mix details. This mix is no longer available" = "تعذّر تحميل تفاصيل المزيج. هذا المزيج لم يعد متاحًا";
+
+/* Menu action: retry a failed download. Short. Used in Sheets. */
+"Retry download" = "إعادة محاولة التنزيل";
+
+/* Explicit-content badge shown next to a track. One letter. Short. Used in Components. */
+"E" = "E";
+
+/* Search section title: best match. Short. Used in SearchScreen. */
+"Top result" = "أفضل نتيجة";
+
+/* Search filter chip / section title. Short. Used in SearchScreen. */
+"Playlists" = "قوائم التشغيل";
+
+/* Bar action (verb): add selected tracks to Liked Songs. Short. Used in TrackSelection. */
+"Like" = "إضافة إلى المفضلة";
+
+/* Subtitle of Crossfade Duration. Used in PlaybackSettingsScreen. */
+"How long tracks overlap" = "مدة تداخل الأغاني";
+
+/* Hint under the playlist cover URL field. Used in Sheets. */
+"Leave empty to use album covers" = "اتركه فارغًا لاستخدام أغلفة الألبومات";
+
+/* VoiceOver value: toggle is on. Short. Used in LibraryScreen. */
+"On" = "مفعّل";
+
+/* Alert message when sharing while signed out. Used in DetailScreens. */
+"Playlists are shared from your Monochrome account. Sign in so the link works for others." = "تتم مشاركة قوائم التشغيل من حسابك على Monochrome. سجّل الدخول ليعمل الرابط لدى الآخرين.";
+
+/* Lyrics menu: shift lyric timing earlier by half a second. Used in LyricsPanel. */
+"Lyrics earlier (−0.5s)" = "تقديم الكلمات (−0.5 ث)";
+
+/* Notice after creating an account. Used in SettingsScreens. */
+"Check your inbox to verify your email, then sign in." = "تحقّق من بريدك الوارد لتأكيد بريدك الإلكتروني، ثم سجّل الدخول.";
+
+/* Sleep timer status; %@ is a countdown like 12:30. Used in PlaybackControls. */
+"%@ remaining" = "متبقٍ %@";
+
+/* Menu action: open an auto-generated mix based on this track. Short. Used in Sheets. */
+"Start mix" = "تشغيل المزيج";
+
+/* Privacy hint below the login form. Used in SettingsScreens. */
+"Your password is sent only to api.monochrome.st." = "تُرسَل كلمة مرورك إلى api.monochrome.st فقط.";
+
+/* Tab bar item / filter chip: home screen. Short. Used in AppModel, HomeScreen. */
+"Home" = "الرئيسية";
+
+/* Theme name: pure black theme. Short. Used in AppearanceScreen. */
+"Black" = "أسود";
+
+/* Subtitle of ReplayGain Pre-Amp. Used in PlaybackSettingsScreen. */
+"Extra gain in dB" = "كسب إضافي بالـ dB";
+
+/* EQ band slider label: Q factor (filter width). Usually kept as "Q". Very short. Used in AudioEffectsScreen. */
+"Q" = "Q";
+
+/* Placeholder. Short. Used in ScrobblingScreen. */
+"Enter API key" = "أدخل مفتاح API";
+
+/* Button. Short. Used in AudioEffectsScreen. */
+"Disable band" = "تعطيل النطاق";
+
+/* Accessibility label; %@ is the current sort order. Used in PlaylistTools. */
+"Sort: %@" = "الترتيب: %@";
+
+/* Accessibility label of the export menu. Used in PlaylistTools. */
+"Export playlist" = "تصدير قائمة التشغيل";
+
+/* Fallback when a track has no album title. Used in TrackMenuExtras. */
+"Unknown Album" = "ألبوم غير معروف";
+
+/* Empty text on a profile page. Used in ProfileScreen. */
+"No Last.fm stats yet." = "لا توجد إحصاءات من Last.fm بعد.";
+
+/* Error when the server sent unreadable song data. Used in CoreText. */
+"Malformed track" = "بيانات أغنية غير صالحة";
+
+/* Title of an auto-generated mix based on a song or artist. %@ is the song title or artist name. Used in CoreText. */
+"%@ Mix" = "مزيج %@";
+
+/* Saved EQ profile subtitle; %@ is a gain like "-3.5 dB". Used in AudioEffectsScreen. */
+"%lld bands · %@ preamp" = "%lld نطاق · تضخيم مسبق %@";
+
+/* Button / sheet title: create a playlist folder. Short. Used in LibraryScreen, Sheets. */
+"New folder" = "مجلد جديد";
+
+/* Sync status. Short. Used in SettingsScreens. */
+"Syncing…" = "جارٍ المزامنة…";
+
+/* Button: opens the full artist biography. Short. Used in ArtistSections. */
+"Read more" = "اقرأ المزيد";
+
+/* Subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Love tracks on %@ when you like them" = "تمييز الأغاني بإعجاب على %@ عند إضافتها إلى المفضلة";
+
+/* Error title when a playlist fails to load. Used in DetailScreens. */
+"Couldn't load playlist" = "تعذّر تحميل قائمة التشغيل";
+
+/* Section title. Short. Used in AlbumSections. */
+"Similar albums" = "ألبومات مشابهة";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Text size" = "حجم النص";
+
+/* Placeholder of the search field. Used in HomeScreen, SearchScreen. */
+"Artists, songs or albums" = "فنانون أو أغانٍ أو ألبومات";
+
+/* Accessibility label of the button that starts a radio station. Short. Used in MixScreen. */
+"Radio" = "الراديو";
+
+/* Menu action. Short. Used in Sheets. */
+"Move to another folder" = "نقل إلى مجلد آخر";
+
+/* Playback settings section header (shown uppercase). Short. Used in PlaybackSettingsScreen. */
+"Transitions" = "الانتقالات";
+
+/* Button: follow this artist. Short. Used in DetailScreens. */
+"Follow" = "متابعة";
+
+/* Home section title. Short. Used in HomeScreen. */
+"Recommended artists" = "فنانون مقترحون";
+
+/* Section title: recently scrobbled tracks. Used in ProfileScreen. */
+"Recent scrobbles" = "آخر الاستماعات المسجّلة";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Banner image URL" = "رابط صورة الغلاف";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Save albums to find them here." = "احفظ ألبومات لتجدها هنا.";
+
+/* How many times a track was played (scrobble count). Short. Used in LocalizedFormat. */
+"%lld plays" = "%lld مرة تشغيل";
+
+/* Search result subtitle; %@ is the artist name. Used in ProfileEditor. */
+"Album · %@" = "ألبوم · %@";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Disc Number" = "رقم القرص";
+
+/* Sign-in button. Discord is a brand name. Used in SettingsScreens. */
+"Continue with Discord" = "المتابعة باستخدام Discord";
+
+/* Toast after starting downloads. Used in ArtistSections, Downloads, LikedTracksList, QueueActions. */
+"Downloading %lld songs" = "جارٍ تنزيل %lld أغنية";
+
+/* Queue section header. Short. Used in QueuePanel. */
+"Up next" = "التالي";
+
+/* Label / accessibility label of the font size slider. Short. Used in AppearanceScreen. */
+"Font size" = "حجم الخط";
+
+/* Toast; %@ is the mix title. Used in MixScreen. */
+"Started radio based on mix: %@" = "بدأ الراديو بناءً على المزيج: %@";
+
+/* Button: retry the verification check. Short. Used in ChallengeHost. */
+"Try again" = "حاول مرة أخرى";
+
+/* Shown while computing a storage size. Short. Used in SettingsScreens. */
+"Calculating…" = "جارٍ الحساب…";
+
+/* Device name editor explanation. Used in SettingsScreens. */
+"Shown to your other devices when switching where music plays." = "يظهر لأجهزتك الأخرى عند تبديل مكان تشغيل الموسيقى.";
+
+/* Explains why a playlist was not found. Used in DetailScreens. */
+"It may be private or deleted." = "ربما تكون خاصة أو محذوفة.";
+
+/* Header above the tracks of one disc of a multi-disc album. Short. Used in DetailScreens. */
+"Disc %lld" = "القرص %lld";
+
+/* Track info field label: audio quality. Short. Used in TrackMenuExtras. */
+"Quality" = "الجودة";
+
+/* Audio effects section header (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Channels" = "القنوات";
+
+/* Menu action: start endless radio based on this item. Short. Used in Sheets. */
+"Start radio" = "تشغيل الراديو";
+
+/* Lyrics panel empty state; lrc.red and LRCLIB are lyrics provider names, do not translate them. Used in LyricsPanel. */
+"lrc.red and LRCLIB don't have this one yet." = "لا تتوفر كلمات هذه الأغنية بعد على lrc.red وLRCLIB.";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Lime" = "ليموني";
+
+/* Button: add an EQ band. Short. Used in AudioEffectsScreen. */
+"Add band" = "إضافة نطاق";
+
+/* Sync status; %@ is a relative time such as "5 minutes ago". Used in SettingsScreens. */
+"Last synced %@" = "آخر مزامنة: %@";
+
+/* Queue action chip: like every song in the queue. Short. Used in QueueActions. */
+"Like all" = "إضافة الكل إلى المفضلة";
+
+/* Settings row / screen title: sending listening history to Last.fm etc. Short. Used in ScrobblingScreen, SettingsScreens. */
+"Scrobbling" = "تسجيل الاستماعات";
+
+/* Toast after adding the selected tracks to the play queue. Used in TrackSelection. */
+"Added %lld tracks to queue" = "تمت إضافة %lld أغنية إلى قائمة الانتظار";
+
+/* Login screen explanation. Used in SettingsScreens. */
+"Your liked songs, albums, artists, history and playlists stay in sync with monochrome.st." = "تبقى أغانيك وألبوماتك وفنانوك المفضلون وسجلك وقوائم التشغيل متزامنة مع monochrome.st.";
+
+/* EQ filter type. Short. Used in AudioEffectsScreen. */
+"Low shelf" = "رف منخفض";
+
+/* Message of the 'Remove download?' alert. Used in Downloads. */
+"These songs won't be available offline anymore." = "لن تكون هذه الأغاني متاحة بلا اتصال بعد الآن.";
+
+/* Toast. Used in DataScreen. */
+"Local data reset" = "تمت إعادة تعيين البيانات المحلية";
+
+/* Empty state hint. Used in SavedAlbumsScreen. */
+"Tap + on any album to save it." = "اضغط على + في أي ألبوم لحفظه.";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked tracks yet." = "لا توجد أغانٍ مفضلة بعد.";
+
+/* Sign-in error when the user closed the browser sign-in sheet. Used in AccountStore. */
+"Sign-in was cancelled" = "تم إلغاء تسجيل الدخول";
+
+/* AutoEQ section explanation. AutoEq is a product name. Used in AudioEffectsScreen. */
+"Correct your headphones' frequency response to a target curve using AutoEq measurements." = "صحّح الاستجابة الترددية لسماعات رأسك وفق منحنى مستهدف باستخدام قياسات AutoEq.";
+
+/* Toast after deleting a downloaded file. Used in Downloads, Sheets. */
+"Download removed" = "تمت إزالة التنزيل";
+
+/* "Add to playlist" is the name of a song menu action; translate it the same way. Used in DetailScreens. */
+"Long-press any song and choose Add to playlist." = "اضغط مطولًا على أي أغنية واختر «إضافة إلى قائمة تشغيل».";
+
+/* Toast; first %@ is the service name, second the user name. Used in ScrobblingScreen. */
+"Connected to %@ as %@" = "تم الاتصال بـ %@ باسم %@";
+
+/* Description of the Lossless streaming quality. Used in Models. */
+"FLAC, up to 24-bit" = "FLAC، حتى 24 بت";
+
+/* Button: add playlists to this folder. Short. Used in LibraryScreen. */
+"Add playlists" = "إضافة قوائم تشغيل";
+
+/* Header of the multi-select bar: number of selected tracks. Short. Used in TrackSelection. */
+"%lld selected" = "%lld أغنية محددة";
+
+/* Last.fm row / editor title: use your own API key. Used in ScrobblingScreen. */
+"Custom API credentials" = "بيانات اعتماد API مخصصة";
+
+/* Password requirement hint on sign-up. Used in SettingsScreens. */
+"At least 8 characters" = "8 أحرف على الأقل";
+
+/* Duration in minutes (sleep timer toast). Used in PlaybackAudio. */
+"%lld minutes" = "%lld دقيقة";
+
+/* Picker label for the sort order. Short. Used in PlaylistTools. */
+"Sort" = "الترتيب";
+
+/* Accessibility label. Used in ProfileEditor. */
+"Clear status" = "مسح الحالة";
+
+/* Button: add the selected playlists to the folder. Short. Used in Sheets. */
+"Add" = "إضافة";
+
+/* Button / title: sign in to a Monochrome account. Short. Used in DetailScreens, SettingsScreens. */
+"Sign in" = "تسجيل الدخول";
+
+/* Sign-in error when the server rate-limits the user. Used in CoreText. */
+"Too many attempts. Try again in a moment." = "محاولات كثيرة جدًا. حاول مرة أخرى بعد قليل.";
+
+/* Button label while signing in. Short. Used in ScrobblingScreen. */
+"Signing in…" = "جارٍ تسجيل الدخول…";
+
+/* Toast after clearing the queue. Used in QueueActions. */
+"Queue cleared" = "تم مسح قائمة الانتظار";
+
+/* Subtitle of Sign in with password. Used in ScrobblingScreen. */
+"Use your Last.fm username and password instead" = "استخدام اسم المستخدم وكلمة المرور على Last.fm بدلًا من ذلك";
+
+/* Button: hide the verification banner. Short. Used in ChallengeHost. */
+"Dismiss" = "تجاهل";
+
+/* Toast. Used in MixScreen. */
+"Could not start infinite radio: No tracks found" = "تعذّر تشغيل الراديو اللانهائي: لم يتم العثور على أغانٍ";
+
+/* Hint below export formats. Used in DataScreen. */
+"Lossless downloads are converted when you export them. Other downloads keep their format." = "يتم تحويل التنزيلات بلا فقدان عند تصديرها. وتحتفظ التنزيلات الأخرى بصيغتها.";
+
+/* Toast after unpinning an item. Used in TrackMenuExtras. */
+"Unpinned from Library" = "تم إلغاء التثبيت من المكتبة";
+
+/* Data screen section header (shown uppercase). Short. Used in DataScreen. */
+"Backups" = "النسخ الاحتياطية";
+
+/* Toast. Used in LikedTracksList. */
+"All liked songs are downloaded" = "تم تنزيل كل الأغاني المفضلة";
+
+/* Last.fm row: sign in with username and password instead of the browser. Used in ScrobblingScreen. */
+"Sign in with password" = "تسجيل الدخول بكلمة المرور";
+
+/* Subtitle of the Maloja toggle. Used in ScrobblingScreen. */
+"Submit listens to your Maloja server" = "إرسال الاستماعات إلى خادم Maloja الخاص بك";
+
+/* Button: delete every downloaded song. Short. Used in LibraryScreen, SettingsScreens. */
+"Remove all" = "إزالة الكل";
+
+/* Error state. Used in HomeExtras, HomeScreen. */
+"Failed to load trending albums." = "تعذّر تحميل الألبومات الرائجة.";
+
+/* Appearance setting: highlight color. Short. Used in AppearanceScreen. */
+"Accent color" = "لون التمييز";
+
+/* Error when an auto-generated mix could not be built. Used in CoreText. */
+"Could not load mix details. No tracks found" = "تعذّر تحميل تفاصيل المزيج. لم يتم العثور على أغانٍ";
+
+/* Audio effects section header and toggle. Short. Used in AudioEffectsScreen. */
+"Equalizer" = "المعادل الصوتي";
+
+/* Status / toast / section header: download in progress. Short. Used in Downloads, LibraryScreen, Sheets. */
+"Downloading" = "جارٍ التنزيل";
+
+/* AutoEQ error when the chosen target curve is unknown. Used in CoreText. */
+"Invalid target curve" = "منحنى الهدف غير صالح";
+
+/* Shown while music plays on another device; %@ is the device name or "another device". Used in DevicesSheet, MiniPlayer. */
+"Playing on %@" = "يتم التشغيل على %@";
+
+/* Banner at the top when offline mode is on. Used in Downloads. */
+"Offline mode · only downloads play" = "وضع عدم الاتصال · يتم تشغيل التنزيلات فقط";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Blue" = "أزرق";
+
+/* Link button on the login screen. Used in SettingsScreens. */
+"Forgot password?" = "هل نسيت كلمة المرور؟";
+
+/* Subtitle: the playlist is in the folder named %@. Short. Used in Sheets. */
+"In %@" = "في %@";
+
+/* Alert title. Used in LibraryScreen. */
+"Delete folder?" = "حذف المجلد؟";
+
+/* Shown when the favorite albums limit is reached. Used in ProfileEditor. */
+"Max %lld albums reached" = "تم بلوغ الحد الأقصى (%lld ألبومًا)";
+
+/* Menu action: show track details. Short. Used in TrackMenuExtras. */
+"Track info" = "معلومات الأغنية";
+
+/* Sort option: the playlist's own order. Used in PlaylistIO. */
+"Playlist Order" = "ترتيب قائمة التشغيل";
+
+/* Accessibility label for the menu with more artist links. Used in ArtistSections. */
+"More links" = "المزيد من الروابط";
+
+/* Tab bar item and screen title; also shown as the playback source ('Next from Search'). Short. Used in AppModel, SearchScreen. */
+"Search" = "البحث";
+
+/* Section title. Short. Used in AlbumSections, ArtistSections. */
+"Similar artists" = "فنانون مشابهون";
+
+/* Status subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Connect your %@ account to scrobble tracks" = "اربط حسابك على %@ لتسجيل استماعاتك";
+
+/* Toast; %@ is the artist name. Used in MixScreen. */
+"Started radio based on artist: %@" = "بدأ الراديو بناءً على الفنان: %@";
+
+/* Bar action: add selected tracks to a playlist. Short. Used in QueueActions, TrackSelection. */
+"Add to playlist" = "إضافة إلى قائمة تشغيل";
+
+/* Data screen row (destructive). Used in DataScreen. */
+"Reset local data" = "إعادة تعيين البيانات المحلية";
+
+/* Subtitle under the queue section when a radio station is playing. Short. Used in QueuePanel. */
+"Infinite radio" = "الراديو اللانهائي";
+
+/* Toast. Used in ArtistSections. */
+"Please select at least one type of release to download." = "يُرجى اختيار نوع واحد على الأقل من الإصدارات لتنزيله.";
+
+/* Toast after starting downloads of the selected tracks. Used in TrackSelection. */
+"Downloading %lld tracks" = "جارٍ تنزيل %lld أغنية";
+
+/* Error: the scrobbling session is no longer valid. Used in ScrobblingScreen. */
+"Session expired" = "انتهت الجلسة";
+
+/* Toast; %@ is the playlist name. Used in Sheets. */
+"Added to %@" = "تمت الإضافة إلى %@";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Last.fm username" = "اسم المستخدم على Last.fm";
+
+/* Shown next to the track being scrobbled right now. Short. Used in ProfileScreen. */
+"Scrobbling now" = "قيد الاستماع الآن";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Lossy · .m4a" = "مع فقدان · .m4a";
+
+/* Devices sheet hint while not connected/signed in. Used in DevicesSheet. */
+"Sign in to see your other devices. Connecting…" = "سجّل الدخول لرؤية أجهزتك الأخرى. جارٍ الاتصال…";
+
+/* Equalizer: number of EQ frequency bands. Short. Used in AudioEffectsScreen. */
+"Bands" = "النطاقات";
+
+/* Toast after choosing "End of current track". Used in PlaybackControls. */
+"Playback will stop after this track" = "سيتوقف التشغيل بعد هذه الأغنية";
+
+/* Data screen row / picker: size of artwork embedded in exported files. Short. Used in DataScreen. */
+"Cover Art Size" = "حجم صورة الغلاف";
+
+/* Destructive alert button. Short. Used in BlockedContentScreen. */
+"Unblock all" = "إلغاء حظر الكل";
+
+/* Sign-in button; %@ is a provider brand name (Google, GitHub). Used in SettingsScreens. */
+"Continue with %@" = "المتابعة باستخدام %@";
+
+/* Import hint; keep the URL and ".csv" unchanged. Used in PlaylistImport. */
+"Apple Music: Export with TuneMyMusic (https://www.tunemymusic.com/transfer/spotify-to-apple-music), then pick the .csv. Apple Music exports match less reliably." = "Apple Music: صدّرها باستخدام TuneMyMusic (https://www.tunemymusic.com/transfer/spotify-to-apple-music)، ثم اختر ملف .csv. مطابقة صادرات Apple Music أقل دقة.";
+
+/* ListenBrainz editor explanation. Used in ScrobblingScreen. */
+"Submit listens to ListenBrainz. Leave the token empty to disconnect." = "إرسال الاستماعات إلى ListenBrainz. اترك الرمز فارغًا لقطع الاتصال.";
+
+/* Toast after signing in. Used in AppModel. */
+"Signed in" = "تم تسجيل الدخول";
+
+/* AutoEQ status after applying a headphone correction; %@ is the headphone model. Used in AudioEffectsScreen. */
+"Applied %lld bands for %@" = "تم تطبيق %lld نطاق لـ %@";
+
+/* Home/genre section title: new releases. Short. Used in HomeExtras, HomeScreen. */
+"New & Noteworthy" = "جديد ومميز";
+
+/* Toast after saving an album and also liking its songs. Used in DetailScreens. */
+"Saved to Library and liked %lld songs" = "تم الحفظ في المكتبة وإضافة %lld أغنية إلى المفضلة";
+
+/* Lyrics panel message for instrumental songs. Used in LyricsPanel. */
+"Sit back and enjoy." = "استرخِ واستمتع.";
+
+/* Import hint for the JSPF format. Used in PlaylistImport. */
+"JSON playlists, including MusicBrainz IDs." = "قوائم تشغيل JSON، بما في ذلك معرّفات MusicBrainz.";
+
+/* Empty state title for liked songs. Used in DetailScreens. */
+"Songs you like will appear here" = "ستظهر هنا الأغاني التي تضيفها إلى المفضلة";
+
+/* Scrobbling error when the user did not finish authorizing the app in the browser. Used in CoreText. */
+"Authorization was not completed" = "لم يكتمل التفويض";
+
+/* Toast while a radio station is prepared. Used in MixScreen. */
+"Starting radio…" = "جارٍ بدء الراديو…";
+
+/* Section title; %@ is an artist name. Used in AlbumSections. */
+"EPs & Singles from %@" = "أسطوانات EP وأغانٍ منفردة من %@";
+
+/* Scrobbling status; %@ is the user name on the service. Used in ScrobblingScreen. */
+"Connected as %@" = "متصل باسم %@";
+
+/* Label above the track a user is currently listening to (profile status). Short. Used in ProfileScreen. */
+"Listening to" = "الاستماع الحالي";
+
+/* Subtitle of Spatial DSP. Used in AudioEffectsScreen. */
+"Crossfeed and stereo width for headphones" = "تغذية متقاطعة واتساع الستيريو لسماعات الرأس";
+
+/* Download quality option: use the streaming quality setting. Used in SettingsScreens. */
+"Same as streaming" = "مثل جودة البث";
+
+/* Section title; also shown as playback source. Short. Used in HomeExtras, HomeScreen. */
+"Trending Tracks" = "الأغاني الرائجة";
+
+/* Theme name: blue color theme. Short. Used in AppearanceScreen. */
+"Ocean" = "محيط";
+
+/* Section title on an artist page: their music in your library. Used in ArtistSections. */
+"In your library" = "في مكتبتك";
+
+/* Hint below the Maloja API key field. Used in ScrobblingScreen. */
+"Found in your Maloja settings" = "تجده في إعدادات Maloja";
+
+/* Audio effects toggle. Short. Used in AudioEffectsScreen. */
+"Stereo width" = "اتساع الستيريو";
+
+/* Subtitle when there are no downloads. Used in DataScreen. */
+"No downloaded songs yet" = "لا توجد أغانٍ منزَّلة بعد";
+
+/* Playback settings row. Short. Used in PlaybackSettingsScreen. */
+"Playback Speed" = "سرعة التشغيل";
+
+/* Account screen section header (shown uppercase). Short. Used in SettingsScreens. */
+"Session" = "الجلسة";
+
+/* Audio effects toggle for headphone spatial processing. Short. Used in AudioEffectsScreen. */
+"Spatial DSP" = "معالجة مكانية (DSP)";
+
+/* Toast. Used in DataScreen. */
+"Library exported" = "تم تصدير المكتبة";
+
+/* Audio effects toggle. Short. Used in AudioEffectsScreen. */
+"Mono audio" = "صوت أحادي";
+
+/* Subtitle of Dynamic colors. Used in AppearanceScreen. */
+"Tint the player and pages with colors from the artwork" = "تلوين المشغّل والصفحات بألوان صورة الغلاف";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Show Recommended Albums" = "عرض الألبومات المقترحة";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Theme" = "السمة";
+
+/* Sheet title; %@ is the folder name. Used in Sheets. */
+"Add to %@" = "إضافة إلى %@";
+
+/* Settings row / screen title: backups, export and local data. Short. Used in DataScreen, SettingsScreens. */
+"Data" = "البيانات";
+
+/* Lyrics chip: show romanized (Latin-script) lines. Short. Used in LyricsPanel. */
+"Romanization" = "حروف لاتينية";
+
+/* Toast after removing an item from the library. Used in DetailScreens, LibraryScreen, MixScreen. */
+"Removed from Library" = "تمت الإزالة من المكتبة";
+
+/* Settings row: disk cache for cover images. Short. Used in SettingsScreens. */
+"Artwork cache" = "ذاكرة التخزين المؤقت للصور";
+
+/* Settings row / screen title: artists, albums and tracks the user blocked. Short. Used in BlockedContentScreen, SettingsScreens. */
+"Blocked content" = "المحتوى المحظور";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Teal" = "أزرق مخضر";
+
+/* Toast; %@ is the album title. Used in MenuStore. */
+"Blocked album: %@" = "تم حظر الألبوم: %@";
+
+/* Streaming quality option name (lowest bitrate). Short. Used in Models. */
+"Data saver" = "موفّر البيانات";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Lossy · .opus" = "مع فقدان · .opus";
+
+/* Import hint for the XML format. Used in PlaylistImport. */
+"iTunes, Winamp and other XML playlists." = "قوائم تشغيل iTunes وWinamp وغيرها بصيغة XML.";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Shuffle Editor's Picks" = "ترتيب عشوائي لاختيارات المحررين";
+
+/* Queue name of a radio station. %@ is the album/artist/song/playlist name it is based on. Used in CoreText. */
+"%@ Radio" = "راديو %@";
+
+/* Accessibility value of a collapsible section. Short. Used in ArtistSections. */
+"Expanded" = "موسّع";
+
+/* Button: reset font size to the default. Used in AppearanceScreen. */
+"Reset to 100%" = "إعادة التعيين إلى 100%";
+
+/* Compact duration, hours and minutes, e.g. "1h 30m". Very short. Used in PlaybackAudio. */
+"%lldh %lldm" = "%lld س %lld د";
+
+/* Album page footer; %@ is a year. Used in DetailScreens. */
+"Originally released %@" = "صدر أصلًا في %@";
+
+/* Accessibility label for the like button. Used in Sheets, TrackScreen. */
+"Add to Liked Songs" = "إضافة إلى الأغاني المفضلة";
+
+/* Subtitle of Settings Backup. Used in DataScreen. */
+"Export or import all app settings as JSON" = "تصدير كل إعدادات التطبيق أو استيرادها بصيغة JSON";
+
+/* Search field placeholder. Used in PlaylistTools. */
+"Search in playlist" = "البحث في قائمة التشغيل";
+
+/* Hint under the Autoplay toggle in the queue. Used in QueuePanel. */
+"Turn on to keep the music going with similar songs when your queue ends." = "فعّله لتستمر الموسيقى بأغانٍ مشابهة عند انتهاء قائمة الانتظار.";
+
+/* Release type label: a single. Short. Used in Models. */
+"Single" = "أغنية منفردة";
+
+/* Streaming quality option name. Short. Used in Models. */
+"Lossless" = "بلا فقدان";
+
+/* Password reset explanation. Used in SettingsScreens. */
+"Enter your email and we'll send you a link to set a new password." = "أدخل بريدك الإلكتروني وسنرسل إليك رابطًا لتعيين كلمة مرور جديدة.";
+
+/* Maloja server row. Short. Used in ScrobblingScreen. */
+"Server" = "الخادم";
+
+/* Subtitle of the Data settings row. Used in SettingsScreens. */
+"Backups, export formats, cache and local data" = "النسخ الاحتياطية وصيغ التصدير وذاكرة التخزين المؤقت والبيانات المحلية";
+
+/* Toolbar button: unblock everything. Short. Used in BlockedContentScreen. */
+"Clear all" = "مسح الكل";
+
+/* Number of tracks, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld tracks" = "%lld أغنية";
+
+/* Toast after deleting all downloads. Used in LibraryScreen, SettingsScreens. */
+"Downloads removed" = "تمت إزالة التنزيلات";
+
+/* Button. Short. Used in DataScreen, LibraryScreen. */
+"Export" = "تصدير";
+
+/* Empty state hint of a playlist folder. Used in LibraryScreen. */
+"Add playlists here, or use a playlist's menu to move it into this folder." = "أضف قوائم تشغيل هنا، أو استخدم قائمة خيارات قائمة التشغيل لنقلها إلى هذا المجلد.";
+
+/* Section title. Short. Used in HomeExtras, HomeScreen. */
+"Trending Albums" = "الألبومات الرائجة";
+
+/* Toast after cancelling the sleep timer. Used in PlaybackControls. */
+"Sleep timer turned off" = "تم إيقاف مؤقت النوم";
+
+/* Subtitle of Clear cloud data. Used in SettingsScreens. */
+"Remove your synced library, history and playlists from the server" = "إزالة مكتبتك وسجلك وقوائم التشغيل المتزامنة من الخادم";
+
+/* Theme name. Short. Used in AppearanceScreen. */
+"Dark" = "داكن";
+
+/* Progress title; %@ is a file format name such as CSV. Used in PlaylistImport. */
+"Importing Tracks from %@" = "جارٍ استيراد الأغاني من %@";
+
+/* Menu action: hide this album everywhere. Short. Used in TrackMenuExtras. */
+"Block album" = "حظر الألبوم";
+
+/* Data screen section header (shown uppercase). Short. Used in DataScreen. */
+"Exported files" = "الملفات المصدَّرة";
+
+/* Device list row; %@ is the device name (e.g. iPhone). Marks the device the user is holding. Used in DevicesSheet. */
+"%@ (this device)" = "%@ (هذا الجهاز)";
+
+/* Sign-out alert message. Used in SettingsScreens. */
+"Your library and playlists stay on this device but stop syncing until you sign in again." = "تبقى مكتبتك وقوائم التشغيل على هذا الجهاز، لكن تتوقف مزامنتها حتى تسجّل الدخول مرة أخرى.";
+
+/* EQ filter type. Short. Used in AudioEffectsScreen. */
+"High shelf" = "رف مرتفع";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display recommended songs section on home page" = "عرض قسم الأغاني المقترحة في الصفحة الرئيسية";
+
+/* Field label / placeholder. Short. Used in ProfileEditor, ScrobblingScreen. */
+"Username" = "اسم المستخدم";
+
+/* Sheet title. Used in ArtistSections. */
+"Download Discography" = "تنزيل كل الأعمال";
+
+/* Subtitle of Sign out. Used in SettingsScreens. */
+"Your library stays on this device" = "تبقى مكتبتك على هذا الجهاز";
+
+/* Settings toggle: keep playing similar songs when the queue ends. Short. Used in FullPlayer, QueuePanel, SettingsScreens. */
+"Autoplay" = "تشغيل تلقائي";
+
+/* Data screen row. Short. Used in DataScreen. */
+"Settings Backup" = "النسخ الاحتياطي للإعدادات";
+
+/* Playlist import error. %@ is the file format (CSV, JSPF, XSPF, XML, M3U). Used in CoreText. */
+"No valid tracks found in the %@ file! Please check the format." = "لم يتم العثور على أغانٍ صالحة في ملف %@! يُرجى التحقق من الصيغة.";
+
+/* Track info value for 'Explicit'. Short. Used in TrackMenuExtras. */
+"No" = "لا";
+
+/* Sheet title. Short. Used in Sheets. */
+"Edit playlist" = "تعديل قائمة التشغيل";
+
+/* Toast; %@ is the folder name. Used in Sheets. */
+"Removed from %@" = "تمت الإزالة من %@";
+
+/* Error when the search request failed. Used in SearchScreen. */
+"Search is unavailable right now" = "البحث غير متاح حاليًا";
+
+/* Cache row subtitle; %@ is a size like "12 MB". Used in DataScreen. */
+"Artwork and audio · %@" = "الصور والصوت · %@";
+
+/* Error; %@ is a file format name such as CSV. Used in PlaylistImport. */
+"Failed to parse %@ file! Couldn't read the file." = "تعذّر تحليل ملف %@! لم تتم قراءة الملف.";
+
+/* Button: save the current EQ as a named profile. Used in AudioEffectsScreen. */
+"Save current as profile" = "حفظ الإعدادات الحالية كملف تعريف";
+
+/* Description of the Data saver streaming quality. Used in Models. */
+"Compressed, lower bitrate" = "مضغوط، معدل بت أقل";
+
+/* Menu action / section header. Short. Used in Sheets. */
+"Move to folder" = "نقل إلى مجلد";
+
+/* Section title: the artist's most popular tracks. Short. Used in ArtistSections. */
+"Popular" = "الأكثر شعبية";
+
+/* Section header (shown uppercase). Short. Used in BlockedContentScreen. */
+"Tracks" = "الأغاني";
+
+/* EQ band frequency; %@ is a number like "1k" or "250". Short. Used in AudioEffectsScreen. */
+"%@ Hz" = "%@ Hz";
+
+/* Account row: open your public profile in the browser. Used in SettingsScreens. */
+"View profile on the web" = "عرض الملف الشخصي على الويب";
+
+/* Download error: the connection dropped while downloading. Used in CoreText. */
+"Download interrupted" = "انقطع التنزيل";
+
+/* Empty state of the Recommended albums section. Used in HomeScreen. */
+"Tell us more about what you like so we can recommend albums!" = "أخبرنا أكثر عمّا تحبه لنقترح عليك ألبومات!";
+
+/* Import hint; keep the URL and ".csv" unchanged. Used in PlaylistImport. */
+"Spotify: Export with Exportify (https://exportify.app/), then pick the .csv." = "Spotify: صدّرها باستخدام Exportify (https://exportify.app/)، ثم اختر ملف .csv.";
+
+/* Settings toggle. Short. Used in SettingsScreens. */
+"Download liked songs" = "تنزيل الأغاني المفضلة";
+
+/* Button. Short. Used in DataScreen, PlaylistImport. */
+"Import" = "استيراد";
+
+/* AutoEQ option: highest corrected frequency (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Max Hz" = "أقصى Hz";
+
+/* Description of the 'Public' toggle. Used in Sheets. */
+"Anyone with the link can view it" = "يمكن لأي شخص لديه الرابط عرضها";
+
+/* Button: shows more tracks. Short. Used in ArtistSections. */
+"Show more" = "عرض المزيد";
+
+/* Alert title. Used in BlockedContentScreen. */
+"Clear all blocked content?" = "مسح كل المحتوى المحظور؟";
+
+/* Menu/bar action: add to the end of the play queue. Short. Used in Sheets, TrackSelection. */
+"Add to queue" = "إضافة إلى قائمة الانتظار";
+
+/* Toast; %@ is the track title. Used in MixScreen. */
+"Started radio based on track: %@" = "بدأ الراديو بناءً على الأغنية: %@";
+
+/* Empty state. Used in HomeExtras, HomeScreen. */
+"No trending albums found." = "لم يتم العثور على ألبومات رائجة.";
+
+/* Accessibility label for the save-playlist button. Used in DetailScreens. */
+"Save to Library" = "حفظ في المكتبة";
+
+/* Noun: subtitle marking an item as a playlist. Short. Used in DetailScreens, HomeScreen, SearchScreen, Sheets. */
+"Playlist" = "قائمة تشغيل";
+
+/* Subtitle of Scrobbling; service names, do not translate them. Used in SettingsScreens. */
+"Last.fm, ListenBrainz, Libre.fm and more" = "Last.fm وListenBrainz وLibre.fm وغيرها";
+
+/* Button: connect a scrobbling service. Short. Used in ScrobblingScreen. */
+"Connect" = "ربط";
+
+/* Subtitle of the playback options row. ReplayGain is a technical name; keep it. Used in SettingsScreens. */
+"Playback speed, gapless, crossfade and ReplayGain" = "سرعة التشغيل والتشغيل بلا فواصل والتلاشي المتداخل وReplayGain";
+
+/* Error title when a track page fails to load. Used in TrackScreen. */
+"Couldn't load this track" = "تعذّر تحميل هذه الأغنية";
+
+/* Subtitle of "Like album tracks". "Liked Songs" is the name of the user's liked songs list. Used in SettingsScreens. */
+"Add every song to Liked Songs when you save an album" = "إضافة كل الأغاني إلى «الأغاني المفضلة» عند حفظ ألبوم";
+
+/* Toast; %@ is the track title. Used in MenuStore. */
+"Blocked track: %@" = "تم حظر الأغنية: %@";
+
+/* Subtitle of Crossfeed. Used in AudioEffectsScreen. */
+"Simulate speaker presentation on headphones" = "محاكاة الاستماع عبر مكبرات الصوت على سماعات الرأس";
+
+/* Generic account error. %lld is the HTTP status code, e.g. 500. Used in CoreText. */
+"Something went wrong (%lld)" = "حدث خطأ ما (%lld)";
+
+/* Toast after exporting downloaded songs to Files. The singular form intentionally has no number. Used in DataScreen. */
+"Exported %lld songs" = "تم تصدير %lld أغنية";
+
+/* Toast; %@ is the name of an artist, album or track. Used in BlockedContentScreen. */
+"Unblocked %@" = "تم إلغاء حظر %@";
+
+/* Subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Scrobble played tracks to %@" = "تسجيل الأغاني التي تم تشغيلها على %@";
+
+/* Profile editor section heading. Short. Used in ProfileEditor. */
+"Privacy" = "الخصوصية";
+
+/* Toggle description. Used in PlaylistImport. */
+"Only match tracks from the same album." = "مطابقة الأغاني من الألبوم نفسه فقط.";
+
+/* Equalizer toggle: automatically lower volume. Short. Used in AudioEffectsScreen. */
+"Auto preamp" = "تضخيم مسبق تلقائي";
+
+/* Search empty state hint. Used in SearchScreen. */
+"Try a different spelling or fewer words." = "جرّب تهجئة مختلفة أو كلمات أقل.";
+
+/* Error shown when the track cannot be streamed. Used in Models. */
+"Stream unavailable" = "البث غير متاح";
+
+/* Export progress pill; %@ is a percentage like "40%". Used in DataScreen. */
+"Preparing export · %@" = "جارٍ التحضير للتصدير · %@";
+
+/* Menu action: opens the add-to-playlist sheet. Short. Used in Sheets. */
+"Add to playlist…" = "إضافة إلى قائمة تشغيل…";
+
+/* Subtitle of Edit profile. Used in SettingsScreens. */
+"Name, avatar, banner, status, favorite albums and more" = "الاسم والصورة الرمزية وصورة الغلاف والحالة والألبومات المفضلة وغير ذلك";
+
+/* Subtitle of Stereo width. Used in AudioEffectsScreen. */
+"Adjust spatial width (0 = mono, 1 = neutral, 2 = wide)" = "ضبط الاتساع المكاني (0 = أحادي، 1 = محايد، 2 = واسع)";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display recommended albums section on home page" = "عرض قسم الألبومات المقترحة في الصفحة الرئيسية";
+
+/* Appearance toggle: tint UI with artwork colors. Short. Used in AppearanceScreen. */
+"Dynamic colors" = "ألوان ديناميكية";
+
+/* Button. Short. Used in ArtistSections, AudioEffectsScreen, BlockedContentScreen, DataScreen, DetailScreens, Downloads, LibraryScreen, PlaylistImport, ScrobblingScreen, SettingsScreens, Sheets. */
+"Cancel" = "إلغاء";
+
+/* Sort option. Used in PlaylistIO. */
+"Date Added (Newest)" = "تاريخ الإضافة (الأحدث)";
+
+/* Fallback album title when an offline track has no album name. Short. Used in DataTools, HomeScreen, Models, TrackMenuExtras. */
+"Album" = "ألبوم";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Display name" = "الاسم المعروض";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Account" = "الحساب";
+
+/* Error when the song a mix is based on no longer exists. Used in CoreText. */
+"Track not found" = "لم يتم العثور على الأغنية";
+
+/* Track info field label: whether the track has explicit lyrics. Short. Used in TrackMenuExtras. */
+"Explicit" = "محتوى صريح";
+
+/* Button: starts downloading. Short. Used in ArtistSections, Downloads, LyricsPanel, QueueActions, Sheets, TrackSelection. */
+"Download" = "تنزيل";
+
+/* Audio quality note: playback switched to another stream source after some failed. %lld is how many sources failed. Used in CoreText. */
+"Switched after %lld sources failed" = "تم التبديل بعد فشل %lld مصدر";
+
+/* Subtitle of Scrobble threshold. Used in ScrobblingScreen. */
+"How much of a track to play before scrobbling, up to 4 minutes" = "المقدار الذي يجب تشغيله من الأغنية قبل تسجيل الاستماع، بحد أقصى 4 دقائق";
+
+/* Link button on the sign-up screen. Used in SettingsScreens. */
+"Already have an account? Sign in" = "لديك حساب بالفعل؟ سجّل الدخول";
+
+/* Sheet title. Short. Used in Sheets. */
+"Edit folder" = "تعديل المجلد";
+
+/* Subtitle of Square album cover. Used in AppearanceScreen. */
+"Show the cover without rounded corners in the full player" = "عرض الغلاف بلا زوايا مستديرة في المشغّل الكامل";
+
+/* Toast. Used in DataScreen. */
+"Couldn't create the backup" = "تعذّر إنشاء النسخة الاحتياطية";
+
+/* Settings row / picker: audio quality used for downloads. Short. Used in SettingsScreens. */
+"Download quality" = "جودة التنزيل";
+
+/* Error state of the Editor's picks section. Used in HomeExtras. */
+"Failed to load editor's picks." = "تعذّر تحميل اختيارات المحررين.";
+
+/* ListenBrainz status when no user name is known. Used in ScrobblingScreen. */
+"Token saved" = "تم حفظ الرمز";
+
+/* Theme name: follows the system light/dark setting. Short. Used in AppearanceScreen. */
+"System" = "النظام";
+
+/* Toast when a Last.fm item can't be found in the catalog. Used in ProfileScreen. */
+"Not available on Monochrome" = "غير متوفر على Monochrome";
+
+/* Account screen section header (shown uppercase). Short. Used in SettingsScreens. */
+"Profile" = "الملف الشخصي";
+
+/* Message of the 'Remove all downloads?' confirmation. Used in LibraryScreen. */
+"%lld songs will be removed from this device. Your library isn't affected." = "ستتم إزالة %lld أغنية من هذا الجهاز. لن تتأثر مكتبتك.";
+
+/* Error title when an album page fails to load. Used in DetailScreens. */
+"Couldn't load this album" = "تعذّر تحميل هذا الألبوم";
+
+/* List header for popular headphones (already uppercase). Short. Used in AudioEffectsScreen. */
+"POPULAR" = "الأكثر شيوعًا";
+
+/* Checkbox label: release type. Short. Used in ArtistSections. */
+"EPs" = "أسطوانات EP";
+
+/* Button state: all songs are downloaded. Short. Used in Downloads, LibraryScreen, LikedTracksList. */
+"Downloaded" = "تم التنزيل";
+
+/* Alert message before sharing a private playlist. Used in DetailScreens. */
+"Only public playlists can be opened from a link. Anyone with the link will be able to view it." = "لا يمكن فتح سوى قوائم التشغيل العامة من رابط. سيتمكن أي شخص لديه الرابط من عرضها.";
+
+/* Alert title. Used in DetailScreens. */
+"Delete playlist?" = "حذف قائمة التشغيل؟";
+
+/* Shown when an album search finds nothing. Used in ProfileEditor. */
+"No albums found" = "لم يتم العثور على ألبومات";
+
+/* Toast. Used in BlockedContentScreen. */
+"All content unblocked" = "تم إلغاء حظر كل المحتوى";
+
+/* Fallback title while importing. Used in PlaylistImport. */
+"Unknown track" = "أغنية غير معروفة";
+
+/* %@ is a username (shown after @). Used in ProfileScreen. */
+"@%@ doesn't exist." = "المستخدم @%@ غير موجود.";
+
+/* Error state. Used in HomeScreen. */
+"Failed to load album recommendations." = "تعذّر تحميل الألبومات المقترحة.";
+
+/* Hint below the streaming quality options. Used in SettingsScreens. */
+"Applies to songs you start after changing it." = "يُطبَّق على الأغاني التي تبدأ تشغيلها بعد التغيير.";
+
+/* Alert message when removing all downloads. Used in SettingsScreens. */
+"Downloaded songs will be removed from this device. Your library isn't affected." = "ستتم إزالة الأغاني المنزَّلة من هذا الجهاز. لن تتأثر مكتبتك.";
+
+/* Hint under an optional form field. Short. Used in Sheets. */
+"Optional" = "اختياري";
+
+/* AutoEQ status; %@ is the headphone model. Used in AudioEffectsScreen. */
+"Loading %@…" = "جارٍ تحميل %@…";
+
+/* Section title on an artist page. Short. Used in DetailScreens. */
+"Compilations" = "الألبومات التجميعية";
+
+/* Menu action: stop hiding this album. Short. Used in TrackMenuExtras. */
+"Unblock album" = "إلغاء حظر الألبوم";
+
+/* Sign-in error for a wrong email address or password. Used in CoreText. */
+"Invalid email or password" = "البريد الإلكتروني أو كلمة المرور غير صحيحة";
+
+/* Playback settings section header (shown uppercase). Short. Used in PlaybackSettingsScreen. */
+"Volume" = "مستوى الصوت";
+
+/* Item type label for a playlist folder. Short. Used in LibraryScreen, Sheets. */
+"Folder" = "مجلد";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Green" = "أخضر";
+
+/* Accessibility label for the saved-playlist button. Used in DetailScreens, LibraryScreen. */
+"Remove from Library" = "إزالة من المكتبة";
+
+/* Queue section header when shuffle is on. Short. Used in QueuePanel. */
+"Up next · Shuffling" = "التالي · ترتيب عشوائي";
+
+/* Title of the playback verification banner when the check failed. Used in ChallengeHost. */
+"Couldn't verify playback" = "تعذّر التحقق قبل التشغيل";
+
+/* Sort option. Used in PlaylistIO. */
+"Title (A-Z)" = "العنوان (أ-ي)";
+
+/* Empty state hint for liked songs. Used in DetailScreens. */
+"Tap the heart in the player to save a song." = "اضغط على القلب في المشغّل لحفظ أغنية.";
+
+/* Title of the listening-history collection. Used in DetailScreens. */
+"Recently played" = "تم تشغيلها مؤخرًا";
+
+/* Empty state of a playlist folder. Used in LibraryScreen. */
+"This folder is empty." = "هذا المجلد فارغ.";
+
+/* Section title under a playlist. Used in PlaylistTools. */
+"Recommended Songs" = "أغانٍ مقترحة";
+
+/* Subtitle of Audio effects. AutoEQ is a product name. Used in SettingsScreens. */
+"Equalizer, AutoEQ, mono and spatial audio" = "المعادل الصوتي وAutoEQ والصوت الأحادي والصوت المكاني";
+
+/* Network request error. %lld is the HTTP status code, e.g. 404. Used in CoreText. */
+"Request failed (%lld)" = "فشل الطلب (%lld)";
+
+/* Toast after signing in; %@ is the user's display name. Used in AppModel. */
+"Signed in as %@" = "تم تسجيل الدخول باسم %@";
+
+/* Player error for any other playback failure. Used in PlayerEngine. */
+"Playback error" = "خطأ في التشغيل";
+
+/* Section header (shown uppercase). Short. Used in ArtistSections, BlockedContentScreen, DetailScreens, LibraryScreen, SearchScreen. */
+"Albums" = "الألبومات";
+
+/* Fallback device name used in "Playing on %@" when the name is unknown. Used in DevicesSheet, MiniPlayer. */
+"another device" = "جهاز آخر";
+
+/* Accessibility label for the button that opens lyrics. Short. Used in TrackScreen. */
+"Lyrics" = "الكلمات";
+
+/* Subtitle of the Equalizer toggle. AutoEQ is a product name. Used in AudioEffectsScreen. */
+"Graphic and parametric EQ with presets and AutoEQ" = "معادل رسومي وبارامتري مع إعدادات مسبقة وAutoEQ";
+
+/* Title of the sleep timer sheet and accessibility label of its button. Short. Used in PlaybackControls. */
+"Sleep timer" = "مؤقت النوم";
+
+/* Account row: open your public profile in the app. Used in SettingsScreens. */
+"View my profile" = "عرض ملفي الشخصي";
+
+/* Clear cloud data warning. Used in SettingsScreens. */
+"This permanently removes your liked songs, albums, artists, history, playlists and folders from your Monochrome account, then signs you out. This can't be undone." = "سيؤدي هذا إلى إزالة أغانيك وألبوماتك وفنانيك المفضلة وسجلك وقوائم التشغيل والمجلدات نهائيًا من حسابك على Monochrome، ثم تسجيل خروجك. لا يمكن التراجع عن هذا الإجراء.";
+
+/* Subtitle of Gapless Playback. Used in PlaybackSettingsScreen. */
+"Start the next track with no silence in between" = "بدء الأغنية التالية دون صمت بينهما";
+
+/* Hint below the volume settings. Used in PlaybackSettingsScreen. */
+"ReplayGain is applied when the stream provides loudness data." = "يُطبَّق ReplayGain عندما يوفّر البث بيانات الجهارة.";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Release Date" = "تاريخ الإصدار";
+
+/* Error when a network request took too long. Used in CoreText. */
+"Request timed out" = "انتهت مهلة الطلب";
+
+/* Noun: subtitle marking an item as an artist. Short. Used in Components, DetailScreens, HomeScreen, SearchScreen, TrackMenuExtras. */
+"Artist" = "فنان";
+
+/* VoiceOver label / error: the download failed. Used in CoreData, Downloads. */
+"Download failed" = "فشل التنزيل";
+
+/* Queue section header; %@ is the album, playlist or other source name. Used in QueuePanel. */
+"Next from %@" = "التالي من %@";
+
+/* Settings row / screen title for equalizer and DSP. Short. Used in AudioEffectsScreen, SettingsScreens. */
+"Audio effects" = "المؤثرات الصوتية";
+
+/* Custom API editor explanation. Used in SettingsScreens. */
+"Point the app at your own Monochrome-compatible API. Search, albums, artists and streaming will use it." = "وجّه التطبيق إلى واجهة API خاصة بك متوافقة مع Monochrome. ستستخدمها عمليات البحث والألبومات والفنانون والبث.";
+
+/* Search screen idle message. Used in SearchScreen. */
+"Search millions of songs in lossless quality." = "ابحث في ملايين الأغاني بجودة بلا فقدان.";
+
+/* Subtitle of Love on like. Used in ScrobblingScreen. */
+"Love tracks on ListenBrainz when you like them" = "تمييز الأغاني بإعجاب على ListenBrainz عند إضافتها إلى المفضلة";
+
+/* Error state of the New & Noteworthy section. Used in HomeExtras, HomeScreen. */
+"Failed to load new releases." = "تعذّر تحميل الإصدارات الجديدة.";
+
+/* Checkbox label: release type. Short. Used in ArtistSections. */
+"Singles" = "الأغاني المنفردة";
+
+/* Toast. Used in PlaylistTools. */
+"Failed to export playlist." = "تعذّر تصدير قائمة التشغيل.";
+
+/* Field label / placeholder. Short. Used in ScrobblingScreen. */
+"API secret" = "سر API";
+
+/* Download error: the download was restarted and this attempt dropped. Used in CoreText. */
+"Download restarted" = "تمت إعادة بدء التنزيل";
+
+/* Sleep timer badge next to the moon icon meaning playback stops at the end of the song. Very short (≤4 chars ideally). Used in PlaybackAudio. */
+"END" = "نهاية";
+
+/* Maloja editor explanation. Used in ScrobblingScreen. */
+"Submit listens to a self-hosted Maloja server." = "إرسال الاستماعات إلى خادم Maloja مستضاف ذاتيًا.";
+
+/* Devices sheet hint when cross-device sync is off. "Sync Across Devices" is the name of a setting. Used in DevicesSheet. */
+"Turn on Sync Across Devices in Settings to control playback on your other devices." = "فعّل «المزامنة بين الأجهزة» في الإعدادات للتحكم في التشغيل على أجهزتك الأخرى.";
+
+/* Accessibility label for the share button. Short. Used in Sheets, TrackMenuExtras, TrackScreen. */
+"Share" = "مشاركة";
+
+/* Sync status when the library could not be synced with the account server. Used in CoreText. */
+"Couldn't reach the sync server" = "تعذّر الوصول إلى خادم المزامنة";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Follow artists to find them here." = "تابع فنانين لتجدهم هنا.";
+
+/* Shown as the source of the playing queue (the liked songs collection). Used in LibraryScreen, LikedTracksList. */
+"Liked Tracks" = "الأغاني المفضلة";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.low" = "منخفضة";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.medium" = "متوسطة";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.high" = "عالية";
+

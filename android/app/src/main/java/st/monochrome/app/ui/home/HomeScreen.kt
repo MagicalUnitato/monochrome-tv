@@ -1,5 +1,7 @@
 package st.monochrome.app.ui.home
 
+import st.monochrome.app.i18n.savedMixTitle
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -70,15 +72,18 @@ import st.monochrome.app.ui.components.Artwork
 import st.monochrome.app.ui.components.MediaCard
 import st.monochrome.app.ui.components.TrackRow
 import st.monochrome.app.ui.theme.Mono
+import androidx.compose.ui.res.stringResource
+import st.monochrome.app.R
 
 private data class Shortcut(val title: String, val artwork: String?, val icon: ImageVector?, val brush: Brush?, val onClick: () -> Unit)
 
 private data class JumpItem(val key: String, val title: String, val subtitle: String, val artwork: String?, val circle: Boolean, val onClick: () -> Unit)
 
+@Composable
 private fun greeting(): String = when (Calendar.getInstance().get(Calendar.HOUR_OF_DAY)) {
-    in 5..11 -> "Good morning"
-    in 12..17 -> "Good afternoon"
-    else -> "Good evening"
+    in 5..11 -> stringResource(R.string.home_greeting_morning)
+    in 12..17 -> stringResource(R.string.home_greeting_afternoon)
+    else -> stringResource(R.string.home_greeting_evening)
 }
 
 private val SongRowHeight = 62.dp
@@ -118,9 +123,14 @@ fun HomeScreen(contentPadding: PaddingValues) {
     val recentAlbums = remember(lib.history) {
         lib.history.map { it.track }.filter { it.albumId != null }.distinctBy { it.albumId }.take(6)
     }
+    val likedSongsLabel = stringResource(R.string.home_liked_songs)
+    val albumLabel = stringResource(R.string.home_kind_album)
+    val artistLabel = stringResource(R.string.home_kind_artist)
+    val mixLabel = stringResource(R.string.home_kind_mix)
+    val playlistLabel = stringResource(R.string.home_kind_playlist)
     val shortcuts = buildList {
         if (lib.liked.isNotEmpty()) add(
-            Shortcut("Liked Songs", null, Icons.Rounded.Favorite, Brush.linearGradient(listOf(Color(0xFF3A3A3A), Color(0xFF8A8A8A)))) {
+            Shortcut(likedSongsLabel, null, Icons.Rounded.Favorite, Brush.linearGradient(listOf(Color(0xFF3A3A3A), Color(0xFF8A8A8A)))) {
                 mono.openCollection("liked")
             },
         )
@@ -128,17 +138,18 @@ fun HomeScreen(contentPadding: PaddingValues) {
             add(Shortcut(t.albumTitle ?: t.title, t.artwork, null, null) { mono.openAlbumOf(t) })
         }
     }
-    val jump = remember(lib.recents, lists.playlists) {
+    val res = LocalResources.current
+    val jump = remember(lib.recents, lists.playlists, albumLabel, res) {
         val fromRecents = lib.recents.map { r ->
             val own = if (r.kind == "playlist") lists.byId(r.id) else null
             JumpItem(
                 key = r.kind + ":" + r.id,
-                title = own?.name ?: r.title,
+                title = own?.name ?: if (r.kind == "mix") res.savedMixTitle(r.id, r.title) else r.title,
                 subtitle = when (r.kind) {
-                    "album" -> r.subtitle.ifBlank { "Album" }
-                    "artist" -> "Artist"
-                    "mix" -> "Mix"
-                    else -> "Playlist"
+                    "album" -> r.subtitle.ifBlank { albumLabel }
+                    "artist" -> artistLabel
+                    "mix" -> mixLabel
+                    else -> playlistLabel
                 },
                 artwork = own?.let { it.cover ?: it.images.firstOrNull() } ?: r.artwork,
                 circle = r.kind == "artist",
@@ -153,7 +164,7 @@ fun HomeScreen(contentPadding: PaddingValues) {
         }
         val seen = fromRecents.mapTo(HashSet()) { it.key }
         val extra = lists.playlists.sortedByDescending { it.updatedAt }.filter { "playlist:${it.id}" !in seen }.map { p ->
-            JumpItem("playlist:${p.id}", p.name, "Playlist", p.cover ?: p.images.firstOrNull(), false) { mono.openPlaylist(p.id) }
+            JumpItem("playlist:${p.id}", p.name, playlistLabel, p.cover ?: p.images.firstOrNull(), false) { mono.openPlaylist(p.id) }
         }
         (fromRecents + extra).take(12)
     }
@@ -165,15 +176,15 @@ fun HomeScreen(contentPadding: PaddingValues) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(greeting(), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.weight(1f))
-                IconButton(onClick = { mono.openCollection("history") }) { Icon(Icons.Rounded.History, "History", tint = Mono.Text) }
-                IconButton(onClick = mono.openSettings) { Icon(Icons.Rounded.Settings, "Settings", tint = Mono.Text) }
+                IconButton(onClick = { mono.openCollection("history") }) { Icon(Icons.Rounded.History, stringResource(R.string.home_history), tint = Mono.Text) }
+                IconButton(onClick = mono.openSettings) { Icon(Icons.Rounded.Settings, stringResource(R.string.home_settings), tint = Mono.Text) }
             }
         }
         item(key = "tabs") {
             Row(Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Chip("Home", tab == 0) { tab = 0 }
-                Chip("Explore", tab == 1) { tab = 1 }
-                if (showPicks) Chip("Editor's picks", tab == 2) { tab = 2 }
+                Chip(stringResource(R.string.home_tab_home), tab == 0) { tab = 0 }
+                Chip(stringResource(R.string.home_tab_explore), tab == 1) { tab = 1 }
+                if (showPicks) Chip(stringResource(R.string.home_tab_editors_picks), tab == 2) { tab = 2 }
             }
         }
 
@@ -193,7 +204,7 @@ fun HomeScreen(contentPadding: PaddingValues) {
             } else {
                 if (showJump && jump.isNotEmpty()) {
                     item(key = "jumpHeader") {
-                        ShelfHeader("Jump back in", if (lib.recents.isNotEmpty()) Icons.Rounded.Delete else null, "Clear recents") {
+                        ShelfHeader(stringResource(R.string.home_jump_back_in), if (lib.recents.isNotEmpty()) Icons.Rounded.Delete else null, stringResource(R.string.home_clear_recents)) {
                             mono.library.clearRecents()
                         }
                     }
@@ -207,26 +218,26 @@ fun HomeScreen(contentPadding: PaddingValues) {
                 }
                 if (showSongs) {
                     item(key = "songsHeader") {
-                        ShelfHeader("Recommended songs", Icons.Rounded.Refresh, "Refresh", enabled = !songs.loading) { feed.refreshSongs() }
+                        ShelfHeader(stringResource(R.string.home_recommended_songs), Icons.Rounded.Refresh, stringResource(R.string.home_refresh), enabled = !songs.loading) { feed.refreshSongs() }
                     }
                     item(key = "songs") {
-                        SongsShelf(songs, "No song recommendations found.", "Failed to load song recommendations.", "Recommended songs")
+                        SongsShelf(songs, stringResource(R.string.home_songs_empty), stringResource(R.string.home_songs_failed), stringResource(R.string.home_recommended_songs))
                     }
                 }
                 if (showAlbums) {
                     item(key = "albumsHeader") {
-                        ShelfHeader("Recommended albums", Icons.Rounded.Refresh, "Refresh", enabled = !albums.loading) { feed.refreshAlbums() }
+                        ShelfHeader(stringResource(R.string.home_recommended_albums), Icons.Rounded.Refresh, stringResource(R.string.home_refresh), enabled = !albums.loading) { feed.refreshAlbums() }
                     }
                     item(key = "albums") {
-                        AlbumsShelf(albums, "Tell us more about what you like so we can recommend albums!", "Failed to load album recommendations.")
+                        AlbumsShelf(albums, stringResource(R.string.home_albums_empty), stringResource(R.string.home_albums_failed))
                     }
                 }
                 if (showArtists) {
                     item(key = "artistsHeader") {
-                        ShelfHeader("Recommended artists", Icons.Rounded.Refresh, "Refresh", enabled = !artists.loading) { feed.refreshArtists() }
+                        ShelfHeader(stringResource(R.string.home_recommended_artists), Icons.Rounded.Refresh, stringResource(R.string.home_refresh), enabled = !artists.loading) { feed.refreshArtists() }
                     }
                     item(key = "artists") {
-                        ArtistsShelf(artists, "Listen to more music to get artist recommendations.", "Failed to load artist recommendations.")
+                        ArtistsShelf(artists, stringResource(R.string.home_artists_empty), stringResource(R.string.home_artists_failed))
                     }
                 }
             }
@@ -253,16 +264,16 @@ private fun LazyListScope.exploreContent(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.padding(top = 4.dp),
         ) {
-            item(key = 0) { Chip("All", selected == 0) { onSelect(0) } }
+            item(key = 0) { Chip(stringResource(R.string.home_genre_all), selected == 0) { onSelect(0) } }
             items(genres, key = { it.first }) { (id, name) -> Chip(name, selected == id) { onSelect(id) } }
         }
     }
-    item(key = "newHeader") { ShelfHeader("New & Noteworthy") }
-    item(key = "new") { AlbumsShelf(data.newAlbums, "No new releases found.", "Failed to load new releases.") }
-    item(key = "tracksHeader") { ShelfHeader("Trending Tracks") }
-    item(key = "tracks") { SongsShelf(data.tracks, "No trending tracks found.", "Failed to load trending tracks.", "Trending Tracks") }
-    item(key = "topHeader") { ShelfHeader("Trending Albums") }
-    item(key = "top") { AlbumsShelf(data.albums, "No trending albums found.", "Failed to load trending albums.") }
+    item(key = "newHeader") { ShelfHeader(stringResource(R.string.home_new_noteworthy)) }
+    item(key = "new") { AlbumsShelf(data.newAlbums, stringResource(R.string.home_new_empty), stringResource(R.string.home_new_failed)) }
+    item(key = "tracksHeader") { ShelfHeader(stringResource(R.string.home_trending_tracks)) }
+    item(key = "tracks") { SongsShelf(data.tracks, stringResource(R.string.home_trending_tracks_empty), stringResource(R.string.home_trending_tracks_failed), stringResource(R.string.home_trending_tracks)) }
+    item(key = "topHeader") { ShelfHeader(stringResource(R.string.home_trending_albums)) }
+    item(key = "top") { AlbumsShelf(data.albums, stringResource(R.string.home_trending_albums_empty), stringResource(R.string.home_trending_albums_failed)) }
 }
 
 private fun <T> Shelf<T>.pending() = items.isEmpty() && (loading || at == 0L) && !failed
@@ -394,10 +405,10 @@ private fun Welcome() {
             .background(Brush.linearGradient(listOf(Mono.Elevated, Mono.Raised)))
             .padding(24.dp),
     ) {
-        Text("Welcome to Monochrome", style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.home_welcome_title), style = MaterialTheme.typography.headlineSmall)
         Spacer(Modifier.height(6.dp))
         Text(
-            "You haven't listened to anything yet. Search for your favorite songs to get started!",
+            stringResource(R.string.home_welcome_body),
             style = MaterialTheme.typography.bodyMedium,
             color = Mono.Muted,
         )
@@ -409,7 +420,7 @@ private fun Welcome() {
         ) {
             Icon(Icons.Rounded.Search, null, tint = Mono.Black)
             Spacer(Modifier.width(10.dp))
-            Text("Artists, songs or albums", color = Mono.Faint, style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(R.string.home_search_placeholder), color = Mono.Faint, style = MaterialTheme.typography.bodyLarge)
         }
     }
 }

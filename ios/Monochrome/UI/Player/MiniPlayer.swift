@@ -18,7 +18,7 @@ struct MiniPlayer: View {
                         VStack(alignment: .leading, spacing: 1) {
                             Text(track.title).mono(.titleSmall).foregroundStyle(.white).lineLimit(1)
                             if devices.remote != nil {
-                                Label("Playing on \(devices.status.activeName ?? "another device")", systemImage: "hifispeaker.fill")
+                                Label("Playing on \(devices.status.activeName ?? String(localized: "another device"))", systemImage: "hifispeaker.fill")
                                     .mono(.bodySmall)
                                     .foregroundStyle(.white)
                                     .lineLimit(1)
@@ -104,6 +104,7 @@ private struct MiniProgress: View {
                 }
             }
             .frame(height: 2)
+            .environment(\.layoutDirection, .leftToRight)
         }
     }
 
@@ -133,7 +134,7 @@ struct AccessoryPlayer: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(track.title).mono(.titleSmall).foregroundStyle(Mono.text).lineLimit(1)
                     if !inline {
-                        Text(devices.remote != nil ? "Playing on \(devices.status.activeName ?? "another device")" : player.error ?? track.artistLine)
+                        Text(devices.remote != nil ? String(localized: "Playing on \(devices.status.activeName ?? String(localized: "another device"))") : player.error ?? track.artistLine)
                             .mono(.bodySmall)
                             .foregroundStyle(player.error != nil ? Mono.error : Mono.muted)
                             .lineLimit(1)

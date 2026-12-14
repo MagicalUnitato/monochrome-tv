@@ -156,7 +156,7 @@ class PlaybackService : MediaLibraryService() {
                 topUp()
             }
         }
-        session = MediaLibrarySession.Builder(this, player, AutoLibrary(packageName, container, scope)).setSessionActivity(intent).build()
+        session = MediaLibrarySession.Builder(this, player, AutoLibrary(this, packageName, container, scope)).setSessionActivity(intent).build()
         sync = ConnectSync(player, container, scope).also { it.attach() }
     }
 

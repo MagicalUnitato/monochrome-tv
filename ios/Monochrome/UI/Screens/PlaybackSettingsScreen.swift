@@ -1,10 +1,11 @@
 import SwiftUI
 
 private struct SectionTitle: View {
-    let title: String
+    let title: LocalizedStringKey
 
     var body: some View {
-        Text(title.uppercased())
+        Text(title)
+            .textCase(.uppercase)
             .mono(.labelSmall)
             .tracking(0.8)
             .foregroundStyle(Mono.muted)
@@ -16,7 +17,7 @@ private struct SectionTitle: View {
 }
 
 private struct OptionRow<Trailing: View>: View {
-    let title: String
+    let title: LocalizedStringKey
     let subtitle: String
     var dimmed = false
     @ViewBuilder var trailing: Trailing
@@ -60,7 +61,7 @@ struct PlaybackSettingsScreen: View {
         ScrollView {
             VStack(spacing: 0) {
                 SectionTitle(title: "Speed")
-                OptionRow(title: "Playback Speed", subtitle: "Currently \(s.speedLabel)") {
+                OptionRow(title: "Playback Speed", subtitle: String(localized: "Currently \(s.speedLabel)")) {
                     if s.speed != 1 {
                         Button("Reset") { s.speed = 1 }
                             .font(.system(size: 14, weight: .semibold))
@@ -75,18 +76,18 @@ struct PlaybackSettingsScreen: View {
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 6)
-                OptionRow(title: "Preserve Pitch", subtitle: "Keep the original pitch when changing speed") {
+                OptionRow(title: "Preserve Pitch", subtitle: String(localized: "Keep the original pitch when changing speed")) {
                     Toggle("", isOn: $s.preservePitch).labelsHidden().toggleStyle(MonoToggleStyle())
                 }
                 divider
                 SectionTitle(title: "Transitions")
-                OptionRow(title: "Gapless Playback", subtitle: "Start the next track with no silence in between") {
+                OptionRow(title: "Gapless Playback", subtitle: String(localized: "Start the next track with no silence in between")) {
                     Toggle("", isOn: $s.gapless).labelsHidden().toggleStyle(MonoToggleStyle())
                 }
-                OptionRow(title: "Crossfade", subtitle: "Overlap the end and start of tracks") {
+                OptionRow(title: "Crossfade", subtitle: String(localized: "Overlap the end and start of tracks")) {
                     Toggle("", isOn: $s.crossfade).labelsHidden().toggleStyle(MonoToggleStyle())
                 }
-                OptionRow(title: "Crossfade Duration", subtitle: "How long tracks overlap", dimmed: !s.crossfade) {
+                OptionRow(title: "Crossfade Duration", subtitle: String(localized: "How long tracks overlap"), dimmed: !s.crossfade) {
                     Menu {
                         Picker("Crossfade Duration", selection: $s.crossfadeSeconds) {
                             ForEach(PlaybackSettings.crossfadeOptions, id: \.self) { Text(seconds($0)).tag($0) }
@@ -98,7 +99,7 @@ struct PlaybackSettingsScreen: View {
                 }
                 divider
                 SectionTitle(title: "Volume")
-                OptionRow(title: "ReplayGain Mode", subtitle: "Normalize volume across tracks") {
+                OptionRow(title: "ReplayGain Mode", subtitle: String(localized: "Normalize volume across tracks")) {
                     Menu {
                         Picker("ReplayGain Mode", selection: $s.replayGain) {
                             ForEach(ReplayGainMode.allCases, id: \.self) { Text($0.label).tag($0) }
@@ -107,7 +108,7 @@ struct PlaybackSettingsScreen: View {
                         MenuLabel(text: s.replayGain.label)
                     }
                 }
-                OptionRow(title: "ReplayGain Pre-Amp", subtitle: "Extra gain in dB", dimmed: s.replayGain == .off) {
+                OptionRow(title: "ReplayGain Pre-Amp", subtitle: String(localized: "Extra gain in dB"), dimmed: s.replayGain == .off) {
                     HStack(spacing: 2) {
                         IconButton(icon: "minus", size: 14, frame: 34) { s.preamp = max(-15, s.preamp - 0.5) }
                         Text(String(format: "%+.1f dB", s.preamp))
@@ -133,5 +134,5 @@ struct PlaybackSettingsScreen: View {
         Rectangle().fill(Mono.line).frame(height: 1).padding(.top, 12)
     }
 
-    private func seconds(_ n: Int) -> String { n == 1 ? "1 second" : "\(n) seconds" }
+    private func seconds(_ n: Int) -> String { String(localized: "\(n) seconds") }
 }

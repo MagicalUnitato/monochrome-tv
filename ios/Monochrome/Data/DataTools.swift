@@ -22,10 +22,10 @@ extension DownloadFormat {
 
     var detail: String {
         switch self {
-        case .original: "Original file · .flac"
-        case .alac: "Lossless · .m4a"
-        case .aac: "Lossy · .m4a"
-        case .opus: "Lossy · .opus"
+        case .original: String(localized: "Original file · .flac")
+        case .alac: String(localized: "Lossless · .m4a")
+        case .aac: String(localized: "Lossy · .m4a")
+        case .opus: String(localized: "Lossy · .opus")
         }
     }
 }
@@ -213,6 +213,6 @@ extension DownloadStore {
         let tracks = done.map(\.track).filter { $0.albumId == id }
             .sorted { ($0.discNumber ?? 1, $0.trackNumber ?? 0) < ($1.discNumber ?? 1, $1.trackNumber ?? 0) }
         guard let first = tracks.first else { return nil }
-        return AlbumPage(album: Album(id: id, title: first.albumTitle ?? "Album", artists: first.artists, artwork: first.artwork), tracks: tracks, copyright: nil)
+        return AlbumPage(album: Album(id: id, title: first.albumTitle ?? String(localized: "Album"), artists: first.artists, artwork: first.artwork), tracks: tracks, copyright: nil)
     }
 }

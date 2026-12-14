@@ -1,5 +1,6 @@
 package st.monochrome.app.data
 
+import st.monochrome.app.i18n.coreText
 import android.content.Context
 import android.net.Uri
 import kotlinx.coroutines.CoroutineScope
@@ -16,6 +17,8 @@ import st.monochrome.core.ScrobbleState
 import st.monochrome.core.Scrobbler
 import st.monochrome.core.SecureStorage
 import st.monochrome.core.scrobbleCallbackService
+import st.monochrome.app.R
+import st.monochrome.app.i18n.UiText
 
 val ScrobbleService.label: String
     get() = when (this) {
@@ -30,11 +33,11 @@ object ScrobbleHook {
     private lateinit var scrobbler: Scrobbler
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val _state = MutableStateFlow<ScrobbleState?>(null)
-    private val _messages = MutableSharedFlow<String>(extraBufferCapacity = 4)
+    private val _messages = MutableSharedFlow<UiText>(extraBufferCapacity = 4)
     private var last: Pair<String, Boolean>? = null
 
     val state: StateFlow<ScrobbleState?> = _state
-    val messages: SharedFlow<String> = _messages
+    val messages: SharedFlow<UiText> = _messages
     val core: Scrobbler get() = scrobbler
 
     fun init(context: Context) {
@@ -79,10 +82,10 @@ object ScrobbleHook {
         scope.launch {
             try {
                 val name = scrobbler.completeAuth(service, callback)
-                _messages.tryEmit("Connected to ${service.label} as $name")
+                _messages.tryEmit(UiText.Res(R.string.scrobbling_toast_connected, service.label, name))
             } catch (e: Exception) {
                 val connected = scrobbler.state().accounts.any { it.service == service && it.connected }
-                if (callback != null && !connected) _messages.tryEmit(e.message ?: "Couldn't connect to ${service.label}")
+                if (callback != null && !connected) _messages.tryEmit(e.message?.let(::coreText) ?: UiText.Res(R.string.scrobbling_error_connect, service.label))
             }
             refresh()
         }

@@ -1,5 +1,7 @@
 package st.monochrome.app.ui.playlist
 
+import st.monochrome.app.R
+import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -62,7 +64,7 @@ import st.monochrome.app.data.PlaylistSort
 import st.monochrome.app.data.SavedTrack
 import st.monochrome.app.data.Track
 import st.monochrome.app.data.UserPlaylist
-import st.monochrome.app.data.label
+import st.monochrome.app.data.labelRes
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.MonoActions
 import st.monochrome.app.ui.components.TrackRow
@@ -129,7 +131,7 @@ fun InlineSearchField(value: String, onChange: (String) -> Unit, placeholder: St
             )
         }
         if (value.isNotEmpty()) IconButton(onClick = { onChange("") }, modifier = Modifier.size(32.dp)) {
-            Icon(Icons.Rounded.Close, "Clear search", tint = Mono.Muted, modifier = Modifier.size(18.dp))
+            Icon(Icons.Rounded.Close, stringResource(R.string.playlist_clear_search), tint = Mono.Muted, modifier = Modifier.size(18.dp))
         }
     }
 }
@@ -141,20 +143,20 @@ private fun PlaylistToolbar(tools: PlaylistTools, playlistId: String) {
         Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        InlineSearchField(tools.query, { tools.query = it }, "Search in playlist", Modifier.weight(1f))
+        InlineSearchField(tools.query, { tools.query = it }, stringResource(R.string.playlist_search_hint), Modifier.weight(1f))
         Box {
             var open by remember { mutableStateOf(false) }
             IconButton(onClick = { open = true }) {
                 Icon(
                     Icons.AutoMirrored.Rounded.Sort,
-                    "Sort: ${tools.sort.label}",
+                    stringResource(R.string.playlist_sort_description, stringResource(tools.sort.labelRes)),
                     tint = if (tools.sort == PlaylistSort.CUSTOM) Mono.Muted else Mono.Text,
                 )
             }
             DropdownMenu(open, onDismissRequest = { open = false }, containerColor = Mono.Raised) {
                 PlaylistSort.entries.forEach { s ->
                     DropdownMenuItem(
-                        text = { Text(s.label) },
+                        text = { Text(stringResource(s.labelRes)) },
                         trailingIcon = { if (s == tools.sort) Icon(Icons.Rounded.Check, null, tint = Mono.Text) },
                         onClick = {
                             open = false
@@ -182,13 +184,13 @@ fun LazyListScope.playlistTrackItems(tools: PlaylistTools, playlist: UserPlaylis
             }
             if (editable) IconButton(onClick = {
                 mono.playlists.removeAt(playlist.id, i)
-                mono.toast("Removed from playlist")
-            }) { Icon(Icons.Rounded.RemoveCircleOutline, "Remove from playlist", tint = Mono.Muted) }
+                mono.toast(mono.str(R.string.playlist_removed))
+            }) { Icon(Icons.Rounded.RemoveCircleOutline, stringResource(R.string.playlist_remove_track), tint = Mono.Muted) }
         }
     }
     if (visible.isEmpty()) item(key = "p:nomatch") {
         Text(
-            "No matching songs",
+            stringResource(R.string.liked_no_match),
             style = MaterialTheme.typography.bodyMedium,
             color = Mono.Muted,
             textAlign = TextAlign.Center,
@@ -202,11 +204,11 @@ fun LazyListScope.playlistTrackItems(tools: PlaylistTools, playlist: UserPlaylis
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
-                Text("Recommended Songs", style = MaterialTheme.typography.titleLarge)
-                Text("Suggested Songs From Your Playlist", style = MaterialTheme.typography.bodySmall, color = Mono.Muted)
+                Text(stringResource(R.string.playlist_recommended_title), style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.playlist_recommended_subtitle), style = MaterialTheme.typography.bodySmall, color = Mono.Muted)
             }
             IconButton(onClick = { tools.refresh++ }, enabled = !tools.loading) {
-                Icon(Icons.Rounded.Refresh, "Refresh Recommendations", tint = Mono.Muted)
+                Icon(Icons.Rounded.Refresh, stringResource(R.string.playlist_recommended_refresh), tint = Mono.Muted)
             }
         }
     }
@@ -214,7 +216,7 @@ fun LazyListScope.playlistTrackItems(tools: PlaylistTools, playlist: UserPlaylis
     if (suggestions.isEmpty()) item(key = "p:recEmpty") {
         Box(Modifier.fillMaxWidth().padding(vertical = 24.dp), contentAlignment = Alignment.Center) {
             if (tools.loading) CircularProgressIndicator(color = Mono.Muted, strokeWidth = 2.dp, modifier = Modifier.size(24.dp))
-            else Text("No suggestions right now", style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
+            else Text(stringResource(R.string.playlist_recommended_empty), style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
         }
     }
     items(suggestions.size, key = { "p:s:${suggestions[it].id}" }) { pos ->
@@ -224,8 +226,8 @@ fun LazyListScope.playlistTrackItems(tools: PlaylistTools, playlist: UserPlaylis
             IconButton(onClick = {
                 val added = mono.playlists.addTracks(playlist.id, listOf(t))
                 tools.suggestions = tools.suggestions.filter { it.id != t.id }
-                mono.toast(if (added > 0) "Added \"${t.title}\" to playlist" else "Already in playlist")
-            }) { Icon(Icons.Rounded.AddCircleOutline, "Add to this playlist", tint = Mono.Muted) }
+                mono.toast(if (added > 0) mono.str(R.string.playlist_added_track, t.title) else mono.str(R.string.playlist_already_in_playlist))
+            }) { Icon(Icons.Rounded.AddCircleOutline, stringResource(R.string.playlist_add_to_this), tint = Mono.Muted) }
         }
     }
 }
@@ -239,18 +241,18 @@ fun rememberPlaylistExport(playlist: UserPlaylist): (Boolean) -> Unit {
     fun write(uri: android.net.Uri?, json: Boolean) {
         if (uri == null) return
         val p = current
-        if (p.tracks.any { it.track.albumId != null }) mono.toast("Fetching track details for export…")
+        if (p.tracks.any { it.track.albumId != null }) mono.toast(mono.str(R.string.playlist_export_fetching))
         scope.launch {
             try {
                 val content = mono.container.playlistIO.export(p, json)
                 withContext(Dispatchers.IO) {
                     context.contentResolver.openOutputStream(uri)?.use { it.write(content.toByteArray()) } ?: error("No output")
                 }
-                mono.toast("Playlist exported")
+                mono.toast(mono.str(R.string.playlist_exported))
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                mono.toast("Failed to export playlist.")
+                mono.toast(mono.str(R.string.playlist_export_failed))
             }
         }
     }
@@ -264,12 +266,12 @@ fun rememberPlaylistExport(playlist: UserPlaylist): (Boolean) -> Unit {
 @Composable
 fun PlaylistExportItems(onExport: (Boolean) -> Unit) {
     DropdownMenuItem(
-        text = { Text("Export as CSV") },
+        text = { Text(stringResource(R.string.playlist_export_csv)) },
         leadingIcon = { Icon(Icons.Rounded.TableChart, null, tint = Mono.Muted) },
         onClick = { onExport(false) },
     )
     DropdownMenuItem(
-        text = { Text("Export as JSON") },
+        text = { Text(stringResource(R.string.playlist_export_json)) },
         leadingIcon = { Icon(Icons.Rounded.DataObject, null, tint = Mono.Muted) },
         onClick = { onExport(true) },
     )

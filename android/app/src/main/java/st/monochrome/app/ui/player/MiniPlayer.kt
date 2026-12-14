@@ -40,10 +40,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlin.math.abs
+import st.monochrome.app.R
 import st.monochrome.app.data.artistLine
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.Artwork
@@ -61,18 +65,19 @@ fun MiniPlayer(onExpand: () -> Unit, modifier: Modifier = Modifier) {
     val accent = LocalAccent.current
     var dx by remember { mutableFloatStateOf(0f) }
     var dy by remember { mutableFloatStateOf(0f) }
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
     Box(
         modifier.padding(horizontal = 8.dp).fillMaxWidth().height(60.dp).clip(RoundedCornerShape(10.dp))
             .background(accent.darken(0.78f))
-            .pointerInput(Unit) {
+            .pointerInput(rtl) {
                 detectDragGestures(
                     onDragStart = { dx = 0f; dy = 0f },
                     onDragEnd = {
                         when {
                             dy < -60 && abs(dy) > abs(dx) -> onExpand()
-                            dx < -120 -> mono.player.next()
-                            dx > 120 -> mono.player.previous()
+                            (if (rtl) -dx else dx) < -120 -> mono.player.next()
+                            (if (rtl) -dx else dx) > 120 -> mono.player.previous()
                         }
                     },
                 ) { change, amount ->
@@ -95,9 +100,9 @@ fun MiniPlayer(onExpand: () -> Unit, modifier: Modifier = Modifier) {
             ) { t ->
                 Column {
                     Text(t.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    val on = connect.remote?.let { connect.activeName ?: "another device" }
+                    val on = connect.remote?.let { connect.activeName?.let { n -> stringResource(R.string.connect_playing_on_device, n) } ?: stringResource(R.string.connect_playing_on_other_device) }
                     Text(
-                        state.error ?: on?.let { "Playing on $it" } ?: t.artistLine,
+                        state.error?.let { stringResource(it) } ?: on ?: t.artistLine,
                         style = MaterialTheme.typography.bodySmall,
                         color = if (state.error != null) MaterialTheme.colorScheme.error else Color.White.copy(alpha = if (on != null) 0.9f else 0.7f),
                         maxLines = 1,
@@ -117,7 +122,7 @@ fun MiniPlayer(onExpand: () -> Unit, modifier: Modifier = Modifier) {
                 }
             }
             IconButton(onClick = mono.player::next, enabled = state.hasNext) {
-                Icon(Icons.Rounded.SkipNext, "Next", tint = if (state.hasNext) Color.White else Mono.Faint, modifier = Modifier.size(28.dp))
+                Icon(Icons.Rounded.SkipNext, stringResource(R.string.player_next), tint = if (state.hasNext) Color.White else Mono.Faint, modifier = Modifier.size(28.dp))
             }
         }
         val fraction = if (state.durationMs > 0) (position.toFloat() / state.durationMs).coerceIn(0f, 1f) else 0f

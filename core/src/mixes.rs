@@ -1,5 +1,6 @@
 use crate::catalog::{parse_track, Catalog};
 use crate::error::{CoreError, Result};
+use crate::messages::CoreMessage;
 use crate::http::{enc, Ctx};
 use crate::json::{arr_of, obj_of, objects, str_of, Obj};
 use crate::models::{Artist, Track};
@@ -20,6 +21,12 @@ pub struct Mix {
     pub subtitle: String,
     pub cover: Option<String>,
     pub kind: String,
+    #[uniffi(default = None)]
+    pub seed: Option<String>,
+    #[uniffi(default = [])]
+    pub summary_artists: Vec<String>,
+    #[uniffi(default = false)]
+    pub summary_more: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, uniffi::Record)]
@@ -42,10 +49,29 @@ pub(crate) fn split_id(id: &str) -> (&str, &str) {
     }
 }
 
-pub(crate) fn summary(tracks: &[Track]) -> String {
+fn summary_parts(tracks: &[Track]) -> (Vec<String>, bool) {
     let names = distinct_by(tracks.iter().filter_map(|t| t.artists.first()).map(|a| a.name.clone()), |n| n.to_lowercase());
-    let head = names.iter().take(3).cloned().collect::<Vec<_>>().join(", ");
-    if names.len() > 3 { format!("{head} and more") } else { head }
+    let more = names.len() > 3;
+    (names.into_iter().take(3).collect(), more)
+}
+
+pub(crate) fn summary(tracks: &[Track]) -> String {
+    let (names, more) = summary_parts(tracks);
+    let head = names.join(", ");
+    if more { format!("{head} and more") } else { head }
+}
+
+fn generated(id: String, title: String, seed: String, tracks: &[Track], cover: Option<String>, kind: &str) -> Mix {
+    let (summary_artists, summary_more) = summary_parts(tracks);
+    Mix { id, title, subtitle: summary(tracks), cover, kind: kind.into(), seed: Some(seed), summary_artists, summary_more }
+}
+
+#[uniffi::export]
+pub fn saved_mix_seed(id: String, title: String) -> Option<String> {
+    match split_id(&id) {
+        ("track" | "artist", _) => title.strip_suffix(" Mix").map(str::to_string).filter(|s| !s.trim().is_empty()),
+        _ => None,
+    }
 }
 
 pub(crate) fn parse_legacy(o: &Obj) -> Option<(Option<String>, Option<String>, Option<String>, Vec<Track>)> {
@@ -62,10 +88,10 @@ async fn fetch_track(ctx: &Ctx, id: &str) -> Result<Track> {
     let url = format!("{}/catalog/tracks/{}", ctx.root(), enc(id));
     let res = ctx.http.get(&url).header("Accept", "application/json").send().await?;
     if !res.status().is_success() {
-        return Err(CoreError::api(res.status().as_u16(), "Track not found"));
+        return Err(CoreError::api(res.status().as_u16(), CoreMessage::TrackNotFound));
     }
     let v: Value = serde_json::from_str(&res.text().await?)?;
-    v.as_object().and_then(parse_track).ok_or_else(|| CoreError::Malformed("Malformed track".into()))
+    v.as_object().and_then(parse_track).ok_or_else(|| CoreError::Malformed(CoreMessage::MalformedTrack.into()))
 }
 
 async fn fetch_legacy(ctx: &Ctx, id: &str) -> Option<(Option<String>, Option<String>, Option<String>, Vec<Track>)> {
@@ -92,7 +118,7 @@ async fn track_mix(ctx: &Ctx, catalog: &Catalog, recs: &Recommendations, id: &st
         }
     }
     let tracks = distinct_by(tracks.into_iter().filter(|t| t.playable), |t| t.id.clone());
-    let mix = Mix { id: mix_id("track".into(), seed.id.clone()), title: format!("{} Mix", seed.title), subtitle: summary(&tracks), cover: seed.artwork.clone(), kind: "track".into() };
+    let mix = generated(mix_id("track".into(), seed.id.clone()), format!("{} Mix", seed.title), seed.title.clone(), &tracks, seed.artwork.clone(), "track");
     Ok(MixPage { mix, tracks })
 }
 
@@ -106,10 +132,11 @@ async fn artist_mix(catalog: &Catalog, recs: &Recommendations, artist: Artist) -
     tracks.extend(similar);
     let tracks = distinct_by(tracks.into_iter().filter(|t| t.playable), |t| t.id.clone());
     if tracks.is_empty() {
-        return Err(CoreError::Malformed("Could not load mix details. No tracks found".into()));
+        return Err(CoreError::Malformed(CoreMessage::MixNoTracks.into()));
     }
     let name = page.artist.name.clone();
-    let mix = Mix { id: mix_id("artist".into(), page.artist.id.clone()), title: format!("{name} Mix"), subtitle: summary(&tracks), cover: page.artist.avatar.clone().or_else(|| tracks[0].artwork.clone()), kind: "artist".into() };
+    let cover = page.artist.avatar.clone().or_else(|| tracks[0].artwork.clone());
+    let mix = generated(mix_id("artist".into(), page.artist.id.clone()), format!("{name} Mix"), name, &tracks, cover, "artist");
     Ok(MixPage { mix, tracks })
 }
 
@@ -120,20 +147,31 @@ async fn load(ctx: &Ctx, catalog: &Catalog, recs: &Recommendations, id: &str, ti
         _ => {
             if let Some((t, s, cover, tracks)) = fetch_legacy(ctx, id).await {
                 let cover = cover.or_else(|| tracks[0].artwork.clone());
-                let mix = Mix { id: id.into(), title: t.or(title).unwrap_or_else(|| "Mix".into()), subtitle: s.or(subtitle).unwrap_or_else(|| summary(&tracks)), cover, kind: "mix".into() };
+                let (summary_artists, summary_more) = if s.is_none() && subtitle.is_none() { summary_parts(&tracks) } else { (vec![], false) };
+                let mix = Mix {
+                    id: id.into(),
+                    title: t.or(title).unwrap_or_else(|| "Mix".into()),
+                    subtitle: s.or(subtitle).unwrap_or_else(|| summary(&tracks)),
+                    cover,
+                    kind: "mix".into(),
+                    seed: None,
+                    summary_artists,
+                    summary_more,
+                };
                 return Ok(MixPage { mix, tracks });
             }
             let query = subtitle.as_deref().and_then(|s| s.split([',', '&']).next()).map(|s| s.trim_end_matches(" and more").trim().to_string()).filter(|s| !s.is_empty());
             let Some(query) = query.or_else(|| title.as_deref().map(|t| t.trim_end_matches(" Mix").trim().to_string()).filter(|s| !s.is_empty())) else {
-                return Err(CoreError::Malformed("Could not load mix details. This mix is no longer available".into()));
+                return Err(CoreError::Malformed(CoreMessage::MixUnavailable.into()));
             };
             let found = catalog.search_inner(&query).await?;
-            let artist = found.artists.into_iter().next().ok_or_else(|| CoreError::Malformed("Could not load mix details. This mix is no longer available".into()))?;
+            let artist = found.artists.into_iter().next().ok_or_else(|| CoreError::Malformed(CoreMessage::MixUnavailable.into()))?;
             let mut page = artist_mix(catalog, recs, artist).await?;
             page.mix.id = id.into();
             page.mix.kind = "mix".into();
             if let Some(t) = title {
                 page.mix.title = t;
+                page.mix.seed = None;
             }
             Ok(page)
         }
@@ -166,6 +204,13 @@ impl MonoCore {
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn seeds() {
+        assert_eq!(saved_mix_seed("track:12".into(), "Halo Mix".into()), Some("Halo".into()));
+        assert_eq!(saved_mix_seed("artist:9".into(), "Mix".into()), None);
+        assert_eq!(saved_mix_seed("0012abcd".into(), "Daily Mix".into()), None);
+    }
 
     #[test]
     fn ids() {

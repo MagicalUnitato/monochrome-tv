@@ -45,10 +45,10 @@ struct DownloadMark: View {
 
     private func label(_ s: DownloadState) -> String {
         switch s {
-        case .done: "Downloaded"
-        case .running: "Downloading"
-        case .queued: "Waiting to download"
-        case .failed: "Download failed"
+        case .done: String(localized: "Downloaded")
+        case .running: String(localized: "Downloading")
+        case .queued: String(localized: "Waiting to download")
+        case .failed: String(localized: "Download failed")
         }
     }
 }
@@ -71,7 +71,7 @@ struct DownloadButton: View {
                 switch status {
                 case .none, .partial:
                     downloads.download(tracks)
-                    router.showToast("Downloading \(plural(tracks.filter(\.playable).count, "song"))")
+                    router.showToast(String(localized: "Downloading \(tracks.filter(\.playable).count) songs"))
                 case .active:
                     downloads.cancelOrRemove(tracks)
                 case .done:
@@ -101,7 +101,7 @@ struct DownloadButton: View {
                 Button("Export to Files") { router.export = ExportRequest(ids: tracks.filter { downloads.isDownloaded($0.id) }.map(\.id), folders: true) }
                 Button("Remove", role: .destructive) {
                     downloads.remove(tracks.map(\.id))
-                    router.showToast("Download removed")
+                    router.showToast(String(localized: "Download removed"))
                 }
             } message: {
                 Text("These songs won't be available offline anymore.")
@@ -111,10 +111,10 @@ struct DownloadButton: View {
 
     private func accessibility(_ s: CollectionDownload) -> String {
         switch s {
-        case .none: "Download"
-        case .partial(let n, let total): "Download remaining, \(n) of \(total) downloaded"
-        case .active(let f): "Downloading, \(Int(f * 100)) percent. Tap to cancel"
-        case .done: "Downloaded"
+        case .none: String(localized: "Download")
+        case .partial(let n, let total): String(localized: "Download remaining, \(n) of \(total) downloaded")
+        case .active(let f): String(localized: "Downloading, \(Int(f * 100)) percent. Tap to cancel")
+        case .done: String(localized: "Downloaded")
         }
     }
 }

@@ -2,10 +2,11 @@ import AuthenticationServices
 import SwiftUI
 
 private struct GroupTitle: View {
-    let title: String
+    let title: LocalizedStringKey
 
     var body: some View {
-        Text(title.uppercased())
+        Text(title)
+            .textCase(.uppercase)
             .mono(.labelSmall)
             .tracking(0.8)
             .foregroundStyle(Mono.muted)
@@ -81,13 +82,13 @@ struct SettingsScreen: View {
                             Artwork(url: account.profile?.avatarUrl ?? u.image, circle: true, pixels: 132).frame(width: 44, height: 44)
                         }
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(account.user.map { account.profile?.displayName ?? $0.name ?? account.profile?.username ?? "Your account" } ?? "Sign in")
+                            Text(account.user.map { account.profile?.displayName ?? $0.name ?? account.profile?.username ?? String(localized: "Your account") } ?? String(localized: "Sign in"))
                                 .mono(.titleMedium).foregroundStyle(Mono.text)
-                            Text(account.user.map(\.email) ?? "Sync your library and playlists with monochrome.st")
+                            Text(account.user.map(\.email) ?? String(localized: "Sync your library and playlists with monochrome.st"))
                                 .mono(.bodyMedium).foregroundStyle(Mono.muted)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Mono.faint)
+                        Image(systemName: "chevron.forward").font(.system(size: 13, weight: .semibold)).foregroundStyle(Mono.faint)
                     }
                     .padding(.horizontal, 20)
                     .padding(.vertical, 10)
@@ -96,7 +97,10 @@ struct SettingsScreen: View {
                 .buttonStyle(RowPressStyle())
                 GroupDivider()
                 GroupTitle(title: "Display")
-                SettingRow(title: "Appearance", subtitle: "Theme, colors and text size") { router.open(.appearance) }
+                SettingRow(title: String(localized: "Appearance"), subtitle: String(localized: "Theme, colors and text size")) { router.open(.appearance) }
+                SettingRow(title: String(localized: "Language"), subtitle: appLanguage) {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                }
                 GroupDivider()
                 GroupTitle(title: "Streaming quality")
                 ForEach(StreamQuality.allCases, id: \.self) { q in
@@ -110,40 +114,40 @@ struct SettingsScreen: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 GroupDivider()
                 GroupTitle(title: "Playback")
-                SettingRow(title: "Autoplay", subtitle: "Keep playing similar songs when your queue ends", action: { player.setAutoplay(!library.state.autoplay) }) {
+                SettingRow(title: String(localized: "Autoplay"), subtitle: String(localized: "Keep playing similar songs when your queue ends"), action: { player.setAutoplay(!library.state.autoplay) }) {
                     Toggle("", isOn: Binding(get: { library.state.autoplay }, set: { player.setAutoplay($0) }))
                         .labelsHidden().toggleStyle(MonoToggleStyle())
                 }
-                SettingRow(title: "Like album tracks", subtitle: "Add every song to Liked Songs when you save an album", action: { likeAlbumTracks.toggle() }) {
+                SettingRow(title: String(localized: "Like album tracks"), subtitle: String(localized: "Add every song to Liked Songs when you save an album"), action: { likeAlbumTracks.toggle() }) {
                     Toggle("", isOn: $likeAlbumTracks)
                         .labelsHidden().toggleStyle(MonoToggleStyle())
                 }
-                SettingRow(title: "Offline mode", subtitle: "Only play downloaded songs", action: { downloads.setOffline(!downloads.offlineMode) }) {
+                SettingRow(title: String(localized: "Offline mode"), subtitle: String(localized: "Only play downloaded songs"), action: { downloads.setOffline(!downloads.offlineMode) }) {
                     Toggle("", isOn: Binding(get: { downloads.offlineMode }, set: { downloads.setOffline($0) }))
                         .labelsHidden().toggleStyle(MonoToggleStyle())
                 }
-                SettingRow(title: "Sync Across Devices", subtitle: "Control and switch playback between your signed-in devices", action: { devices.setEnabled(!devices.enabled) }) {
+                SettingRow(title: String(localized: "Sync Across Devices"), subtitle: String(localized: "Control and switch playback between your signed-in devices"), action: { devices.setEnabled(!devices.enabled) }) {
                     Toggle("", isOn: Binding(get: { devices.enabled }, set: { devices.setEnabled($0) }))
                         .labelsHidden().toggleStyle(MonoToggleStyle())
                 }
                 if devices.enabled {
-                    SettingRow(title: "Device Name", subtitle: devices.name) { renaming = true }
+                    SettingRow(title: String(localized: "Device Name"), subtitle: devices.name) { renaming = true }
                 }
                 NavigationLink { PlaybackSettingsScreen().bottomBarInset() } label: {
-                    SettingRow(title: "Speed, crossfade & volume", subtitle: "Playback speed, gapless, crossfade and ReplayGain") {
-                        Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Mono.faint)
+                    SettingRow(title: String(localized: "Speed, crossfade & volume"), subtitle: String(localized: "Playback speed, gapless, crossfade and ReplayGain")) {
+                        Image(systemName: "chevron.forward").font(.system(size: 13, weight: .semibold)).foregroundStyle(Mono.faint)
                     }
                 }
                 .buttonStyle(RowPressStyle())
-                SettingRow(title: "Blocked content", subtitle: "Manage blocked artists, albums and tracks") { router.open(.blocked) }
-                SettingRow(title: "Home page", subtitle: "Choose what shows on Home", action: { router.open(.homeSettings) }) {
-                    Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Mono.faint)
+                SettingRow(title: String(localized: "Blocked content"), subtitle: String(localized: "Manage blocked artists, albums and tracks")) { router.open(.blocked) }
+                SettingRow(title: String(localized: "Home page"), subtitle: String(localized: "Choose what shows on Home"), action: { router.open(.homeSettings) }) {
+                    Image(systemName: "chevron.forward").font(.system(size: 13, weight: .semibold)).foregroundStyle(Mono.faint)
                 }
-                NavigationLink { AudioEffectsScreen().bottomBarInset() } label: { SettingRow(title: "Audio effects", subtitle: "Equalizer, AutoEQ, mono and spatial audio") }.buttonStyle(RowPressStyle())
-                SettingRow(title: "Scrobbling", subtitle: "Last.fm, ListenBrainz, Libre.fm and more") { scrobbling = true }
+                NavigationLink { AudioEffectsScreen().bottomBarInset() } label: { SettingRow(title: String(localized: "Audio effects"), subtitle: String(localized: "Equalizer, AutoEQ, mono and spatial audio")) }.buttonStyle(RowPressStyle())
+                SettingRow(title: String(localized: "Scrobbling"), subtitle: String(localized: "Last.fm, ListenBrainz, Libre.fm and more")) { scrobbling = true }
                 GroupDivider()
                 GroupTitle(title: "Storage")
-                SettingRow(title: "Downloads", subtitle: "\(formatBytes(downloads.content.usedBytes)) · \(plural(downloads.done.count, "song"))") {
+                SettingRow(title: String(localized: "Downloads"), subtitle: "\(formatBytes(downloads.content.usedBytes)) · \(songCount(downloads.done.count))") {
                     if !downloads.entries.isEmpty {
                         Button("Remove all") { removingDownloads = true }
                             .font(.system(size: 14, weight: .semibold))
@@ -151,7 +155,7 @@ struct SettingsScreen: View {
                             .padding(8)
                     }
                 }
-                SettingRow(title: "Download quality", subtitle: downloads.content.quality.map { "\($0.label) · \($0.detail)" } ?? "Same as streaming") {
+                SettingRow(title: String(localized: "Download quality"), subtitle: downloads.content.quality.map { "\($0.label) · \($0.detail)" } ?? String(localized: "Same as streaming")) {
                     Menu {
                         Picker("Download quality", selection: Binding(get: { downloads.content.quality }, set: { downloads.setQuality($0) })) {
                             Text("Same as streaming").tag(StreamQuality?.none)
@@ -166,30 +170,30 @@ struct SettingsScreen: View {
                     }
                     .accessibilityLabel("Download quality")
                 }
-                SettingRow(title: "Download liked songs", subtitle: "Keep every liked song available offline", action: { downloads.setDownloadLiked(!downloads.content.downloadLiked) }) {
+                SettingRow(title: String(localized: "Download liked songs"), subtitle: String(localized: "Keep every liked song available offline"), action: { downloads.setDownloadLiked(!downloads.content.downloadLiked) }) {
                     Toggle("", isOn: Binding(get: { downloads.content.downloadLiked }, set: { downloads.setDownloadLiked($0) }))
                         .labelsHidden().toggleStyle(MonoToggleStyle())
                 }
-                SettingRow(title: "Artwork cache", subtitle: cacheBytes < 0 ? "Calculating…" : String(format: "%.1f MB of 256 MB used", Double(cacheBytes) / 1_048_576)) {
+                SettingRow(title: String(localized: "Artwork cache"), subtitle: cacheBytes < 0 ? String(localized: "Calculating…") : String(localized: "\((Double(cacheBytes) / 1_048_576).formatted(.number.precision(.fractionLength(1)))) MB of 256 MB used")) {
                     Button("Clear") {
                         Task {
                             await ImagePipeline.shared.clear()
                             cacheBytes = await ImagePipeline.shared.diskUsage
-                            router.showToast("Cache cleared")
+                            router.showToast(String(localized: "Cache cleared"))
                         }
                     }
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(Mono.text)
                     .padding(8)
                 }
-                SettingRow(title: "Data", subtitle: "Backups, export formats, cache and local data") { router.open(.data) }
+                SettingRow(title: String(localized: "Data"), subtitle: String(localized: "Backups, export formats, cache and local data")) { router.open(.data) }
                 GroupDivider()
                 GroupTitle(title: "Advanced")
-                SettingRow(title: "API URL", subtitle: library.apiRoot.map { $0.replacingOccurrences(of: "https://", with: "") } ?? "Default") { editingAPI = true }
+                SettingRow(title: String(localized: "API URL"), subtitle: library.apiRoot.map { $0.replacingOccurrences(of: "https://", with: "") } ?? String(localized: "Default")) { editingAPI = true }
                 GroupDivider()
                 GroupTitle(title: "About")
-                SettingRow(title: "Monochrome", subtitle: "Version \(version) · monochrome.st") { openURL(URL(string: "https://monochrome.st")!) }
-                SettingRow(title: "Support Monochrome", subtitle: "Monochrome is free and runs on donations.") { openURL(URL(string: "https://monochrome.st/donate")!) }
+                SettingRow(title: "Monochrome", subtitle: String(localized: "Version \(version) · monochrome.st")) { openURL(URL(string: "https://monochrome.st")!) }
+                SettingRow(title: String(localized: "Support Monochrome"), subtitle: String(localized: "Monochrome is free and runs on donations.")) { openURL(URL(string: "https://monochrome.st/donate")!) }
                 Color.clear.frame(height: 24)
             }
         }
@@ -203,11 +207,17 @@ struct SettingsScreen: View {
             Button("Cancel", role: .cancel) {}
             Button("Remove all", role: .destructive) {
                 downloads.removeAll()
-                router.showToast("Downloads removed")
+                router.showToast(String(localized: "Downloads removed"))
             }
         } message: {
             Text("Downloaded songs will be removed from this device. Your library isn't affected.")
         }
+    }
+
+    private var appLanguage: String {
+        let id = Bundle.main.preferredLocalizations.first ?? "en"
+        let name = Locale.current.localizedString(forIdentifier: id) ?? id
+        return name.prefix(1).uppercased(with: Locale.current) + name.dropFirst()
     }
 }
 
@@ -236,15 +246,15 @@ private struct APIEditor: View {
 
     var body: some View {
         let custom = library.apiRoot != nil
-        EditorScaffold(title: "Custom API URL", confirm: "Save", canSave: !testing) { save() } content: {
+        EditorScaffold(title: String(localized: "Custom API URL"), confirm: String(localized: "Save"), canSave: !testing) { save() } content: {
             Text("Point the app at your own Monochrome-compatible API. Search, albums, artists and streaming will use it.")
                 .mono(.bodyMedium).foregroundStyle(Mono.muted)
-            EditorField(label: "https://your-api.example.com", text: Binding(get: { text }, set: { text = $0; error = nil }), keyboard: .URL, error: error != nil, hint: error ?? (testing ? "Checking…" : nil))
+            EditorField(label: "https://your-api.example.com", text: Binding(get: { text }, set: { text = $0; error = nil }), keyboard: .URL, error: error != nil, hint: error ?? (testing ? String(localized: "Checking…") : nil))
                 .disabled(testing)
             if custom {
                 Button("Reset to default") {
                     library.setAPIRoot(nil)
-                    router.showToast("Using default API")
+                    router.showToast(String(localized: "Using default API"))
                     dismiss()
                 }
                 .font(.system(size: 15, weight: .medium))
@@ -262,7 +272,7 @@ private struct APIEditor: View {
                 library.setAPIRoot(nil)
                 dismiss()
             } else {
-                error = "Enter a valid URL"
+                error = String(localized: "Enter a valid URL")
             }
             return
         }
@@ -272,10 +282,10 @@ private struct APIEditor: View {
             testing = false
             if ok {
                 library.setAPIRoot(root)
-                router.showToast("API URL saved")
+                router.showToast(String(localized: "API URL saved"))
                 dismiss()
             } else {
-                error = "Couldn't reach a compatible API at that URL"
+                error = String(localized: "Couldn't reach a compatible API at that URL")
             }
         }
     }
@@ -288,13 +298,13 @@ private struct DeviceNameEditor: View {
 
     var body: some View {
         let valid = !text.trimmingCharacters(in: .whitespaces).isEmpty
-        EditorScaffold(title: "Device Name", confirm: "Save", canSave: valid) {
+        EditorScaffold(title: String(localized: "Device Name"), confirm: String(localized: "Save"), canSave: valid) {
             devices.setName(text)
             dismiss()
         } content: {
             Text("Shown to your other devices when switching where music plays.")
                 .mono(.bodyMedium).foregroundStyle(Mono.muted)
-            EditorField(label: "Name", text: $text)
+            EditorField(label: String(localized: "Name"), text: $text)
         }
         .onAppear { text = devices.name }
     }
@@ -367,7 +377,7 @@ struct LoginScreen: View {
                     .submitLabel(mode == .reset ? .done : .next)
                     .onSubmit { if mode == .reset { submit(canSubmit) } else { focus = .password } }
                 if mode != .reset {
-                    LoginField(placeholder: "Password", text: $password, secure: !showPassword, reveal: $showPassword)
+                    LoginField(placeholder: "Password", text: $password, secure: !showPassword, reveal: $showPassword, revealable: true)
                         .textContentType(mode == .signUp ? .newPassword : .password)
                         .focused($focus, equals: .password)
                         .submitLabel(.done)
@@ -451,14 +461,14 @@ struct LoginScreen: View {
         case .signUp:
             run {
                 if try await !account.signUp(email: email, password: password) {
-                    notice = "Check your inbox to verify your email, then sign in."
+                    notice = String(localized: "Check your inbox to verify your email, then sign in.")
                     mode = .signIn
                 }
             }
         case .reset:
             run {
                 try await account.resetPassword(email: email)
-                notice = "If an account exists for that email, a reset link is on its way."
+                notice = String(localized: "If an account exists for that email, a reset link is on its way.")
                 mode = .signIn
             }
         }
@@ -470,10 +480,11 @@ struct LoginScreen: View {
 }
 
 private struct LoginField: View {
-    let placeholder: String
+    let placeholder: LocalizedStringKey
     @Binding var text: String
     let secure: Bool
     @Binding var reveal: Bool
+    var revealable = false
 
     var body: some View {
         HStack(spacing: 0) {
@@ -490,7 +501,7 @@ private struct LoginField: View {
             .textInputAutocapitalization(.never)
             .autocorrectionDisabled()
             .frame(height: 52)
-            if placeholder == "Password" {
+            if revealable {
                 Button { reveal.toggle() } label: {
                     Image(systemName: reveal ? "eye.slash" : "eye").font(.system(size: 16)).foregroundStyle(Mono.muted).frame(width: 44, height: 44)
                 }
@@ -524,32 +535,32 @@ struct AccountScreen: View {
                     VStack(spacing: 0) {
                         VStack(spacing: 0) {
                             Artwork(url: profile?.avatarUrl ?? u.image, circle: true, pixels: 336).frame(width: 112, height: 112).padding(.bottom, 16)
-                            Text(profile?.displayName ?? u.name ?? profile?.username ?? "Your account").mono(.headlineMedium).foregroundStyle(Mono.text)
-                            if let h = profile?.username { Text("@\(h)").mono(.bodyLarge).foregroundStyle(Mono.muted) }
+                            Text(profile?.displayName ?? u.name ?? profile?.username ?? String(localized: "Your account")).mono(.headlineMedium).foregroundStyle(Mono.text)
+                            if let h = profile?.username { Text(verbatim: "@\(h)").mono(.bodyLarge).foregroundStyle(Mono.muted) }
                             Text(u.email).mono(.bodyMedium).foregroundStyle(Mono.faint).padding(.top, 2)
                         }
                         .padding(.vertical, 16)
                         GroupTitle(title: "Profile")
-                        SettingRow(title: "Edit profile", subtitle: "Name, avatar, banner, status, favorite albums and more") { dialog = .edit }
+                        SettingRow(title: String(localized: "Edit profile"), subtitle: String(localized: "Name, avatar, banner, status, favorite albums and more")) { dialog = .edit }
                         if let h = profile?.username {
-                            SettingRow(title: "View my profile", subtitle: "@\(h)") { router.open(.profile(h)) }
-                            SettingRow(title: "View profile on the web", subtitle: "monochrome.st/user/@\(h)") {
+                            SettingRow(title: String(localized: "View my profile"), subtitle: "@\(h)") { router.open(.profile(h)) }
+                            SettingRow(title: String(localized: "View profile on the web"), subtitle: "monochrome.st/user/@\(h)") {
                                 let enc = h.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? h
                                 if let url = URL(string: "https://monochrome.st/user/@" + enc) { openURL(url) }
                             }
                         }
                         GroupDivider()
                         GroupTitle(title: "Sync")
-                        SettingRow(title: "Sync now", subtitle: syncText, action: account.sync.syncing ? nil : { account.syncNow() }) {
+                        SettingRow(title: String(localized: "Sync now"), subtitle: syncText, action: account.sync.syncing ? nil : { account.syncNow() }) {
                             if account.sync.syncing { Spinner(color: Mono.muted, lineWidth: 2).frame(width: 20, height: 20) }
                         }
-                        SettingRow(title: "Clear cloud data", subtitle: "Remove your synced library, history and playlists from the server", danger: true) {
+                        SettingRow(title: String(localized: "Clear cloud data"), subtitle: String(localized: "Remove your synced library, history and playlists from the server"), danger: true) {
                             alsoLocal = false
                             dialog = .clear
                         }
                         GroupDivider()
                         GroupTitle(title: "Session")
-                        SettingRow(title: "Sign out", subtitle: "Your library stays on this device") { dialog = .signOut }
+                        SettingRow(title: String(localized: "Sign out"), subtitle: String(localized: "Your library stays on this device")) { dialog = .signOut }
                         Color.clear.frame(height: 24)
                     }
                 }
@@ -578,7 +589,7 @@ struct AccountScreen: View {
                     do {
                         try await account.clearCloud(alsoLocal: local)
                         await account.signOut()
-                        router.showToast("Cloud data cleared")
+                        router.showToast(String(localized: "Cloud data cleared"))
                     } catch {
                         router.showToast(error.localizedDescription)
                     }
@@ -589,10 +600,10 @@ struct AccountScreen: View {
 
     private var syncText: String {
         let s = account.sync
-        if s.syncing { return "Syncing…" }
-        if let e = s.error { return e }
-        if let d = s.lastSynced { return "Last synced " + d.formatted(.relative(presentation: .named)) }
-        return "Library, history and playlists sync automatically"
+        if s.syncing { return String(localized: "Syncing…") }
+        if let e = s.error { return coreText(e) }
+        if let d = s.lastSynced { return String(localized: "Last synced \(d.formatted(.relative(presentation: .named)))") }
+        return String(localized: "Library, history and playlists sync automatically")
     }
 }
 

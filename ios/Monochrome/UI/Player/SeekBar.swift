@@ -12,6 +12,7 @@ struct SeekBar: View {
             let buffered = min(Double(player.bufferedMs) / duration, 1)
             VStack(spacing: 2) {
                 bar(fraction: fraction, buffered: buffered)
+                    .environment(\.layoutDirection, .leftToRight)
                 ZStack {
                     HStack {
                         Text(formatDuration(Int64(pos))).monospacedDigit()
@@ -20,6 +21,7 @@ struct SeekBar: View {
                     }
                     .mono(.labelMedium)
                     .foregroundStyle(Mono.muted)
+                    .environment(\.layoutDirection, .leftToRight)
                     QualityBadge()
                 }
             }
@@ -117,7 +119,7 @@ struct QualityBadge: View {
     }
 
     private var rows: [(String, String)] {
-        player.probe?.details(excluded: player.stream?.excluded ?? 0) ?? [("Source", "Auto"), ("Format", "Checking…")]
+        player.probe?.details(excluded: player.stream?.excluded ?? 0) ?? [(String(localized: "Source"), String(localized: "Auto")), (String(localized: "Format"), String(localized: "Checking…"))]
     }
 }
 

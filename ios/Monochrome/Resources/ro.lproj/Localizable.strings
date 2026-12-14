@@ -1,0 +1,2538 @@
+/* Tab bar item / filter chip: home screen. Short. Used in AppModel, HomeScreen. */
+"Home" = "Acasă";
+
+/* Tab bar item and screen title; also shown as the playback source ('Next from Search'). Short. Used in AppModel, SearchScreen. */
+"Search" = "Căutare";
+
+/* Tab bar item and screen title: the user's music library. Short. Used in AppModel, LibraryScreen. */
+"Library" = "Bibliotecă";
+
+/* Toast after signing in; %@ is the user's display name. Used in AppModel. */
+"Signed in as %@" = "Te-ai conectat ca %@";
+
+/* Toast after signing in. Used in AppModel. */
+"Signed in" = "Te-ai conectat";
+
+/* Toast after signing out. Used in AppModel. */
+"Signed out" = "Te-ai deconectat";
+
+/* Error shown when the sign-in page could not be opened. Used in CoreData. */
+"Couldn't start sign-in" = "Conectarea nu a putut fi pornită";
+
+/* VoiceOver label / error: the download failed. Used in CoreData, Downloads. */
+"Download failed" = "Descărcarea a eșuat";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Original file · .flac" = "Fișierul original · .flac";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Lossless · .m4a" = "Lossless · .m4a";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Lossy · .m4a" = "Cu pierderi · .m4a";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Lossy · .opus" = "Cu pierderi · .opus";
+
+/* Fallback album title when an offline track has no album name. Short. Used in DataTools, HomeScreen, Models, TrackMenuExtras. */
+"Album" = "Album";
+
+/* Toast; %@ is the track title. Used in MenuStore. */
+"Unblocked track: %@" = "Ai deblocat piesa %@";
+
+/* Toast; %@ is the track title. Used in MenuStore. */
+"Blocked track: %@" = "Ai blocat piesa %@";
+
+/* Toast; %@ is the album title. Used in MenuStore. */
+"Unblocked album: %@" = "Ai deblocat albumul %@";
+
+/* Toast; %@ is the album title. Used in MenuStore. */
+"Blocked album: %@" = "Ai blocat albumul %@";
+
+/* Toast; %@ is the artist name. Used in MenuStore. */
+"Unblocked artist: %@" = "Ai deblocat artistul %@";
+
+/* Toast; %@ is the artist name. Used in MenuStore. */
+"Blocked artist: %@" = "Ai blocat artistul %@";
+
+/* Fallback when a track or album has no artist name. Used in Models. */
+"Unknown artist" = "Artist necunoscut";
+
+/* Release type label: a single. Short. Used in Models. */
+"Single" = "Single";
+
+/* Release type label: an EP (extended play). Short. Used in Models. */
+"EP" = "EP";
+
+/* Release type label: a compilation album. Short. Used in Models. */
+"Compilation" = "Compilație";
+
+/* Streaming quality option name. Short. Used in Models. */
+"Lossless" = "Lossless";
+
+/* Streaming quality option name (lowest bitrate). Short. Used in Models. */
+"Data saver" = "Economisire date";
+
+/* Description of the Lossless streaming quality. Used in Models. */
+"FLAC, up to 24-bit" = "FLAC, până la 24-bit";
+
+/* Description of the High streaming quality. Used in Models. */
+"Compressed, about 320 kbps" = "Comprimat, aproximativ 320 kbps";
+
+/* Description of the Data saver streaming quality. Used in Models. */
+"Compressed, lower bitrate" = "Comprimat, bitrate mai mic";
+
+/* Error shown when the network request failed. Used in Models. */
+"Connection problem" = "Problemă de conexiune";
+
+/* Error shown when the requested item does not exist. Used in Models. */
+"Not found" = "Nu a fost găsit";
+
+/* Error shown when the track cannot be streamed. Used in Models. */
+"Stream unavailable" = "Stream indisponibil";
+
+/* Error shown when the playback session expired. Used in Models. */
+"Playback session expired" = "Sesiunea de redare a expirat";
+
+/* Error shown in offline mode when a track is not downloaded. Used in Models. */
+"Not downloaded" = "Piesa nu este descărcată";
+
+/* Sort option: the playlist's own order. Used in PlaylistIO. */
+"Playlist Order" = "Ordinea din playlist";
+
+/* Sort option. Used in PlaylistIO. */
+"Date Added (Newest)" = "Data adăugării (cele mai noi)";
+
+/* Sort option. Used in PlaylistIO. */
+"Date Added (Oldest)" = "Data adăugării (cele mai vechi)";
+
+/* Sort option. Used in PlaylistIO. */
+"Title (A-Z)" = "Titlu (A-Z)";
+
+/* Sort option. Used in PlaylistIO. */
+"Artist (A-Z)" = "Artist (A-Z)";
+
+/* Sort option. Used in PlaylistIO. */
+"Album (A-Z)" = "Album (A-Z)";
+
+/* Total length of an album or playlist, hours and minutes. Short. Used in LocalizedFormat. */
+"%lld hr %lld min" = "%lld h %lld min";
+
+/* Total length of an album or playlist in minutes. Short. Used in LocalizedFormat, PlaybackAudio. */
+"%lld min" = "%lld min";
+
+/* Number of songs, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld songs" = "%lld de piese";
+
+/* Number of tracks, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld tracks" = "%lld de piese";
+
+/* Number of albums, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld albums" = "%lld de albume";
+
+/* Number of playlists, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld playlists" = "%lld de playlisturi";
+
+/* How many times a track was played (scrobble count). Short. Used in LocalizedFormat. */
+"%lld plays" = "%lld de redări";
+
+/* Duration in whole hours (sleep timer). Used in PlaybackAudio. */
+"%lld hours" = "%lld de ore";
+
+/* Sleep timer preset (90 minutes). Short. Used in PlaybackAudio. */
+"1.5 hours" = "1,5 ore";
+
+/* Sleep timer badge next to the moon icon meaning playback stops at the end of the song. Very short (≤4 chars ideally). Used in PlaybackAudio. */
+"END" = "FIN";
+
+/* Sleep timer status: playback stops after the current song. Used in PlaybackAudio. */
+"After this track" = "După această piesă";
+
+/* Duration in minutes (sleep timer toast). Used in PlaybackAudio. */
+"%lld minutes" = "%lld de minute";
+
+/* Compact duration, hours and minutes, e.g. "1h 30m". Very short. Used in PlaybackAudio. */
+"%lldh %lldm" = "%lld h %lld min";
+
+/* Title of the playback verification banner when the check failed. Used in ChallengeHost. */
+"Couldn't verify playback" = "Redarea nu a putut fi verificată";
+
+/* Title of the banner shown while a short anti-abuse check runs before playback. Used in ChallengeHost. */
+"Quick check before playback" = "O verificare rapidă înainte de redare";
+
+/* Message shown when the playback verification check failed. Used in ChallengeHost. */
+"The check didn't complete. Try again in a moment." = "Verificarea nu s-a finalizat. Încearcă din nou peste câteva momente.";
+
+/* Button: hide the verification banner. Short. Used in ChallengeHost. */
+"Dismiss" = "Închide";
+
+/* Button: retry the verification check. Short. Used in ChallengeHost. */
+"Try again" = "Încearcă din nou";
+
+/* Explicit-content badge shown next to a track. One letter. Short. Used in Components. */
+"E" = "E";
+
+/* Noun: subtitle marking an item as an artist. Short. Used in Components, DetailScreens, HomeScreen, SearchScreen, TrackMenuExtras. */
+"Artist" = "Artist";
+
+/* Button state: all songs are downloaded. Short. Used in Downloads, LibraryScreen, LikedTracksList. */
+"Downloaded" = "Descărcate";
+
+/* Status / toast / section header: download in progress. Short. Used in Downloads, LibraryScreen, Sheets. */
+"Downloading" = "Se descarcă";
+
+/* VoiceOver label: track is queued for download. Used in Downloads. */
+"Waiting to download" = "Se așteaptă descărcarea";
+
+/* Alert title: confirm removing downloaded files. Used in Downloads. */
+"Remove download?" = "Elimini descărcarea?";
+
+/* Button: export downloaded audio files to the iOS Files app. Short. Used in Downloads, Sheets. */
+"Export to Files" = "Exportă în Fișiere";
+
+/* Toast after deleting a downloaded file. Used in Downloads, Sheets. */
+"Download removed" = "Descărcare eliminată";
+
+/* Message of the 'Remove download?' alert. Used in Downloads. */
+"These songs won't be available offline anymore." = "Aceste piese nu vor mai fi disponibile offline.";
+
+/* VoiceOver label of the download button when some songs are downloaded. %1$lld = downloaded count, %2$lld = total. Used in Downloads. */
+"Download remaining, %lld of %lld downloaded" = "Descarcă restul, %lld din %lld descărcate";
+
+/* VoiceOver label of the download button while downloading; %lld is the percentage. Used in Downloads. */
+"Downloading, %lld percent. Tap to cancel" = "Se descarcă, %lld la sută. Atinge pentru a anula";
+
+/* Banner at the top when offline mode is on. Used in Downloads. */
+"Offline mode · only downloads play" = "Mod offline · se redau doar descărcările";
+
+/* Banner at the top when there is no internet connection. Used in Downloads. */
+"No connection · only downloads play" = "Fără conexiune · se redau doar descărcările";
+
+/* Accessibility label for the like button when liked. Used in Sheets, TrackScreen. */
+"Remove from Liked Songs" = "Elimină din Piese apreciate";
+
+/* Accessibility label for the like button. Used in Sheets, TrackScreen. */
+"Add to Liked Songs" = "Adaugă la Piese apreciate";
+
+/* Menu action: opens the add-to-playlist sheet. Short. Used in Sheets. */
+"Add to playlist…" = "Adaugă în playlist…";
+
+/* Menu action: retry a failed download. Short. Used in Sheets. */
+"Retry download" = "Reîncearcă descărcarea";
+
+/* Menu action: delete the downloaded file. Short. Used in Sheets. */
+"Remove download" = "Elimină descărcarea";
+
+/* Menu action placeholder while the album loads. Short. Used in Sheets. */
+"Loading album…" = "Se încarcă albumul…";
+
+/* Menu action: add the whole album to a playlist. Short. Used in Sheets. */
+"Add album to playlist…" = "Adaugă albumul în playlist…";
+
+/* Toast when the album could not be loaded. Used in Sheets. */
+"Couldn't load album" = "Albumul nu a putut fi încărcat";
+
+/* Menu action: play this track right after the current one. Short. Used in Sheets. */
+"Play next" = "Redă în continuare";
+
+/* Toast after choosing 'Play next'. Used in Sheets. */
+"Playing next" = "Se redă în continuare";
+
+/* Menu/bar action: add to the end of the play queue. Short. Used in Sheets, TrackSelection. */
+"Add to queue" = "Adaugă în coadă";
+
+/* Toast after adding a track to the queue. Used in Sheets. */
+"Added to queue" = "Adăugată în coadă";
+
+/* Menu action: start endless radio based on this item. Short. Used in Sheets. */
+"Start radio" = "Pornește radioul";
+
+/* Menu action: open an auto-generated mix based on this track. Short. Used in Sheets. */
+"Start mix" = "Pornește mixul";
+
+/* Menu action. Short. Used in Sheets. */
+"Go to album" = "Mergi la album";
+
+/* Menu action. Short. Used in Sheets. */
+"Go to artist" = "Mergi la artist";
+
+/* Accessibility label for the share button. Short. Used in Sheets, TrackMenuExtras, TrackScreen. */
+"Share" = "Distribuie";
+
+/* Menu action: stop the running download. Short. Used in Sheets. */
+"Cancel download" = "Anulează descărcarea";
+
+/* Menu action with progress; %@ is a percentage like 45%. Used in Sheets. */
+"Cancel download · %@" = "Anulează descărcarea · %@";
+
+/* Title of the add-to-playlist sheet. The singular form omits the number (one song is being added). Used in Sheets. */
+"Add %lld songs to playlist" = "Adaugă %lld de piese în playlist";
+
+/* Shown next to a playlist that already contains the song. Short. Used in Sheets. */
+"Already added" = "Adăugată deja";
+
+/* Empty state in the add-to-playlist sheet. Used in Sheets. */
+"You don't have any playlists yet." = "Încă nu ai playlisturi.";
+
+/* Toast; %@ is the playlist name. Used in Sheets. */
+"Added to %@" = "Adăugată în %@";
+
+/* Toast when the songs were already in the playlist; %@ is the playlist name. Used in Sheets. */
+"Already in %@" = "Există deja în %@";
+
+/* Toast after adding songs to a playlist. %1$lld = number of songs, %2$@ = playlist name. The singular form omits the number. Used in Sheets. */
+"Added %lld songs to %@" = "Am adăugat %lld de piese în %@";
+
+/* Sheet title. Short. Used in Sheets. */
+"Edit playlist" = "Editează playlistul";
+
+/* Button: create the new playlist or folder. Short. Used in Sheets. */
+"Create" = "Creează";
+
+/* Form field label: web address of a cover image. Used in Sheets. */
+"Cover image URL" = "URL-ul imaginii de copertă";
+
+/* Hint under the playlist cover URL field. Used in Sheets. */
+"Leave empty to use album covers" = "Lasă gol ca să folosești copertele albumelor";
+
+/* Description of the 'Public' toggle. Used in Sheets. */
+"Anyone with the link can view it" = "Oricine are linkul îl poate vedea";
+
+/* Sheet title. Short. Used in Sheets. */
+"Edit folder" = "Editează folderul";
+
+/* Hint under an optional form field. Short. Used in Sheets. */
+"Optional" = "Opțional";
+
+/* Subtitle: the playlist is in the folder named %@. Short. Used in Sheets. */
+"In %@" = "În %@";
+
+/* Menu action: unpin the item from the Library. Short. Used in Sheets, TrackMenuExtras. */
+"Unpin" = "Anulează fixarea";
+
+/* Menu action: pin the playlist to the top of the Library. Short. Used in Sheets. */
+"Pin to top" = "Fixează sus";
+
+/* Menu action / section header. Short. Used in Sheets. */
+"Move to folder" = "Mută în folder";
+
+/* Menu action. Short. Used in Sheets. */
+"Move to another folder" = "Mută în alt folder";
+
+/* Menu action; %@ is the folder name. Used in Sheets. */
+"Remove from %@" = "Elimină din %@";
+
+/* Toast; %@ is the folder name. Used in Sheets. */
+"Removed from %@" = "Eliminat din %@";
+
+/* Toast; %@ is the folder name. Used in Sheets. */
+"Moved to %@" = "Mutat în %@";
+
+/* Sheet title; %@ is the folder name. Used in Sheets. */
+"Add to %@" = "Adaugă în %@";
+
+/* Button: add the selected playlists to the folder. Short. Used in Sheets. */
+"Add" = "Adaugă";
+
+/* Empty state of the add-to-folder sheet. Used in Sheets. */
+"All your playlists are already in this folder." = "Toate playlisturile tale sunt deja în acest folder.";
+
+/* Menu action: copy a share link. Short. Used in TrackMenuExtras. */
+"Copy link" = "Copiază linkul";
+
+/* Toast after copying a share link. Used in TrackMenuExtras. */
+"Link copied to clipboard!" = "Link copiat în clipboard!";
+
+/* Menu action: show track details. Short. Used in TrackMenuExtras. */
+"Track info" = "Informații piesă";
+
+/* Menu action: stop hiding this track. Short. Used in TrackMenuExtras. */
+"Unblock track" = "Deblochează piesa";
+
+/* Menu action: hide this track everywhere. Short. Used in TrackMenuExtras. */
+"Block track" = "Blochează piesa";
+
+/* Menu action: stop hiding this album. Short. Used in TrackMenuExtras. */
+"Unblock album" = "Deblochează albumul";
+
+/* Menu action: hide this album everywhere. Short. Used in TrackMenuExtras. */
+"Block album" = "Blochează albumul";
+
+/* Fallback when a track has no album title. Used in TrackMenuExtras. */
+"Unknown Album" = "Album necunoscut";
+
+/* Menu action: stop hiding this artist. Short. Used in TrackMenuExtras. */
+"Unblock artist" = "Deblochează artistul";
+
+/* Menu action: hide this artist everywhere. Short. Used in TrackMenuExtras. */
+"Block artist" = "Blochează artistul";
+
+/* Track info field label: track title. Short. Used in TrackMenuExtras. */
+"Title" = "Titlu";
+
+/* Fallback value in the track info sheet when a field is missing. Short. Used in TrackMenuExtras. */
+"Unknown" = "Necunoscut";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Album Artist" = "Artistul albumului";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Track Number" = "Număr piesă";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Disc Number" = "Număr disc";
+
+/* Track info field label: track length. Short. Used in TrackMenuExtras. */
+"Duration" = "Durată";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Release Date" = "Data lansării";
+
+/* Track info value for 'Explicit'. Short. Used in TrackMenuExtras. */
+"Yes" = "Da";
+
+/* Track info value for 'Explicit'. Short. Used in TrackMenuExtras. */
+"No" = "Nu";
+
+/* Track info field label: whether the track has explicit lyrics. Short. Used in TrackMenuExtras. */
+"Explicit" = "Explicit";
+
+/* Track info field label: audio quality. Short. Used in TrackMenuExtras. */
+"Quality" = "Calitate";
+
+/* Track info field label: internal identifier. Short. Used in TrackMenuExtras. */
+"Track ID" = "ID piesă";
+
+/* Track info field label: internal identifier. Short. Used in TrackMenuExtras. */
+"Album ID" = "ID album";
+
+/* Audio bitrate in kilobits per second. Short. Used in TrackMenuExtras. */
+"%lld kbps" = "%lld kbps";
+
+/* VoiceOver label of the '…' menu button. Used in TrackMenuExtras. */
+"More options" = "Mai multe opțiuni";
+
+/* Menu action: pin the item to the top of the Library. Short. Used in TrackMenuExtras. */
+"Pin" = "Fixează";
+
+/* Toast after pinning an item. Used in TrackMenuExtras. */
+"Pinned to Library" = "Fixat în bibliotecă";
+
+/* Toast after unpinning an item. Used in TrackMenuExtras. */
+"Unpinned from Library" = "Fixare anulată";
+
+/* Section header: pinned items in the Library. Short. Used in TrackMenuExtras. */
+"Pinned" = "Fixate";
+
+/* Header of the multi-select bar: number of selected tracks. Short. Used in TrackSelection. */
+"%lld selected" = "%lld selectate";
+
+/* Toast after adding the selected tracks to the play queue. Used in TrackSelection. */
+"Added %lld tracks to queue" = "Am adăugat %lld de piese în coadă";
+
+/* Toast after starting downloads of the selected tracks. Used in TrackSelection. */
+"Downloading %lld tracks" = "Se descarcă %lld de piese";
+
+/* Bar action: remove selected tracks from Liked Songs. Short. Used in TrackSelection. */
+"Unlike" = "Elimină din aprecieri";
+
+/* Bar action (verb): add selected tracks to Liked Songs. Short. Used in TrackSelection. */
+"Like" = "Apreciază";
+
+/* Toast. 'Liked Songs' is the name of the user's liked-tracks collection. Used in TrackSelection. */
+"Removed from Liked Songs" = "Eliminată din Piese apreciate";
+
+/* Toast. 'Liked Songs' is the name of the user's liked-tracks collection. Used in TrackSelection. */
+"Added to Liked Songs" = "Adăugată la Piese apreciate";
+
+/* Sheet title: list of devices (phones, computers, speakers) the user can play music on. Short. Used in DevicesSheet. */
+"Devices" = "Dispozitive";
+
+/* Devices sheet hint when cross-device sync is off. "Sync Across Devices" is the name of a setting. Used in DevicesSheet. */
+"Turn on Sync Across Devices in Settings to control playback on your other devices." = "Activează Sincronizare între dispozitive în Setări ca să controlezi redarea pe celelalte dispozitive.";
+
+/* Devices sheet hint while not connected/signed in. Used in DevicesSheet. */
+"Sign in to see your other devices. Connecting…" = "Conectează-te ca să vezi celelalte dispozitive. Se conectează…";
+
+/* Devices sheet hint when only this device is available. Used in DevicesSheet. */
+"Open Monochrome on another device signed in to the same account." = "Deschide Monochrome pe alt dispozitiv conectat la același cont.";
+
+/* Device list row; %@ is the device name (e.g. iPhone). Marks the device the user is holding. Used in DevicesSheet. */
+"%@ (this device)" = "%@ (acest dispozitiv)";
+
+/* Device list: status under the device that is currently playing. Short. Used in DevicesSheet. */
+"Playing" = "Se redă";
+
+/* Shown while music plays on another device; %@ is the device name or "another device". Used in DevicesSheet, MiniPlayer. */
+"Playing on %@" = "Se redă pe %@";
+
+/* Fallback device name used in "Playing on %@" when the name is unknown. Used in DevicesSheet, MiniPlayer. */
+"another device" = "alt dispozitiv";
+
+/* Button: move playback from the remote device to this device. Short. Used in DevicesSheet. */
+"Play here" = "Redă aici";
+
+/* Full player header label above the album/playlist name the music comes from. All caps in English. Short. Used in FullPlayer. */
+"PLAYING FROM" = "SE REDĂ DIN";
+
+/* Settings toggle: keep playing similar songs when the queue ends. Short. Used in FullPlayer, QueuePanel, SettingsScreens. */
+"Autoplay" = "Redare automată";
+
+/* Full player header: music is playing from the user's manual queue. Short. Used in FullPlayer. */
+"Your queue" = "Coada ta";
+
+/* Playback error line in the full player; %@ is the error message. Used in FullPlayer. */
+"%@ · tap play to retry" = "%@ · atinge Redă ca să reîncerci";
+
+/* Credit under lyrics; %@ is the lyrics provider name (e.g. LRCLIB). Used in LyricsPanel. */
+"Lyrics from %@" = "Versuri de la %@";
+
+/* Lyrics panel: the song has no vocals. Short. Used in LyricsPanel. */
+"Instrumental" = "Instrumental";
+
+/* Lyrics panel message for instrumental songs. Used in LyricsPanel. */
+"Sit back and enjoy." = "Relaxează-te și ascultă.";
+
+/* Lyrics panel empty state title. Used in LyricsPanel. */
+"No lyrics for this song" = "Nu există versuri pentru această piesă";
+
+/* Lyrics panel empty state; lrc.red and LRCLIB are lyrics provider names, do not translate them. Used in LyricsPanel. */
+"lrc.red and LRCLIB don't have this one yet." = "lrc.red și LRCLIB nu au încă versurile acestei piese.";
+
+/* Lyrics chip: show romanized (Latin-script) lines. Short. Used in LyricsPanel. */
+"Romanization" = "Romanizare";
+
+/* Lyrics chip: show English translation of lyric lines. Short. Used in LyricsPanel. */
+"Translate to English" = "Tradu în engleză";
+
+/* Lyrics menu section title; %@ is a signed offset like +0.5s. Used in LyricsPanel. */
+"Sync offset %@" = "Decalaj sincronizare: %@";
+
+/* Lyrics menu: shift lyric timing earlier by half a second. Used in LyricsPanel. */
+"Lyrics earlier (−0.5s)" = "Versuri mai devreme (−0,5 s)";
+
+/* Lyrics menu: shift lyric timing later by half a second. Used in LyricsPanel. */
+"Lyrics later (+0.5s)" = "Versuri mai târziu (+0,5 s)";
+
+/* Lyrics menu: reset lyric timing shift to zero. Used in LyricsPanel. */
+"Reset offset" = "Resetează decalajul";
+
+/* Lyrics menu toggle: show Japanese lyrics in romaji (Latin letters). Used in LyricsPanel. */
+"Romaji lyrics" = "Versuri în romaji";
+
+/* Lyrics menu: share synced lyrics as an .lrc file. LRC is a file format, keep it. Used in LyricsPanel. */
+"Share LRC" = "Distribuie LRC";
+
+/* Lyrics menu: share lyrics as plain text. Used in LyricsPanel. */
+"Share text" = "Distribuie textul";
+
+/* Accessibility label for the lyrics "more" menu button. Used in LyricsPanel. */
+"Lyrics options" = "Opțiuni pentru versuri";
+
+/* Playback settings section header (shown uppercase). Short. Used in PlaybackControls, PlaybackSettingsScreen. */
+"Speed" = "Viteză";
+
+/* Toggle in the playback speed menu: keep pitch unchanged when speed changes. Used in PlaybackControls. */
+"Preserve pitch" = "Păstrează tonalitatea";
+
+/* Accessibility label for the playback speed button. Used in PlaybackControls. */
+"Playback speed" = "Viteza de redare";
+
+/* Title of the sleep timer sheet and accessibility label of its button. Short. Used in PlaybackControls. */
+"Sleep timer" = "Temporizator de oprire";
+
+/* Sleep timer status; %@ is a countdown like 12:30. Used in PlaybackControls. */
+"%@ remaining" = "Timp rămas: %@";
+
+/* Sleep timer option: stop playback when the current song ends. Used in PlaybackControls. */
+"End of current track" = "La finalul piesei curente";
+
+/* Toast after choosing "End of current track". Used in PlaybackControls. */
+"Playback will stop after this track" = "Redarea se va opri după această piesă";
+
+/* Placeholder of a number field for a custom sleep timer length in minutes. Used in PlaybackControls. */
+"Custom minutes" = "Minute personalizate";
+
+/* Button: apply the custom sleep timer minutes. Short. Used in PlaybackControls. */
+"Set" = "Setează";
+
+/* Sleep timer button: extend the timer by this many minutes. Short. Used in PlaybackControls. */
+"+%lld min" = "+%lld min";
+
+/* Button: cancel the sleep timer. Short. Used in PlaybackControls. */
+"Turn off" = "Dezactivează";
+
+/* Toast after cancelling the sleep timer. Used in PlaybackControls. */
+"Sleep timer turned off" = "Temporizatorul de oprire a fost dezactivat";
+
+/* Toast; %@ is a duration like "30 minutes", "2 hours" or "1h 30m". Used in PlaybackControls. */
+"Sleep timer set for %@" = "Temporizator de oprire setat pentru %@";
+
+/* Bar action: add selected tracks to a playlist. Short. Used in QueueActions, TrackSelection. */
+"Add to playlist" = "Adaugă în playlist";
+
+/* Queue action chip: like every song in the queue. Short. Used in QueueActions. */
+"Like all" = "Apreciază tot";
+
+/* Toast after clearing the queue. Used in QueueActions. */
+"Queue cleared" = "Coada a fost golită";
+
+/* Toast. Used in QueueActions. */
+"All tracks in queue are already liked" = "Toate piesele din coadă sunt deja apreciate";
+
+/* Toast after liking all songs in the queue. Used in QueueActions. */
+"Added %lld tracks to Liked" = "Am adăugat %lld de piese la Aprecieri";
+
+/* Toast. Used in QueueActions. */
+"Queue is already downloaded" = "Coada este deja descărcată";
+
+/* Hint under the Autoplay toggle in the queue. Used in QueuePanel. */
+"Turn on to keep the music going with similar songs when your queue ends." = "Activează ca muzica să continue cu piese similare când se termină coada.";
+
+/* Queue section header: songs the user queued manually. Short. Used in QueuePanel. */
+"Next in queue" = "Urmează în coadă";
+
+/* Queue section header; %@ is the album, playlist or other source name. Used in QueuePanel. */
+"Next from %@" = "Urmează din %@";
+
+/* Queue section header when shuffle is on. Short. Used in QueuePanel. */
+"Up next · Shuffling" = "Urmează · Redare aleatorie";
+
+/* Queue section header. Short. Used in QueuePanel. */
+"Up next" = "Urmează";
+
+/* Subtitle under the Autoplay queue section. Used in QueuePanel. */
+"Similar to what you're playing" = "Similare cu ce asculți acum";
+
+/* Subtitle under the queue section when a radio station is playing. Short. Used in QueuePanel. */
+"Infinite radio" = "Radio infinit";
+
+/* Audio quality popover row label: where the stream comes from. Short. Used in SeekBar. */
+"Source" = "Sursă";
+
+/* Audio quality popover value: source chosen automatically. Short. Used in SeekBar. */
+"Auto" = "Automat";
+
+/* Audio quality popover row label: audio codec/format. Short. Used in SeekBar. */
+"Format" = "Format";
+
+/* Section title; %@ is an artist name. Used in AlbumSections. */
+"More from %@" = "Mai multe de la %@";
+
+/* Section title; %@ is an artist name. Used in AlbumSections. */
+"EPs & Singles from %@" = "EP-uri și single-uri de la %@";
+
+/* Section title. Short. Used in AlbumSections, ArtistSections. */
+"Similar artists" = "Artiști similari";
+
+/* Section title. Short. Used in AlbumSections. */
+"Similar albums" = "Albume similare";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Theme" = "Temă";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Colors" = "Culori";
+
+/* Appearance toggle: tint UI with artwork colors. Short. Used in AppearanceScreen. */
+"Dynamic colors" = "Culori dinamice";
+
+/* Subtitle of Dynamic colors. Used in AppearanceScreen. */
+"Tint the player and pages with colors from the artwork" = "Colorează playerul și paginile cu nuanțe din copertă";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Text size" = "Dimensiunea textului";
+
+/* Label / accessibility label of the font size slider. Short. Used in AppearanceScreen. */
+"Font size" = "Dimensiunea fontului";
+
+/* Sample letter shown at both ends of the font size slider (small and large). Use a typical letter of your script. Short. Used in AppearanceScreen. */
+"A" = "A";
+
+/* Font size preview text. Used in AppearanceScreen. */
+"Songs, albums and playlists will look like this." = "Piesele, albumele și playlisturile vor arăta așa.";
+
+/* Button: reset font size to the default. Used in AppearanceScreen. */
+"Reset to 100%" = "Resetează la 100%";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Player" = "Player";
+
+/* Appearance toggle. Short. Used in AppearanceScreen. */
+"Square album cover" = "Copertă pătrată";
+
+/* Subtitle of Square album cover. Used in AppearanceScreen. */
+"Show the cover without rounded corners in the full player" = "Afișează coperta fără colțuri rotunjite în playerul complet";
+
+/* Settings row and screen title: theme, colors, text size. Short. Used in AppearanceScreen, SettingsScreens. */
+"Appearance" = "Aspect";
+
+/* Appearance setting: highlight color. Short. Used in AppearanceScreen. */
+"Accent color" = "Culoare de accent";
+
+/* Accent color explanation when dynamic colors are on. Used in AppearanceScreen. */
+"Used when there's no artwork. Turn off dynamic colors to use it everywhere." = "Folosită când nu există copertă. Dezactivează culorile dinamice ca s-o folosești peste tot.";
+
+/* Accent color explanation when dynamic colors are off. Used in AppearanceScreen. */
+"Used for the player, playing songs and highlights" = "Folosită pentru player, piesele în redare și evidențieri";
+
+/* Accessibility label: use the theme's own accent color. Used in AppearanceScreen. */
+"Theme default" = "Culoarea implicită a temei";
+
+/* Accessibility label of the custom color picker. Used in AppearanceScreen. */
+"Custom accent color" = "Culoare de accent personalizată";
+
+/* Sample text in theme preview tiles. Use a typical sample of your script. Short. Used in AppearanceScreen. */
+"Aa" = "Aa";
+
+/* Artist popularity percentage, e.g. "73% Popularity". Short. Used in ArtistSections. */
+"%lld%% Popularity" = "Popularitate: %lld%%";
+
+/* Button: opens the full artist biography. Short. Used in ArtistSections. */
+"Read more" = "Citește mai mult";
+
+/* Menu label grouping an artist's website links. Short. Used in ArtistSections. */
+"Websites" = "Site-uri web";
+
+/* Accessibility label for the menu with more artist links. Used in ArtistSections. */
+"More links" = "Mai multe linkuri";
+
+/* Sheet title. Used in ArtistSections. */
+"Artist Biography" = "Biografia artistului";
+
+/* Credit under an artist biography; %@ is the source name (e.g. Wikipedia). Used in ArtistSections. */
+"Source: %@" = "Sursa: %@";
+
+/* Section title: the artist's most popular tracks. Short. Used in ArtistSections. */
+"Popular" = "Populare";
+
+/* Button: shows more tracks. Short. Used in ArtistSections. */
+"Show more" = "Afișează mai multe";
+
+/* Button: loads more tracks. Short. Used in ArtistSections, SearchScreen. */
+"Load more" = "Încarcă mai multe";
+
+/* Button: shows fewer tracks. Short. Used in ArtistSections. */
+"Show less" = "Afișează mai puține";
+
+/* Section title on an artist page: their music in your library. Used in ArtistSections. */
+"In your library" = "În biblioteca ta";
+
+/* Accessibility value of a collapsible section. Short. Used in ArtistSections. */
+"Expanded" = "Extins";
+
+/* Accessibility value of a collapsible section. Short. Used in ArtistSections. */
+"Collapsed" = "Restrâns";
+
+/* Button: opens the sheet to download all of an artist's releases. Used in ArtistSections. */
+"Download discography" = "Descarcă discografia";
+
+/* Sheet title. Used in ArtistSections. */
+"Download Discography" = "Descarcă discografia";
+
+/* %@ is an artist name. Used in ArtistSections. */
+"Select which releases to download for %@:" = "Alege ce lansări să descarci pentru %@:";
+
+/* Section header (shown uppercase). Short. Used in ArtistSections, BlockedContentScreen, DetailScreens, LibraryScreen, SearchScreen. */
+"Albums" = "Albume";
+
+/* Checkbox label: release type. Short. Used in ArtistSections. */
+"EPs" = "EP-uri";
+
+/* Checkbox label: release type. Short. Used in ArtistSections. */
+"Singles" = "Single-uri";
+
+/* Error in the discography sheet. Used in ArtistSections. */
+"Couldn't load releases." = "Lansările nu au putut fi încărcate.";
+
+/* Button. Short. Used in ArtistSections, AudioEffectsScreen, BlockedContentScreen, DataScreen, DetailScreens, Downloads, LibraryScreen, PlaylistImport, ScrobblingScreen, SettingsScreens, Sheets. */
+"Cancel" = "Anulează";
+
+/* Button: starts downloading. Short. Used in ArtistSections, Downloads, LyricsPanel, QueueActions, Sheets, TrackSelection. */
+"Download" = "Descarcă";
+
+/* Toast. Used in ArtistSections. */
+"Please select at least one type of release to download." = "Selectează cel puțin un tip de lansare de descărcat.";
+
+/* Toast. Used in ArtistSections. */
+"Nothing to download" = "Nimic de descărcat";
+
+/* Toast after starting downloads. Used in ArtistSections, Downloads, LikedTracksList, QueueActions. */
+"Downloading %lld songs" = "Se descarcă %lld de piese";
+
+/* EQ band frequency; %@ is a number like "1k" or "250". Short. Used in AudioEffectsScreen. */
+"%@ Hz" = "%@ Hz";
+
+/* EQ band slider label. Short. Used in AudioEffectsScreen. */
+"Frequency" = "Frecvență";
+
+/* EQ band slider label: Q factor (filter width). Usually kept as "Q". Very short. Used in AudioEffectsScreen. */
+"Q" = "Q";
+
+/* Button. Short. Used in AudioEffectsScreen. */
+"Disable band" = "Dezactivează banda";
+
+/* Button. Short. Used in AudioEffectsScreen. */
+"Enable band" = "Activează banda";
+
+/* Button. Short. Used in AudioEffectsScreen, Downloads, QueuePanel. */
+"Remove" = "Elimină";
+
+/* Abbreviation of "Peaking" EQ filter type. Very short (2-3 letters). Used in AudioEffectsScreen. */
+"PK" = "PK";
+
+/* Abbreviation of "Low shelf" EQ filter type. Very short (2-3 letters). Used in AudioEffectsScreen. */
+"LS" = "LS";
+
+/* Abbreviation of "High shelf" EQ filter type. Very short (2-3 letters). Used in AudioEffectsScreen. */
+"HS" = "HS";
+
+/* EQ filter type. Short. Used in AudioEffectsScreen. */
+"Peaking" = "Peak";
+
+/* EQ filter type. Short. Used in AudioEffectsScreen. */
+"Low shelf" = "Low shelf";
+
+/* EQ filter type. Short. Used in AudioEffectsScreen. */
+"High shelf" = "High shelf";
+
+/* Audio effects section header and toggle. Short. Used in AudioEffectsScreen. */
+"Equalizer" = "Egalizator";
+
+/* Subtitle of the Equalizer toggle. AutoEQ is a product name. Used in AudioEffectsScreen. */
+"Graphic and parametric EQ with presets and AutoEQ" = "EQ grafic și parametric, cu presetări și AutoEQ";
+
+/* Equalizer toggle: automatically lower volume. Short. Used in AudioEffectsScreen. */
+"Auto preamp" = "Preamplificare automată";
+
+/* Subtitle of Auto preamp. Used in AudioEffectsScreen. */
+"Lower the volume to leave headroom for boosts" = "Scade volumul ca să lase loc amplificărilor";
+
+/* Equalizer slider: gain before the EQ. Short. Used in AudioEffectsScreen. */
+"Preamp" = "Preamplificare";
+
+/* Equalizer: number of EQ frequency bands. Short. Used in AudioEffectsScreen. */
+"Bands" = "Benzi";
+
+/* Button: add an EQ band. Short. Used in AudioEffectsScreen. */
+"Add band" = "Adaugă bandă";
+
+/* Button: reset to default. Short. Used in AudioEffectsScreen, DataScreen, PlaybackSettingsScreen. */
+"Reset" = "Resetează";
+
+/* Section header for saved EQ profiles (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Saved profiles" = "Profiluri salvate";
+
+/* Saved EQ profile subtitle; %@ is a gain like "-3.5 dB". Used in AudioEffectsScreen. */
+"%lld bands · %@ preamp" = "%lld de benzi · preamplificare %@";
+
+/* Button: save the current EQ as a named profile. Used in AudioEffectsScreen. */
+"Save current as profile" = "Salvează setările curente ca profil";
+
+/* Audio effects section header (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Channels" = "Canale";
+
+/* Audio effects toggle. Short. Used in AudioEffectsScreen. */
+"Mono audio" = "Audio mono";
+
+/* Subtitle of Mono audio. Used in AudioEffectsScreen. */
+"Combine left and right channels" = "Combină canalele stânga și dreapta";
+
+/* Audio effects section header (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Spatial" = "Spațial";
+
+/* Audio effects toggle for headphone spatial processing. Short. Used in AudioEffectsScreen. */
+"Spatial DSP" = "DSP spațial";
+
+/* Subtitle of Spatial DSP. Used in AudioEffectsScreen. */
+"Crossfeed and stereo width for headphones" = "Crossfeed și lățime stereo pentru căști";
+
+/* Audio effects toggle: blend left and right channels like speakers. Short. Used in AudioEffectsScreen. */
+"Crossfeed" = "Crossfeed";
+
+/* Subtitle of Crossfeed. Used in AudioEffectsScreen. */
+"Simulate speaker presentation on headphones" = "Simulează sunetul boxelor în căști";
+
+/* Streaming quality option (about 320 kbps). Short. */
+"High" = "Înaltă";
+
+/* Audio effects toggle. Short. Used in AudioEffectsScreen. */
+"Stereo width" = "Lățime stereo";
+
+/* Subtitle of Stereo width. Used in AudioEffectsScreen. */
+"Adjust spatial width (0 = mono, 1 = neutral, 2 = wide)" = "Ajustează lățimea spațială (0 = mono, 1 = neutru, 2 = larg)";
+
+/* Slider label for stereo width. Short. Used in AudioEffectsScreen. */
+"Width amount" = "Lățime";
+
+/* Settings row / screen title for equalizer and DSP. Short. Used in AudioEffectsScreen, SettingsScreens. */
+"Audio effects" = "Efecte audio";
+
+/* Alert title: name a new EQ profile. Used in AudioEffectsScreen. */
+"Save profile" = "Salvează profilul";
+
+/* Text field placeholder. Short. Used in AudioEffectsScreen. */
+"Profile name" = "Numele profilului";
+
+/* Button: save changes. Short. Used in AudioEffectsScreen, ProfileEditor, ScrobblingScreen, SettingsScreens, Sheets. */
+"Save" = "Salvează";
+
+/* Toast after saving an EQ profile. Used in AudioEffectsScreen, ProfileEditor. */
+"Profile saved" = "Profil salvat";
+
+/* AutoEQ section explanation. AutoEq is a product name. Used in AudioEffectsScreen. */
+"Correct your headphones' frequency response to a target curve using AutoEq measurements." = "Corectează răspunsul în frecvență al căștilor după o curbă țintă, folosind măsurătorile AutoEq.";
+
+/* Headphone type (earbuds/IEMs). Short. Used in AudioEffectsScreen. */
+"In-ear" = "In-ear";
+
+/* Headphone type. Short. Used in AudioEffectsScreen. */
+"Over-ear" = "Over-ear";
+
+/* Button: apply the AutoEQ correction again. Short. Used in AudioEffectsScreen. */
+"Re-apply" = "Reaplică";
+
+/* AutoEQ option: target frequency curve (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Target" = "Țintă";
+
+/* AutoEQ option: number of filters (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Filter bands" = "Benzi de filtru";
+
+/* AutoEQ option: highest corrected frequency (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Max Hz" = "Hz max.";
+
+/* AutoEQ option (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Sample rate" = "Rată de eșantionare";
+
+/* Search field placeholder. Used in AudioEffectsScreen. */
+"Search headphone model" = "Caută modelul de căști";
+
+/* Filter chip: show all headphone types. Short. Used in AudioEffectsScreen, HomeScreen, SearchScreen. */
+"All" = "Toate";
+
+/* List header for popular headphones (already uppercase). Short. Used in AudioEffectsScreen. */
+"POPULAR" = "POPULARE";
+
+/* AutoEQ status; %@ is the headphone model. Used in AudioEffectsScreen. */
+"Loading %@…" = "Se încarcă %@…";
+
+/* AutoEQ status after applying a headphone correction; %@ is the headphone model. Used in AudioEffectsScreen. */
+"Applied %lld bands for %@" = "Am aplicat %lld de benzi pentru %@";
+
+/* AutoEQ status. Used in AudioEffectsScreen. */
+"No correction needed" = "Nu este necesară nicio corecție";
+
+/* AutoEQ error; %@ is the headphone model. Used in AudioEffectsScreen. */
+"Couldn't load measurements for %@" = "Măsurătorile pentru %@ nu au putut fi încărcate";
+
+/* Empty state title. Used in BlockedContentScreen. */
+"No blocked content" = "Niciun conținut blocat";
+
+/* Empty state message on the blocked content screen. Used in BlockedContentScreen. */
+"Blocked artists, albums and tracks are hidden from search, recommendations and your queue." = "Artiștii, albumele și piesele blocate sunt ascunse din căutare, recomandări și coadă.";
+
+/* Section header (shown uppercase). Short. Used in BlockedContentScreen, LibraryScreen, SearchScreen. */
+"Artists" = "Artiști";
+
+/* Section header (shown uppercase). Short. Used in BlockedContentScreen. */
+"Tracks" = "Piese";
+
+/* Settings row / screen title: artists, albums and tracks the user blocked. Short. Used in BlockedContentScreen, SettingsScreens. */
+"Blocked content" = "Conținut blocat";
+
+/* Toolbar button: unblock everything. Short. Used in BlockedContentScreen. */
+"Clear all" = "Deblochează tot";
+
+/* Alert title. Used in BlockedContentScreen. */
+"Clear all blocked content?" = "Deblochezi tot conținutul?";
+
+/* Destructive alert button. Short. Used in BlockedContentScreen. */
+"Unblock all" = "Deblochează tot";
+
+/* Toast. Used in BlockedContentScreen. */
+"All content unblocked" = "Tot conținutul a fost deblocat";
+
+/* Alert message. Used in BlockedContentScreen. */
+"Are you sure you want to unblock all artists, albums, and tracks?" = "Sigur vrei să deblochezi toți artiștii, toate albumele și toate piesele?";
+
+/* Button: unblock one item. Short. Used in BlockedContentScreen. */
+"Unblock" = "Deblochează";
+
+/* Toast; %@ is the name of an artist, album or track. Used in BlockedContentScreen. */
+"Unblocked %@" = "Ai deblocat: %@";
+
+/* Data screen section header (shown uppercase). Short. Used in DataScreen. */
+"Backups" = "Copii de rezervă";
+
+/* Data screen row. Short. Used in DataScreen. */
+"Library Backup" = "Copie de rezervă a bibliotecii";
+
+/* Subtitle of Library Backup. Used in DataScreen. */
+"Export or import your library and history as JSON" = "Exportă sau importă biblioteca și istoricul ca JSON";
+
+/* Button. Short. Used in DataScreen, LibraryScreen. */
+"Export" = "Exportă";
+
+/* Button. Short. Used in DataScreen, PlaylistImport. */
+"Import" = "Importă";
+
+/* Data screen row. Short. Used in DataScreen. */
+"Settings Backup" = "Copie de rezervă a setărilor";
+
+/* Subtitle of Settings Backup. Used in DataScreen. */
+"Export or import all app settings as JSON" = "Exportă sau importă toate setările aplicației ca JSON";
+
+/* Data screen section header (shown uppercase). Short. Used in DataScreen. */
+"Exported files" = "Fișiere exportate";
+
+/* Hint below export formats. Used in DataScreen. */
+"Lossless downloads are converted when you export them. Other downloads keep their format." = "Descărcările lossless sunt convertite la export. Celelalte descărcări își păstrează formatul.";
+
+/* Data screen row / picker: size of artwork embedded in exported files. Short. Used in DataScreen. */
+"Cover Art Size" = "Dimensiunea copertei";
+
+/* Subtitle; the numbers are width and height in pixels. Used in DataScreen. */
+"%dx%d · Size of embedded cover art" = "%dx%d · Dimensiunea copertei încorporate";
+
+/* Data screen row. Used in DataScreen. */
+"Export all downloads" = "Exportă toate descărcările";
+
+/* Subtitle when there are no downloads. Used in DataScreen. */
+"No downloaded songs yet" = "Nicio piesă descărcată încă";
+
+/* Data settings row subtitle: export every downloaded song to the Files app. Used in DataScreen. */
+"Save %lld songs to Files, one folder per album" = "Salvează %lld de piese în Fișiere, câte un folder pentru fiecare album";
+
+/* Settings section header (shown uppercase). Short. Used in DataScreen, SettingsScreens. */
+"Storage" = "Stocare";
+
+/* Data screen row. Short. Used in DataScreen. */
+"Cache" = "Cache";
+
+/* Cache row subtitle while measuring. Used in DataScreen. */
+"Artwork and audio · Calculating…" = "Coperte și audio · Se calculează…";
+
+/* Cache row subtitle; %@ is a size like "12 MB". Used in DataScreen. */
+"Artwork and audio · %@" = "Coperte și audio · %@";
+
+/* Button. Short. Used in DataScreen. */
+"Clear Cache" = "Golește cache-ul";
+
+/* Data screen row (destructive). Used in DataScreen. */
+"Reset local data" = "Resetează datele locale";
+
+/* Subtitle of Reset local data. Used in DataScreen. */
+"Clear settings, cache, downloads and library on this device. Cloud-synced data will not be affected." = "Șterge setările, cache-ul, descărcările și biblioteca de pe acest dispozitiv. Datele sincronizate în cloud nu vor fi afectate.";
+
+/* Settings row / screen title: backups, export and local data. Short. Used in DataScreen, SettingsScreens. */
+"Data" = "Date";
+
+/* Alert title. Used in DataScreen. */
+"Reset Local Data" = "Resetezi datele locale?";
+
+/* Alert message. Used in DataScreen. */
+"This will clear all local data including settings, cache, and library. Cloud-synced data will not be affected.\n\nAre you sure you want to continue?" = "Toate datele locale vor fi șterse, inclusiv setările, cache-ul și biblioteca. Datele sincronizate în cloud nu vor fi afectate.\n\nSigur vrei să continui?";
+
+/* Toast. Used in DataScreen. */
+"Library exported" = "Bibliotecă exportată";
+
+/* Toast. Used in DataScreen. */
+"Settings exported" = "Setări exportate";
+
+/* Toast. Used in DataScreen. */
+"Couldn't create the backup" = "Copia de rezervă nu a putut fi creată";
+
+/* Toast. Used in DataScreen. */
+"Library imported successfully!" = "Biblioteca a fost importată!";
+
+/* Toast. Used in DataScreen. */
+"Failed to import library. Please check the file format." = "Biblioteca nu a putut fi importată. Verifică formatul fișierului.";
+
+/* Toast. Used in DataScreen. */
+"Settings imported successfully!" = "Setările au fost importate!";
+
+/* Toast. Used in DataScreen. */
+"Failed to import settings. Please check the file format." = "Setările nu au putut fi importate. Verifică formatul fișierului.";
+
+/* Toast after clearing a cache. Used in DataScreen, SettingsScreens. */
+"Cache cleared" = "Cache golit";
+
+/* Toast. Used in DataScreen. */
+"Local data reset" = "Datele locale au fost resetate";
+
+/* Export progress pill; %@ is a percentage like "40%". Used in DataScreen. */
+"Preparing export · %@" = "Se pregătește exportul · %@";
+
+/* Toast after exporting downloaded songs to Files. The singular form intentionally has no number. Used in DataScreen. */
+"Exported %lld songs" = "Am exportat %lld de piese";
+
+/* Toast. Used in DataScreen. */
+"Couldn't export downloads" = "Descărcările nu au putut fi exportate";
+
+/* Message shown under a load error. Used in DetailScreens, ProfileScreen, SearchScreen, TrackScreen. */
+"Check your connection and try again." = "Verifică-ți conexiunea și încearcă din nou.";
+
+/* Button. Short. Used in DetailScreens, HomeExtras, LibraryScreen, MixScreen, ProfileScreen, ScrobblingScreen, SearchScreen, TrackScreen. */
+"Retry" = "Reîncearcă";
+
+/* Error title when an album page fails to load. Used in DetailScreens. */
+"Couldn't load this album" = "Acest album nu a putut fi încărcat";
+
+/* Toast after removing an item from the library. Used in DetailScreens, LibraryScreen, MixScreen. */
+"Removed from Library" = "Eliminat din bibliotecă";
+
+/* Toast after saving an album and also liking its songs. Used in DetailScreens. */
+"Saved to Library and liked %lld songs" = "Salvat în bibliotecă; am apreciat %lld de piese";
+
+/* Toast after saving an item to the library. Used in DetailScreens, MixScreen. */
+"Saved to Library" = "Salvat în bibliotecă";
+
+/* Accessibility label for the saved-album button. Used in DetailScreens. */
+"Remove album from Library" = "Elimină albumul din bibliotecă";
+
+/* Accessibility label for the save-album button. Used in DetailScreens. */
+"Save album to Library" = "Salvează albumul în bibliotecă";
+
+/* Header above the tracks of one disc of a multi-disc album. Short. Used in DetailScreens. */
+"Disc %lld" = "Discul %lld";
+
+/* Album page footer; %@ is a year. Used in DetailScreens. */
+"Originally released %@" = "Lansat inițial în %@";
+
+/* Error title when an artist page fails to load. Used in DetailScreens. */
+"Couldn't load this artist" = "Acest artist nu a putut fi încărcat";
+
+/* Button state: you follow this artist. Short. Used in DetailScreens. */
+"Following" = "Urmărești";
+
+/* Button: follow this artist. Short. Used in DetailScreens. */
+"Follow" = "Urmărește";
+
+/* Section title on an artist page. Short. Used in DetailScreens. */
+"Singles & EPs" = "Single-uri și EP-uri";
+
+/* Section title on an artist page. Short. Used in DetailScreens. */
+"Compilations" = "Compilații";
+
+/* Title of the collection of songs the user liked. Used in DetailScreens, HomeScreen. */
+"Liked Songs" = "Piese apreciate";
+
+/* Title of the listening-history collection. Used in DetailScreens. */
+"Recently played" = "Redate recent";
+
+/* Button: clear the cache. Short. Used in DetailScreens, QueueActions, QueuePanel, SearchScreen, SettingsScreens, TrackSelection. */
+"Clear" = "Golește";
+
+/* Empty state title for liked songs. Used in DetailScreens. */
+"Songs you like will appear here" = "Piesele pe care le apreciezi vor apărea aici";
+
+/* Empty state hint for liked songs. Used in DetailScreens. */
+"Tap the heart in the player to save a song." = "Atinge inima din player ca să salvezi o piesă.";
+
+/* Empty state title for listening history. Used in DetailScreens. */
+"Nothing played yet" = "Încă nu ai redat nimic";
+
+/* Empty state message for listening history. Used in DetailScreens. */
+"Your listening history stays on this device." = "Istoricul ascultărilor rămâne pe acest dispozitiv.";
+
+/* Error title when a playlist fails to load. Used in DetailScreens. */
+"Couldn't load playlist" = "Playlistul nu a putut fi încărcat";
+
+/* Error title. Used in DetailScreens. */
+"Playlist not found" = "Playlistul nu a fost găsit";
+
+/* Explains why a playlist was not found. Used in DetailScreens. */
+"It may be private or deleted." = "Poate fi privat sau șters.";
+
+/* Button: navigates back. Short. Used in DetailScreens, ProfileScreen. */
+"Go back" = "Înapoi";
+
+/* Empty state title. Used in DetailScreens. */
+"This playlist is empty" = "Acest playlist este gol";
+
+/* "Add to playlist" is the name of a song menu action; translate it the same way. Used in DetailScreens. */
+"Long-press any song and choose Add to playlist." = "Apasă lung pe orice piesă și alege Adaugă în playlist.";
+
+/* Noun: subtitle marking an item as a playlist. Short. Used in DetailScreens, HomeScreen, SearchScreen, Sheets. */
+"Playlist" = "Playlist";
+
+/* Button: deletes the playlist. Short. Used in DetailScreens, LibraryScreen. */
+"Delete" = "Șterge";
+
+/* Toast. Used in DetailScreens. */
+"Playlist deleted" = "Playlist șters";
+
+/* Button: makes the playlist public. Short. Used in DetailScreens. */
+"Make public" = "Fă-l public";
+
+/* Button / title: sign in to a Monochrome account. Short. Used in DetailScreens, SettingsScreens. */
+"Sign in" = "Conectează-te";
+
+/* Delete-playlist alert message; %@ is the playlist name. Used in DetailScreens. */
+"\"%@\" will be removed from all your devices." = "Playlistul „%@” va fi eliminat de pe toate dispozitivele tale.";
+
+/* Alert message before sharing a private playlist. Used in DetailScreens. */
+"Only public playlists can be opened from a link. Anyone with the link will be able to view it." = "Doar playlisturile publice pot fi deschise dintr-un link. Oricine are linkul îl va putea vedea.";
+
+/* Alert message when sharing while signed out. Used in DetailScreens. */
+"Playlists are shared from your Monochrome account. Sign in so the link works for others." = "Playlisturile sunt distribuite din contul tău Monochrome. Conectează-te ca linkul să funcționeze pentru alții.";
+
+/* Alert title. Used in DetailScreens. */
+"Delete playlist?" = "Ștergi playlistul?";
+
+/* Alert title. Used in DetailScreens. */
+"Make playlist public?" = "Faci playlistul public?";
+
+/* Alert title. Used in DetailScreens. */
+"Sign in to share" = "Conectează-te ca să distribui";
+
+/* Playlist visibility: anyone can view it. Short. Used in DetailScreens, PlaylistImport, Sheets. */
+"Public" = "Public";
+
+/* Playlist visibility: only you can view it. Short. Used in DetailScreens. */
+"Private" = "Privat";
+
+/* Accessibility label for the saved-playlist button. Used in DetailScreens, LibraryScreen. */
+"Remove from Library" = "Elimină din bibliotecă";
+
+/* Accessibility label for the save-playlist button. Used in DetailScreens. */
+"Save to Library" = "Salvează în bibliotecă";
+
+/* Toast after copying someone else's playlist into your playlists. Used in DetailScreens. */
+"Saved to your playlists" = "Salvat în playlisturile tale";
+
+/* Button: finishes reordering tracks. Short. Used in DetailScreens. */
+"Done" = "Gata";
+
+/* Home section / filter chip with curated albums. Short. Used in HomeExtras, HomeScreen. */
+"Editor's picks" = "Alegerile editorilor";
+
+/* Empty state of the Editor's picks section. Used in HomeExtras. */
+"No editor's picks available." = "Momentan nu există alegeri ale editorilor.";
+
+/* Error state of the Editor's picks section. Used in HomeExtras. */
+"Failed to load editor's picks." = "Alegerile editorilor nu au putut fi încărcate.";
+
+/* Toast when an editor's pick could not be resolved. Used in HomeExtras. */
+"Couldn't find this in the catalog" = "Nu am găsit acest element în catalog";
+
+/* Error state of a genre page. Used in HomeExtras. */
+"Failed to load genre content." = "Conținutul genului nu a putut fi încărcat.";
+
+/* Empty state of a genre page. Used in HomeExtras. */
+"No content available for this genre." = "Nu există conținut pentru acest gen.";
+
+/* Home/genre section title: new releases. Short. Used in HomeExtras, HomeScreen. */
+"New & Noteworthy" = "Noi și remarcabile";
+
+/* Empty state of the New & Noteworthy section. Used in HomeExtras, HomeScreen. */
+"No new releases found." = "Nu am găsit lansări noi.";
+
+/* Error state of the New & Noteworthy section. Used in HomeExtras, HomeScreen. */
+"Failed to load new releases." = "Lansările noi nu au putut fi încărcate.";
+
+/* Section title; also shown as playback source. Short. Used in HomeExtras, HomeScreen. */
+"Trending Tracks" = "Piese în tendințe";
+
+/* Empty state. Used in HomeExtras, HomeScreen. */
+"No trending tracks found." = "Nu am găsit piese în tendințe.";
+
+/* Error state. Used in HomeExtras, HomeScreen. */
+"Failed to load trending tracks." = "Piesele în tendințe nu au putut fi încărcate.";
+
+/* Section title. Short. Used in HomeExtras, HomeScreen. */
+"Trending Albums" = "Albume în tendințe";
+
+/* Empty state. Used in HomeExtras, HomeScreen. */
+"No trending albums found." = "Nu am găsit albume în tendințe.";
+
+/* Error state. Used in HomeExtras, HomeScreen. */
+"Failed to load trending albums." = "Albumele în tendințe nu au putut fi încărcate.";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Show Recommended Songs" = "Afișează piese recomandate";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display recommended songs section on home page" = "Afișează secțiunea de piese recomandate pe pagina principală";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Show Recommended Albums" = "Afișează albume recomandate";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display recommended albums section on home page" = "Afișează secțiunea de albume recomandate pe pagina principală";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Show Recommended Artists" = "Afișează artiști recomandați";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display recommended artists section on home page" = "Afișează secțiunea de artiști recomandați pe pagina principală";
+
+/* Home page settings toggle. "Jump Back In" is the name of a Home section. Used in HomePageSettings. */
+"Show Jump Back In" = "Afișează Continuă de unde ai rămas";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display jump back in section on home page" = "Afișează secțiunea Continuă de unde ai rămas pe pagina principală";
+
+/* Home page settings toggle. "Editor's Picks" is the name of a Home section. Used in HomePageSettings. */
+"Show Editor's Picks" = "Afișează Alegerile editorilor";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display editor's picks section on home page" = "Afișează secțiunea Alegerile editorilor pe pagina principală";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Shuffle Editor's Picks" = "Amestecă Alegerile editorilor";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Randomize the order of editor's picks" = "Afișează Alegerile editorilor în ordine aleatorie";
+
+/* Settings row / screen title: choose sections shown on the Home tab. Short. Used in HomePageSettings, SettingsScreens. */
+"Home page" = "Pagina principală";
+
+/* Home filter chip: explore genres and charts. Short. Used in HomeScreen. */
+"Explore" = "Explorează";
+
+/* Home greeting (5–11 h). Used in HomeScreen. */
+"Good morning" = "Bună dimineața";
+
+/* Home greeting (12–17 h). Used in HomeScreen. */
+"Good afternoon" = "Bună ziua";
+
+/* Home greeting (evening and night). Used in HomeScreen. */
+"Good evening" = "Bună seara";
+
+/* Home section title: recently played items. Short. Used in HomeScreen. */
+"Jump back in" = "Continuă de unde ai rămas";
+
+/* Home section title; also shown as playback source. Short. Used in HomeScreen. */
+"Recommended songs" = "Piese recomandate";
+
+/* Empty state. Used in HomeScreen. */
+"No song recommendations found." = "Nu am găsit recomandări de piese.";
+
+/* Error state. Used in HomeScreen. */
+"Failed to load song recommendations." = "Recomandările de piese nu au putut fi încărcate.";
+
+/* Home section title. Short. Used in HomeScreen. */
+"Recommended albums" = "Albume recomandate";
+
+/* Empty state of the Recommended albums section. Used in HomeScreen. */
+"Tell us more about what you like so we can recommend albums!" = "Spune-ne mai multe despre ce îți place ca să-ți putem recomanda albume!";
+
+/* Error state. Used in HomeScreen. */
+"Failed to load album recommendations." = "Recomandările de albume nu au putut fi încărcate.";
+
+/* Home section title. Short. Used in HomeScreen. */
+"Recommended artists" = "Artiști recomandați";
+
+/* Empty state of the Recommended artists section. Used in HomeScreen. */
+"Listen to more music to get artist recommendations." = "Ascultă mai multă muzică ca să primești recomandări de artiști.";
+
+/* Error state. Used in HomeScreen. */
+"Failed to load artist recommendations." = "Recomandările de artiști nu au putut fi încărcate.";
+
+/* Noun: an auto-generated mix (header label and accessibility label of the button that opens a mix). Short. Used in HomeScreen, MixScreen. */
+"Mix" = "Mix";
+
+/* Home empty state title. Used in HomeScreen. */
+"Welcome to Monochrome" = "Bun venit la Monochrome";
+
+/* Home empty state message. Used in HomeScreen. */
+"You haven't listened to anything yet. Search for your favorite songs to get started!" = "Încă nu ai ascultat nimic. Caută piesele tale preferate ca să începi!";
+
+/* Placeholder of the search field. Used in HomeScreen, SearchScreen. */
+"Artists, songs or albums" = "Artiști, piese sau albume";
+
+/* Shown as the source of the playing queue (the liked songs collection). Used in LibraryScreen, LikedTracksList. */
+"Liked Tracks" = "Piese apreciate";
+
+/* Library tab. Short. Used in LibraryScreen. */
+"Playlists and Mixes" = "Playlisturi și mixuri";
+
+/* Settings row: downloaded songs on this device. Short. Used in LibraryScreen, SettingsScreens. */
+"Downloads" = "Descărcări";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked tracks yet." = "Încă nu ai piese apreciate.";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Tap the heart on any song to save it here." = "Atinge inima de la orice piesă ca s-o salvezi aici.";
+
+/* Button: play in random order. Short. Used in LibraryScreen. */
+"Shuffle" = "Amestecă";
+
+/* Button: start playback. Short. Used in LibraryScreen, TrackSelection. */
+"Play" = "Redă";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked albums yet." = "Încă nu ai albume apreciate.";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Save albums to find them here." = "Salvează albume ca să le găsești aici.";
+
+/* Button: open the full list of saved albums. Short. Used in LibraryScreen. */
+"View list" = "Vezi lista";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked artists yet." = "Încă nu ai artiști apreciați.";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Follow artists to find them here." = "Urmărește artiști ca să-i găsești aici.";
+
+/* Button / sheet title: create a new playlist. Short. Used in LibraryScreen, Sheets. */
+"New playlist" = "Playlist nou";
+
+/* Button / sheet title: create a playlist folder. Short. Used in LibraryScreen, Sheets. */
+"New folder" = "Folder nou";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked playlists or mixes yet." = "Încă nu ai playlisturi sau mixuri apreciate.";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Create a playlist or save one to see it here." = "Creează un playlist sau salvează unul ca să-l vezi aici.";
+
+/* Section header in the Library. Short. Used in LibraryScreen. */
+"Saved playlists and mixes" = "Playlisturi și mixuri salvate";
+
+/* Button: delete every downloaded song. Short. Used in LibraryScreen, SettingsScreens. */
+"Remove all" = "Elimină tot";
+
+/* Empty state. Used in LibraryScreen. */
+"No downloads yet." = "Încă nu ai descărcări.";
+
+/* Empty state hint. 'Download' refers to the menu action of the same name. Used in LibraryScreen. */
+"Tap the download button on an album or playlist, or choose Download from a song's menu." = "Atinge butonul de descărcare de pe un album sau playlist ori alege Descarcă din meniul unei piese.";
+
+/* Section header in Downloads: downloads in progress and how many failed. Used in LibraryScreen. */
+"Downloading · %lld failed" = "Se descarcă · %lld eșuate";
+
+/* Alert title. Used in LibraryScreen, SettingsScreens. */
+"Remove all downloads?" = "Elimini toate descărcările?";
+
+/* Toast after deleting all downloads. Used in LibraryScreen, SettingsScreens. */
+"Downloads removed" = "Descărcări eliminate";
+
+/* Message of the 'Remove all downloads?' confirmation. Used in LibraryScreen. */
+"%lld songs will be removed from this device. Your library isn't affected." = "%lld de piese vor fi eliminate de pe acest dispozitiv. Biblioteca ta nu este afectată.";
+
+/* Free storage space; %@ is a size like 12.3 GB. Short. Used in LibraryScreen. */
+"%@ free" = "%@ liberi";
+
+/* Subtitle of Offline mode. Used in LibraryScreen, SettingsScreens. */
+"Only play downloaded songs" = "Redă doar piesele descărcate";
+
+/* Settings toggle: only play downloaded songs. Short. Used in LibraryScreen, SettingsScreens. */
+"Offline mode" = "Mod offline";
+
+/* VoiceOver value: toggle is on. Short. Used in LibraryScreen. */
+"On" = "Activat";
+
+/* VoiceOver value: toggle is off. Short. Used in LibraryScreen, PlaybackControls. */
+"Off" = "Dezactivat";
+
+/* Item type label for a playlist folder. Short. Used in LibraryScreen, Sheets. */
+"Folder" = "Folder";
+
+/* Button: add playlists to this folder. Short. Used in LibraryScreen. */
+"Add playlists" = "Adaugă playlisturi";
+
+/* Empty state of a playlist folder. Used in LibraryScreen. */
+"This folder is empty." = "Acest folder este gol.";
+
+/* Empty state hint of a playlist folder. Used in LibraryScreen. */
+"Add playlists here, or use a playlist's menu to move it into this folder." = "Adaugă playlisturi aici sau folosește meniul unui playlist ca să-l muți în acest folder.";
+
+/* Alert title. Used in LibraryScreen. */
+"Delete folder?" = "Ștergi folderul?";
+
+/* Delete-folder alert message; %@ is the folder name. Used in LibraryScreen. */
+"\"%@\" will be deleted. Its playlists stay in your library." = "Folderul „%@” va fi șters. Playlisturile din el rămân în bibliotecă.";
+
+/* Search field placeholder. Used in LikedTracksList. */
+"Search liked songs" = "Caută în piesele apreciate";
+
+/* Accessibility label for the button that clears a search field. Used in LikedTracksList, PlaylistTools, ProfileEditor. */
+"Clear search" = "Șterge căutarea";
+
+/* Accessibility label: switch to list layout. Short. Used in LikedTracksList. */
+"List view" = "Listă";
+
+/* Accessibility label: switch to card layout. Short. Used in LikedTracksList. */
+"Card view" = "Carduri";
+
+/* Shown when filtering a list finds nothing. Used in LikedTracksList, PlaylistTools. */
+"No matching songs" = "Nicio piesă potrivită";
+
+/* Toast. Used in LikedTracksList. */
+"All liked songs are downloaded" = "Toate piesele apreciate sunt descărcate";
+
+/* Button state while downloading; tapping cancels. Short. Used in LikedTracksList. */
+"Downloading…" = "Se descarcă…";
+
+/* Button. Short. Used in LikedTracksList. */
+"Download all" = "Descarcă tot";
+
+/* Toast. Used in MixScreen. */
+"Could not start infinite radio: No tracks found" = "Radioul infinit nu a putut porni: nu am găsit piese";
+
+/* Toast; %@ is the album title. Used in MixScreen. */
+"Started radio based on album: %@" = "Radio pornit pe baza albumului %@";
+
+/* Toast; %@ is the artist name. Used in MixScreen. */
+"Started radio based on artist: %@" = "Radio pornit pe baza artistului %@";
+
+/* Toast; %@ is the playlist name. Used in MixScreen. */
+"Started radio based on playlist: %@" = "Radio pornit pe baza playlistului %@";
+
+/* Toast; %@ is the mix title. Used in MixScreen. */
+"Started radio based on mix: %@" = "Radio pornit pe baza mixului %@";
+
+/* Toast; %@ is the track title. Used in MixScreen. */
+"Started radio based on track: %@" = "Radio pornit pe baza piesei %@";
+
+/* Toast while a radio station is prepared. Used in MixScreen. */
+"Starting radio…" = "Se pornește radioul…";
+
+/* Shown while radio loads more songs. Used in MixScreen. */
+"Finding more songs for you..." = "Căutăm mai multe piese pentru tine…";
+
+/* Accessibility label of the button that starts a radio station. Short. Used in MixScreen. */
+"Radio" = "Radio";
+
+/* Error title. Used in MixScreen. */
+"Could not load mix details." = "Detaliile mixului nu au putut fi încărcate.";
+
+/* Accessibility label for the saved-mix button. Used in MixScreen. */
+"Remove mix from Library" = "Elimină mixul din bibliotecă";
+
+/* Accessibility label for the save-mix button. Used in MixScreen. */
+"Save mix to Library" = "Salvează mixul în bibliotecă";
+
+/* Playback speed subtitle; %@ is a speed like "1.5x". Used in PlaybackSettingsScreen. */
+"Currently %@" = "Acum: %@";
+
+/* Playback settings row. Short. Used in PlaybackSettingsScreen. */
+"Playback Speed" = "Viteza de redare";
+
+/* Minimum playback speed label. Short. Used in PlaybackSettingsScreen. */
+"0.25x" = "0,25x";
+
+/* Maximum playback speed label. Short. Used in PlaybackSettingsScreen. */
+"4x" = "4x";
+
+/* Subtitle of Preserve Pitch. Used in PlaybackSettingsScreen. */
+"Keep the original pitch when changing speed" = "Păstrează tonalitatea originală când schimbi viteza";
+
+/* Playback settings toggle. Short. Used in PlaybackSettingsScreen. */
+"Preserve Pitch" = "Păstrează tonalitatea";
+
+/* Playback settings section header (shown uppercase). Short. Used in PlaybackSettingsScreen. */
+"Transitions" = "Tranziții";
+
+/* Subtitle of Gapless Playback. Used in PlaybackSettingsScreen. */
+"Start the next track with no silence in between" = "Pornește piesa următoare fără liniște între ele";
+
+/* Playback settings toggle. Short. Used in PlaybackSettingsScreen. */
+"Gapless Playback" = "Redare fără pauze";
+
+/* Subtitle of Crossfade. Used in PlaybackSettingsScreen. */
+"Overlap the end and start of tracks" = "Suprapune finalul unei piese cu începutul următoarei";
+
+/* Playback settings toggle: fade between tracks. Short. Used in PlaybackSettingsScreen. */
+"Crossfade" = "Crossfade";
+
+/* Subtitle of Crossfade Duration. Used in PlaybackSettingsScreen. */
+"How long tracks overlap" = "Cât timp se suprapun piesele";
+
+/* Playback settings row / picker. Short. Used in PlaybackSettingsScreen. */
+"Crossfade Duration" = "Durata crossfade";
+
+/* Playback settings section header (shown uppercase). Short. Used in PlaybackSettingsScreen. */
+"Volume" = "Volum";
+
+/* Subtitle of ReplayGain Mode. Used in PlaybackSettingsScreen. */
+"Normalize volume across tracks" = "Uniformizează volumul între piese";
+
+/* Playback settings row / picker. ReplayGain is a technical name. Short. Used in PlaybackSettingsScreen. */
+"ReplayGain Mode" = "Mod ReplayGain";
+
+/* Subtitle of ReplayGain Pre-Amp. Used in PlaybackSettingsScreen. */
+"Extra gain in dB" = "Câștig suplimentar în dB";
+
+/* Playback settings row: extra gain in decibels. Short. Used in PlaybackSettingsScreen. */
+"ReplayGain Pre-Amp" = "Preamplificare ReplayGain";
+
+/* Hint below the volume settings. Used in PlaybackSettingsScreen. */
+"ReplayGain is applied when the stream provides loudness data." = "ReplayGain se aplică atunci când streamul oferă date despre loudness.";
+
+/* Settings section header / screen title for playback options. Short. Used in PlaybackSettingsScreen, SettingsScreens. */
+"Playback" = "Redare";
+
+/* Crossfade duration option. Short. Used in PlaybackSettingsScreen. */
+"%lld seconds" = "%lld de secunde";
+
+/* Button / sheet title. Used in PlaylistImport. */
+"Import playlist" = "Importă playlist";
+
+/* Progress text before the first track is processed. Used in PlaylistImport. */
+"Preparing import..." = "Se pregătește importul…";
+
+/* Sheet title shown above the list of tracks that could not be imported. Short. Used in PlaylistImport. */
+"Note" = "Notă";
+
+/* Field label: device name. Short. Used in PlaylistImport, SettingsScreens, Sheets. */
+"Name" = "Nume";
+
+/* Field label: playlist description. Short. Used in PlaylistImport, Sheets. */
+"Description" = "Descriere";
+
+/* Description of the Public toggle. Used in PlaylistImport. */
+"Anyone with the link can view it." = "Oricine are linkul îl poate vedea.";
+
+/* Section heading. Used in PlaylistImport. */
+"Import tracks from a file" = "Importă piese dintr-un fișier";
+
+/* Toggle title. Used in PlaylistImport. */
+"Strict album matching" = "Potrivire strictă după album";
+
+/* Toggle description. Used in PlaylistImport. */
+"Only match tracks from the same album." = "Potrivește doar piese de pe același album.";
+
+/* Button. Short. Used in PlaylistImport. */
+"Choose file" = "Alege fișierul";
+
+/* Button. Short. Used in PlaylistImport. */
+"Change file" = "Schimbă fișierul";
+
+/* Hint under the import form. Used in PlaylistImport. */
+"Matching isn't perfect, so check the playlist after importing." = "Potrivirea nu e perfectă, așa că verifică playlistul după import.";
+
+/* Progress title; %@ is a file format name such as CSV. Used in PlaylistImport. */
+"Importing Tracks from %@" = "Se importă piese din %@";
+
+/* Progress message. Used in PlaylistImport. */
+"This can take a while depending on your playlist size. Please be patient." = "Poate dura ceva timp, în funcție de mărimea playlistului. Te rugăm să ai răbdare.";
+
+/* Shown after import when some tracks were not found. Used in PlaylistImport. */
+"Unfortunately, some songs weren't able to be added. This could be an issue with our import system - try searching for the song and adding it. It could also be due to Monochrome not having the song :(" = "Din păcate, unele piese nu au putut fi adăugate. Poate fi o problemă a sistemului nostru de import – încearcă să cauți piesa și s-o adaugi manual. Se poate și ca Monochrome să nu aibă piesa :(";
+
+/* Heading above the list of tracks that were not found. Used in PlaylistImport. */
+"Missing Tracks:" = "Piese lipsă:";
+
+/* Button state after copying. Short. Used in PlaylistImport. */
+"Copied!" = "Copiat!";
+
+/* Button. Short. Used in PlaylistImport. */
+"Copy to Clipboard" = "Copiază în clipboard";
+
+/* Menu item / button. Keep "CSV". Used in PlaylistImport, PlaylistTools. */
+"Export as CSV" = "Exportă ca CSV";
+
+/* Toast. Used in PlaylistImport. */
+"Couldn't export file" = "Fișierul nu a putut fi exportat";
+
+/* Button. Short. Used in PlaylistImport. */
+"OK" = "OK";
+
+/* Import hint; keep the URL and ".csv" unchanged. Used in PlaylistImport. */
+"Spotify: Export with Exportify (https://exportify.app/), then pick the .csv." = "Spotify: exportă cu Exportify (https://exportify.app/), apoi alege fișierul .csv.";
+
+/* Import hint; keep the URL and ".csv" unchanged. Used in PlaylistImport. */
+"Apple Music: Export with TuneMyMusic (https://www.tunemymusic.com/transfer/spotify-to-apple-music), then pick the .csv. Apple Music exports match less reliably." = "Apple Music: exportă cu TuneMyMusic (https://www.tunemymusic.com/transfer/spotify-to-apple-music), apoi alege fișierul .csv. Exporturile din Apple Music se potrivesc mai puțin precis.";
+
+/* Import hint: column names in the CSV file must be English. Used in PlaylistImport. */
+"CSV headers must be in English." = "Anteturile CSV trebuie să fie în engleză.";
+
+/* Import hint for the JSPF format. Used in PlaylistImport. */
+"JSON playlists, including MusicBrainz IDs." = "Playlisturi JSON, inclusiv ID-uri MusicBrainz.";
+
+/* Import hint for the XSPF format (app names). Used in PlaylistImport. */
+"From VLC, Audacious, Clementine and others." = "Din VLC, Audacious, Clementine și altele.";
+
+/* Import hint for the XML format. Used in PlaylistImport. */
+"iTunes, Winamp and other XML playlists." = "Playlisturi XML din iTunes, Winamp și altele.";
+
+/* Import hint for the M3U format. Used in PlaylistImport. */
+"Extended M3U / M3U8 files." = "Fișiere M3U / M3U8 extinse.";
+
+/* Error; %@ is a file format name such as CSV. Used in PlaylistImport. */
+"Failed to parse %@ file! Couldn't read the file." = "Fișierul %@ nu a putut fi procesat! Fișierul nu a putut fi citit.";
+
+/* Validation error. Used in PlaylistImport. */
+"Please enter a playlist name." = "Introdu un nume pentru playlist.";
+
+/* Fallback title while importing. Used in PlaylistImport. */
+"Unknown track" = "Piesă necunoscută";
+
+/* Toast after a successful import. Used in PlaylistImport. */
+"Imported %lld songs" = "Am importat %lld de piese";
+
+/* Accessibility label / toast. Used in PlaylistTools, TrackMenuExtras. */
+"Remove from playlist" = "Elimină din playlist";
+
+/* Search field placeholder. Used in PlaylistTools. */
+"Search in playlist" = "Caută în playlist";
+
+/* Picker label for the sort order. Short. Used in PlaylistTools. */
+"Sort" = "Sortează";
+
+/* Accessibility label; %@ is the current sort order. Used in PlaylistTools. */
+"Sort: %@" = "Sortare: %@";
+
+/* Section title under a playlist. Used in PlaylistTools. */
+"Recommended Songs" = "Piese recomandate";
+
+/* Section subtitle. Used in PlaylistTools. */
+"Suggested Songs From Your Playlist" = "Sugestii pe baza playlistului tău";
+
+/* Accessibility label. Used in PlaylistTools. */
+"Refresh Recommendations" = "Reîmprospătează recomandările";
+
+/* Empty text. Used in PlaylistTools. */
+"No suggestions right now" = "Nicio sugestie momentan";
+
+/* Accessibility label of the add button on a suggested song. Used in PlaylistTools. */
+"Add to this playlist" = "Adaugă în acest playlist";
+
+/* Toast. Used in PlaylistTools, TrackMenuExtras. */
+"Removed from playlist" = "Eliminată din playlist";
+
+/* Toast; %@ is a track title. Used in PlaylistTools. */
+"Added \"%@\" to playlist" = "Am adăugat „%@” în playlist";
+
+/* Toast. Used in PlaylistTools. */
+"Already in playlist" = "Există deja în playlist";
+
+/* Menu item. Keep "JSON". Used in PlaylistTools. */
+"Export as JSON" = "Exportă ca JSON";
+
+/* Accessibility label of the export menu. Used in PlaylistTools. */
+"Export playlist" = "Exportă playlistul";
+
+/* Toast. Used in PlaylistTools. */
+"Fetching track details for export…" = "Se preiau detaliile pieselor pentru export…";
+
+/* Toast. Used in PlaylistTools. */
+"Failed to export playlist." = "Playlistul nu a putut fi exportat.";
+
+/* Account row: edit the public profile. Short. Used in ProfileEditor, ProfileScreen, SettingsScreens. */
+"Edit profile" = "Editează profilul";
+
+/* Button state while saving. Short. Used in ProfileEditor. */
+"Saving…" = "Se salvează…";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Display name" = "Nume afișat";
+
+/* Field label / placeholder. Short. Used in ProfileEditor, ScrobblingScreen. */
+"Username" = "Nume de utilizator";
+
+/* Field validation hint. Used in ProfileEditor. */
+"Username cannot be empty" = "Numele de utilizator nu poate fi gol";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Avatar image URL" = "URL-ul imaginii de avatar";
+
+/* Field validation hint; keep "https://" as is. Used in ProfileEditor, Sheets. */
+"Use an https:// image link" = "Folosește un link de imagine https://";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Banner image URL" = "URL-ul imaginii de banner";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"About me" = "Despre mine";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Website" = "Site web";
+
+/* Field validation hint; keep "https://" as is. Used in ProfileEditor. */
+"Use an https:// link" = "Folosește un link https://";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Last.fm username" = "Nume de utilizator Last.fm";
+
+/* Profile editor section heading. Short. Used in ProfileEditor. */
+"Privacy" = "Confidențialitate";
+
+/* Section title on a profile page / privacy toggle title. Used in ProfileEditor, ProfileScreen. */
+"Public playlists" = "Playlisturi publice";
+
+/* Privacy toggle description. Used in ProfileEditor. */
+"Show your public playlists on your profile" = "Afișează playlisturile tale publice pe profil";
+
+/* Privacy toggle title. Used in ProfileEditor. */
+"Show Last.fm link & stats" = "Afișează linkul și statisticile Last.fm";
+
+/* Privacy toggle description. Used in ProfileEditor. */
+"Show your scrobbles and top music on your profile" = "Afișează scrobble-urile și muzica ta de top pe profil";
+
+/* Field validation error. Used in ProfileEditor. */
+"Username is already taken" = "Numele de utilizator este deja folosit";
+
+/* Profile editor field label: pick the song/album shown as your status. Used in ProfileEditor. */
+"Status (Listening to…)" = "Status (Ascultă…)";
+
+/* Search field placeholder. Used in ProfileEditor. */
+"Search for a song or album…" = "Caută o piesă sau un album…";
+
+/* Search result subtitle; %@ is the artist name. Used in ProfileEditor. */
+"Song · %@" = "Piesă · %@";
+
+/* Search result subtitle; %@ is the artist name. Used in ProfileEditor. */
+"Album · %@" = "Album · %@";
+
+/* Shown when a search finds nothing. Short. Used in ProfileEditor. */
+"No results" = "Niciun rezultat";
+
+/* Accessibility label. Used in ProfileEditor. */
+"Clear status" = "Șterge statusul";
+
+/* Profile editor field label; %lld is the maximum number of albums. Used in ProfileEditor. */
+"Favorite albums (max %lld)" = "Albume preferate (max. %lld)";
+
+/* Accessibility label; %@ is an album title. Used in ProfileEditor. */
+"Remove %@" = "Elimină %@";
+
+/* Text field placeholder for a note about a favorite album. Used in ProfileEditor. */
+"Why is this a favorite?" = "De ce e preferatul tău?";
+
+/* Accessibility label; %@ is an album title. Used in ProfileEditor. */
+"Why is %@ a favorite?" = "De ce e %@ preferatul tău?";
+
+/* Shown when the favorite albums limit is reached. Used in ProfileEditor. */
+"Max %lld albums reached" = "Ai atins limita de %lld de albume";
+
+/* Search field placeholder. Used in ProfileEditor. */
+"Search for an album…" = "Caută un album…";
+
+/* Shown when an album search finds nothing. Used in ProfileEditor. */
+"No albums found" = "Niciun album găsit";
+
+/* Error title on a profile page. Used in ProfileScreen. */
+"User not found" = "Utilizatorul nu a fost găsit";
+
+/* %@ is a username (shown after @). Used in ProfileScreen. */
+"@%@ doesn't exist." = "@%@ nu există.";
+
+/* Error title when a user profile fails to load. Used in ProfileScreen. */
+"Couldn't load this profile" = "Acest profil nu a putut fi încărcat";
+
+/* Fallback display name when a profile has no name. Short. Used in ProfileScreen. */
+"User" = "Utilizator";
+
+/* Section title on a profile page. Used in ProfileScreen. */
+"Favorite albums" = "Albume preferate";
+
+/* Empty text on a profile page. Used in ProfileScreen. */
+"No public playlists." = "Niciun playlist public.";
+
+/* Toast when a Last.fm item can't be found in the catalog. Used in ProfileScreen. */
+"Not available on Monochrome" = "Nu este disponibil pe Monochrome";
+
+/* Label above the track a user is currently listening to (profile status). Short. Used in ProfileScreen. */
+"Listening to" = "Ascultă";
+
+/* Empty text on a profile page. Used in ProfileScreen. */
+"No Last.fm stats yet." = "Încă nu există statistici Last.fm.";
+
+/* Section title: recently scrobbled tracks. Used in ProfileScreen. */
+"Recent scrobbles" = "Scrobble-uri recente";
+
+/* Section title. Short. Used in ProfileScreen. */
+"Top artists" = "Top artiști";
+
+/* Section title. Short. Used in ProfileScreen. */
+"Top albums" = "Top albume";
+
+/* Section title. Short. Used in ProfileScreen. */
+"Top tracks" = "Top piese";
+
+/* Shown next to the track being scrobbled right now. Short. Used in ProfileScreen. */
+"Scrobbling now" = "Scrobbling acum";
+
+/* Screen title. Used in SavedAlbumsScreen. */
+"Saved albums" = "Albume salvate";
+
+/* Empty state title. Used in SavedAlbumsScreen. */
+"No saved albums" = "Niciun album salvat";
+
+/* Empty state hint. Used in SavedAlbumsScreen. */
+"Tap + on any album to save it." = "Atinge + pe orice album ca să-l salvezi.";
+
+/* Scrobbling section header (shown uppercase). Short. Used in ScrobblingScreen. */
+"General" = "General";
+
+/* Scrobbling setting. Short. Used in ScrobblingScreen. */
+"Scrobble threshold" = "Prag de scrobbling";
+
+/* Subtitle of Scrobble threshold. Used in ScrobblingScreen. */
+"How much of a track to play before scrobbling, up to 4 minutes" = "Cât dintr-o piesă trebuie redat înainte de scrobble, maximum 4 minute";
+
+/* Scrobbling row: scrobbles queued offline. Short. Used in ScrobblingScreen. */
+"Waiting to send" = "În așteptarea trimiterii";
+
+/* Scrobbling settings: number of scrobbles queued while offline. Used in ScrobblingScreen. */
+"%lld items will be sent when you're online" = "%lld de elemente vor fi trimise când ești online";
+
+/* ListenBrainz access token field / row. Short. Used in ScrobblingScreen. */
+"User token" = "Token de utilizator";
+
+/* Hint where to find the ListenBrainz token. Used in ScrobblingScreen. */
+"Found on your ListenBrainz profile page" = "Îl găsești pe pagina profilului tău ListenBrainz";
+
+/* ListenBrainz status when no user name is known. Used in ScrobblingScreen. */
+"Token saved" = "Token salvat";
+
+/* Toggle. ListenBrainz is a brand name. Short. Used in ScrobblingScreen. */
+"ListenBrainz scrobbling" = "Scrobbling ListenBrainz";
+
+/* Subtitle of the ListenBrainz toggle. Used in ScrobblingScreen. */
+"Submit listens to ListenBrainz" = "Trimite ascultările la ListenBrainz";
+
+/* Toggle: mark a track as loved on the service when liked in the app. Short. Used in ScrobblingScreen. */
+"Love on like" = "Love la apreciere";
+
+/* Subtitle of Love on like. Used in ScrobblingScreen. */
+"Love tracks on ListenBrainz when you like them" = "Dă Love pieselor pe ListenBrainz când le apreciezi";
+
+/* Button: disconnect a scrobbling service. Short. Used in ScrobblingScreen. */
+"Disconnect" = "Deconectează";
+
+/* Subtitle of Disconnect. Used in ScrobblingScreen. */
+"Remove your ListenBrainz token from this device" = "Elimină tokenul ListenBrainz de pe acest dispozitiv";
+
+/* Maloja server row. Short. Used in ScrobblingScreen. */
+"Server" = "Server";
+
+/* Maloja row subtitle when not connected. Used in ScrobblingScreen. */
+"Submit listens to a self-hosted Maloja server" = "Trimite ascultările la un server Maloja găzduit de tine";
+
+/* Toggle. Maloja is a brand name. Short. Used in ScrobblingScreen. */
+"Maloja scrobbling" = "Scrobbling Maloja";
+
+/* Subtitle of the Maloja toggle. Used in ScrobblingScreen. */
+"Submit listens to your Maloja server" = "Trimite ascultările la serverul tău Maloja";
+
+/* Subtitle of Disconnect for Maloja. Used in ScrobblingScreen. */
+"Remove your Maloja API key from this device" = "Elimină cheia API Maloja de pe acest dispozitiv";
+
+/* Settings row / screen title: sending listening history to Last.fm etc. Short. Used in ScrobblingScreen, SettingsScreens. */
+"Scrobbling" = "Scrobbling";
+
+/* Alert title; %@ is a service name (Last.fm, ListenBrainz, …). Used in ScrobblingScreen. */
+"Disconnect from %@?" = "Te deconectezi de la %@?";
+
+/* Alert message. Used in ScrobblingScreen. */
+"Unsent scrobbles for this service will be discarded." = "Scrobble-urile netrimise pentru acest serviciu vor fi eliminate.";
+
+/* Scrobbling status; %@ is the user name on the service. Used in ScrobblingScreen. */
+"Connected as %@" = "Conectat ca %@";
+
+/* Scrobbling status. Short. Used in ScrobblingScreen. */
+"Not connected" = "Neconectat";
+
+/* Status subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Scrobbles go to your %@ profile" = "Scrobble-urile ajung în profilul tău %@";
+
+/* Status subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Connect your %@ account to scrobble tracks" = "Conectează-ți contul %@ ca să faci scrobble pieselor";
+
+/* Button: connect a scrobbling service. Short. Used in ScrobblingScreen. */
+"Connect" = "Conectează";
+
+/* Toggle. Short. Used in ScrobblingScreen. */
+"Enable scrobbling" = "Activează scrobblingul";
+
+/* Subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Scrobble played tracks to %@" = "Fă scrobble pieselor redate pe %@";
+
+/* Subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Love tracks on %@ when you like them" = "Dă Love pieselor pe %@ când le apreciezi";
+
+/* Last.fm row: sign in with username and password instead of the browser. Used in ScrobblingScreen. */
+"Sign in with password" = "Conectează-te cu parola";
+
+/* Subtitle of Sign in with password. Used in ScrobblingScreen. */
+"Use your Last.fm username and password instead" = "Folosește în schimb numele de utilizator și parola Last.fm";
+
+/* Last.fm row / editor title: use your own API key. Used in ScrobblingScreen. */
+"Custom API credentials" = "Date de acces API personalizate";
+
+/* Status subtitle. Used in ScrobblingScreen. */
+"Using your own API key" = "Se folosește propria ta cheie API";
+
+/* Subtitle / explanation. Used in ScrobblingScreen. */
+"Use your own Last.fm API key and secret" = "Folosește propria ta cheie API și secretul API Last.fm";
+
+/* Toast; first %@ is the service name, second the user name. Used in ScrobblingScreen. */
+"Connected to %@ as %@" = "Conectat la %@ ca %@";
+
+/* Error: the scrobbling session is no longer valid. Used in ScrobblingScreen. */
+"Session expired" = "Sesiunea a expirat";
+
+/* Button label while signing in. Short. Used in ScrobblingScreen. */
+"Signing in…" = "Se conectează…";
+
+/* Button: sign in to Last.fm. Short. Used in ScrobblingScreen. */
+"Login" = "Conectare";
+
+/* Last.fm sign-in explanation. Used in ScrobblingScreen. */
+"Enter your Last.fm credentials. Your password is sent only to Last.fm." = "Introdu datele de conectare Last.fm. Parola ta este trimisă doar către Last.fm.";
+
+/* Text field placeholder / label. Short. Used in ScrobblingScreen, SettingsScreens. */
+"Password" = "Parolă";
+
+/* Toggle in the Last.fm credentials editor. Used in ScrobblingScreen. */
+"Use custom API credentials" = "Folosește date de acces API personalizate";
+
+/* Field label / placeholder. Short. Used in ScrobblingScreen. */
+"API key" = "Cheie API";
+
+/* Field label / placeholder. Short. Used in ScrobblingScreen. */
+"API secret" = "Secret API";
+
+/* Hint below the API secret field. Used in ScrobblingScreen. */
+"Reconnect after saving" = "Reconectează-te după salvare";
+
+/* Shown while validating a server or token. Short. Used in ScrobblingScreen, SeekBar, SettingsScreens. */
+"Checking…" = "Se verifică…";
+
+/* ListenBrainz editor explanation. Used in ScrobblingScreen. */
+"Submit listens to ListenBrainz. Leave the token empty to disconnect." = "Trimite ascultările la ListenBrainz. Lasă tokenul gol ca să te deconectezi.";
+
+/* Placeholder. Short. Used in ScrobblingScreen. */
+"Enter token" = "Introdu tokenul";
+
+/* Editor title / field label: address of a self-hosted API server. Short. Used in ScrobblingScreen, SettingsScreens. */
+"Custom API URL" = "URL API personalizat";
+
+/* Hint below the custom ListenBrainz URL field. Used in ScrobblingScreen. */
+"Optional; leave empty for the official server" = "Opțional; lasă gol pentru serverul oficial";
+
+/* Maloja editor explanation. Used in ScrobblingScreen. */
+"Submit listens to a self-hosted Maloja server." = "Trimite ascultările la un server Maloja găzduit de tine.";
+
+/* Field label. Short. Used in ScrobblingScreen. */
+"Server URL" = "URL-ul serverului";
+
+/* Hint below the Maloja URL field. Used in ScrobblingScreen. */
+"Your Maloja instance URL" = "URL-ul instanței tale Maloja";
+
+/* Placeholder. Short. Used in ScrobblingScreen. */
+"Enter API key" = "Introdu cheia API";
+
+/* Hint below the Maloja API key field. Used in ScrobblingScreen. */
+"Found in your Maloja settings" = "Îl găsești în setările Maloja";
+
+/* Search filter chip / section title. Short. Used in SearchScreen. */
+"Songs" = "Piese";
+
+/* Search filter chip / section title. Short. Used in SearchScreen. */
+"Playlists" = "Playlisturi";
+
+/* Error when the search request failed. Used in SearchScreen. */
+"Search is unavailable right now" = "Căutarea nu este disponibilă momentan";
+
+/* Toast for catalog playlists that the app cannot open. Used in SearchScreen. */
+"This playlist can't be opened in the app" = "Acest playlist nu poate fi deschis în aplicație";
+
+/* Toast when a linked track failed to load. Used in SearchScreen. */
+"Couldn't open this track" = "Această piesă nu a putut fi deschisă";
+
+/* Search empty state; %@ is the search query. Used in SearchScreen. */
+"No results for “%@”" = "Niciun rezultat pentru „%@”";
+
+/* Search empty state hint. Used in SearchScreen. */
+"Try a different spelling or fewer words." = "Încearcă altă ortografie sau mai puține cuvinte.";
+
+/* Search screen idle title. Used in SearchScreen. */
+"Find your music" = "Găsește-ți muzica";
+
+/* Search screen idle message. Used in SearchScreen. */
+"Search millions of songs in lossless quality." = "Caută printre milioane de piese în calitate lossless.";
+
+/* Section header. Short. Used in SearchScreen. */
+"Recent searches" = "Căutări recente";
+
+/* Search empty state for the Playlists filter. Used in SearchScreen. */
+"No playlists found." = "Nu am găsit playlisturi.";
+
+/* Item type label for a track in the top search result. Short. Used in SearchScreen. */
+"Song" = "Piesă";
+
+/* Search section title: best match. Short. Used in SearchScreen. */
+"Top result" = "Rezultatul principal";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Account" = "Cont";
+
+/* Fallback name when the signed-in user has no display name. Used in SettingsScreens. */
+"Your account" = "Contul tău";
+
+/* Settings account row subtitle when signed out. Used in SettingsScreens. */
+"Sync your library and playlists with monochrome.st" = "Sincronizează-ți biblioteca și playlisturile cu monochrome.st";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Display" = "Afișare";
+
+/* Settings row subtitle for Appearance. Used in SettingsScreens. */
+"Theme, colors and text size" = "Temă, culori și dimensiunea textului";
+
+/* Settings row: app language. Opens the system Settings page for the app. Short. Used in SettingsScreens. */
+"Language" = "Limbă";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Streaming quality" = "Calitatea streamingului";
+
+/* Hint below the streaming quality options. Used in SettingsScreens. */
+"Applies to songs you start after changing it." = "Se aplică pieselor pe care le pornești după modificare.";
+
+/* Subtitle of the Autoplay setting. Used in SettingsScreens. */
+"Keep playing similar songs when your queue ends" = "Continuă cu piese similare când se termină coada";
+
+/* Settings toggle title. Short. Used in SettingsScreens. */
+"Like album tracks" = "Apreciază piesele albumului";
+
+/* Subtitle of "Like album tracks". "Liked Songs" is the name of the user's liked songs list. Used in SettingsScreens. */
+"Add every song to Liked Songs when you save an album" = "Adaugă toate piesele la Piese apreciate când salvezi un album";
+
+/* Settings toggle name for remote control between the user's devices. Short. Used in SettingsScreens. */
+"Sync Across Devices" = "Sincronizare între dispozitive";
+
+/* Subtitle of Sync Across Devices. Used in SettingsScreens. */
+"Control and switch playback between your signed-in devices" = "Controlează și mută redarea între dispozitivele conectate la cont";
+
+/* Settings row / editor title: name of this device shown to other devices. Short. Used in SettingsScreens. */
+"Device Name" = "Numele dispozitivului";
+
+/* Settings row that opens playback options. Used in SettingsScreens. */
+"Speed, crossfade & volume" = "Viteză, crossfade și volum";
+
+/* Subtitle of the playback options row. ReplayGain is a technical name; keep it. Used in SettingsScreens. */
+"Playback speed, gapless, crossfade and ReplayGain" = "Viteza de redare, redare fără pauze, crossfade și ReplayGain";
+
+/* Subtitle of Blocked content. Used in SettingsScreens. */
+"Manage blocked artists, albums and tracks" = "Gestionează artiștii, albumele și piesele blocate";
+
+/* Subtitle of Home page settings. Used in SettingsScreens. */
+"Choose what shows on Home" = "Alege ce apare în Acasă";
+
+/* Subtitle of Audio effects. AutoEQ is a product name. Used in SettingsScreens. */
+"Equalizer, AutoEQ, mono and spatial audio" = "Egalizator, AutoEQ, mono și audio spațial";
+
+/* Subtitle of Scrobbling; service names, do not translate them. Used in SettingsScreens. */
+"Last.fm, ListenBrainz, Libre.fm and more" = "Last.fm, ListenBrainz, Libre.fm și altele";
+
+/* Settings row / picker: audio quality used for downloads. Short. Used in SettingsScreens. */
+"Download quality" = "Calitatea descărcărilor";
+
+/* Download quality option: use the streaming quality setting. Used in SettingsScreens. */
+"Same as streaming" = "La fel ca streamingul";
+
+/* Settings toggle. Short. Used in SettingsScreens. */
+"Download liked songs" = "Descarcă piesele apreciate";
+
+/* Subtitle of "Download liked songs". Used in SettingsScreens. */
+"Keep every liked song available offline" = "Păstrează offline toate piesele apreciate";
+
+/* Settings row: disk cache for cover images. Short. Used in SettingsScreens. */
+"Artwork cache" = "Cache coperte";
+
+/* Shown while computing a storage size. Short. Used in SettingsScreens. */
+"Calculating…" = "Se calculează…";
+
+/* Artwork cache usage; %@ is a decimal number of megabytes. Used in SettingsScreens. */
+"%@ MB of 256 MB used" = "%@ MB folosiți din 256 MB";
+
+/* Subtitle of the Data settings row. Used in SettingsScreens. */
+"Backups, export formats, cache and local data" = "Copii de rezervă, formate de export, cache și date locale";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Advanced" = "Avansat";
+
+/* Settings row: custom server address. Short. Used in SettingsScreens. */
+"API URL" = "URL API";
+
+/* API URL value when no custom server is set. Short. Used in SettingsScreens. */
+"Default" = "Implicit";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"About" = "Despre";
+
+/* About row subtitle; %@ is the app version number. Used in SettingsScreens. */
+"Version %@ · monochrome.st" = "Versiunea %@ · monochrome.st";
+
+/* Settings row that opens the donation page. Used in SettingsScreens. */
+"Support Monochrome" = "Susține Monochrome";
+
+/* Subtitle of Support Monochrome. Used in SettingsScreens. */
+"Monochrome is free and runs on donations." = "Monochrome este gratuit și funcționează din donații.";
+
+/* Screen title / tab name. Short. Used in SettingsScreens. */
+"Settings" = "Setări";
+
+/* Alert message when removing all downloads. Used in SettingsScreens. */
+"Downloaded songs will be removed from this device. Your library isn't affected." = "Piesele descărcate vor fi eliminate de pe acest dispozitiv. Biblioteca ta nu este afectată.";
+
+/* Custom API editor explanation. Used in SettingsScreens. */
+"Point the app at your own Monochrome-compatible API. Search, albums, artists and streaming will use it." = "Conectează aplicația la propriul tău API compatibil cu Monochrome. Căutarea, albumele, artiștii și streamingul îl vor folosi.";
+
+/* Button: go back to the default API server. Used in SettingsScreens. */
+"Reset to default" = "Resetează la valoarea implicită";
+
+/* Toast after resetting the API URL. Used in SettingsScreens. */
+"Using default API" = "Se folosește API-ul implicit";
+
+/* Validation error for the API URL field. Used in SettingsScreens. */
+"Enter a valid URL" = "Introdu un URL valid";
+
+/* Toast. Used in SettingsScreens. */
+"API URL saved" = "URL API salvat";
+
+/* Validation error for the API URL field. Used in SettingsScreens. */
+"Couldn't reach a compatible API at that URL" = "Nu am găsit un API compatibil la acest URL";
+
+/* Device name editor explanation. Used in SettingsScreens. */
+"Shown to your other devices when switching where music plays." = "Afișat pe celelalte dispozitive când schimbi unde se redă muzica.";
+
+/* Login screen title / button. Short. Used in SettingsScreens. */
+"Create account" = "Creează un cont";
+
+/* Login screen title. Short. Used in SettingsScreens. */
+"Reset password" = "Resetează parola";
+
+/* Password reset explanation. Used in SettingsScreens. */
+"Enter your email and we'll send you a link to set a new password." = "Introdu adresa de e-mail și îți trimitem un link pentru a seta o parolă nouă.";
+
+/* Login screen explanation. Used in SettingsScreens. */
+"Your liked songs, albums, artists, history and playlists stay in sync with monochrome.st." = "Piesele apreciate, albumele, artiștii, istoricul și playlisturile tale rămân sincronizate cu monochrome.st.";
+
+/* Sign-in button. Discord is a brand name. Used in SettingsScreens. */
+"Continue with Discord" = "Continuă cu Discord";
+
+/* Sign-in button; %@ is a provider brand name (Google, GitHub). Used in SettingsScreens. */
+"Continue with %@" = "Continuă cu %@";
+
+/* Divider between social sign-in buttons and the email form. Short. Used in SettingsScreens. */
+"or" = "sau";
+
+/* Text field placeholder. Short. Used in SettingsScreens. */
+"Email" = "E-mail";
+
+/* Password requirement hint on sign-up. Used in SettingsScreens. */
+"At least 8 characters" = "Cel puțin 8 caractere";
+
+/* Button: send the password reset email. Short. Used in SettingsScreens. */
+"Send reset link" = "Trimite linkul de resetare";
+
+/* Link button on the login screen. Used in SettingsScreens. */
+"Forgot password?" = "Ai uitat parola?";
+
+/* Link button on the login screen. Used in SettingsScreens. */
+"New here? Create an account" = "Ești nou aici? Creează un cont";
+
+/* Link button on the sign-up screen. Used in SettingsScreens. */
+"Already have an account? Sign in" = "Ai deja un cont? Conectează-te";
+
+/* Privacy hint below the login form. Used in SettingsScreens. */
+"Your password is sent only to api.monochrome.st." = "Parola ta este trimisă doar către api.monochrome.st.";
+
+/* Notice after creating an account. Used in SettingsScreens. */
+"Check your inbox to verify your email, then sign in." = "Verifică-ți căsuța de e-mail ca să-ți confirmi adresa, apoi conectează-te.";
+
+/* Notice after requesting a password reset. Used in SettingsScreens. */
+"If an account exists for that email, a reset link is on its way." = "Dacă există un cont pentru acest e-mail, primești în curând un link de resetare.";
+
+/* Account screen section header (shown uppercase). Short. Used in SettingsScreens. */
+"Profile" = "Profil";
+
+/* Subtitle of Edit profile. Used in SettingsScreens. */
+"Name, avatar, banner, status, favorite albums and more" = "Nume, avatar, banner, status, albume preferate și altele";
+
+/* Account row: open your public profile in the app. Used in SettingsScreens. */
+"View my profile" = "Vezi profilul meu";
+
+/* Account row: open your public profile in the browser. Used in SettingsScreens. */
+"View profile on the web" = "Vezi profilul pe web";
+
+/* Account screen section header (shown uppercase). Short. Used in SettingsScreens. */
+"Sync" = "Sincronizare";
+
+/* Account row: sync library with the server now. Short. Used in SettingsScreens. */
+"Sync now" = "Sincronizează acum";
+
+/* Account row: delete synced data from the server. Used in SettingsScreens. */
+"Clear cloud data" = "Șterge datele din cloud";
+
+/* Subtitle of Clear cloud data. Used in SettingsScreens. */
+"Remove your synced library, history and playlists from the server" = "Elimină de pe server biblioteca, istoricul și playlisturile sincronizate";
+
+/* Account screen section header (shown uppercase). Short. Used in SettingsScreens. */
+"Session" = "Sesiune";
+
+/* Button / row: sign out of the account. Short. Used in SettingsScreens. */
+"Sign out" = "Deconectează-te";
+
+/* Subtitle of Sign out. Used in SettingsScreens. */
+"Your library stays on this device" = "Biblioteca rămâne pe acest dispozitiv";
+
+/* Alert title. Used in SettingsScreens. */
+"Sign out?" = "Te deconectezi?";
+
+/* Sign-out alert message. Used in SettingsScreens. */
+"Your library and playlists stay on this device but stop syncing until you sign in again." = "Biblioteca și playlisturile rămân pe acest dispozitiv, dar nu se mai sincronizează până când te conectezi din nou.";
+
+/* Toast. Used in SettingsScreens. */
+"Cloud data cleared" = "Datele din cloud au fost șterse";
+
+/* Sync status. Short. Used in SettingsScreens. */
+"Syncing…" = "Se sincronizează…";
+
+/* Sync status; %@ is a relative time such as "5 minutes ago". Used in SettingsScreens. */
+"Last synced %@" = "Ultima sincronizare: %@";
+
+/* Sync status when never synced. Used in SettingsScreens. */
+"Library, history and playlists sync automatically" = "Biblioteca, istoricul și playlisturile se sincronizează automat";
+
+/* Sheet title. Used in SettingsScreens. */
+"Clear cloud data?" = "Ștergi datele din cloud?";
+
+/* Clear cloud data warning. Used in SettingsScreens. */
+"This permanently removes your liked songs, albums, artists, history, playlists and folders from your Monochrome account, then signs you out. This can't be undone." = "Se vor elimina definitiv piesele apreciate, albumele, artiștii, istoricul, playlisturile și folderele din contul tău Monochrome, apoi te deconectăm. Acțiunea nu poate fi anulată.";
+
+/* Checkbox: also delete local data. Used in SettingsScreens. */
+"Also clear this device" = "Șterge și datele de pe acest dispozitiv";
+
+/* Error title when a track page fails to load. Used in TrackScreen. */
+"Couldn't load this track" = "Această piesă nu a putut fi încărcată";
+
+/* Accessibility label for the button that opens lyrics. Short. Used in TrackScreen. */
+"Lyrics" = "Versuri";
+
+/* Section title: other tracks of the same album. Used in TrackScreen. */
+"More from album" = "Mai multe de pe album";
+
+/* Section title. Short. Used in TrackScreen. */
+"Similar tracks" = "Piese similare";
+
+/* Toast when the saved sign-in is no longer valid. Used in CoreText. */
+"Your session expired. Sign in again." = "Sesiunea ta a expirat. Conectează-te din nou.";
+
+/* Toast when signing in through a browser/provider failed. %@ is the reason returned by the sign-in provider (may be English). Used in CoreText. */
+"Sign in failed: %@" = "Conectarea a eșuat: %@";
+
+/* Toast after a successful sign-in when the account details could not be loaded. Used in CoreText. */
+"Signed in, but couldn't load your account. Check your connection." = "Te-ai conectat, dar contul nu a putut fi încărcat. Verifică-ți conexiunea.";
+
+/* Error when the browser sign-in (Google, GitHub, …) could not be started. Used in CoreText. */
+"Couldn't start sign in. Try again." = "Conectarea nu a putut porni. Încearcă din nou.";
+
+/* Sign-in error for a wrong email address or password. Used in CoreText. */
+"Invalid email or password" = "E-mail sau parolă incorectă";
+
+/* Sign-in error when the server rate-limits the user. Used in CoreText. */
+"Too many attempts. Try again in a moment." = "Prea multe încercări. Încearcă din nou peste câteva momente.";
+
+/* Generic account error. %lld is the HTTP status code, e.g. 500. Used in CoreText. */
+"Something went wrong (%lld)" = "A apărut o eroare (%lld)";
+
+/* Error when the server answered with data the app could not read. Used in CoreText. */
+"Malformed response" = "Răspuns invalid";
+
+/* Error when the server sent unreadable song data. Used in CoreText. */
+"Malformed track" = "Date invalide pentru piesă";
+
+/* Error when the server sent unreadable album data. Used in CoreText. */
+"Malformed album" = "Date invalide pentru album";
+
+/* Error when the server sent unreadable artist data. Used in CoreText. */
+"Malformed artist" = "Date invalide pentru artist";
+
+/* Error when a network request took too long. Used in CoreText. */
+"Request timed out" = "Cererea a expirat";
+
+/* Error when the device could not reach the server. Used in CoreText. */
+"Couldn't connect. Check your connection." = "Conectarea a eșuat. Verifică-ți conexiunea.";
+
+/* Generic network request error. Used in CoreText. */
+"Request failed" = "Cererea a eșuat";
+
+/* Network request error. %lld is the HTTP status code, e.g. 404. Used in CoreText. */
+"Request failed (%lld)" = "Cererea a eșuat (%lld)";
+
+/* Error when the playback session could not be set up. %lld is the HTTP status code. Used in CoreText. */
+"Session request failed (%lld)" = "Cererea de sesiune a eșuat (%lld)";
+
+/* Error when the music server is overloaded. Used in CoreText. */
+"Server busy" = "Server ocupat";
+
+/* Sync error when the server returned nothing. Used in CoreText. */
+"Empty response from server" = "Răspuns gol de la server";
+
+/* Sync status when the library could not be synced with the account server. Used in CoreText. */
+"Couldn't reach the sync server" = "Serverul de sincronizare nu poate fi accesat";
+
+/* Error when the song a mix is based on no longer exists. Used in CoreText. */
+"Track not found" = "Piesa nu a fost găsită";
+
+/* Error when an auto-generated mix could not be built. Used in CoreText. */
+"Could not load mix details. No tracks found" = "Detaliile mixului nu au putut fi încărcate. Nu am găsit piese";
+
+/* Error when a saved mix is gone. Used in CoreText. */
+"Could not load mix details. This mix is no longer available" = "Detaliile mixului nu au putut fi încărcate. Acest mix nu mai este disponibil";
+
+/* Error when a song cannot be streamed. %lld is the HTTP status code. Used in CoreText. */
+"No stream available (%lld)" = "Niciun stream disponibil (%lld)";
+
+/* Download error: the download was restarted and this attempt dropped. Used in CoreText. */
+"Download restarted" = "Descărcarea a fost repornită";
+
+/* Download error: the connection dropped while downloading. Used in CoreText. */
+"Download interrupted" = "Descărcarea a fost întreruptă";
+
+/* Download error. %lld is the HTTP status code. Used in CoreText. */
+"Download failed (%lld)" = "Descărcarea a eșuat (%lld)";
+
+/* Download error when the song's stream format cannot be saved. Used in CoreText. */
+"This stream can't be downloaded" = "Acest stream nu poate fi descărcat";
+
+/* Playlist import error. The first %@ is the file format (CSV, JSPF, XSPF, XML, M3U), the second a technical detail (English). Used in CoreText. */
+"Failed to parse %@ file! %@" = "Fișierul %@ nu a putut fi procesat! %@";
+
+/* Playlist import error. %@ is the file format (CSV, JSPF, XSPF, XML, M3U). Used in CoreText. */
+"No valid tracks found in the %@ file! Please check the format." = "Nu am găsit piese valide în fișierul %@! Verifică formatul.";
+
+/* AutoEQ error when headphone measurement data could not be downloaded. %@ is the headphone model name. Used in CoreText. */
+"Failed to fetch data for %@" = "Datele pentru %@ nu au putut fi preluate";
+
+/* AutoEQ error when the chosen target curve is unknown. Used in CoreText. */
+"Invalid target curve" = "Curbă țintă invalidă";
+
+/* Scrobbling error when the user did not finish authorizing the app in the browser. Used in CoreText. */
+"Authorization was not completed" = "Autorizarea nu a fost finalizată";
+
+/* Scrobbling error when the entered ListenBrainz token is rejected. Keep "ListenBrainz". Used in CoreText. */
+"Invalid ListenBrainz token" = "Token ListenBrainz invalid";
+
+/* Title of an auto-generated mix based on a song or artist. %@ is the song title or artist name. Used in CoreText. */
+"%@ Mix" = "Mix %@";
+
+/* Separator placed between artist names in a list, e.g. "Artist A, Artist B". Keep the trailing space if your language uses one. Used in CoreText. */
+", " = ", ";
+
+/* Mix description listing some of its artists when there are more. %@ is a list of up to three artist names. Used in CoreText. */
+"%@ and more" = "%@ și alții";
+
+/* Part of a saved playlist's subtitle naming its creator, e.g. "Playlist · by Ann · 12 songs". %@ is the user name. Short. Used in CoreText. */
+"by %@" = "de %@";
+
+/* Queue name of a radio station. %@ is the album/artist/song/playlist name it is based on. Used in CoreText. */
+"%@ Radio" = "Radio %@";
+
+/* First line of the copied list of songs that could not be imported. %@ is the playlist name. Used in CoreText. */
+"Missing songs from %@ import:" = "Piese lipsă din importul %@:";
+
+/* Playback speed, e.g. "1.25x". %@ is a localized number. Short. Used in CoreText. */
+"%@x" = "%@x";
+
+/* Codec name used when the lossy codec is unknown, e.g. in the player quality badge. Short. Used in CoreText. */
+"LOSSY" = "CU PIERDERI";
+
+/* Value in the audio quality popup for lossless FLAC audio. FLAC is a format name; do not translate. Used in CoreText. */
+"FLAC (lossless)" = "FLAC (lossless)";
+
+/* Row label in the audio quality popup. Short. Used in CoreText. */
+"Bit depth" = "Adâncime de biți";
+
+/* Bit depth value, e.g. "24-bit". %lld is the number of bits. Short. Used in CoreText. */
+"%lld-bit" = "%lld-bit";
+
+/* Sample rate value. %@ is a localized number such as "44.1". Short. Used in CoreText. */
+"%@ kHz" = "%@ kHz";
+
+/* Value in the audio quality popup for compressed audio. %@ is a codec name such as AAC. Used in CoreText. */
+"%@ (lossy)" = "%@ (cu pierderi)";
+
+/* Row label in the audio quality popup. Short. Used in CoreText. */
+"Bitrate" = "Bitrate";
+
+/* Audio channel layout with two channels. Short. Used in CoreText. */
+"Stereo" = "Stereo";
+
+/* Audio channel layout with one channel (not the app name). Short. Used in CoreText. */
+"Mono" = "Mono";
+
+/* Audio quality note: playback switched to another stream source after some failed. %lld is how many sources failed. Used in CoreText. */
+"Switched after %lld sources failed" = "Am schimbat sursa după ce %lld de surse au eșuat";
+
+/* Theme name: follows the system light/dark setting. Short. Used in AppearanceScreen. */
+"System" = "Sistem";
+
+/* Theme name: pure black theme. Short. Used in AppearanceScreen. */
+"Black" = "Negru";
+
+/* Theme name. Short. Used in AppearanceScreen. */
+"Dark" = "Întunecat";
+
+/* Theme name: light theme. Short. Used in AppearanceScreen. */
+"White" = "Alb";
+
+/* Theme name: blue color theme. Short. Used in AppearanceScreen. */
+"Ocean" = "Ocean";
+
+/* Theme name: purple color theme. Short. Used in AppearanceScreen. */
+"Purple" = "Mov";
+
+/* Theme name: green color theme. Short. Used in AppearanceScreen. */
+"Forest" = "Pădure";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Red" = "Roșu";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Orange" = "Portocaliu";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Amber" = "Chihlimbar";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Lime" = "Lime";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Green" = "Verde";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Teal" = "Turcoaz";
+
+/* Accent color name (light blue). Short. Used in AppearanceScreen. */
+"Sky" = "Azur";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Blue" = "Albastru";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Violet" = "Violet";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Pink" = "Roz";
+
+/* Player error: the stream could not be verified (playback session check failed). Used in PlayerEngine. */
+"Verification didn't complete" = "Verificarea nu s-a finalizat";
+
+/* Player error: a downloaded file is missing from the device. Used in PlayerEngine. */
+"Download missing" = "Descărcarea lipsește";
+
+/* Player error for any other playback failure. Used in PlayerEngine. */
+"Playback error" = "Eroare de redare";
+
+/* Sign-in error when the user closed the browser sign-in sheet. Used in AccountStore. */
+"Sign-in was cancelled" = "Conectarea a fost anulată";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.low" = "Scăzut";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.medium" = "Mediu";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.high" = "Ridicat";
+

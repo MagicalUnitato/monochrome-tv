@@ -18,8 +18,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import st.monochrome.app.R
 import st.monochrome.app.data.Track
 import st.monochrome.app.data.active
 import st.monochrome.app.data.byId
@@ -59,17 +61,17 @@ fun DownloadButton(tracks: List<Track>, name: String, modifier: Modifier = Modif
                     trackColor = Mono.Line,
                     strokeWidth = 2.dp,
                 )
-                Icon(Icons.Rounded.Stop, "Cancel download", tint = Mono.Text, modifier = Modifier.size(12.dp))
+                Icon(Icons.Rounded.Stop, stringResource(R.string.download_button_cancel), tint = Mono.Text, modifier = Modifier.size(12.dp))
             }
-            done -> Icon(Icons.Rounded.DownloadForOffline, "Remove download", tint = accent, modifier = Modifier.size(28.dp))
-            else -> Icon(Icons.Rounded.ArrowCircleDown, "Download", tint = Mono.Muted, modifier = Modifier.size(28.dp))
+            done -> Icon(Icons.Rounded.DownloadForOffline, stringResource(R.string.download_button_remove), tint = accent, modifier = Modifier.size(28.dp))
+            else -> Icon(Icons.Rounded.ArrowCircleDown, stringResource(R.string.action_download), tint = Mono.Muted, modifier = Modifier.size(28.dp))
         }
     }
 
     if (confirm) ConfirmDialog(
-        "Remove download?",
-        "\"$name\" will no longer be available offline.",
-        "Remove",
+        stringResource(R.string.download_button_remove_title),
+        stringResource(R.string.download_button_remove_body, name),
+        stringResource(R.string.action_remove),
         onConfirm = {
             confirm = false
             mono.downloads.remove(playable.map { it.id })
@@ -80,7 +82,7 @@ fun DownloadButton(tracks: List<Track>, name: String, modifier: Modifier = Modif
             TextButton(onClick = {
                 confirm = false
                 mono.container.exporter.request(playable.map { it.id }.filter { state.byId[it]?.done == true }, true)
-            }) { Text("Export to folder", color = Mono.Text) }
+            }) { Text(stringResource(R.string.common_export_to_folder), color = Mono.Text) }
         },
     )
 }

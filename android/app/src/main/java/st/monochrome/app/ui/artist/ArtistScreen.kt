@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -52,9 +53,11 @@ import coil3.compose.AsyncImage
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import st.monochrome.app.R
 import st.monochrome.app.data.ArtistPage
 import st.monochrome.app.data.CatalogApi
 import st.monochrome.app.data.artistIds
+import st.monochrome.app.i18n.UiText
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.AlbumRow
 import st.monochrome.app.ui.components.DetailScaffold
@@ -81,7 +84,7 @@ class ArtistViewModel(private val api: CatalogApi, private val id: String) : Vie
     fun load() {
         _state.value = Loadable.Loading
         viewModelScope.launch {
-            _state.value = runCatching { Loadable.Ready(api.artist(id)) }.getOrElse { Loadable.Failed("Couldn't load this artist") }
+            _state.value = runCatching { Loadable.Ready(api.artist(id)) }.getOrElse { Loadable.Failed(UiText.Res(R.string.artist_load_failed)) }
         }
     }
 }
@@ -94,7 +97,7 @@ fun ArtistScreen(id: String, contentPadding: PaddingValues) {
     when (val s = state) {
         Loadable.Loading -> LoadingState()
         is Loadable.Failed -> Box(Modifier.fillMaxSize().statusBarsPadding(), contentAlignment = Alignment.Center) {
-            MessageState(s.message, "Check your connection and try again.", action = "Retry", onAction = vm::load)
+            MessageState(s.message, stringResource(R.string.error_check_connection), action = stringResource(R.string.action_retry), onAction = vm::load)
         }
         is Loadable.Ready -> ArtistContent(s.value, contentPadding)
     }
@@ -119,7 +122,7 @@ private fun ArtistContent(page: ArtistPage, contentPadding: PaddingValues) {
     var showDiscography by remember { mutableStateOf(false) }
 
     LaunchedEffect(artist.id) {
-        mono.library.recordRecent("artist", artist.id, artist.name, "Artist", artist.avatar)
+        mono.library.recordRecent("artist", artist.id, artist.name, "", artist.avatar)
     }
 
     CompositionLocalProvider(LocalAccent provides accent) {
@@ -154,14 +157,14 @@ private fun ArtistContent(page: ArtistPage, contentPadding: PaddingValues) {
                 item {
                     Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 16.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                         PillButton(
-                            if (following) "Following" else "Follow",
+                            stringResource(if (following) R.string.artist_following else R.string.artist_follow),
                             icon = if (following) Icons.Rounded.Check else null,
                         ) { mono.library.toggleArtist(artist) }
                         RadioMixButtons("artist", artist.name, id = artist.id, mixArtist = artist.id)
                         Spacer(Modifier.weight(1f))
                         if (page.topTracks.isNotEmpty()) {
                             IconButton(onClick = { mono.player.play(page.topTracks, shuffle = true, from = page.artist.name) }) {
-                                Icon(Icons.Rounded.Shuffle, "Shuffle", tint = Mono.Muted, modifier = Modifier.size(26.dp))
+                                Icon(Icons.Rounded.Shuffle, stringResource(R.string.action_shuffle), tint = Mono.Muted, modifier = Modifier.size(26.dp))
                             }
                             Spacer(Modifier.width(8.dp))
                             Box(
@@ -172,7 +175,7 @@ private fun ArtistContent(page: ArtistPage, contentPadding: PaddingValues) {
                             ) {
                                 Icon(
                                     if (playingHere && player.playWhenReady) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                                    "Play",
+                                    stringResource(R.string.action_play),
                                     tint = accent.contrasting(),
                                     modifier = Modifier.size(30.dp),
                                 )
@@ -184,15 +187,15 @@ private fun ArtistContent(page: ArtistPage, contentPadding: PaddingValues) {
                 popularTracks(popular, page.artist.name, mono)
                 inLibrary(artist, lib, libraryOpen, { libraryOpen = !libraryOpen }, mono)
                 if (page.albums.isNotEmpty()) {
-                    item { SectionHeader("Albums") }
+                    item { SectionHeader(stringResource(R.string.artist_albums)) }
                     item { AlbumRow(page.albums, { mono.open(it) }, showArtist = false) }
                 }
                 if (page.singles.isNotEmpty()) {
-                    item { SectionHeader("Singles & EPs") }
+                    item { SectionHeader(stringResource(R.string.artist_singles_eps)) }
                     item { AlbumRow(page.singles, { mono.open(it) }, showArtist = false) }
                 }
                 if (page.compilations.isNotEmpty()) {
-                    item { SectionHeader("Compilations") }
+                    item { SectionHeader(stringResource(R.string.artist_compilations)) }
                     item { AlbumRow(page.compilations, { mono.open(it) }, showArtist = false) }
                 }
                 similarArtists(similar, mono)

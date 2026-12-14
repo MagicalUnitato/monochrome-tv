@@ -1,0 +1,2538 @@
+/* Tab bar item / filter chip: home screen. Short. Used in AppModel, HomeScreen. */
+"Home" = "Start";
+
+/* Tab bar item and screen title; also shown as the playback source ('Next from Search'). Short. Used in AppModel, SearchScreen. */
+"Search" = "Szukaj";
+
+/* Tab bar item and screen title: the user's music library. Short. Used in AppModel, LibraryScreen. */
+"Library" = "Biblioteka";
+
+/* Toast after signing in; %@ is the user's display name. Used in AppModel. */
+"Signed in as %@" = "Zalogowano jako %@";
+
+/* Toast after signing in. Used in AppModel. */
+"Signed in" = "Zalogowano";
+
+/* Toast after signing out. Used in AppModel. */
+"Signed out" = "Wylogowano";
+
+/* Error shown when the sign-in page could not be opened. Used in CoreData. */
+"Couldn't start sign-in" = "Nie udało się rozpocząć logowania";
+
+/* VoiceOver label / error: the download failed. Used in CoreData, Downloads. */
+"Download failed" = "Pobieranie nie powiodło się";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Original file · .flac" = "Oryginalny plik · .flac";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Lossless · .m4a" = "Bezstratny · .m4a";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Lossy · .m4a" = "Stratny · .m4a";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Lossy · .opus" = "Stratny · .opus";
+
+/* Fallback album title when an offline track has no album name. Short. Used in DataTools, HomeScreen, Models, TrackMenuExtras. */
+"Album" = "Album";
+
+/* Toast; %@ is the track title. Used in MenuStore. */
+"Unblocked track: %@" = "Odblokowano utwór „%@”";
+
+/* Toast; %@ is the track title. Used in MenuStore. */
+"Blocked track: %@" = "Zablokowano utwór „%@”";
+
+/* Toast; %@ is the album title. Used in MenuStore. */
+"Unblocked album: %@" = "Odblokowano album „%@”";
+
+/* Toast; %@ is the album title. Used in MenuStore. */
+"Blocked album: %@" = "Zablokowano album „%@”";
+
+/* Toast; %@ is the artist name. Used in MenuStore. */
+"Unblocked artist: %@" = "Odblokowano wykonawcę %@";
+
+/* Toast; %@ is the artist name. Used in MenuStore. */
+"Blocked artist: %@" = "Zablokowano wykonawcę %@";
+
+/* Fallback when a track or album has no artist name. Used in Models. */
+"Unknown artist" = "Nieznany wykonawca";
+
+/* Release type label: a single. Short. Used in Models. */
+"Single" = "Singiel";
+
+/* Release type label: an EP (extended play). Short. Used in Models. */
+"EP" = "EP";
+
+/* Release type label: a compilation album. Short. Used in Models. */
+"Compilation" = "Składanka";
+
+/* Streaming quality option name. Short. Used in Models. */
+"Lossless" = "Bezstratna";
+
+/* Streaming quality option name (lowest bitrate). Short. Used in Models. */
+"Data saver" = "Oszczędzanie danych";
+
+/* Description of the Lossless streaming quality. Used in Models. */
+"FLAC, up to 24-bit" = "FLAC, do 24 bitów";
+
+/* Description of the High streaming quality. Used in Models. */
+"Compressed, about 320 kbps" = "Skompresowana, ok. 320 kbps";
+
+/* Description of the Data saver streaming quality. Used in Models. */
+"Compressed, lower bitrate" = "Skompresowana, niższy bitrate";
+
+/* Error shown when the network request failed. Used in Models. */
+"Connection problem" = "Problem z połączeniem";
+
+/* Error shown when the requested item does not exist. Used in Models. */
+"Not found" = "Nie znaleziono";
+
+/* Error shown when the track cannot be streamed. Used in Models. */
+"Stream unavailable" = "Strumień niedostępny";
+
+/* Error shown when the playback session expired. Used in Models. */
+"Playback session expired" = "Sesja odtwarzania wygasła";
+
+/* Error shown in offline mode when a track is not downloaded. Used in Models. */
+"Not downloaded" = "Nie pobrano";
+
+/* Sort option: the playlist's own order. Used in PlaylistIO. */
+"Playlist Order" = "Kolejność playlisty";
+
+/* Sort option. Used in PlaylistIO. */
+"Date Added (Newest)" = "Data dodania (najnowsze)";
+
+/* Sort option. Used in PlaylistIO. */
+"Date Added (Oldest)" = "Data dodania (najstarsze)";
+
+/* Sort option. Used in PlaylistIO. */
+"Title (A-Z)" = "Tytuł (A–Z)";
+
+/* Sort option. Used in PlaylistIO. */
+"Artist (A-Z)" = "Wykonawca (A–Z)";
+
+/* Sort option. Used in PlaylistIO. */
+"Album (A-Z)" = "Album (A–Z)";
+
+/* Total length of an album or playlist, hours and minutes. Short. Used in LocalizedFormat. */
+"%lld hr %lld min" = "%lld godz. %lld min";
+
+/* Total length of an album or playlist in minutes. Short. Used in LocalizedFormat, PlaybackAudio. */
+"%lld min" = "%lld min";
+
+/* Number of songs, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld songs" = "%lld utworu";
+
+/* Number of tracks, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld tracks" = "%lld utworu";
+
+/* Number of albums, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld albums" = "%lld albumu";
+
+/* Number of playlists, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld playlists" = "%lld playlisty";
+
+/* How many times a track was played (scrobble count). Short. Used in LocalizedFormat. */
+"%lld plays" = "%lld odtworzenia";
+
+/* Duration in whole hours (sleep timer). Used in PlaybackAudio. */
+"%lld hours" = "%lld godziny";
+
+/* Sleep timer preset (90 minutes). Short. Used in PlaybackAudio. */
+"1.5 hours" = "1,5 godziny";
+
+/* Sleep timer badge next to the moon icon meaning playback stops at the end of the song. Very short (≤4 chars ideally). Used in PlaybackAudio. */
+"END" = "KONIEC";
+
+/* Sleep timer status: playback stops after the current song. Used in PlaybackAudio. */
+"After this track" = "Po tym utworze";
+
+/* Duration in minutes (sleep timer toast). Used in PlaybackAudio. */
+"%lld minutes" = "%lld minuty";
+
+/* Compact duration, hours and minutes, e.g. "1h 30m". Very short. Used in PlaybackAudio. */
+"%lldh %lldm" = "%lld godz. %lld min";
+
+/* Title of the playback verification banner when the check failed. Used in ChallengeHost. */
+"Couldn't verify playback" = "Nie udało się zweryfikować odtwarzania";
+
+/* Title of the banner shown while a short anti-abuse check runs before playback. Used in ChallengeHost. */
+"Quick check before playback" = "Szybka weryfikacja przed odtwarzaniem";
+
+/* Message shown when the playback verification check failed. Used in ChallengeHost. */
+"The check didn't complete. Try again in a moment." = "Weryfikacja nie została ukończona. Spróbuj ponownie za chwilę.";
+
+/* Button: hide the verification banner. Short. Used in ChallengeHost. */
+"Dismiss" = "Zamknij";
+
+/* Button: retry the verification check. Short. Used in ChallengeHost. */
+"Try again" = "Spróbuj ponownie";
+
+/* Explicit-content badge shown next to a track. One letter. Short. Used in Components. */
+"E" = "E";
+
+/* Noun: subtitle marking an item as an artist. Short. Used in Components, DetailScreens, HomeScreen, SearchScreen, TrackMenuExtras. */
+"Artist" = "Wykonawca";
+
+/* Button state: all songs are downloaded. Short. Used in Downloads, LibraryScreen, LikedTracksList. */
+"Downloaded" = "Pobrane";
+
+/* Status / toast / section header: download in progress. Short. Used in Downloads, LibraryScreen, Sheets. */
+"Downloading" = "Pobieranie";
+
+/* VoiceOver label: track is queued for download. Used in Downloads. */
+"Waiting to download" = "Oczekuje na pobranie";
+
+/* Alert title: confirm removing downloaded files. Used in Downloads. */
+"Remove download?" = "Usunąć pobrany plik?";
+
+/* Button: export downloaded audio files to the iOS Files app. Short. Used in Downloads, Sheets. */
+"Export to Files" = "Eksportuj do Plików";
+
+/* Toast after deleting a downloaded file. Used in Downloads, Sheets. */
+"Download removed" = "Usunięto pobrany plik";
+
+/* Message of the 'Remove download?' alert. Used in Downloads. */
+"These songs won't be available offline anymore." = "Te utwory nie będą już dostępne offline.";
+
+/* VoiceOver label of the download button when some songs are downloaded. %1$lld = downloaded count, %2$lld = total. Used in Downloads. */
+"Download remaining, %lld of %lld downloaded" = "Pobierz pozostałe, pobrano %1$lld z %2$lld";
+
+/* VoiceOver label of the download button while downloading; %lld is the percentage. Used in Downloads. */
+"Downloading, %lld percent. Tap to cancel" = "Pobieranie, %lld procent. Stuknij, aby anulować";
+
+/* Banner at the top when offline mode is on. Used in Downloads. */
+"Offline mode · only downloads play" = "Tryb offline · odtwarzane są tylko pobrane";
+
+/* Banner at the top when there is no internet connection. Used in Downloads. */
+"No connection · only downloads play" = "Brak połączenia · odtwarzane są tylko pobrane";
+
+/* Accessibility label for the like button when liked. Used in Sheets, TrackScreen. */
+"Remove from Liked Songs" = "Usuń z polubionych";
+
+/* Accessibility label for the like button. Used in Sheets, TrackScreen. */
+"Add to Liked Songs" = "Dodaj do polubionych";
+
+/* Menu action: opens the add-to-playlist sheet. Short. Used in Sheets. */
+"Add to playlist…" = "Dodaj do playlisty…";
+
+/* Menu action: retry a failed download. Short. Used in Sheets. */
+"Retry download" = "Ponów pobieranie";
+
+/* Menu action: delete the downloaded file. Short. Used in Sheets. */
+"Remove download" = "Usuń pobrany plik";
+
+/* Menu action placeholder while the album loads. Short. Used in Sheets. */
+"Loading album…" = "Wczytywanie albumu…";
+
+/* Menu action: add the whole album to a playlist. Short. Used in Sheets. */
+"Add album to playlist…" = "Dodaj album do playlisty…";
+
+/* Toast when the album could not be loaded. Used in Sheets. */
+"Couldn't load album" = "Nie udało się wczytać albumu";
+
+/* Menu action: play this track right after the current one. Short. Used in Sheets. */
+"Play next" = "Odtwórz jako następny";
+
+/* Toast after choosing 'Play next'. Used in Sheets. */
+"Playing next" = "Jako następny";
+
+/* Menu/bar action: add to the end of the play queue. Short. Used in Sheets, TrackSelection. */
+"Add to queue" = "Dodaj do kolejki";
+
+/* Toast after adding a track to the queue. Used in Sheets. */
+"Added to queue" = "Dodano do kolejki";
+
+/* Menu action: start endless radio based on this item. Short. Used in Sheets. */
+"Start radio" = "Włącz radio";
+
+/* Menu action: open an auto-generated mix based on this track. Short. Used in Sheets. */
+"Start mix" = "Włącz miks";
+
+/* Menu action. Short. Used in Sheets. */
+"Go to album" = "Przejdź do albumu";
+
+/* Menu action. Short. Used in Sheets. */
+"Go to artist" = "Przejdź do wykonawcy";
+
+/* Accessibility label for the share button. Short. Used in Sheets, TrackMenuExtras, TrackScreen. */
+"Share" = "Udostępnij";
+
+/* Menu action: stop the running download. Short. Used in Sheets. */
+"Cancel download" = "Anuluj pobieranie";
+
+/* Menu action with progress; %@ is a percentage like 45%. Used in Sheets. */
+"Cancel download · %@" = "Anuluj pobieranie · %@";
+
+/* Title of the add-to-playlist sheet. The singular form omits the number (one song is being added). Used in Sheets. */
+"Add %lld songs to playlist" = "Dodaj %lld utworu do playlisty";
+
+/* Shown next to a playlist that already contains the song. Short. Used in Sheets. */
+"Already added" = "Już dodano";
+
+/* Empty state in the add-to-playlist sheet. Used in Sheets. */
+"You don't have any playlists yet." = "Nie masz jeszcze żadnych playlist.";
+
+/* Toast; %@ is the playlist name. Used in Sheets. */
+"Added to %@" = "Dodano do: %@";
+
+/* Toast when the songs were already in the playlist; %@ is the playlist name. Used in Sheets. */
+"Already in %@" = "Już jest w: %@";
+
+/* Toast after adding songs to a playlist. %1$lld = number of songs, %2$@ = playlist name. The singular form omits the number. Used in Sheets. */
+"Added %lld songs to %@" = "Dodano %1$lld utworu do: %2$@";
+
+/* Sheet title. Short. Used in Sheets. */
+"Edit playlist" = "Edytuj playlistę";
+
+/* Button: create the new playlist or folder. Short. Used in Sheets. */
+"Create" = "Utwórz";
+
+/* Form field label: web address of a cover image. Used in Sheets. */
+"Cover image URL" = "Adres URL okładki";
+
+/* Hint under the playlist cover URL field. Used in Sheets. */
+"Leave empty to use album covers" = "Zostaw puste, aby użyć okładek albumów";
+
+/* Description of the 'Public' toggle. Used in Sheets. */
+"Anyone with the link can view it" = "Każdy, kto ma link, może ją zobaczyć";
+
+/* Sheet title. Short. Used in Sheets. */
+"Edit folder" = "Edytuj folder";
+
+/* Hint under an optional form field. Short. Used in Sheets. */
+"Optional" = "Opcjonalnie";
+
+/* Subtitle: the playlist is in the folder named %@. Short. Used in Sheets. */
+"In %@" = "W folderze %@";
+
+/* Menu action: unpin the item from the Library. Short. Used in Sheets, TrackMenuExtras. */
+"Unpin" = "Odepnij";
+
+/* Menu action: pin the playlist to the top of the Library. Short. Used in Sheets. */
+"Pin to top" = "Przypnij na górze";
+
+/* Menu action / section header. Short. Used in Sheets. */
+"Move to folder" = "Przenieś do folderu";
+
+/* Menu action. Short. Used in Sheets. */
+"Move to another folder" = "Przenieś do innego folderu";
+
+/* Menu action; %@ is the folder name. Used in Sheets. */
+"Remove from %@" = "Usuń z folderu %@";
+
+/* Toast; %@ is the folder name. Used in Sheets. */
+"Removed from %@" = "Usunięto z folderu %@";
+
+/* Toast; %@ is the folder name. Used in Sheets. */
+"Moved to %@" = "Przeniesiono do folderu %@";
+
+/* Sheet title; %@ is the folder name. Used in Sheets. */
+"Add to %@" = "Dodaj do folderu %@";
+
+/* Button: add the selected playlists to the folder. Short. Used in Sheets. */
+"Add" = "Dodaj";
+
+/* Empty state of the add-to-folder sheet. Used in Sheets. */
+"All your playlists are already in this folder." = "Wszystkie Twoje playlisty są już w tym folderze.";
+
+/* Menu action: copy a share link. Short. Used in TrackMenuExtras. */
+"Copy link" = "Kopiuj link";
+
+/* Toast after copying a share link. Used in TrackMenuExtras. */
+"Link copied to clipboard!" = "Skopiowano link do schowka";
+
+/* Menu action: show track details. Short. Used in TrackMenuExtras. */
+"Track info" = "Informacje o utworze";
+
+/* Menu action: stop hiding this track. Short. Used in TrackMenuExtras. */
+"Unblock track" = "Odblokuj utwór";
+
+/* Menu action: hide this track everywhere. Short. Used in TrackMenuExtras. */
+"Block track" = "Zablokuj utwór";
+
+/* Menu action: stop hiding this album. Short. Used in TrackMenuExtras. */
+"Unblock album" = "Odblokuj album";
+
+/* Menu action: hide this album everywhere. Short. Used in TrackMenuExtras. */
+"Block album" = "Zablokuj album";
+
+/* Fallback when a track has no album title. Used in TrackMenuExtras. */
+"Unknown Album" = "Nieznany album";
+
+/* Menu action: stop hiding this artist. Short. Used in TrackMenuExtras. */
+"Unblock artist" = "Odblokuj wykonawcę";
+
+/* Menu action: hide this artist everywhere. Short. Used in TrackMenuExtras. */
+"Block artist" = "Zablokuj wykonawcę";
+
+/* Track info field label: track title. Short. Used in TrackMenuExtras. */
+"Title" = "Tytuł";
+
+/* Fallback value in the track info sheet when a field is missing. Short. Used in TrackMenuExtras. */
+"Unknown" = "Nieznane";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Album Artist" = "Wykonawca albumu";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Track Number" = "Numer utworu";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Disc Number" = "Numer płyty";
+
+/* Track info field label: track length. Short. Used in TrackMenuExtras. */
+"Duration" = "Czas trwania";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Release Date" = "Data wydania";
+
+/* Track info value for 'Explicit'. Short. Used in TrackMenuExtras. */
+"Yes" = "Tak";
+
+/* Track info value for 'Explicit'. Short. Used in TrackMenuExtras. */
+"No" = "Nie";
+
+/* Track info field label: whether the track has explicit lyrics. Short. Used in TrackMenuExtras. */
+"Explicit" = "Treści dla dorosłych";
+
+/* Track info field label: audio quality. Short. Used in TrackMenuExtras. */
+"Quality" = "Jakość";
+
+/* Track info field label: internal identifier. Short. Used in TrackMenuExtras. */
+"Track ID" = "ID utworu";
+
+/* Track info field label: internal identifier. Short. Used in TrackMenuExtras. */
+"Album ID" = "ID albumu";
+
+/* Audio bitrate in kilobits per second. Short. Used in TrackMenuExtras. */
+"%lld kbps" = "%lld kbps";
+
+/* VoiceOver label of the '…' menu button. Used in TrackMenuExtras. */
+"More options" = "Więcej opcji";
+
+/* Menu action: pin the item to the top of the Library. Short. Used in TrackMenuExtras. */
+"Pin" = "Przypnij";
+
+/* Toast after pinning an item. Used in TrackMenuExtras. */
+"Pinned to Library" = "Przypięto w bibliotece";
+
+/* Toast after unpinning an item. Used in TrackMenuExtras. */
+"Unpinned from Library" = "Odpięto z biblioteki";
+
+/* Section header: pinned items in the Library. Short. Used in TrackMenuExtras. */
+"Pinned" = "Przypięte";
+
+/* Header of the multi-select bar: number of selected tracks. Short. Used in TrackSelection. */
+"%lld selected" = "Zaznaczono %lld";
+
+/* Toast after adding the selected tracks to the play queue. Used in TrackSelection. */
+"Added %lld tracks to queue" = "Dodano %lld utworu do kolejki";
+
+/* Toast after starting downloads of the selected tracks. Used in TrackSelection. */
+"Downloading %lld tracks" = "Pobieranie %lld utworu";
+
+/* Bar action: remove selected tracks from Liked Songs. Short. Used in TrackSelection. */
+"Unlike" = "Usuń z polubionych";
+
+/* Bar action (verb): add selected tracks to Liked Songs. Short. Used in TrackSelection. */
+"Like" = "Polub";
+
+/* Toast. 'Liked Songs' is the name of the user's liked-tracks collection. Used in TrackSelection. */
+"Removed from Liked Songs" = "Usunięto z polubionych";
+
+/* Toast. 'Liked Songs' is the name of the user's liked-tracks collection. Used in TrackSelection. */
+"Added to Liked Songs" = "Dodano do polubionych";
+
+/* Sheet title: list of devices (phones, computers, speakers) the user can play music on. Short. Used in DevicesSheet. */
+"Devices" = "Urządzenia";
+
+/* Devices sheet hint when cross-device sync is off. "Sync Across Devices" is the name of a setting. Used in DevicesSheet. */
+"Turn on Sync Across Devices in Settings to control playback on your other devices." = "Włącz „Synchronizację między urządzeniami” w Ustawieniach, aby sterować odtwarzaniem na innych urządzeniach.";
+
+/* Devices sheet hint while not connected/signed in. Used in DevicesSheet. */
+"Sign in to see your other devices. Connecting…" = "Zaloguj się, aby zobaczyć inne urządzenia. Łączenie…";
+
+/* Devices sheet hint when only this device is available. Used in DevicesSheet. */
+"Open Monochrome on another device signed in to the same account." = "Otwórz Monochrome na innym urządzeniu zalogowanym na to samo konto.";
+
+/* Device list row; %@ is the device name (e.g. iPhone). Marks the device the user is holding. Used in DevicesSheet. */
+"%@ (this device)" = "%@ (to urządzenie)";
+
+/* Device list: status under the device that is currently playing. Short. Used in DevicesSheet. */
+"Playing" = "Odtwarzanie";
+
+/* Shown while music plays on another device; %@ is the device name or "another device". Used in DevicesSheet, MiniPlayer. */
+"Playing on %@" = "Odtwarzanie na: %@";
+
+/* Fallback device name used in "Playing on %@" when the name is unknown. Used in DevicesSheet, MiniPlayer. */
+"another device" = "inne urządzenie";
+
+/* Button: move playback from the remote device to this device. Short. Used in DevicesSheet. */
+"Play here" = "Odtwarzaj tutaj";
+
+/* Full player header label above the album/playlist name the music comes from. All caps in English. Short. Used in FullPlayer. */
+"PLAYING FROM" = "ODTWARZANE Z";
+
+/* Settings toggle: keep playing similar songs when the queue ends. Short. Used in FullPlayer, QueuePanel, SettingsScreens. */
+"Autoplay" = "Autoodtwarzanie";
+
+/* Full player header: music is playing from the user's manual queue. Short. Used in FullPlayer. */
+"Your queue" = "Twoja kolejka";
+
+/* Playback error line in the full player; %@ is the error message. Used in FullPlayer. */
+"%@ · tap play to retry" = "%@ · stuknij przycisk odtwarzania, aby ponowić";
+
+/* Credit under lyrics; %@ is the lyrics provider name (e.g. LRCLIB). Used in LyricsPanel. */
+"Lyrics from %@" = "Tekst z: %@";
+
+/* Lyrics panel: the song has no vocals. Short. Used in LyricsPanel. */
+"Instrumental" = "Utwór instrumentalny";
+
+/* Lyrics panel message for instrumental songs. Used in LyricsPanel. */
+"Sit back and enjoy." = "Usiądź wygodnie i słuchaj.";
+
+/* Lyrics panel empty state title. Used in LyricsPanel. */
+"No lyrics for this song" = "Brak tekstu dla tego utworu";
+
+/* Lyrics panel empty state; lrc.red and LRCLIB are lyrics provider names, do not translate them. Used in LyricsPanel. */
+"lrc.red and LRCLIB don't have this one yet." = "lrc.red i LRCLIB nie mają jeszcze tego tekstu.";
+
+/* Lyrics chip: show romanized (Latin-script) lines. Short. Used in LyricsPanel. */
+"Romanization" = "Latynizacja";
+
+/* Lyrics chip: show English translation of lyric lines. Short. Used in LyricsPanel. */
+"Translate to English" = "Przetłumacz na angielski";
+
+/* Lyrics menu section title; %@ is a signed offset like +0.5s. Used in LyricsPanel. */
+"Sync offset %@" = "Przesunięcie synchronizacji %@";
+
+/* Lyrics menu: shift lyric timing earlier by half a second. Used in LyricsPanel. */
+"Lyrics earlier (−0.5s)" = "Tekst wcześniej (−0,5 s)";
+
+/* Lyrics menu: shift lyric timing later by half a second. Used in LyricsPanel. */
+"Lyrics later (+0.5s)" = "Tekst później (+0,5 s)";
+
+/* Lyrics menu: reset lyric timing shift to zero. Used in LyricsPanel. */
+"Reset offset" = "Resetuj przesunięcie";
+
+/* Lyrics menu toggle: show Japanese lyrics in romaji (Latin letters). Used in LyricsPanel. */
+"Romaji lyrics" = "Tekst w romaji";
+
+/* Lyrics menu: share synced lyrics as an .lrc file. LRC is a file format, keep it. Used in LyricsPanel. */
+"Share LRC" = "Udostępnij LRC";
+
+/* Lyrics menu: share lyrics as plain text. Used in LyricsPanel. */
+"Share text" = "Udostępnij tekst";
+
+/* Accessibility label for the lyrics "more" menu button. Used in LyricsPanel. */
+"Lyrics options" = "Opcje tekstu";
+
+/* Playback settings section header (shown uppercase). Short. Used in PlaybackControls, PlaybackSettingsScreen. */
+"Speed" = "Prędkość";
+
+/* Toggle in the playback speed menu: keep pitch unchanged when speed changes. Used in PlaybackControls. */
+"Preserve pitch" = "Zachowaj wysokość dźwięku";
+
+/* Accessibility label for the playback speed button. Used in PlaybackControls. */
+"Playback speed" = "Prędkość odtwarzania";
+
+/* Title of the sleep timer sheet and accessibility label of its button. Short. Used in PlaybackControls. */
+"Sleep timer" = "Wyłącznik czasowy";
+
+/* Sleep timer status; %@ is a countdown like 12:30. Used in PlaybackControls. */
+"%@ remaining" = "Pozostało %@";
+
+/* Sleep timer option: stop playback when the current song ends. Used in PlaybackControls. */
+"End of current track" = "Koniec bieżącego utworu";
+
+/* Toast after choosing "End of current track". Used in PlaybackControls. */
+"Playback will stop after this track" = "Odtwarzanie zatrzyma się po tym utworze";
+
+/* Placeholder of a number field for a custom sleep timer length in minutes. Used in PlaybackControls. */
+"Custom minutes" = "Własna liczba minut";
+
+/* Button: apply the custom sleep timer minutes. Short. Used in PlaybackControls. */
+"Set" = "Ustaw";
+
+/* Sleep timer button: extend the timer by this many minutes. Short. Used in PlaybackControls. */
+"+%lld min" = "+%lld min";
+
+/* Button: cancel the sleep timer. Short. Used in PlaybackControls. */
+"Turn off" = "Wyłącz";
+
+/* Toast after cancelling the sleep timer. Used in PlaybackControls. */
+"Sleep timer turned off" = "Wyłącznik czasowy wyłączony";
+
+/* Toast; %@ is a duration like "30 minutes", "2 hours" or "1h 30m". Used in PlaybackControls. */
+"Sleep timer set for %@" = "Wyłącznik czasowy ustawiony na %@";
+
+/* Bar action: add selected tracks to a playlist. Short. Used in QueueActions, TrackSelection. */
+"Add to playlist" = "Dodaj do playlisty";
+
+/* Queue action chip: like every song in the queue. Short. Used in QueueActions. */
+"Like all" = "Polub wszystkie";
+
+/* Toast after clearing the queue. Used in QueueActions. */
+"Queue cleared" = "Wyczyszczono kolejkę";
+
+/* Toast. Used in QueueActions. */
+"All tracks in queue are already liked" = "Wszystkie utwory w kolejce są już polubione";
+
+/* Toast after liking all songs in the queue. Used in QueueActions. */
+"Added %lld tracks to Liked" = "Dodano %lld utworu do polubionych";
+
+/* Toast. Used in QueueActions. */
+"Queue is already downloaded" = "Kolejka jest już pobrana";
+
+/* Hint under the Autoplay toggle in the queue. Used in QueuePanel. */
+"Turn on to keep the music going with similar songs when your queue ends." = "Włącz, aby po zakończeniu kolejki muzyka grała dalej z podobnymi utworami.";
+
+/* Queue section header: songs the user queued manually. Short. Used in QueuePanel. */
+"Next in queue" = "Następne w kolejce";
+
+/* Queue section header; %@ is the album, playlist or other source name. Used in QueuePanel. */
+"Next from %@" = "Następne z: %@";
+
+/* Queue section header when shuffle is on. Short. Used in QueuePanel. */
+"Up next · Shuffling" = "Następne · losowo";
+
+/* Queue section header. Short. Used in QueuePanel. */
+"Up next" = "Następne";
+
+/* Subtitle under the Autoplay queue section. Used in QueuePanel. */
+"Similar to what you're playing" = "Podobne do tego, czego słuchasz";
+
+/* Subtitle under the queue section when a radio station is playing. Short. Used in QueuePanel. */
+"Infinite radio" = "Nieskończone radio";
+
+/* Audio quality popover row label: where the stream comes from. Short. Used in SeekBar. */
+"Source" = "Źródło";
+
+/* Audio quality popover value: source chosen automatically. Short. Used in SeekBar. */
+"Auto" = "Automatycznie";
+
+/* Audio quality popover row label: audio codec/format. Short. Used in SeekBar. */
+"Format" = "Format";
+
+/* Section title; %@ is an artist name. Used in AlbumSections. */
+"More from %@" = "Więcej albumów wykonawcy %@";
+
+/* Section title; %@ is an artist name. Used in AlbumSections. */
+"EPs & Singles from %@" = "EP-ki i single wykonawcy %@";
+
+/* Section title. Short. Used in AlbumSections, ArtistSections. */
+"Similar artists" = "Podobni wykonawcy";
+
+/* Section title. Short. Used in AlbumSections. */
+"Similar albums" = "Podobne albumy";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Theme" = "Motyw";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Colors" = "Kolory";
+
+/* Appearance toggle: tint UI with artwork colors. Short. Used in AppearanceScreen. */
+"Dynamic colors" = "Dynamiczne kolory";
+
+/* Subtitle of Dynamic colors. Used in AppearanceScreen. */
+"Tint the player and pages with colors from the artwork" = "Koloruj odtwarzacz i strony barwami okładki";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Text size" = "Rozmiar tekstu";
+
+/* Label / accessibility label of the font size slider. Short. Used in AppearanceScreen. */
+"Font size" = "Rozmiar czcionki";
+
+/* Sample letter shown at both ends of the font size slider (small and large). Use a typical letter of your script. Short. Used in AppearanceScreen. */
+"A" = "A";
+
+/* Font size preview text. Used in AppearanceScreen. */
+"Songs, albums and playlists will look like this." = "Tak będą wyglądać utwory, albumy i playlisty.";
+
+/* Button: reset font size to the default. Used in AppearanceScreen. */
+"Reset to 100%" = "Przywróć 100%";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Player" = "Odtwarzacz";
+
+/* Appearance toggle. Short. Used in AppearanceScreen. */
+"Square album cover" = "Kwadratowa okładka";
+
+/* Subtitle of Square album cover. Used in AppearanceScreen. */
+"Show the cover without rounded corners in the full player" = "Pokazuj okładkę bez zaokrąglonych rogów w pełnym odtwarzaczu";
+
+/* Settings row and screen title: theme, colors, text size. Short. Used in AppearanceScreen, SettingsScreens. */
+"Appearance" = "Wygląd";
+
+/* Appearance setting: highlight color. Short. Used in AppearanceScreen. */
+"Accent color" = "Kolor akcentu";
+
+/* Accent color explanation when dynamic colors are on. Used in AppearanceScreen. */
+"Used when there's no artwork. Turn off dynamic colors to use it everywhere." = "Używany, gdy brak okładki. Wyłącz dynamiczne kolory, aby używać go wszędzie.";
+
+/* Accent color explanation when dynamic colors are off. Used in AppearanceScreen. */
+"Used for the player, playing songs and highlights" = "Używany w odtwarzaczu, odtwarzanych utworach i wyróżnieniach";
+
+/* Accessibility label: use the theme's own accent color. Used in AppearanceScreen. */
+"Theme default" = "Domyślny kolor motywu";
+
+/* Accessibility label of the custom color picker. Used in AppearanceScreen. */
+"Custom accent color" = "Własny kolor akcentu";
+
+/* Sample text in theme preview tiles. Use a typical sample of your script. Short. Used in AppearanceScreen. */
+"Aa" = "Aa";
+
+/* Artist popularity percentage, e.g. "73% Popularity". Short. Used in ArtistSections. */
+"%lld%% Popularity" = "Popularność: %lld%%";
+
+/* Button: opens the full artist biography. Short. Used in ArtistSections. */
+"Read more" = "Czytaj dalej";
+
+/* Menu label grouping an artist's website links. Short. Used in ArtistSections. */
+"Websites" = "Strony internetowe";
+
+/* Accessibility label for the menu with more artist links. Used in ArtistSections. */
+"More links" = "Więcej linków";
+
+/* Sheet title. Used in ArtistSections. */
+"Artist Biography" = "Biografia wykonawcy";
+
+/* Credit under an artist biography; %@ is the source name (e.g. Wikipedia). Used in ArtistSections. */
+"Source: %@" = "Źródło: %@";
+
+/* Section title: the artist's most popular tracks. Short. Used in ArtistSections. */
+"Popular" = "Popularne";
+
+/* Button: shows more tracks. Short. Used in ArtistSections. */
+"Show more" = "Pokaż więcej";
+
+/* Button: loads more tracks. Short. Used in ArtistSections, SearchScreen. */
+"Load more" = "Wczytaj więcej";
+
+/* Button: shows fewer tracks. Short. Used in ArtistSections. */
+"Show less" = "Pokaż mniej";
+
+/* Section title on an artist page: their music in your library. Used in ArtistSections. */
+"In your library" = "W Twojej bibliotece";
+
+/* Accessibility value of a collapsible section. Short. Used in ArtistSections. */
+"Expanded" = "Rozwinięte";
+
+/* Accessibility value of a collapsible section. Short. Used in ArtistSections. */
+"Collapsed" = "Zwinięte";
+
+/* Button: opens the sheet to download all of an artist's releases. Used in ArtistSections. */
+"Download discography" = "Pobierz dyskografię";
+
+/* Sheet title. Used in ArtistSections. */
+"Download Discography" = "Pobierz dyskografię";
+
+/* %@ is an artist name. Used in ArtistSections. */
+"Select which releases to download for %@:" = "Wybierz wydania wykonawcy %@ do pobrania:";
+
+/* Section header (shown uppercase). Short. Used in ArtistSections, BlockedContentScreen, DetailScreens, LibraryScreen, SearchScreen. */
+"Albums" = "Albumy";
+
+/* Checkbox label: release type. Short. Used in ArtistSections. */
+"EPs" = "EP-ki";
+
+/* Checkbox label: release type. Short. Used in ArtistSections. */
+"Singles" = "Single";
+
+/* Error in the discography sheet. Used in ArtistSections. */
+"Couldn't load releases." = "Nie udało się wczytać wydań.";
+
+/* Button. Short. Used in ArtistSections, AudioEffectsScreen, BlockedContentScreen, DataScreen, DetailScreens, Downloads, LibraryScreen, PlaylistImport, ScrobblingScreen, SettingsScreens, Sheets. */
+"Cancel" = "Anuluj";
+
+/* Button: starts downloading. Short. Used in ArtistSections, Downloads, LyricsPanel, QueueActions, Sheets, TrackSelection. */
+"Download" = "Pobierz";
+
+/* Toast. Used in ArtistSections. */
+"Please select at least one type of release to download." = "Wybierz co najmniej jeden typ wydań do pobrania.";
+
+/* Toast. Used in ArtistSections. */
+"Nothing to download" = "Nie ma nic do pobrania";
+
+/* Toast after starting downloads. Used in ArtistSections, Downloads, LikedTracksList, QueueActions. */
+"Downloading %lld songs" = "Pobieranie %lld utworu";
+
+/* EQ band frequency; %@ is a number like "1k" or "250". Short. Used in AudioEffectsScreen. */
+"%@ Hz" = "%@ Hz";
+
+/* EQ band slider label. Short. Used in AudioEffectsScreen. */
+"Frequency" = "Częstotliwość";
+
+/* EQ band slider label: Q factor (filter width). Usually kept as "Q". Very short. Used in AudioEffectsScreen. */
+"Q" = "Q";
+
+/* Button. Short. Used in AudioEffectsScreen. */
+"Disable band" = "Wyłącz pasmo";
+
+/* Button. Short. Used in AudioEffectsScreen. */
+"Enable band" = "Włącz pasmo";
+
+/* Button. Short. Used in AudioEffectsScreen, Downloads, QueuePanel. */
+"Remove" = "Usuń";
+
+/* Abbreviation of "Peaking" EQ filter type. Very short (2-3 letters). Used in AudioEffectsScreen. */
+"PK" = "PK";
+
+/* Abbreviation of "Low shelf" EQ filter type. Very short (2-3 letters). Used in AudioEffectsScreen. */
+"LS" = "LS";
+
+/* Abbreviation of "High shelf" EQ filter type. Very short (2-3 letters). Used in AudioEffectsScreen. */
+"HS" = "HS";
+
+/* EQ filter type. Short. Used in AudioEffectsScreen. */
+"Peaking" = "Szczytowy";
+
+/* EQ filter type. Short. Used in AudioEffectsScreen. */
+"Low shelf" = "Półka niska";
+
+/* EQ filter type. Short. Used in AudioEffectsScreen. */
+"High shelf" = "Półka wysoka";
+
+/* Audio effects section header and toggle. Short. Used in AudioEffectsScreen. */
+"Equalizer" = "Korektor";
+
+/* Subtitle of the Equalizer toggle. AutoEQ is a product name. Used in AudioEffectsScreen. */
+"Graphic and parametric EQ with presets and AutoEQ" = "Graficzny i parametryczny EQ z presetami i AutoEQ";
+
+/* Equalizer toggle: automatically lower volume. Short. Used in AudioEffectsScreen. */
+"Auto preamp" = "Automatyczny preamp";
+
+/* Subtitle of Auto preamp. Used in AudioEffectsScreen. */
+"Lower the volume to leave headroom for boosts" = "Obniżaj głośność, aby zostawić zapas na wzmocnienia";
+
+/* Equalizer slider: gain before the EQ. Short. Used in AudioEffectsScreen. */
+"Preamp" = "Preamp";
+
+/* Equalizer: number of EQ frequency bands. Short. Used in AudioEffectsScreen. */
+"Bands" = "Pasma";
+
+/* Button: add an EQ band. Short. Used in AudioEffectsScreen. */
+"Add band" = "Dodaj pasmo";
+
+/* Button: reset to default. Short. Used in AudioEffectsScreen, DataScreen, PlaybackSettingsScreen. */
+"Reset" = "Resetuj";
+
+/* Section header for saved EQ profiles (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Saved profiles" = "Zapisane profile";
+
+/* Saved EQ profile subtitle; %@ is a gain like "-3.5 dB". Used in AudioEffectsScreen. */
+"%lld bands · %@ preamp" = "%1$lld pasma · preamp %2$@";
+
+/* Button: save the current EQ as a named profile. Used in AudioEffectsScreen. */
+"Save current as profile" = "Zapisz bieżące jako profil";
+
+/* Audio effects section header (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Channels" = "Kanały";
+
+/* Audio effects toggle. Short. Used in AudioEffectsScreen. */
+"Mono audio" = "Dźwięk mono";
+
+/* Subtitle of Mono audio. Used in AudioEffectsScreen. */
+"Combine left and right channels" = "Łącz lewy i prawy kanał";
+
+/* Audio effects section header (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Spatial" = "Przestrzeń";
+
+/* Audio effects toggle for headphone spatial processing. Short. Used in AudioEffectsScreen. */
+"Spatial DSP" = "Przestrzenny DSP";
+
+/* Subtitle of Spatial DSP. Used in AudioEffectsScreen. */
+"Crossfeed and stereo width for headphones" = "Crossfeed i szerokość stereo dla słuchawek";
+
+/* Audio effects toggle: blend left and right channels like speakers. Short. Used in AudioEffectsScreen. */
+"Crossfeed" = "Crossfeed";
+
+/* Subtitle of Crossfeed. Used in AudioEffectsScreen. */
+"Simulate speaker presentation on headphones" = "Symuluj brzmienie głośników w słuchawkach";
+
+/* Streaming quality option (about 320 kbps). Short. */
+"High" = "Wysoka";
+
+/* Audio effects toggle. Short. Used in AudioEffectsScreen. */
+"Stereo width" = "Szerokość stereo";
+
+/* Subtitle of Stereo width. Used in AudioEffectsScreen. */
+"Adjust spatial width (0 = mono, 1 = neutral, 2 = wide)" = "Dostosuj szerokość przestrzeni (0 = mono, 1 = neutralna, 2 = szeroka)";
+
+/* Slider label for stereo width. Short. Used in AudioEffectsScreen. */
+"Width amount" = "Szerokość";
+
+/* Settings row / screen title for equalizer and DSP. Short. Used in AudioEffectsScreen, SettingsScreens. */
+"Audio effects" = "Efekty dźwiękowe";
+
+/* Alert title: name a new EQ profile. Used in AudioEffectsScreen. */
+"Save profile" = "Zapisz profil";
+
+/* Text field placeholder. Short. Used in AudioEffectsScreen. */
+"Profile name" = "Nazwa profilu";
+
+/* Button: save changes. Short. Used in AudioEffectsScreen, ProfileEditor, ScrobblingScreen, SettingsScreens, Sheets. */
+"Save" = "Zapisz";
+
+/* Toast after saving an EQ profile. Used in AudioEffectsScreen, ProfileEditor. */
+"Profile saved" = "Zapisano profil";
+
+/* AutoEQ section explanation. AutoEq is a product name. Used in AudioEffectsScreen. */
+"Correct your headphones' frequency response to a target curve using AutoEq measurements." = "Skoryguj charakterystykę częstotliwościową słuchawek do krzywej docelowej na podstawie pomiarów AutoEq.";
+
+/* Headphone type (earbuds/IEMs). Short. Used in AudioEffectsScreen. */
+"In-ear" = "Douszne";
+
+/* Headphone type. Short. Used in AudioEffectsScreen. */
+"Over-ear" = "Nauszne";
+
+/* Button: apply the AutoEQ correction again. Short. Used in AudioEffectsScreen. */
+"Re-apply" = "Zastosuj ponownie";
+
+/* AutoEQ option: target frequency curve (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Target" = "Krzywa docelowa";
+
+/* AutoEQ option: number of filters (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Filter bands" = "Liczba pasm";
+
+/* AutoEQ option: highest corrected frequency (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Max Hz" = "Maks. Hz";
+
+/* AutoEQ option (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Sample rate" = "Częstotliwość próbkowania";
+
+/* Search field placeholder. Used in AudioEffectsScreen. */
+"Search headphone model" = "Szukaj modelu słuchawek";
+
+/* Filter chip: show all headphone types. Short. Used in AudioEffectsScreen, HomeScreen, SearchScreen. */
+"All" = "Wszystkie";
+
+/* List header for popular headphones (already uppercase). Short. Used in AudioEffectsScreen. */
+"POPULAR" = "POPULARNE";
+
+/* AutoEQ status; %@ is the headphone model. Used in AudioEffectsScreen. */
+"Loading %@…" = "Wczytywanie: %@…";
+
+/* AutoEQ status after applying a headphone correction; %@ is the headphone model. Used in AudioEffectsScreen. */
+"Applied %lld bands for %@" = "Zastosowano %1$lld pasma dla %2$@";
+
+/* AutoEQ status. Used in AudioEffectsScreen. */
+"No correction needed" = "Korekcja nie jest potrzebna";
+
+/* AutoEQ error; %@ is the headphone model. Used in AudioEffectsScreen. */
+"Couldn't load measurements for %@" = "Nie udało się wczytać pomiarów: %@";
+
+/* Empty state title. Used in BlockedContentScreen. */
+"No blocked content" = "Brak zablokowanych treści";
+
+/* Empty state message on the blocked content screen. Used in BlockedContentScreen. */
+"Blocked artists, albums and tracks are hidden from search, recommendations and your queue." = "Zablokowani wykonawcy, albumy i utwory są ukryte w wyszukiwaniu, rekomendacjach i kolejce.";
+
+/* Section header (shown uppercase). Short. Used in BlockedContentScreen, LibraryScreen, SearchScreen. */
+"Artists" = "Wykonawcy";
+
+/* Section header (shown uppercase). Short. Used in BlockedContentScreen. */
+"Tracks" = "Utwory";
+
+/* Settings row / screen title: artists, albums and tracks the user blocked. Short. Used in BlockedContentScreen, SettingsScreens. */
+"Blocked content" = "Zablokowane treści";
+
+/* Toolbar button: unblock everything. Short. Used in BlockedContentScreen. */
+"Clear all" = "Wyczyść wszystko";
+
+/* Alert title. Used in BlockedContentScreen. */
+"Clear all blocked content?" = "Wyczyścić wszystkie zablokowane treści?";
+
+/* Destructive alert button. Short. Used in BlockedContentScreen. */
+"Unblock all" = "Odblokuj wszystko";
+
+/* Toast. Used in BlockedContentScreen. */
+"All content unblocked" = "Odblokowano wszystkie treści";
+
+/* Alert message. Used in BlockedContentScreen. */
+"Are you sure you want to unblock all artists, albums, and tracks?" = "Czy na pewno chcesz odblokować wszystkich wykonawców, albumy i utwory?";
+
+/* Button: unblock one item. Short. Used in BlockedContentScreen. */
+"Unblock" = "Odblokuj";
+
+/* Toast; %@ is the name of an artist, album or track. Used in BlockedContentScreen. */
+"Unblocked %@" = "Odblokowano: %@";
+
+/* Data screen section header (shown uppercase). Short. Used in DataScreen. */
+"Backups" = "Kopie zapasowe";
+
+/* Data screen row. Short. Used in DataScreen. */
+"Library Backup" = "Kopia zapasowa biblioteki";
+
+/* Subtitle of Library Backup. Used in DataScreen. */
+"Export or import your library and history as JSON" = "Eksportuj lub importuj bibliotekę i historię jako JSON";
+
+/* Button. Short. Used in DataScreen, LibraryScreen. */
+"Export" = "Eksportuj";
+
+/* Button. Short. Used in DataScreen, PlaylistImport. */
+"Import" = "Importuj";
+
+/* Data screen row. Short. Used in DataScreen. */
+"Settings Backup" = "Kopia zapasowa ustawień";
+
+/* Subtitle of Settings Backup. Used in DataScreen. */
+"Export or import all app settings as JSON" = "Eksportuj lub importuj wszystkie ustawienia aplikacji jako JSON";
+
+/* Data screen section header (shown uppercase). Short. Used in DataScreen. */
+"Exported files" = "Eksportowane pliki";
+
+/* Hint below export formats. Used in DataScreen. */
+"Lossless downloads are converted when you export them. Other downloads keep their format." = "Pobrane bezstratne pliki są konwertowane przy eksporcie. Pozostałe zachowują swój format.";
+
+/* Data screen row / picker: size of artwork embedded in exported files. Short. Used in DataScreen. */
+"Cover Art Size" = "Rozmiar okładki";
+
+/* Subtitle; the numbers are width and height in pixels. Used in DataScreen. */
+"%dx%d · Size of embedded cover art" = "%1$dx%2$d · rozmiar osadzonej okładki";
+
+/* Data screen row. Used in DataScreen. */
+"Export all downloads" = "Eksportuj wszystkie pobrane";
+
+/* Subtitle when there are no downloads. Used in DataScreen. */
+"No downloaded songs yet" = "Brak pobranych utworów";
+
+/* Data settings row subtitle: export every downloaded song to the Files app. Used in DataScreen. */
+"Save %lld songs to Files, one folder per album" = "Zapisz %lld utworu w Plikach, osobny folder dla każdego albumu";
+
+/* Settings section header (shown uppercase). Short. Used in DataScreen, SettingsScreens. */
+"Storage" = "Pamięć";
+
+/* Data screen row. Short. Used in DataScreen. */
+"Cache" = "Pamięć podręczna";
+
+/* Cache row subtitle while measuring. Used in DataScreen. */
+"Artwork and audio · Calculating…" = "Okładki i dźwięk · obliczanie…";
+
+/* Cache row subtitle; %@ is a size like "12 MB". Used in DataScreen. */
+"Artwork and audio · %@" = "Okładki i dźwięk · %@";
+
+/* Button. Short. Used in DataScreen. */
+"Clear Cache" = "Wyczyść pamięć podręczną";
+
+/* Data screen row (destructive). Used in DataScreen. */
+"Reset local data" = "Resetuj dane lokalne";
+
+/* Subtitle of Reset local data. Used in DataScreen. */
+"Clear settings, cache, downloads and library on this device. Cloud-synced data will not be affected." = "Wyczyść ustawienia, pamięć podręczną, pobrane i bibliotekę na tym urządzeniu. Dane synchronizowane w chmurze pozostaną bez zmian.";
+
+/* Settings row / screen title: backups, export and local data. Short. Used in DataScreen, SettingsScreens. */
+"Data" = "Dane";
+
+/* Alert title. Used in DataScreen. */
+"Reset Local Data" = "Resetuj dane lokalne";
+
+/* Alert message. Used in DataScreen. */
+"This will clear all local data including settings, cache, and library. Cloud-synced data will not be affected.\n\nAre you sure you want to continue?" = "Spowoduje to usunięcie wszystkich danych lokalnych, w tym ustawień, pamięci podręcznej i biblioteki. Dane synchronizowane w chmurze pozostaną bez zmian.\n\nCzy na pewno chcesz kontynuować?";
+
+/* Toast. Used in DataScreen. */
+"Library exported" = "Wyeksportowano bibliotekę";
+
+/* Toast. Used in DataScreen. */
+"Settings exported" = "Wyeksportowano ustawienia";
+
+/* Toast. Used in DataScreen. */
+"Couldn't create the backup" = "Nie udało się utworzyć kopii zapasowej";
+
+/* Toast. Used in DataScreen. */
+"Library imported successfully!" = "Zaimportowano bibliotekę";
+
+/* Toast. Used in DataScreen. */
+"Failed to import library. Please check the file format." = "Nie udało się zaimportować biblioteki. Sprawdź format pliku.";
+
+/* Toast. Used in DataScreen. */
+"Settings imported successfully!" = "Zaimportowano ustawienia";
+
+/* Toast. Used in DataScreen. */
+"Failed to import settings. Please check the file format." = "Nie udało się zaimportować ustawień. Sprawdź format pliku.";
+
+/* Toast after clearing a cache. Used in DataScreen, SettingsScreens. */
+"Cache cleared" = "Wyczyszczono pamięć podręczną";
+
+/* Toast. Used in DataScreen. */
+"Local data reset" = "Zresetowano dane lokalne";
+
+/* Export progress pill; %@ is a percentage like "40%". Used in DataScreen. */
+"Preparing export · %@" = "Przygotowywanie eksportu · %@";
+
+/* Toast after exporting downloaded songs to Files. The singular form intentionally has no number. Used in DataScreen. */
+"Exported %lld songs" = "Wyeksportowano %lld utworu";
+
+/* Toast. Used in DataScreen. */
+"Couldn't export downloads" = "Nie udało się wyeksportować pobranych";
+
+/* Message shown under a load error. Used in DetailScreens, ProfileScreen, SearchScreen, TrackScreen. */
+"Check your connection and try again." = "Sprawdź połączenie i spróbuj ponownie.";
+
+/* Button. Short. Used in DetailScreens, HomeExtras, LibraryScreen, MixScreen, ProfileScreen, ScrobblingScreen, SearchScreen, TrackScreen. */
+"Retry" = "Ponów";
+
+/* Error title when an album page fails to load. Used in DetailScreens. */
+"Couldn't load this album" = "Nie udało się wczytać tego albumu";
+
+/* Toast after removing an item from the library. Used in DetailScreens, LibraryScreen, MixScreen. */
+"Removed from Library" = "Usunięto z biblioteki";
+
+/* Toast after saving an album and also liking its songs. Used in DetailScreens. */
+"Saved to Library and liked %lld songs" = "Zapisano w bibliotece i polubiono %lld utworu";
+
+/* Toast after saving an item to the library. Used in DetailScreens, MixScreen. */
+"Saved to Library" = "Zapisano w bibliotece";
+
+/* Accessibility label for the saved-album button. Used in DetailScreens. */
+"Remove album from Library" = "Usuń album z biblioteki";
+
+/* Accessibility label for the save-album button. Used in DetailScreens. */
+"Save album to Library" = "Zapisz album w bibliotece";
+
+/* Header above the tracks of one disc of a multi-disc album. Short. Used in DetailScreens. */
+"Disc %lld" = "Płyta %lld";
+
+/* Album page footer; %@ is a year. Used in DetailScreens. */
+"Originally released %@" = "Pierwotnie wydano: %@";
+
+/* Error title when an artist page fails to load. Used in DetailScreens. */
+"Couldn't load this artist" = "Nie udało się wczytać tego wykonawcy";
+
+/* Button state: you follow this artist. Short. Used in DetailScreens. */
+"Following" = "Obserwujesz";
+
+/* Button: follow this artist. Short. Used in DetailScreens. */
+"Follow" = "Obserwuj";
+
+/* Section title on an artist page. Short. Used in DetailScreens. */
+"Singles & EPs" = "Single i EP-ki";
+
+/* Section title on an artist page. Short. Used in DetailScreens. */
+"Compilations" = "Składanki";
+
+/* Title of the collection of songs the user liked. Used in DetailScreens, HomeScreen. */
+"Liked Songs" = "Polubione utwory";
+
+/* Title of the listening-history collection. Used in DetailScreens. */
+"Recently played" = "Ostatnio odtwarzane";
+
+/* Button: clear the cache. Short. Used in DetailScreens, QueueActions, QueuePanel, SearchScreen, SettingsScreens, TrackSelection. */
+"Clear" = "Wyczyść";
+
+/* Empty state title for liked songs. Used in DetailScreens. */
+"Songs you like will appear here" = "Tutaj pojawią się polubione utwory";
+
+/* Empty state hint for liked songs. Used in DetailScreens. */
+"Tap the heart in the player to save a song." = "Stuknij serce w odtwarzaczu, aby zapisać utwór.";
+
+/* Empty state title for listening history. Used in DetailScreens. */
+"Nothing played yet" = "Nie odtworzono jeszcze niczego";
+
+/* Empty state message for listening history. Used in DetailScreens. */
+"Your listening history stays on this device." = "Twoja historia słuchania pozostaje na tym urządzeniu.";
+
+/* Error title when a playlist fails to load. Used in DetailScreens. */
+"Couldn't load playlist" = "Nie udało się wczytać playlisty";
+
+/* Error title. Used in DetailScreens. */
+"Playlist not found" = "Nie znaleziono playlisty";
+
+/* Explains why a playlist was not found. Used in DetailScreens. */
+"It may be private or deleted." = "Może być prywatna lub usunięta.";
+
+/* Button: navigates back. Short. Used in DetailScreens, ProfileScreen. */
+"Go back" = "Wróć";
+
+/* Empty state title. Used in DetailScreens. */
+"This playlist is empty" = "Ta playlista jest pusta";
+
+/* "Add to playlist" is the name of a song menu action; translate it the same way. Used in DetailScreens. */
+"Long-press any song and choose Add to playlist." = "Przytrzymaj dowolny utwór i wybierz „Dodaj do playlisty”.";
+
+/* Noun: subtitle marking an item as a playlist. Short. Used in DetailScreens, HomeScreen, SearchScreen, Sheets. */
+"Playlist" = "Playlista";
+
+/* Button: deletes the playlist. Short. Used in DetailScreens, LibraryScreen. */
+"Delete" = "Usuń";
+
+/* Toast. Used in DetailScreens. */
+"Playlist deleted" = "Usunięto playlistę";
+
+/* Button: makes the playlist public. Short. Used in DetailScreens. */
+"Make public" = "Upublicznij";
+
+/* Button / title: sign in to a Monochrome account. Short. Used in DetailScreens, SettingsScreens. */
+"Sign in" = "Zaloguj się";
+
+/* Delete-playlist alert message; %@ is the playlist name. Used in DetailScreens. */
+"\"%@\" will be removed from all your devices." = "Playlista „%@” zostanie usunięta ze wszystkich Twoich urządzeń.";
+
+/* Alert message before sharing a private playlist. Used in DetailScreens. */
+"Only public playlists can be opened from a link. Anyone with the link will be able to view it." = "Tylko publiczne playlisty można otworzyć z linku. Każdy, kto ma link, będzie mógł ją zobaczyć.";
+
+/* Alert message when sharing while signed out. Used in DetailScreens. */
+"Playlists are shared from your Monochrome account. Sign in so the link works for others." = "Playlisty są udostępniane z Twojego konta Monochrome. Zaloguj się, aby link działał dla innych.";
+
+/* Alert title. Used in DetailScreens. */
+"Delete playlist?" = "Usunąć playlistę?";
+
+/* Alert title. Used in DetailScreens. */
+"Make playlist public?" = "Upublicznić playlistę?";
+
+/* Alert title. Used in DetailScreens. */
+"Sign in to share" = "Zaloguj się, aby udostępnić";
+
+/* Playlist visibility: anyone can view it. Short. Used in DetailScreens, PlaylistImport, Sheets. */
+"Public" = "Publiczna";
+
+/* Playlist visibility: only you can view it. Short. Used in DetailScreens. */
+"Private" = "Prywatna";
+
+/* Accessibility label for the saved-playlist button. Used in DetailScreens, LibraryScreen. */
+"Remove from Library" = "Usuń z biblioteki";
+
+/* Accessibility label for the save-playlist button. Used in DetailScreens. */
+"Save to Library" = "Zapisz w bibliotece";
+
+/* Toast after copying someone else's playlist into your playlists. Used in DetailScreens. */
+"Saved to your playlists" = "Zapisano w Twoich playlistach";
+
+/* Button: finishes reordering tracks. Short. Used in DetailScreens. */
+"Done" = "Gotowe";
+
+/* Home section / filter chip with curated albums. Short. Used in HomeExtras, HomeScreen. */
+"Editor's picks" = "Wybór redakcji";
+
+/* Empty state of the Editor's picks section. Used in HomeExtras. */
+"No editor's picks available." = "Brak propozycji redakcji.";
+
+/* Error state of the Editor's picks section. Used in HomeExtras. */
+"Failed to load editor's picks." = "Nie udało się wczytać wyboru redakcji.";
+
+/* Toast when an editor's pick could not be resolved. Used in HomeExtras. */
+"Couldn't find this in the catalog" = "Nie znaleziono tego w katalogu";
+
+/* Error state of a genre page. Used in HomeExtras. */
+"Failed to load genre content." = "Nie udało się wczytać treści gatunku.";
+
+/* Empty state of a genre page. Used in HomeExtras. */
+"No content available for this genre." = "Brak treści dla tego gatunku.";
+
+/* Home/genre section title: new releases. Short. Used in HomeExtras, HomeScreen. */
+"New & Noteworthy" = "Nowe i godne uwagi";
+
+/* Empty state of the New & Noteworthy section. Used in HomeExtras, HomeScreen. */
+"No new releases found." = "Nie znaleziono nowych wydań.";
+
+/* Error state of the New & Noteworthy section. Used in HomeExtras, HomeScreen. */
+"Failed to load new releases." = "Nie udało się wczytać nowych wydań.";
+
+/* Section title; also shown as playback source. Short. Used in HomeExtras, HomeScreen. */
+"Trending Tracks" = "Popularne utwory";
+
+/* Empty state. Used in HomeExtras, HomeScreen. */
+"No trending tracks found." = "Nie znaleziono popularnych utworów.";
+
+/* Error state. Used in HomeExtras, HomeScreen. */
+"Failed to load trending tracks." = "Nie udało się wczytać popularnych utworów.";
+
+/* Section title. Short. Used in HomeExtras, HomeScreen. */
+"Trending Albums" = "Popularne albumy";
+
+/* Empty state. Used in HomeExtras, HomeScreen. */
+"No trending albums found." = "Nie znaleziono popularnych albumów.";
+
+/* Error state. Used in HomeExtras, HomeScreen. */
+"Failed to load trending albums." = "Nie udało się wczytać popularnych albumów.";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Show Recommended Songs" = "Pokazuj polecane utwory";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display recommended songs section on home page" = "Pokazuj sekcję polecanych utworów na stronie głównej";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Show Recommended Albums" = "Pokazuj polecane albumy";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display recommended albums section on home page" = "Pokazuj sekcję polecanych albumów na stronie głównej";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Show Recommended Artists" = "Pokazuj polecanych wykonawców";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display recommended artists section on home page" = "Pokazuj sekcję polecanych wykonawców na stronie głównej";
+
+/* Home page settings toggle. "Jump Back In" is the name of a Home section. Used in HomePageSettings. */
+"Show Jump Back In" = "Pokazuj „Wróć do słuchania”";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display jump back in section on home page" = "Pokazuj sekcję „Wróć do słuchania” na stronie głównej";
+
+/* Home page settings toggle. "Editor's Picks" is the name of a Home section. Used in HomePageSettings. */
+"Show Editor's Picks" = "Pokazuj wybór redakcji";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display editor's picks section on home page" = "Pokazuj sekcję wyboru redakcji na stronie głównej";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Shuffle Editor's Picks" = "Losowa kolejność wyboru redakcji";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Randomize the order of editor's picks" = "Losuj kolejność w wyborze redakcji";
+
+/* Settings row / screen title: choose sections shown on the Home tab. Short. Used in HomePageSettings, SettingsScreens. */
+"Home page" = "Strona główna";
+
+/* Home filter chip: explore genres and charts. Short. Used in HomeScreen. */
+"Explore" = "Odkrywaj";
+
+/* Home greeting (5–11 h). Used in HomeScreen. */
+"Good morning" = "Dzień dobry";
+
+/* Home greeting (12–17 h). Used in HomeScreen. */
+"Good afternoon" = "Dzień dobry";
+
+/* Home greeting (evening and night). Used in HomeScreen. */
+"Good evening" = "Dobry wieczór";
+
+/* Home section title: recently played items. Short. Used in HomeScreen. */
+"Jump back in" = "Wróć do słuchania";
+
+/* Home section title; also shown as playback source. Short. Used in HomeScreen. */
+"Recommended songs" = "Polecane utwory";
+
+/* Empty state. Used in HomeScreen. */
+"No song recommendations found." = "Nie znaleziono polecanych utworów.";
+
+/* Error state. Used in HomeScreen. */
+"Failed to load song recommendations." = "Nie udało się wczytać polecanych utworów.";
+
+/* Home section title. Short. Used in HomeScreen. */
+"Recommended albums" = "Polecane albumy";
+
+/* Empty state of the Recommended albums section. Used in HomeScreen. */
+"Tell us more about what you like so we can recommend albums!" = "Powiedz nam więcej o tym, co lubisz, abyśmy mogli polecać albumy!";
+
+/* Error state. Used in HomeScreen. */
+"Failed to load album recommendations." = "Nie udało się wczytać polecanych albumów.";
+
+/* Home section title. Short. Used in HomeScreen. */
+"Recommended artists" = "Polecani wykonawcy";
+
+/* Empty state of the Recommended artists section. Used in HomeScreen. */
+"Listen to more music to get artist recommendations." = "Słuchaj więcej muzyki, aby otrzymywać rekomendacje wykonawców.";
+
+/* Error state. Used in HomeScreen. */
+"Failed to load artist recommendations." = "Nie udało się wczytać polecanych wykonawców.";
+
+/* Noun: an auto-generated mix (header label and accessibility label of the button that opens a mix). Short. Used in HomeScreen, MixScreen. */
+"Mix" = "Miks";
+
+/* Home empty state title. Used in HomeScreen. */
+"Welcome to Monochrome" = "Witaj w Monochrome";
+
+/* Home empty state message. Used in HomeScreen. */
+"You haven't listened to anything yet. Search for your favorite songs to get started!" = "Nie odtworzono jeszcze niczego. Wyszukaj ulubione utwory, aby zacząć!";
+
+/* Placeholder of the search field. Used in HomeScreen, SearchScreen. */
+"Artists, songs or albums" = "Wykonawcy, utwory lub albumy";
+
+/* Shown as the source of the playing queue (the liked songs collection). Used in LibraryScreen, LikedTracksList. */
+"Liked Tracks" = "Polubione utwory";
+
+/* Library tab. Short. Used in LibraryScreen. */
+"Playlists and Mixes" = "Playlisty i miksy";
+
+/* Settings row: downloaded songs on this device. Short. Used in LibraryScreen, SettingsScreens. */
+"Downloads" = "Pobrane";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked tracks yet." = "Brak polubionych utworów.";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Tap the heart on any song to save it here." = "Stuknij serce przy dowolnym utworze, aby zapisać go tutaj.";
+
+/* Button: play in random order. Short. Used in LibraryScreen. */
+"Shuffle" = "Losowo";
+
+/* Button: start playback. Short. Used in LibraryScreen, TrackSelection. */
+"Play" = "Odtwórz";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked albums yet." = "Brak polubionych albumów.";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Save albums to find them here." = "Zapisuj albumy, aby znaleźć je tutaj.";
+
+/* Button: open the full list of saved albums. Short. Used in LibraryScreen. */
+"View list" = "Pokaż listę";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked artists yet." = "Brak polubionych wykonawców.";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Follow artists to find them here." = "Obserwuj wykonawców, aby znaleźć ich tutaj.";
+
+/* Button / sheet title: create a new playlist. Short. Used in LibraryScreen, Sheets. */
+"New playlist" = "Nowa playlista";
+
+/* Button / sheet title: create a playlist folder. Short. Used in LibraryScreen, Sheets. */
+"New folder" = "Nowy folder";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked playlists or mixes yet." = "Brak polubionych playlist i miksów.";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Create a playlist or save one to see it here." = "Utwórz lub zapisz playlistę, aby zobaczyć ją tutaj.";
+
+/* Section header in the Library. Short. Used in LibraryScreen. */
+"Saved playlists and mixes" = "Zapisane playlisty i miksy";
+
+/* Button: delete every downloaded song. Short. Used in LibraryScreen, SettingsScreens. */
+"Remove all" = "Usuń wszystko";
+
+/* Empty state. Used in LibraryScreen. */
+"No downloads yet." = "Nic jeszcze nie pobrano.";
+
+/* Empty state hint. 'Download' refers to the menu action of the same name. Used in LibraryScreen. */
+"Tap the download button on an album or playlist, or choose Download from a song's menu." = "Stuknij przycisk pobierania przy albumie lub playliście albo wybierz „Pobierz” z menu utworu.";
+
+/* Section header in Downloads: downloads in progress and how many failed. Used in LibraryScreen. */
+"Downloading · %lld failed" = "Pobieranie · nieudane: %lld";
+
+/* Alert title. Used in LibraryScreen, SettingsScreens. */
+"Remove all downloads?" = "Usunąć wszystkie pobrane?";
+
+/* Toast after deleting all downloads. Used in LibraryScreen, SettingsScreens. */
+"Downloads removed" = "Usunięto pobrane";
+
+/* Message of the 'Remove all downloads?' confirmation. Used in LibraryScreen. */
+"%lld songs will be removed from this device. Your library isn't affected." = "%lld utworu zostanie usunięte z tego urządzenia. Biblioteka pozostanie bez zmian.";
+
+/* Free storage space; %@ is a size like 12.3 GB. Short. Used in LibraryScreen. */
+"%@ free" = "Wolne: %@";
+
+/* Subtitle of Offline mode. Used in LibraryScreen, SettingsScreens. */
+"Only play downloaded songs" = "Odtwarzaj tylko pobrane utwory";
+
+/* Settings toggle: only play downloaded songs. Short. Used in LibraryScreen, SettingsScreens. */
+"Offline mode" = "Tryb offline";
+
+/* VoiceOver value: toggle is on. Short. Used in LibraryScreen. */
+"On" = "Włączone";
+
+/* VoiceOver value: toggle is off. Short. Used in LibraryScreen, PlaybackControls. */
+"Off" = "Wyłączone";
+
+/* Item type label for a playlist folder. Short. Used in LibraryScreen, Sheets. */
+"Folder" = "Folder";
+
+/* Button: add playlists to this folder. Short. Used in LibraryScreen. */
+"Add playlists" = "Dodaj playlisty";
+
+/* Empty state of a playlist folder. Used in LibraryScreen. */
+"This folder is empty." = "Ten folder jest pusty.";
+
+/* Empty state hint of a playlist folder. Used in LibraryScreen. */
+"Add playlists here, or use a playlist's menu to move it into this folder." = "Dodaj tu playlisty lub przenieś playlistę do tego folderu z jej menu.";
+
+/* Alert title. Used in LibraryScreen. */
+"Delete folder?" = "Usunąć folder?";
+
+/* Delete-folder alert message; %@ is the folder name. Used in LibraryScreen. */
+"\"%@\" will be deleted. Its playlists stay in your library." = "Folder „%@” zostanie usunięty. Jego playlisty pozostaną w bibliotece.";
+
+/* Search field placeholder. Used in LikedTracksList. */
+"Search liked songs" = "Szukaj w polubionych";
+
+/* Accessibility label for the button that clears a search field. Used in LikedTracksList, PlaylistTools, ProfileEditor. */
+"Clear search" = "Wyczyść wyszukiwanie";
+
+/* Accessibility label: switch to list layout. Short. Used in LikedTracksList. */
+"List view" = "Widok listy";
+
+/* Accessibility label: switch to card layout. Short. Used in LikedTracksList. */
+"Card view" = "Widok kart";
+
+/* Shown when filtering a list finds nothing. Used in LikedTracksList, PlaylistTools. */
+"No matching songs" = "Brak pasujących utworów";
+
+/* Toast. Used in LikedTracksList. */
+"All liked songs are downloaded" = "Wszystkie polubione utwory są pobrane";
+
+/* Button state while downloading; tapping cancels. Short. Used in LikedTracksList. */
+"Downloading…" = "Pobieranie…";
+
+/* Button. Short. Used in LikedTracksList. */
+"Download all" = "Pobierz wszystkie";
+
+/* Toast. Used in MixScreen. */
+"Could not start infinite radio: No tracks found" = "Nie udało się włączyć nieskończonego radia: nie znaleziono utworów";
+
+/* Toast; %@ is the album title. Used in MixScreen. */
+"Started radio based on album: %@" = "Włączono radio na podstawie albumu: %@";
+
+/* Toast; %@ is the artist name. Used in MixScreen. */
+"Started radio based on artist: %@" = "Włączono radio na podstawie wykonawcy: %@";
+
+/* Toast; %@ is the playlist name. Used in MixScreen. */
+"Started radio based on playlist: %@" = "Włączono radio na podstawie playlisty: %@";
+
+/* Toast; %@ is the mix title. Used in MixScreen. */
+"Started radio based on mix: %@" = "Włączono radio na podstawie miksu: %@";
+
+/* Toast; %@ is the track title. Used in MixScreen. */
+"Started radio based on track: %@" = "Włączono radio na podstawie utworu: %@";
+
+/* Toast while a radio station is prepared. Used in MixScreen. */
+"Starting radio…" = "Włączanie radia…";
+
+/* Shown while radio loads more songs. Used in MixScreen. */
+"Finding more songs for you..." = "Szukamy dla Ciebie kolejnych utworów…";
+
+/* Accessibility label of the button that starts a radio station. Short. Used in MixScreen. */
+"Radio" = "Radio";
+
+/* Error title. Used in MixScreen. */
+"Could not load mix details." = "Nie udało się wczytać szczegółów miksu.";
+
+/* Accessibility label for the saved-mix button. Used in MixScreen. */
+"Remove mix from Library" = "Usuń miks z biblioteki";
+
+/* Accessibility label for the save-mix button. Used in MixScreen. */
+"Save mix to Library" = "Zapisz miks w bibliotece";
+
+/* Playback speed subtitle; %@ is a speed like "1.5x". Used in PlaybackSettingsScreen. */
+"Currently %@" = "Obecnie: %@";
+
+/* Playback settings row. Short. Used in PlaybackSettingsScreen. */
+"Playback Speed" = "Prędkość odtwarzania";
+
+/* Minimum playback speed label. Short. Used in PlaybackSettingsScreen. */
+"0.25x" = "0,25x";
+
+/* Maximum playback speed label. Short. Used in PlaybackSettingsScreen. */
+"4x" = "4x";
+
+/* Subtitle of Preserve Pitch. Used in PlaybackSettingsScreen. */
+"Keep the original pitch when changing speed" = "Zachowuj oryginalną wysokość dźwięku przy zmianie prędkości";
+
+/* Playback settings toggle. Short. Used in PlaybackSettingsScreen. */
+"Preserve Pitch" = "Zachowaj wysokość dźwięku";
+
+/* Playback settings section header (shown uppercase). Short. Used in PlaybackSettingsScreen. */
+"Transitions" = "Przejścia";
+
+/* Subtitle of Gapless Playback. Used in PlaybackSettingsScreen. */
+"Start the next track with no silence in between" = "Zaczynaj następny utwór bez ciszy pomiędzy";
+
+/* Playback settings toggle. Short. Used in PlaybackSettingsScreen. */
+"Gapless Playback" = "Odtwarzanie bez przerw";
+
+/* Subtitle of Crossfade. Used in PlaybackSettingsScreen. */
+"Overlap the end and start of tracks" = "Nakładaj koniec utworu na początek następnego";
+
+/* Playback settings toggle: fade between tracks. Short. Used in PlaybackSettingsScreen. */
+"Crossfade" = "Przenikanie";
+
+/* Subtitle of Crossfade Duration. Used in PlaybackSettingsScreen. */
+"How long tracks overlap" = "Jak długo utwory się nakładają";
+
+/* Playback settings row / picker. Short. Used in PlaybackSettingsScreen. */
+"Crossfade Duration" = "Czas przenikania";
+
+/* Playback settings section header (shown uppercase). Short. Used in PlaybackSettingsScreen. */
+"Volume" = "Głośność";
+
+/* Subtitle of ReplayGain Mode. Used in PlaybackSettingsScreen. */
+"Normalize volume across tracks" = "Wyrównuj głośność między utworami";
+
+/* Playback settings row / picker. ReplayGain is a technical name. Short. Used in PlaybackSettingsScreen. */
+"ReplayGain Mode" = "Tryb ReplayGain";
+
+/* Subtitle of ReplayGain Pre-Amp. Used in PlaybackSettingsScreen. */
+"Extra gain in dB" = "Dodatkowe wzmocnienie w dB";
+
+/* Playback settings row: extra gain in decibels. Short. Used in PlaybackSettingsScreen. */
+"ReplayGain Pre-Amp" = "Przedwzmacniacz ReplayGain";
+
+/* Hint below the volume settings. Used in PlaybackSettingsScreen. */
+"ReplayGain is applied when the stream provides loudness data." = "ReplayGain działa, gdy strumień zawiera dane o głośności.";
+
+/* Settings section header / screen title for playback options. Short. Used in PlaybackSettingsScreen, SettingsScreens. */
+"Playback" = "Odtwarzanie";
+
+/* Crossfade duration option. Short. Used in PlaybackSettingsScreen. */
+"%lld seconds" = "%lld sekundy";
+
+/* Button / sheet title. Used in PlaylistImport. */
+"Import playlist" = "Importuj playlistę";
+
+/* Progress text before the first track is processed. Used in PlaylistImport. */
+"Preparing import..." = "Przygotowywanie importu…";
+
+/* Sheet title shown above the list of tracks that could not be imported. Short. Used in PlaylistImport. */
+"Note" = "Uwaga";
+
+/* Field label: device name. Short. Used in PlaylistImport, SettingsScreens, Sheets. */
+"Name" = "Nazwa";
+
+/* Field label: playlist description. Short. Used in PlaylistImport, Sheets. */
+"Description" = "Opis";
+
+/* Description of the Public toggle. Used in PlaylistImport. */
+"Anyone with the link can view it." = "Każdy, kto ma link, może ją zobaczyć.";
+
+/* Section heading. Used in PlaylistImport. */
+"Import tracks from a file" = "Importuj utwory z pliku";
+
+/* Toggle title. Used in PlaylistImport. */
+"Strict album matching" = "Ścisłe dopasowanie albumu";
+
+/* Toggle description. Used in PlaylistImport. */
+"Only match tracks from the same album." = "Dopasowuj tylko utwory z tego samego albumu.";
+
+/* Button. Short. Used in PlaylistImport. */
+"Choose file" = "Wybierz plik";
+
+/* Button. Short. Used in PlaylistImport. */
+"Change file" = "Zmień plik";
+
+/* Hint under the import form. Used in PlaylistImport. */
+"Matching isn't perfect, so check the playlist after importing." = "Dopasowanie nie jest idealne, więc sprawdź playlistę po imporcie.";
+
+/* Progress title; %@ is a file format name such as CSV. Used in PlaylistImport. */
+"Importing Tracks from %@" = "Importowanie utworów z pliku %@";
+
+/* Progress message. Used in PlaylistImport. */
+"This can take a while depending on your playlist size. Please be patient." = "Może to chwilę potrwać w zależności od rozmiaru playlisty. Prosimy o cierpliwość.";
+
+/* Shown after import when some tracks were not found. Used in PlaylistImport. */
+"Unfortunately, some songs weren't able to be added. This could be an issue with our import system - try searching for the song and adding it. It could also be due to Monochrome not having the song :(" = "Niestety nie udało się dodać niektórych utworów. Może to być problem z naszym systemem importu – spróbuj wyszukać utwór i dodać go ręcznie. Możliwe też, że Monochrome nie ma tego utworu :(";
+
+/* Heading above the list of tracks that were not found. Used in PlaylistImport. */
+"Missing Tracks:" = "Brakujące utwory:";
+
+/* Button state after copying. Short. Used in PlaylistImport. */
+"Copied!" = "Skopiowano";
+
+/* Button. Short. Used in PlaylistImport. */
+"Copy to Clipboard" = "Kopiuj do schowka";
+
+/* Menu item / button. Keep "CSV". Used in PlaylistImport, PlaylistTools. */
+"Export as CSV" = "Eksportuj jako CSV";
+
+/* Toast. Used in PlaylistImport. */
+"Couldn't export file" = "Nie udało się wyeksportować pliku";
+
+/* Button. Short. Used in PlaylistImport. */
+"OK" = "OK";
+
+/* Import hint; keep the URL and ".csv" unchanged. Used in PlaylistImport. */
+"Spotify: Export with Exportify (https://exportify.app/), then pick the .csv." = "Spotify: wyeksportuj za pomocą Exportify (https://exportify.app/), a następnie wybierz plik .csv.";
+
+/* Import hint; keep the URL and ".csv" unchanged. Used in PlaylistImport. */
+"Apple Music: Export with TuneMyMusic (https://www.tunemymusic.com/transfer/spotify-to-apple-music), then pick the .csv. Apple Music exports match less reliably." = "Apple Music: wyeksportuj za pomocą TuneMyMusic (https://www.tunemymusic.com/transfer/spotify-to-apple-music), a następnie wybierz plik .csv. Eksporty z Apple Music są dopasowywane mniej dokładnie.";
+
+/* Import hint: column names in the CSV file must be English. Used in PlaylistImport. */
+"CSV headers must be in English." = "Nagłówki CSV muszą być po angielsku.";
+
+/* Import hint for the JSPF format. Used in PlaylistImport. */
+"JSON playlists, including MusicBrainz IDs." = "Playlisty JSON, w tym identyfikatory MusicBrainz.";
+
+/* Import hint for the XSPF format (app names). Used in PlaylistImport. */
+"From VLC, Audacious, Clementine and others." = "Z VLC, Audacious, Clementine i innych.";
+
+/* Import hint for the XML format. Used in PlaylistImport. */
+"iTunes, Winamp and other XML playlists." = "Playlisty XML z iTunes, Winampa i innych.";
+
+/* Import hint for the M3U format. Used in PlaylistImport. */
+"Extended M3U / M3U8 files." = "Pliki Extended M3U / M3U8.";
+
+/* Error; %@ is a file format name such as CSV. Used in PlaylistImport. */
+"Failed to parse %@ file! Couldn't read the file." = "Nie udało się przetworzyć pliku %@. Nie można odczytać pliku.";
+
+/* Validation error. Used in PlaylistImport. */
+"Please enter a playlist name." = "Wpisz nazwę playlisty.";
+
+/* Fallback title while importing. Used in PlaylistImport. */
+"Unknown track" = "Nieznany utwór";
+
+/* Toast after a successful import. Used in PlaylistImport. */
+"Imported %lld songs" = "Zaimportowano %lld utworu";
+
+/* Accessibility label / toast. Used in PlaylistTools, TrackMenuExtras. */
+"Remove from playlist" = "Usuń z playlisty";
+
+/* Search field placeholder. Used in PlaylistTools. */
+"Search in playlist" = "Szukaj w playliście";
+
+/* Picker label for the sort order. Short. Used in PlaylistTools. */
+"Sort" = "Sortowanie";
+
+/* Accessibility label; %@ is the current sort order. Used in PlaylistTools. */
+"Sort: %@" = "Sortowanie: %@";
+
+/* Section title under a playlist. Used in PlaylistTools. */
+"Recommended Songs" = "Polecane utwory";
+
+/* Section subtitle. Used in PlaylistTools. */
+"Suggested Songs From Your Playlist" = "Propozycje na podstawie Twojej playlisty";
+
+/* Accessibility label. Used in PlaylistTools. */
+"Refresh Recommendations" = "Odśwież rekomendacje";
+
+/* Empty text. Used in PlaylistTools. */
+"No suggestions right now" = "Brak propozycji";
+
+/* Accessibility label of the add button on a suggested song. Used in PlaylistTools. */
+"Add to this playlist" = "Dodaj do tej playlisty";
+
+/* Toast. Used in PlaylistTools, TrackMenuExtras. */
+"Removed from playlist" = "Usunięto z playlisty";
+
+/* Toast; %@ is a track title. Used in PlaylistTools. */
+"Added \"%@\" to playlist" = "Dodano „%@” do playlisty";
+
+/* Toast. Used in PlaylistTools. */
+"Already in playlist" = "Już jest w playliście";
+
+/* Menu item. Keep "JSON". Used in PlaylistTools. */
+"Export as JSON" = "Eksportuj jako JSON";
+
+/* Accessibility label of the export menu. Used in PlaylistTools. */
+"Export playlist" = "Eksportuj playlistę";
+
+/* Toast. Used in PlaylistTools. */
+"Fetching track details for export…" = "Pobieranie szczegółów utworów do eksportu…";
+
+/* Toast. Used in PlaylistTools. */
+"Failed to export playlist." = "Nie udało się wyeksportować playlisty.";
+
+/* Account row: edit the public profile. Short. Used in ProfileEditor, ProfileScreen, SettingsScreens. */
+"Edit profile" = "Edytuj profil";
+
+/* Button state while saving. Short. Used in ProfileEditor. */
+"Saving…" = "Zapisywanie…";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Display name" = "Wyświetlana nazwa";
+
+/* Field label / placeholder. Short. Used in ProfileEditor, ScrobblingScreen. */
+"Username" = "Nazwa użytkownika";
+
+/* Field validation hint. Used in ProfileEditor. */
+"Username cannot be empty" = "Nazwa użytkownika nie może być pusta";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Avatar image URL" = "Adres URL awatara";
+
+/* Field validation hint; keep "https://" as is. Used in ProfileEditor, Sheets. */
+"Use an https:// image link" = "Użyj linku do obrazu https://";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Banner image URL" = "Adres URL banera";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"About me" = "O mnie";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Website" = "Strona internetowa";
+
+/* Field validation hint; keep "https://" as is. Used in ProfileEditor. */
+"Use an https:// link" = "Użyj linku https://";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Last.fm username" = "Nazwa użytkownika Last.fm";
+
+/* Profile editor section heading. Short. Used in ProfileEditor. */
+"Privacy" = "Prywatność";
+
+/* Section title on a profile page / privacy toggle title. Used in ProfileEditor, ProfileScreen. */
+"Public playlists" = "Publiczne playlisty";
+
+/* Privacy toggle description. Used in ProfileEditor. */
+"Show your public playlists on your profile" = "Pokazuj publiczne playlisty na profilu";
+
+/* Privacy toggle title. Used in ProfileEditor. */
+"Show Last.fm link & stats" = "Pokazuj link i statystyki Last.fm";
+
+/* Privacy toggle description. Used in ProfileEditor. */
+"Show your scrobbles and top music on your profile" = "Pokazuj scrobble i najczęściej słuchaną muzykę na profilu";
+
+/* Field validation error. Used in ProfileEditor. */
+"Username is already taken" = "Ta nazwa użytkownika jest już zajęta";
+
+/* Profile editor field label: pick the song/album shown as your status. Used in ProfileEditor. */
+"Status (Listening to…)" = "Status (Słucha…)";
+
+/* Search field placeholder. Used in ProfileEditor. */
+"Search for a song or album…" = "Szukaj utworu lub albumu…";
+
+/* Search result subtitle; %@ is the artist name. Used in ProfileEditor. */
+"Song · %@" = "Utwór · %@";
+
+/* Search result subtitle; %@ is the artist name. Used in ProfileEditor. */
+"Album · %@" = "Album · %@";
+
+/* Shown when a search finds nothing. Short. Used in ProfileEditor. */
+"No results" = "Brak wyników";
+
+/* Accessibility label. Used in ProfileEditor. */
+"Clear status" = "Wyczyść status";
+
+/* Profile editor field label; %lld is the maximum number of albums. Used in ProfileEditor. */
+"Favorite albums (max %lld)" = "Ulubione albumy (maks. %lld)";
+
+/* Accessibility label; %@ is an album title. Used in ProfileEditor. */
+"Remove %@" = "Usuń: %@";
+
+/* Text field placeholder for a note about a favorite album. Used in ProfileEditor. */
+"Why is this a favorite?" = "Dlaczego to ulubiony album?";
+
+/* Accessibility label; %@ is an album title. Used in ProfileEditor. */
+"Why is %@ a favorite?" = "Dlaczego %@ to ulubiony album?";
+
+/* Shown when the favorite albums limit is reached. Used in ProfileEditor. */
+"Max %lld albums reached" = "Osiągnięto limit albumów: %lld";
+
+/* Search field placeholder. Used in ProfileEditor. */
+"Search for an album…" = "Szukaj albumu…";
+
+/* Shown when an album search finds nothing. Used in ProfileEditor. */
+"No albums found" = "Nie znaleziono albumów";
+
+/* Error title on a profile page. Used in ProfileScreen. */
+"User not found" = "Nie znaleziono użytkownika";
+
+/* %@ is a username (shown after @). Used in ProfileScreen. */
+"@%@ doesn't exist." = "Użytkownik @%@ nie istnieje.";
+
+/* Error title when a user profile fails to load. Used in ProfileScreen. */
+"Couldn't load this profile" = "Nie udało się wczytać tego profilu";
+
+/* Fallback display name when a profile has no name. Short. Used in ProfileScreen. */
+"User" = "Użytkownik";
+
+/* Section title on a profile page. Used in ProfileScreen. */
+"Favorite albums" = "Ulubione albumy";
+
+/* Empty text on a profile page. Used in ProfileScreen. */
+"No public playlists." = "Brak publicznych playlist.";
+
+/* Toast when a Last.fm item can't be found in the catalog. Used in ProfileScreen. */
+"Not available on Monochrome" = "Niedostępne w Monochrome";
+
+/* Label above the track a user is currently listening to (profile status). Short. Used in ProfileScreen. */
+"Listening to" = "Słucha";
+
+/* Empty text on a profile page. Used in ProfileScreen. */
+"No Last.fm stats yet." = "Brak statystyk Last.fm.";
+
+/* Section title: recently scrobbled tracks. Used in ProfileScreen. */
+"Recent scrobbles" = "Ostatnie scrobble";
+
+/* Section title. Short. Used in ProfileScreen. */
+"Top artists" = "Najczęściej słuchani wykonawcy";
+
+/* Section title. Short. Used in ProfileScreen. */
+"Top albums" = "Najczęściej słuchane albumy";
+
+/* Section title. Short. Used in ProfileScreen. */
+"Top tracks" = "Najczęściej słuchane utwory";
+
+/* Shown next to the track being scrobbled right now. Short. Used in ProfileScreen. */
+"Scrobbling now" = "Teraz scrobbluje";
+
+/* Screen title. Used in SavedAlbumsScreen. */
+"Saved albums" = "Zapisane albumy";
+
+/* Empty state title. Used in SavedAlbumsScreen. */
+"No saved albums" = "Brak zapisanych albumów";
+
+/* Empty state hint. Used in SavedAlbumsScreen. */
+"Tap + on any album to save it." = "Stuknij + przy dowolnym albumie, aby go zapisać.";
+
+/* Scrobbling section header (shown uppercase). Short. Used in ScrobblingScreen. */
+"General" = "Ogólne";
+
+/* Scrobbling setting. Short. Used in ScrobblingScreen. */
+"Scrobble threshold" = "Próg scrobblowania";
+
+/* Subtitle of Scrobble threshold. Used in ScrobblingScreen. */
+"How much of a track to play before scrobbling, up to 4 minutes" = "Jaka część utworu musi zostać odtworzona przed scrobblowaniem (maks. 4 minuty)";
+
+/* Scrobbling row: scrobbles queued offline. Short. Used in ScrobblingScreen. */
+"Waiting to send" = "Oczekuje na wysłanie";
+
+/* Scrobbling settings: number of scrobbles queued while offline. Used in ScrobblingScreen. */
+"%lld items will be sent when you're online" = "Elementy (%lld) zostaną wysłane, gdy połączysz się z internetem";
+
+/* ListenBrainz access token field / row. Short. Used in ScrobblingScreen. */
+"User token" = "Token użytkownika";
+
+/* Hint where to find the ListenBrainz token. Used in ScrobblingScreen. */
+"Found on your ListenBrainz profile page" = "Znajdziesz go na stronie swojego profilu ListenBrainz";
+
+/* ListenBrainz status when no user name is known. Used in ScrobblingScreen. */
+"Token saved" = "Zapisano token";
+
+/* Toggle. ListenBrainz is a brand name. Short. Used in ScrobblingScreen. */
+"ListenBrainz scrobbling" = "Scrobbling ListenBrainz";
+
+/* Subtitle of the ListenBrainz toggle. Used in ScrobblingScreen. */
+"Submit listens to ListenBrainz" = "Wysyłaj odsłuchania do ListenBrainz";
+
+/* Toggle: mark a track as loved on the service when liked in the app. Short. Used in ScrobblingScreen. */
+"Love on like" = "Love przy polubieniu";
+
+/* Subtitle of Love on like. Used in ScrobblingScreen. */
+"Love tracks on ListenBrainz when you like them" = "Oznaczaj utwory jako „Love” w ListenBrainz, gdy je polubisz";
+
+/* Button: disconnect a scrobbling service. Short. Used in ScrobblingScreen. */
+"Disconnect" = "Rozłącz";
+
+/* Subtitle of Disconnect. Used in ScrobblingScreen. */
+"Remove your ListenBrainz token from this device" = "Usuń token ListenBrainz z tego urządzenia";
+
+/* Maloja server row. Short. Used in ScrobblingScreen. */
+"Server" = "Serwer";
+
+/* Maloja row subtitle when not connected. Used in ScrobblingScreen. */
+"Submit listens to a self-hosted Maloja server" = "Wysyłaj odsłuchania na własny serwer Maloja";
+
+/* Toggle. Maloja is a brand name. Short. Used in ScrobblingScreen. */
+"Maloja scrobbling" = "Scrobbling Maloja";
+
+/* Subtitle of the Maloja toggle. Used in ScrobblingScreen. */
+"Submit listens to your Maloja server" = "Wysyłaj odsłuchania na Twój serwer Maloja";
+
+/* Subtitle of Disconnect for Maloja. Used in ScrobblingScreen. */
+"Remove your Maloja API key from this device" = "Usuń klucz API Maloja z tego urządzenia";
+
+/* Settings row / screen title: sending listening history to Last.fm etc. Short. Used in ScrobblingScreen, SettingsScreens. */
+"Scrobbling" = "Scrobbling";
+
+/* Alert title; %@ is a service name (Last.fm, ListenBrainz, …). Used in ScrobblingScreen. */
+"Disconnect from %@?" = "Rozłączyć z %@?";
+
+/* Alert message. Used in ScrobblingScreen. */
+"Unsent scrobbles for this service will be discarded." = "Niewysłane scrobble dla tego serwisu zostaną odrzucone.";
+
+/* Scrobbling status; %@ is the user name on the service. Used in ScrobblingScreen. */
+"Connected as %@" = "Połączono jako %@";
+
+/* Scrobbling status. Short. Used in ScrobblingScreen. */
+"Not connected" = "Nie połączono";
+
+/* Status subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Scrobbles go to your %@ profile" = "Scrobble trafiają do Twojego profilu %@";
+
+/* Status subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Connect your %@ account to scrobble tracks" = "Połącz konto %@, aby scrobblować utwory";
+
+/* Button: connect a scrobbling service. Short. Used in ScrobblingScreen. */
+"Connect" = "Połącz";
+
+/* Toggle. Short. Used in ScrobblingScreen. */
+"Enable scrobbling" = "Włącz scrobbling";
+
+/* Subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Scrobble played tracks to %@" = "Scrobbluj odtworzone utwory do %@";
+
+/* Subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Love tracks on %@ when you like them" = "Oznaczaj utwory jako „Love” w %@, gdy je polubisz";
+
+/* Last.fm row: sign in with username and password instead of the browser. Used in ScrobblingScreen. */
+"Sign in with password" = "Zaloguj się hasłem";
+
+/* Subtitle of Sign in with password. Used in ScrobblingScreen. */
+"Use your Last.fm username and password instead" = "Użyj nazwy użytkownika i hasła Last.fm";
+
+/* Last.fm row / editor title: use your own API key. Used in ScrobblingScreen. */
+"Custom API credentials" = "Własne dane uwierzytelniające API";
+
+/* Status subtitle. Used in ScrobblingScreen. */
+"Using your own API key" = "Używany jest Twój klucz API";
+
+/* Subtitle / explanation. Used in ScrobblingScreen. */
+"Use your own Last.fm API key and secret" = "Użyj własnego klucza i sekretu API Last.fm";
+
+/* Toast; first %@ is the service name, second the user name. Used in ScrobblingScreen. */
+"Connected to %@ as %@" = "Połączono z %@ jako %@";
+
+/* Error: the scrobbling session is no longer valid. Used in ScrobblingScreen. */
+"Session expired" = "Sesja wygasła";
+
+/* Button label while signing in. Short. Used in ScrobblingScreen. */
+"Signing in…" = "Logowanie…";
+
+/* Button: sign in to Last.fm. Short. Used in ScrobblingScreen. */
+"Login" = "Zaloguj się";
+
+/* Last.fm sign-in explanation. Used in ScrobblingScreen. */
+"Enter your Last.fm credentials. Your password is sent only to Last.fm." = "Wpisz dane logowania Last.fm. Hasło jest wysyłane tylko do Last.fm.";
+
+/* Text field placeholder / label. Short. Used in ScrobblingScreen, SettingsScreens. */
+"Password" = "Hasło";
+
+/* Toggle in the Last.fm credentials editor. Used in ScrobblingScreen. */
+"Use custom API credentials" = "Używaj własnych danych uwierzytelniających API";
+
+/* Field label / placeholder. Short. Used in ScrobblingScreen. */
+"API key" = "Klucz API";
+
+/* Field label / placeholder. Short. Used in ScrobblingScreen. */
+"API secret" = "Sekret API";
+
+/* Hint below the API secret field. Used in ScrobblingScreen. */
+"Reconnect after saving" = "Po zapisaniu połącz ponownie";
+
+/* Shown while validating a server or token. Short. Used in ScrobblingScreen, SeekBar, SettingsScreens. */
+"Checking…" = "Sprawdzanie…";
+
+/* ListenBrainz editor explanation. Used in ScrobblingScreen. */
+"Submit listens to ListenBrainz. Leave the token empty to disconnect." = "Wysyłaj odsłuchania do ListenBrainz. Zostaw token pusty, aby rozłączyć.";
+
+/* Placeholder. Short. Used in ScrobblingScreen. */
+"Enter token" = "Wpisz token";
+
+/* Editor title / field label: address of a self-hosted API server. Short. Used in ScrobblingScreen, SettingsScreens. */
+"Custom API URL" = "Własny adres URL API";
+
+/* Hint below the custom ListenBrainz URL field. Used in ScrobblingScreen. */
+"Optional; leave empty for the official server" = "Opcjonalnie; zostaw puste dla oficjalnego serwera";
+
+/* Maloja editor explanation. Used in ScrobblingScreen. */
+"Submit listens to a self-hosted Maloja server." = "Wysyłaj odsłuchania na własny serwer Maloja.";
+
+/* Field label. Short. Used in ScrobblingScreen. */
+"Server URL" = "Adres URL serwera";
+
+/* Hint below the Maloja URL field. Used in ScrobblingScreen. */
+"Your Maloja instance URL" = "Adres URL Twojej instancji Maloja";
+
+/* Placeholder. Short. Used in ScrobblingScreen. */
+"Enter API key" = "Wpisz klucz API";
+
+/* Hint below the Maloja API key field. Used in ScrobblingScreen. */
+"Found in your Maloja settings" = "Znajdziesz go w ustawieniach Maloja";
+
+/* Search filter chip / section title. Short. Used in SearchScreen. */
+"Songs" = "Utwory";
+
+/* Search filter chip / section title. Short. Used in SearchScreen. */
+"Playlists" = "Playlisty";
+
+/* Error when the search request failed. Used in SearchScreen. */
+"Search is unavailable right now" = "Wyszukiwanie jest teraz niedostępne";
+
+/* Toast for catalog playlists that the app cannot open. Used in SearchScreen. */
+"This playlist can't be opened in the app" = "Tej playlisty nie można otworzyć w aplikacji";
+
+/* Toast when a linked track failed to load. Used in SearchScreen. */
+"Couldn't open this track" = "Nie udało się otworzyć tego utworu";
+
+/* Search empty state; %@ is the search query. Used in SearchScreen. */
+"No results for “%@”" = "Brak wyników dla „%@”";
+
+/* Search empty state hint. Used in SearchScreen. */
+"Try a different spelling or fewer words." = "Spróbuj innej pisowni lub mniejszej liczby słów.";
+
+/* Search screen idle title. Used in SearchScreen. */
+"Find your music" = "Znajdź swoją muzykę";
+
+/* Search screen idle message. Used in SearchScreen. */
+"Search millions of songs in lossless quality." = "Przeszukuj miliony utworów w jakości bezstratnej.";
+
+/* Section header. Short. Used in SearchScreen. */
+"Recent searches" = "Ostatnie wyszukiwania";
+
+/* Search empty state for the Playlists filter. Used in SearchScreen. */
+"No playlists found." = "Nie znaleziono playlist.";
+
+/* Item type label for a track in the top search result. Short. Used in SearchScreen. */
+"Song" = "Utwór";
+
+/* Search section title: best match. Short. Used in SearchScreen. */
+"Top result" = "Najlepszy wynik";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Account" = "Konto";
+
+/* Fallback name when the signed-in user has no display name. Used in SettingsScreens. */
+"Your account" = "Twoje konto";
+
+/* Settings account row subtitle when signed out. Used in SettingsScreens. */
+"Sync your library and playlists with monochrome.st" = "Synchronizuj bibliotekę i playlisty z monochrome.st";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Display" = "Wygląd";
+
+/* Settings row subtitle for Appearance. Used in SettingsScreens. */
+"Theme, colors and text size" = "Motyw, kolory i rozmiar tekstu";
+
+/* Settings row: app language. Opens the system Settings page for the app. Short. Used in SettingsScreens. */
+"Language" = "Język";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Streaming quality" = "Jakość streamingu";
+
+/* Hint below the streaming quality options. Used in SettingsScreens. */
+"Applies to songs you start after changing it." = "Dotyczy utworów odtwarzanych po zmianie.";
+
+/* Subtitle of the Autoplay setting. Used in SettingsScreens. */
+"Keep playing similar songs when your queue ends" = "Odtwarzaj podobne utwory, gdy kolejka się skończy";
+
+/* Settings toggle title. Short. Used in SettingsScreens. */
+"Like album tracks" = "Polub utwory z albumu";
+
+/* Subtitle of "Like album tracks". "Liked Songs" is the name of the user's liked songs list. Used in SettingsScreens. */
+"Add every song to Liked Songs when you save an album" = "Dodawaj wszystkie utwory do polubionych po zapisaniu albumu";
+
+/* Settings toggle name for remote control between the user's devices. Short. Used in SettingsScreens. */
+"Sync Across Devices" = "Synchronizacja między urządzeniami";
+
+/* Subtitle of Sync Across Devices. Used in SettingsScreens. */
+"Control and switch playback between your signed-in devices" = "Steruj odtwarzaniem i przełączaj je między zalogowanymi urządzeniami";
+
+/* Settings row / editor title: name of this device shown to other devices. Short. Used in SettingsScreens. */
+"Device Name" = "Nazwa urządzenia";
+
+/* Settings row that opens playback options. Used in SettingsScreens. */
+"Speed, crossfade & volume" = "Prędkość, przenikanie i głośność";
+
+/* Subtitle of the playback options row. ReplayGain is a technical name; keep it. Used in SettingsScreens. */
+"Playback speed, gapless, crossfade and ReplayGain" = "Prędkość odtwarzania, odtwarzanie bez przerw, przenikanie i ReplayGain";
+
+/* Subtitle of Blocked content. Used in SettingsScreens. */
+"Manage blocked artists, albums and tracks" = "Zarządzaj zablokowanymi wykonawcami, albumami i utworami";
+
+/* Subtitle of Home page settings. Used in SettingsScreens. */
+"Choose what shows on Home" = "Wybierz, co pokazywać na stronie Start";
+
+/* Subtitle of Audio effects. AutoEQ is a product name. Used in SettingsScreens. */
+"Equalizer, AutoEQ, mono and spatial audio" = "Korektor, AutoEQ, mono i dźwięk przestrzenny";
+
+/* Subtitle of Scrobbling; service names, do not translate them. Used in SettingsScreens. */
+"Last.fm, ListenBrainz, Libre.fm and more" = "Last.fm, ListenBrainz, Libre.fm i inne";
+
+/* Settings row / picker: audio quality used for downloads. Short. Used in SettingsScreens. */
+"Download quality" = "Jakość pobierania";
+
+/* Download quality option: use the streaming quality setting. Used in SettingsScreens. */
+"Same as streaming" = "Taka sama jak streaming";
+
+/* Settings toggle. Short. Used in SettingsScreens. */
+"Download liked songs" = "Pobieraj polubione utwory";
+
+/* Subtitle of "Download liked songs". Used in SettingsScreens. */
+"Keep every liked song available offline" = "Wszystkie polubione utwory zawsze dostępne offline";
+
+/* Settings row: disk cache for cover images. Short. Used in SettingsScreens. */
+"Artwork cache" = "Pamięć podręczna okładek";
+
+/* Shown while computing a storage size. Short. Used in SettingsScreens. */
+"Calculating…" = "Obliczanie…";
+
+/* Artwork cache usage; %@ is a decimal number of megabytes. Used in SettingsScreens. */
+"%@ MB of 256 MB used" = "Użyto %@ MB z 256 MB";
+
+/* Subtitle of the Data settings row. Used in SettingsScreens. */
+"Backups, export formats, cache and local data" = "Kopie zapasowe, formaty eksportu, pamięć podręczna i dane lokalne";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Advanced" = "Zaawansowane";
+
+/* Settings row: custom server address. Short. Used in SettingsScreens. */
+"API URL" = "Adres URL API";
+
+/* API URL value when no custom server is set. Short. Used in SettingsScreens. */
+"Default" = "Domyślny";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"About" = "O aplikacji";
+
+/* About row subtitle; %@ is the app version number. Used in SettingsScreens. */
+"Version %@ · monochrome.st" = "Wersja %@ · monochrome.st";
+
+/* Settings row that opens the donation page. Used in SettingsScreens. */
+"Support Monochrome" = "Wesprzyj Monochrome";
+
+/* Subtitle of Support Monochrome. Used in SettingsScreens. */
+"Monochrome is free and runs on donations." = "Monochrome jest darmowy i utrzymuje się z darowizn.";
+
+/* Screen title / tab name. Short. Used in SettingsScreens. */
+"Settings" = "Ustawienia";
+
+/* Alert message when removing all downloads. Used in SettingsScreens. */
+"Downloaded songs will be removed from this device. Your library isn't affected." = "Pobrane utwory zostaną usunięte z tego urządzenia. Biblioteka pozostanie bez zmian.";
+
+/* Custom API editor explanation. Used in SettingsScreens. */
+"Point the app at your own Monochrome-compatible API. Search, albums, artists and streaming will use it." = "Wskaż własne API zgodne z Monochrome. Będą z niego korzystać wyszukiwanie, albumy, wykonawcy i streaming.";
+
+/* Button: go back to the default API server. Used in SettingsScreens. */
+"Reset to default" = "Przywróć domyślne";
+
+/* Toast after resetting the API URL. Used in SettingsScreens. */
+"Using default API" = "Używane jest domyślne API";
+
+/* Validation error for the API URL field. Used in SettingsScreens. */
+"Enter a valid URL" = "Wpisz prawidłowy adres URL";
+
+/* Toast. Used in SettingsScreens. */
+"API URL saved" = "Zapisano adres URL API";
+
+/* Validation error for the API URL field. Used in SettingsScreens. */
+"Couldn't reach a compatible API at that URL" = "Pod tym adresem nie znaleziono zgodnego API";
+
+/* Device name editor explanation. Used in SettingsScreens. */
+"Shown to your other devices when switching where music plays." = "Widoczna na innych urządzeniach podczas przełączania miejsca odtwarzania muzyki.";
+
+/* Login screen title / button. Short. Used in SettingsScreens. */
+"Create account" = "Załóż konto";
+
+/* Login screen title. Short. Used in SettingsScreens. */
+"Reset password" = "Zresetuj hasło";
+
+/* Password reset explanation. Used in SettingsScreens. */
+"Enter your email and we'll send you a link to set a new password." = "Wpisz adres e-mail, a wyślemy Ci link do ustawienia nowego hasła.";
+
+/* Login screen explanation. Used in SettingsScreens. */
+"Your liked songs, albums, artists, history and playlists stay in sync with monochrome.st." = "Polubione utwory, albumy, wykonawcy, historia i playlisty są synchronizowane z monochrome.st.";
+
+/* Sign-in button. Discord is a brand name. Used in SettingsScreens. */
+"Continue with Discord" = "Kontynuuj przez Discord";
+
+/* Sign-in button; %@ is a provider brand name (Google, GitHub). Used in SettingsScreens. */
+"Continue with %@" = "Kontynuuj przez %@";
+
+/* Divider between social sign-in buttons and the email form. Short. Used in SettingsScreens. */
+"or" = "lub";
+
+/* Text field placeholder. Short. Used in SettingsScreens. */
+"Email" = "E-mail";
+
+/* Password requirement hint on sign-up. Used in SettingsScreens. */
+"At least 8 characters" = "Co najmniej 8 znaków";
+
+/* Button: send the password reset email. Short. Used in SettingsScreens. */
+"Send reset link" = "Wyślij link";
+
+/* Link button on the login screen. Used in SettingsScreens. */
+"Forgot password?" = "Nie pamiętasz hasła?";
+
+/* Link button on the login screen. Used in SettingsScreens. */
+"New here? Create an account" = "Nie masz konta? Załóż je";
+
+/* Link button on the sign-up screen. Used in SettingsScreens. */
+"Already have an account? Sign in" = "Masz już konto? Zaloguj się";
+
+/* Privacy hint below the login form. Used in SettingsScreens. */
+"Your password is sent only to api.monochrome.st." = "Hasło jest wysyłane tylko do api.monochrome.st.";
+
+/* Notice after creating an account. Used in SettingsScreens. */
+"Check your inbox to verify your email, then sign in." = "Sprawdź skrzynkę e-mail, aby zweryfikować adres, a następnie zaloguj się.";
+
+/* Notice after requesting a password reset. Used in SettingsScreens. */
+"If an account exists for that email, a reset link is on its way." = "Jeśli istnieje konto z tym adresem e-mail, wysłaliśmy na niego link do resetowania hasła.";
+
+/* Account screen section header (shown uppercase). Short. Used in SettingsScreens. */
+"Profile" = "Profil";
+
+/* Subtitle of Edit profile. Used in SettingsScreens. */
+"Name, avatar, banner, status, favorite albums and more" = "Nazwa, awatar, baner, status, ulubione albumy i więcej";
+
+/* Account row: open your public profile in the app. Used in SettingsScreens. */
+"View my profile" = "Zobacz mój profil";
+
+/* Account row: open your public profile in the browser. Used in SettingsScreens. */
+"View profile on the web" = "Zobacz profil w przeglądarce";
+
+/* Account screen section header (shown uppercase). Short. Used in SettingsScreens. */
+"Sync" = "Synchronizacja";
+
+/* Account row: sync library with the server now. Short. Used in SettingsScreens. */
+"Sync now" = "Synchronizuj teraz";
+
+/* Account row: delete synced data from the server. Used in SettingsScreens. */
+"Clear cloud data" = "Wyczyść dane w chmurze";
+
+/* Subtitle of Clear cloud data. Used in SettingsScreens. */
+"Remove your synced library, history and playlists from the server" = "Usuń zsynchronizowaną bibliotekę, historię i playlisty z serwera";
+
+/* Account screen section header (shown uppercase). Short. Used in SettingsScreens. */
+"Session" = "Sesja";
+
+/* Button / row: sign out of the account. Short. Used in SettingsScreens. */
+"Sign out" = "Wyloguj się";
+
+/* Subtitle of Sign out. Used in SettingsScreens. */
+"Your library stays on this device" = "Biblioteka pozostanie na tym urządzeniu";
+
+/* Alert title. Used in SettingsScreens. */
+"Sign out?" = "Wylogować się?";
+
+/* Sign-out alert message. Used in SettingsScreens. */
+"Your library and playlists stay on this device but stop syncing until you sign in again." = "Biblioteka i playlisty pozostaną na tym urządzeniu, ale przestaną się synchronizować do ponownego zalogowania.";
+
+/* Toast. Used in SettingsScreens. */
+"Cloud data cleared" = "Wyczyszczono dane w chmurze";
+
+/* Sync status. Short. Used in SettingsScreens. */
+"Syncing…" = "Synchronizowanie…";
+
+/* Sync status; %@ is a relative time such as "5 minutes ago". Used in SettingsScreens. */
+"Last synced %@" = "Ostatnia synchronizacja: %@";
+
+/* Sync status when never synced. Used in SettingsScreens. */
+"Library, history and playlists sync automatically" = "Biblioteka, historia i playlisty synchronizują się automatycznie";
+
+/* Sheet title. Used in SettingsScreens. */
+"Clear cloud data?" = "Wyczyścić dane w chmurze?";
+
+/* Clear cloud data warning. Used in SettingsScreens. */
+"This permanently removes your liked songs, albums, artists, history, playlists and folders from your Monochrome account, then signs you out. This can't be undone." = "Spowoduje to trwałe usunięcie polubionych utworów, albumów, wykonawców, historii, playlist i folderów z Twojego konta Monochrome, a następnie wylogowanie. Tej operacji nie można cofnąć.";
+
+/* Checkbox: also delete local data. Used in SettingsScreens. */
+"Also clear this device" = "Wyczyść też to urządzenie";
+
+/* Error title when a track page fails to load. Used in TrackScreen. */
+"Couldn't load this track" = "Nie udało się wczytać tego utworu";
+
+/* Accessibility label for the button that opens lyrics. Short. Used in TrackScreen. */
+"Lyrics" = "Tekst";
+
+/* Section title: other tracks of the same album. Used in TrackScreen. */
+"More from album" = "Więcej z albumu";
+
+/* Section title. Short. Used in TrackScreen. */
+"Similar tracks" = "Podobne utwory";
+
+/* Toast when the saved sign-in is no longer valid. Used in CoreText. */
+"Your session expired. Sign in again." = "Sesja wygasła. Zaloguj się ponownie.";
+
+/* Toast when signing in through a browser/provider failed. %@ is the reason returned by the sign-in provider (may be English). Used in CoreText. */
+"Sign in failed: %@" = "Logowanie nie powiodło się: %@";
+
+/* Toast after a successful sign-in when the account details could not be loaded. Used in CoreText. */
+"Signed in, but couldn't load your account. Check your connection." = "Zalogowano, ale nie udało się wczytać konta. Sprawdź połączenie.";
+
+/* Error when the browser sign-in (Google, GitHub, …) could not be started. Used in CoreText. */
+"Couldn't start sign in. Try again." = "Nie udało się rozpocząć logowania. Spróbuj ponownie.";
+
+/* Sign-in error for a wrong email address or password. Used in CoreText. */
+"Invalid email or password" = "Nieprawidłowy e-mail lub hasło";
+
+/* Sign-in error when the server rate-limits the user. Used in CoreText. */
+"Too many attempts. Try again in a moment." = "Zbyt wiele prób. Spróbuj ponownie za chwilę.";
+
+/* Generic account error. %lld is the HTTP status code, e.g. 500. Used in CoreText. */
+"Something went wrong (%lld)" = "Coś poszło nie tak (%lld)";
+
+/* Error when the server answered with data the app could not read. Used in CoreText. */
+"Malformed response" = "Nieprawidłowa odpowiedź";
+
+/* Error when the server sent unreadable song data. Used in CoreText. */
+"Malformed track" = "Nieprawidłowe dane utworu";
+
+/* Error when the server sent unreadable album data. Used in CoreText. */
+"Malformed album" = "Nieprawidłowe dane albumu";
+
+/* Error when the server sent unreadable artist data. Used in CoreText. */
+"Malformed artist" = "Nieprawidłowe dane wykonawcy";
+
+/* Error when a network request took too long. Used in CoreText. */
+"Request timed out" = "Przekroczono limit czasu żądania";
+
+/* Error when the device could not reach the server. Used in CoreText. */
+"Couldn't connect. Check your connection." = "Nie udało się połączyć. Sprawdź połączenie.";
+
+/* Generic network request error. Used in CoreText. */
+"Request failed" = "Żądanie nie powiodło się";
+
+/* Network request error. %lld is the HTTP status code, e.g. 404. Used in CoreText. */
+"Request failed (%lld)" = "Żądanie nie powiodło się (%lld)";
+
+/* Error when the playback session could not be set up. %lld is the HTTP status code. Used in CoreText. */
+"Session request failed (%lld)" = "Nie udało się utworzyć sesji (%lld)";
+
+/* Error when the music server is overloaded. Used in CoreText. */
+"Server busy" = "Serwer jest przeciążony";
+
+/* Sync error when the server returned nothing. Used in CoreText. */
+"Empty response from server" = "Pusta odpowiedź serwera";
+
+/* Sync status when the library could not be synced with the account server. Used in CoreText. */
+"Couldn't reach the sync server" = "Nie udało się połączyć z serwerem synchronizacji";
+
+/* Error when the song a mix is based on no longer exists. Used in CoreText. */
+"Track not found" = "Nie znaleziono utworu";
+
+/* Error when an auto-generated mix could not be built. Used in CoreText. */
+"Could not load mix details. No tracks found" = "Nie udało się wczytać szczegółów miksu. Nie znaleziono utworów";
+
+/* Error when a saved mix is gone. Used in CoreText. */
+"Could not load mix details. This mix is no longer available" = "Nie udało się wczytać szczegółów miksu. Ten miks nie jest już dostępny";
+
+/* Error when a song cannot be streamed. %lld is the HTTP status code. Used in CoreText. */
+"No stream available (%lld)" = "Brak dostępnego strumienia (%lld)";
+
+/* Download error: the download was restarted and this attempt dropped. Used in CoreText. */
+"Download restarted" = "Pobieranie uruchomiono ponownie";
+
+/* Download error: the connection dropped while downloading. Used in CoreText. */
+"Download interrupted" = "Pobieranie przerwane";
+
+/* Download error. %lld is the HTTP status code. Used in CoreText. */
+"Download failed (%lld)" = "Pobieranie nie powiodło się (%lld)";
+
+/* Download error when the song's stream format cannot be saved. Used in CoreText. */
+"This stream can't be downloaded" = "Tego strumienia nie można pobrać";
+
+/* Playlist import error. The first %@ is the file format (CSV, JSPF, XSPF, XML, M3U), the second a technical detail (English). Used in CoreText. */
+"Failed to parse %@ file! %@" = "Nie udało się przetworzyć pliku %@. %@";
+
+/* Playlist import error. %@ is the file format (CSV, JSPF, XSPF, XML, M3U). Used in CoreText. */
+"No valid tracks found in the %@ file! Please check the format." = "W pliku %@ nie znaleziono prawidłowych utworów. Sprawdź format.";
+
+/* AutoEQ error when headphone measurement data could not be downloaded. %@ is the headphone model name. Used in CoreText. */
+"Failed to fetch data for %@" = "Nie udało się pobrać danych: %@";
+
+/* AutoEQ error when the chosen target curve is unknown. Used in CoreText. */
+"Invalid target curve" = "Nieprawidłowa krzywa docelowa";
+
+/* Scrobbling error when the user did not finish authorizing the app in the browser. Used in CoreText. */
+"Authorization was not completed" = "Autoryzacja nie została ukończona";
+
+/* Scrobbling error when the entered ListenBrainz token is rejected. Keep "ListenBrainz". Used in CoreText. */
+"Invalid ListenBrainz token" = "Nieprawidłowy token ListenBrainz";
+
+/* Title of an auto-generated mix based on a song or artist. %@ is the song title or artist name. Used in CoreText. */
+"%@ Mix" = "Miks: %@";
+
+/* Separator placed between artist names in a list, e.g. "Artist A, Artist B". Keep the trailing space if your language uses one. Used in CoreText. */
+", " = ", ";
+
+/* Mix description listing some of its artists when there are more. %@ is a list of up to three artist names. Used in CoreText. */
+"%@ and more" = "%@ i inni";
+
+/* Part of a saved playlist's subtitle naming its creator, e.g. "Playlist · by Ann · 12 songs". %@ is the user name. Short. Used in CoreText. */
+"by %@" = "autor: %@";
+
+/* Queue name of a radio station. %@ is the album/artist/song/playlist name it is based on. Used in CoreText. */
+"%@ Radio" = "Radio: %@";
+
+/* First line of the copied list of songs that could not be imported. %@ is the playlist name. Used in CoreText. */
+"Missing songs from %@ import:" = "Brakujące utwory z importu playlisty %@:";
+
+/* Playback speed, e.g. "1.25x". %@ is a localized number. Short. Used in CoreText. */
+"%@x" = "%@x";
+
+/* Codec name used when the lossy codec is unknown, e.g. in the player quality badge. Short. Used in CoreText. */
+"LOSSY" = "STRATNY";
+
+/* Value in the audio quality popup for lossless FLAC audio. FLAC is a format name; do not translate. Used in CoreText. */
+"FLAC (lossless)" = "FLAC (bezstratny)";
+
+/* Row label in the audio quality popup. Short. Used in CoreText. */
+"Bit depth" = "Głębia bitowa";
+
+/* Bit depth value, e.g. "24-bit". %lld is the number of bits. Short. Used in CoreText. */
+"%lld-bit" = "%lld-bitowa";
+
+/* Sample rate value. %@ is a localized number such as "44.1". Short. Used in CoreText. */
+"%@ kHz" = "%@ kHz";
+
+/* Value in the audio quality popup for compressed audio. %@ is a codec name such as AAC. Used in CoreText. */
+"%@ (lossy)" = "%@ (stratny)";
+
+/* Row label in the audio quality popup. Short. Used in CoreText. */
+"Bitrate" = "Bitrate";
+
+/* Audio channel layout with two channels. Short. Used in CoreText. */
+"Stereo" = "Stereo";
+
+/* Audio channel layout with one channel (not the app name). Short. Used in CoreText. */
+"Mono" = "Mono";
+
+/* Audio quality note: playback switched to another stream source after some failed. %lld is how many sources failed. Used in CoreText. */
+"Switched after %lld sources failed" = "Przełączono po błędach źródeł: %lld";
+
+/* Theme name: follows the system light/dark setting. Short. Used in AppearanceScreen. */
+"System" = "Systemowy";
+
+/* Theme name: pure black theme. Short. Used in AppearanceScreen. */
+"Black" = "Czarny";
+
+/* Theme name. Short. Used in AppearanceScreen. */
+"Dark" = "Ciemny";
+
+/* Theme name: light theme. Short. Used in AppearanceScreen. */
+"White" = "Biały";
+
+/* Theme name: blue color theme. Short. Used in AppearanceScreen. */
+"Ocean" = "Ocean";
+
+/* Theme name: purple color theme. Short. Used in AppearanceScreen. */
+"Purple" = "Fioletowy";
+
+/* Theme name: green color theme. Short. Used in AppearanceScreen. */
+"Forest" = "Las";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Red" = "Czerwony";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Orange" = "Pomarańczowy";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Amber" = "Bursztynowy";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Lime" = "Limonkowy";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Green" = "Zielony";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Teal" = "Morski";
+
+/* Accent color name (light blue). Short. Used in AppearanceScreen. */
+"Sky" = "Błękitny";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Blue" = "Niebieski";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Violet" = "Fiołkowy";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Pink" = "Różowy";
+
+/* Player error: the stream could not be verified (playback session check failed). Used in PlayerEngine. */
+"Verification didn't complete" = "Weryfikacja nie została ukończona";
+
+/* Player error: a downloaded file is missing from the device. Used in PlayerEngine. */
+"Download missing" = "Brak pobranego pliku";
+
+/* Player error for any other playback failure. Used in PlayerEngine. */
+"Playback error" = "Błąd odtwarzania";
+
+/* Sign-in error when the user closed the browser sign-in sheet. Used in AccountStore. */
+"Sign-in was cancelled" = "Anulowano logowanie";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.low" = "Niska";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.medium" = "Średnia";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.high" = "Wysoka";
+

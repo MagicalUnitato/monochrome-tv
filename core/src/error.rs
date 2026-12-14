@@ -1,3 +1,4 @@
+use crate::messages::CoreMessage;
 #[derive(Debug, Clone, thiserror::Error, uniffi::Error)]
 #[uniffi(flat_error)]
 pub enum CoreError {
@@ -26,18 +27,18 @@ impl CoreError {
 impl From<reqwest::Error> for CoreError {
     fn from(e: reqwest::Error) -> Self {
         if e.is_decode() {
-            CoreError::Malformed("Malformed response".into())
+            CoreError::Malformed(CoreMessage::MalformedResponse.into())
         } else if e.is_timeout() {
-            CoreError::Network("Request timed out".into())
+            CoreError::Network(CoreMessage::RequestTimedOut.into())
         } else {
-            CoreError::Network("Couldn't connect. Check your connection.".into())
+            CoreError::Network(CoreMessage::ConnectionFailed.into())
         }
     }
 }
 
 impl From<serde_json::Error> for CoreError {
     fn from(_: serde_json::Error) -> Self {
-        CoreError::Malformed("Malformed response".into())
+        CoreError::Malformed(CoreMessage::MalformedResponse.into())
     }
 }
 

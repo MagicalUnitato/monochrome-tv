@@ -1,5 +1,12 @@
 package st.monochrome.app.ui.library
 
+import st.monochrome.app.i18n.savedPlaylistSubtitle
+import st.monochrome.app.i18n.savedMixTitle
+import st.monochrome.app.i18n.savedMixSubtitle
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.pluralStringResource
+import st.monochrome.app.R
+import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -76,7 +83,13 @@ import st.monochrome.app.ui.search.ListRow
 import st.monochrome.app.ui.theme.LocalAccent
 import st.monochrome.app.ui.theme.Mono
 
-private val Tabs = listOf("Liked Tracks", "Albums", "Artists", "Playlists and Mixes", "Downloads")
+private val Tabs = listOf(
+    R.string.library_tab_liked,
+    R.string.library_tab_albums,
+    R.string.library_tab_artists,
+    R.string.library_tab_playlists,
+    R.string.library_tab_downloads,
+)
 
 @Composable
 fun LibraryScreen(contentPadding: PaddingValues) {
@@ -97,9 +110,9 @@ fun LibraryScreen(contentPadding: PaddingValues) {
             Modifier.statusBarsPadding().fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 16.dp, bottom = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("Library", style = MaterialTheme.typography.headlineLarge, modifier = Modifier.weight(1f))
-            IconButton(onClick = { mono.openCollection("history") }) { Icon(Icons.Rounded.History, "Recently played", tint = Mono.Text) }
-            IconButton(onClick = mono.openSettings) { Icon(Icons.Rounded.Settings, "Settings", tint = Mono.Text) }
+            Text(stringResource(R.string.library_title), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.weight(1f))
+            IconButton(onClick = { mono.openCollection("history") }) { Icon(Icons.Rounded.History, stringResource(R.string.collection_history_title), tint = Mono.Text) }
+            IconButton(onClick = mono.openSettings) { Icon(Icons.Rounded.Settings, stringResource(R.string.library_settings), tint = Mono.Text) }
         }
         PinnedRow()
         SecondaryScrollableTabRow(
@@ -122,7 +135,7 @@ fun LibraryScreen(contentPadding: PaddingValues) {
                     onClick = { scope.launch { pager.animateScrollToPage(i) } },
                     selectedContentColor = Mono.Text,
                     unselectedContentColor = Mono.Muted,
-                    text = { Text(title, style = MaterialTheme.typography.titleSmall, maxLines = 1) },
+                    text = { Text(stringResource(title), style = MaterialTheme.typography.titleSmall, maxLines = 1) },
                 )
             }
         }
@@ -152,7 +165,7 @@ private fun AlbumsPage(contentPadding: PaddingValues) {
     val lib by mono.library.state.collectAsStateWithLifecycle()
     if (lib.albums.isEmpty()) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = contentPadding) {
-            item(key = "empty") { MessageState("No liked albums yet.", "Save albums to find them here.", icon = Icons.Rounded.Album) }
+            item(key = "empty") { MessageState(stringResource(R.string.library_albums_empty_title), stringResource(R.string.library_albums_empty_body), icon = Icons.Rounded.Album) }
         }
         return
     }
@@ -175,7 +188,7 @@ private fun ArtistsPage(contentPadding: PaddingValues) {
     val lib by mono.library.state.collectAsStateWithLifecycle()
     if (lib.artists.isEmpty()) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = contentPadding) {
-            item(key = "empty") { MessageState("No liked artists yet.", "Follow artists to find them here.", icon = Icons.Rounded.Person) }
+            item(key = "empty") { MessageState(stringResource(R.string.library_artists_empty_title), stringResource(R.string.library_artists_empty_body), icon = Icons.Rounded.Person) }
         }
         return
     }
@@ -215,13 +228,13 @@ private fun PlaylistsPage(contentPadding: PaddingValues, openFolder: (String) ->
                 Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                PillButton("New playlist", icon = Icons.Rounded.Add) { creating = true }
-                PillButton("New folder", icon = Icons.Rounded.CreateNewFolder) { creatingFolder = true }
+                PillButton(stringResource(R.string.library_new_playlist), icon = Icons.Rounded.Add) { creating = true }
+                PillButton(stringResource(R.string.library_new_folder), icon = Icons.Rounded.CreateNewFolder) { creatingFolder = true }
                 ImportPlaylistButton()
             }
         }
         if (empty) item(key = "empty") {
-            MessageState("No liked playlists or mixes yet.", "Create a playlist or save one to see it here.", icon = Icons.AutoMirrored.Rounded.QueueMusic)
+            MessageState(stringResource(R.string.library_playlists_empty_title), stringResource(R.string.library_playlists_empty_body), icon = Icons.AutoMirrored.Rounded.QueueMusic)
         }
         items(folders, key = { "f:" + it.id }) { f -> FolderRow(f) { openFolder(f.id) } }
         items(pinned, key = { "p:" + it.id }) { p ->
@@ -233,7 +246,7 @@ private fun PlaylistsPage(contentPadding: PaddingValues, openFolder: (String) ->
         if (saved.isNotEmpty()) {
             item(key = "savedHeader") {
                 Text(
-                    "Saved playlists and mixes",
+                    stringResource(R.string.library_saved_header),
                     style = MaterialTheme.typography.titleMedium,
                     color = Mono.Muted,
                     modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 4.dp),
@@ -260,15 +273,20 @@ private fun PlaylistsPage(contentPadding: PaddingValues, openFolder: (String) ->
 private fun SavedRow(item: ItemRef) {
     val mono = LocalMono.current
     val accent = LocalAccent.current
+    val res = LocalResources.current
     ListRow(
         item.artwork,
-        item.title,
-        item.subtitle,
+        if (item.kind == "mix") res.savedMixTitle(item.id, item.title) else item.title,
+        when (item.kind) {
+            "playlist" -> res.savedPlaylistSubtitle(item)
+            "mix" -> res.savedMixSubtitle(item.subtitle)
+            else -> item.subtitle
+        },
         trailing = {
             IconButton(onClick = {
                 mono.library.toggleSaved(item)
-                mono.toast("Removed from Library")
-            }) { Icon(Icons.Rounded.Favorite, "Remove from library", tint = accent) }
+                mono.toast(mono.str(R.string.toast_removed_from_library))
+            }) { Icon(Icons.Rounded.Favorite, stringResource(R.string.action_remove_from_library), tint = accent) }
         },
     ) {
         if (item.kind == "playlist") mono.openPlaylist(item.id)
@@ -279,6 +297,7 @@ private fun SavedRow(item: ItemRef) {
 @Composable
 private fun DownloadsPage(contentPadding: PaddingValues) {
     val mono = LocalMono.current
+    val from = stringResource(R.string.library_tab_downloads)
     val state by mono.downloads.state.collectAsStateWithLifecycle()
     val ready = remember(state.items) { state.items.filter { it.done }.map { it.track } }
     var confirm by remember { mutableStateOf(false) }
@@ -287,8 +306,8 @@ private fun DownloadsPage(contentPadding: PaddingValues) {
         if (state.items.isEmpty()) {
             item(key = "empty") {
                 MessageState(
-                    "No downloads yet.",
-                    "Download songs, albums and playlists to listen offline.",
+                    stringResource(R.string.library_downloads_empty_title),
+                    stringResource(R.string.library_downloads_empty_body),
                     icon = Icons.Rounded.DownloadForOffline,
                 )
             }
@@ -302,19 +321,19 @@ private fun DownloadsPage(contentPadding: PaddingValues) {
             ) {
                 Column(Modifier.weight(1f)) {
                     Text(
-                        "${state.completed} ${if (state.completed == 1) "song" else "songs"} · ${formatBytes(state.totalBytes)}",
+                        stringResource(R.string.library_downloads_summary, pluralStringResource(R.plurals.common_song_count, state.completed, state.completed), formatBytes(state.totalBytes)),
                         style = MaterialTheme.typography.bodyMedium,
                         color = Mono.Muted,
                     )
                     if (state.pending > 0) Text(
-                        "Downloading ${state.pending} more",
+                        pluralStringResource(R.plurals.library_downloads_pending, state.pending, state.pending),
                         style = MaterialTheme.typography.bodySmall,
                         color = Mono.Muted,
                     )
                 }
                 if (ready.isNotEmpty()) {
-                    PillButton("Shuffle", icon = Icons.Rounded.Shuffle) { mono.player.play(ready, shuffle = true, from = "Downloads") }
-                    PillButton("Play", filled = true, icon = Icons.Rounded.PlayArrow) { mono.player.play(ready, from = "Downloads") }
+                    PillButton(stringResource(R.string.action_shuffle), icon = Icons.Rounded.Shuffle) { mono.player.play(ready, shuffle = true, from = from) }
+                    PillButton(stringResource(R.string.action_play), filled = true, icon = Icons.Rounded.PlayArrow) { mono.player.play(ready, from = from) }
                 }
             }
         }
@@ -323,27 +342,27 @@ private fun DownloadsPage(contentPadding: PaddingValues) {
                 Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                if (state.failed > 0) PillButton("Retry ${state.failed} failed", icon = Icons.Rounded.Refresh) { mono.downloads.retryFailed() }
-                if (ready.isNotEmpty()) PillButton("Export", icon = Icons.Rounded.FileDownload) { mono.container.exporter.request(ready.map { it.id }, true) }
-                PillButton("Remove all", icon = Icons.Rounded.DeleteOutline) { confirm = true }
+                if (state.failed > 0) PillButton(pluralStringResource(R.plurals.library_downloads_retry_failed, state.failed, state.failed), icon = Icons.Rounded.Refresh) { mono.downloads.retryFailed() }
+                if (ready.isNotEmpty()) PillButton(stringResource(R.string.library_downloads_export), icon = Icons.Rounded.FileDownload) { mono.container.exporter.request(ready.map { it.id }, true) }
+                PillButton(stringResource(R.string.library_downloads_remove_all), icon = Icons.Rounded.DeleteOutline) { confirm = true }
             }
         }
         items(state.items, key = { it.track.id }) { d ->
             TrackRow(d.track, onClick = {
                 val i = ready.indexOfFirst { it.id == d.track.id }
-                if (i >= 0) mono.player.play(ready, i, from = "Downloads")
-                else mono.player.play(listOf(d.track), from = "Downloads")
+                if (i >= 0) mono.player.play(ready, i, from = from)
+                else mono.player.play(listOf(d.track), from = from)
             })
         }
     }
     if (confirm) ConfirmDialog(
-        "Remove all downloads?",
-        "This frees ${formatBytes(state.totalBytes)}. Songs will no longer be available offline.",
-        "Remove all",
+        stringResource(R.string.library_downloads_remove_all_title),
+        stringResource(R.string.library_downloads_remove_all_body, formatBytes(state.totalBytes)),
+        stringResource(R.string.library_downloads_remove_all),
         onConfirm = {
             confirm = false
             mono.downloads.removeAll()
-            mono.toast("Downloads removed")
+            mono.toast(mono.str(R.string.library_downloads_removed))
         },
         onDismiss = { confirm = false },
         destructive = true,

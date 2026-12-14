@@ -41,8 +41,7 @@ final class PlaybackSettings {
     var speedLabel: String { Self.speedLabel(speed) }
 
     static func speedLabel(_ s: Double) -> String {
-        let r = (s * 100).rounded() / 100
-        return (r == r.rounded() ? String(format: "%.0f", r) : String(format: "%g", r)) + "x"
+        formatSpeed(s)
     }
 
     private func save(_ value: Any, _ key: String) {
@@ -54,7 +53,7 @@ final class PlaybackSettings {
 @MainActor
 @Observable
 final class SleepTimer {
-    static let presets: [(Int, String)] = [(15, "15 min"), (30, "30 min"), (45, "45 min"), (60, "1 hour"), (90, "1.5 hours"), (120, "2 hours")]
+    static let presets: [(Int, String)] = [(15, String(localized: "\(15) min")), (30, String(localized: "\(30) min")), (45, String(localized: "\(45) min")), (60, String(localized: "\(1) hours")), (90, String(localized: "1.5 hours")), (120, String(localized: "\(2) hours"))]
 
     private(set) var endsAt: Date?
     private(set) var atTrackEnd = false
@@ -67,14 +66,14 @@ final class SleepTimer {
     var active: Bool { endsAt != nil || atTrackEnd }
 
     var label: String? {
-        if atTrackEnd { return "END" }
+        if atTrackEnd { return String(localized: "END") }
         guard endsAt != nil else { return nil }
         return remaining >= 3600
             ? String(format: "%d:%02d", remaining / 3600, (remaining % 3600) / 60)
             : String(format: "%d:%02d", remaining / 60, remaining % 60)
     }
 
-    var status: String? { atTrackEnd ? "After this track" : label }
+    var status: String? { atTrackEnd ? String(localized: "After this track") : label }
 
     func set(minutes: Int) {
         atTrackEnd = false
@@ -143,10 +142,10 @@ final class SleepTimer {
     }
 
     static func minutesLabel(_ m: Int) -> String {
-        if m < 60 { return "\(m) minute\(m == 1 ? "" : "s")" }
+        if m < 60 { return String(localized: "\(m) minutes") }
         let h = m / 60, r = m % 60
-        if r == 0 { return "\(h) hour\(h == 1 ? "" : "s")" }
-        return "\(h)h \(r)m"
+        if r == 0 { return String(localized: "\(h) hours") }
+        return String(localized: "\(h)h \(r)m")
     }
 }
 

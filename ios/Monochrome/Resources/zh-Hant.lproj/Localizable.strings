@@ -1,0 +1,2538 @@
+/* Tab bar item / filter chip: home screen. Short. Used in AppModel, HomeScreen. */
+"Home" = "首頁";
+
+/* Tab bar item and screen title; also shown as the playback source ('Next from Search'). Short. Used in AppModel, SearchScreen. */
+"Search" = "搜尋";
+
+/* Tab bar item and screen title: the user's music library. Short. Used in AppModel, LibraryScreen. */
+"Library" = "音樂庫";
+
+/* Toast after signing in; %@ is the user's display name. Used in AppModel. */
+"Signed in as %@" = "已以 %@ 的身分登入";
+
+/* Toast after signing in. Used in AppModel. */
+"Signed in" = "已登入";
+
+/* Toast after signing out. Used in AppModel. */
+"Signed out" = "已登出";
+
+/* Error shown when the sign-in page could not be opened. Used in CoreData. */
+"Couldn't start sign-in" = "無法開始登入";
+
+/* VoiceOver label / error: the download failed. Used in CoreData, Downloads. */
+"Download failed" = "下載失敗";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Original file · .flac" = "原始檔案 · .flac";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Lossless · .m4a" = "無損 · .m4a";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Lossy · .m4a" = "有損 · .m4a";
+
+/* Export format description; keep the file extension. Used in DataTools. */
+"Lossy · .opus" = "有損 · .opus";
+
+/* Fallback album title when an offline track has no album name. Short. Used in DataTools, HomeScreen, Models, TrackMenuExtras. */
+"Album" = "專輯";
+
+/* Toast; %@ is the track title. Used in MenuStore. */
+"Unblocked track: %@" = "已解除封鎖歌曲：%@";
+
+/* Toast; %@ is the track title. Used in MenuStore. */
+"Blocked track: %@" = "已封鎖歌曲：%@";
+
+/* Toast; %@ is the album title. Used in MenuStore. */
+"Unblocked album: %@" = "已解除封鎖專輯：%@";
+
+/* Toast; %@ is the album title. Used in MenuStore. */
+"Blocked album: %@" = "已封鎖專輯：%@";
+
+/* Toast; %@ is the artist name. Used in MenuStore. */
+"Unblocked artist: %@" = "已解除封鎖藝人：%@";
+
+/* Toast; %@ is the artist name. Used in MenuStore. */
+"Blocked artist: %@" = "已封鎖藝人：%@";
+
+/* Fallback when a track or album has no artist name. Used in Models. */
+"Unknown artist" = "未知藝人";
+
+/* Release type label: a single. Short. Used in Models. */
+"Single" = "單曲";
+
+/* Release type label: an EP (extended play). Short. Used in Models. */
+"EP" = "EP";
+
+/* Release type label: a compilation album. Short. Used in Models. */
+"Compilation" = "合輯";
+
+/* Streaming quality option name. Short. Used in Models. */
+"Lossless" = "無損";
+
+/* Streaming quality option name (lowest bitrate). Short. Used in Models. */
+"Data saver" = "省流量";
+
+/* Description of the Lossless streaming quality. Used in Models. */
+"FLAC, up to 24-bit" = "FLAC，最高 24 位元";
+
+/* Description of the High streaming quality. Used in Models. */
+"Compressed, about 320 kbps" = "壓縮格式，約 320 kbps";
+
+/* Description of the Data saver streaming quality. Used in Models. */
+"Compressed, lower bitrate" = "壓縮格式，較低位元率";
+
+/* Error shown when the network request failed. Used in Models. */
+"Connection problem" = "連線問題";
+
+/* Error shown when the requested item does not exist. Used in Models. */
+"Not found" = "找不到";
+
+/* Error shown when the track cannot be streamed. Used in Models. */
+"Stream unavailable" = "無法使用串流";
+
+/* Error shown when the playback session expired. Used in Models. */
+"Playback session expired" = "播放工作階段已過期";
+
+/* Error shown in offline mode when a track is not downloaded. Used in Models. */
+"Not downloaded" = "尚未下載";
+
+/* Sort option: the playlist's own order. Used in PlaylistIO. */
+"Playlist Order" = "播放清單順序";
+
+/* Sort option. Used in PlaylistIO. */
+"Date Added (Newest)" = "加入日期（最新）";
+
+/* Sort option. Used in PlaylistIO. */
+"Date Added (Oldest)" = "加入日期（最舊）";
+
+/* Sort option. Used in PlaylistIO. */
+"Title (A-Z)" = "標題（A-Z）";
+
+/* Sort option. Used in PlaylistIO. */
+"Artist (A-Z)" = "藝人（A-Z）";
+
+/* Sort option. Used in PlaylistIO. */
+"Album (A-Z)" = "專輯（A-Z）";
+
+/* Total length of an album or playlist, hours and minutes. Short. Used in LocalizedFormat. */
+"%lld hr %lld min" = "%lld 小時 %lld 分鐘";
+
+/* Total length of an album or playlist in minutes. Short. Used in LocalizedFormat, PlaybackAudio. */
+"%lld min" = "%lld 分鐘";
+
+/* Number of songs, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld songs" = "%lld 首歌曲";
+
+/* Number of tracks, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld tracks" = "%lld 首歌曲";
+
+/* Number of albums, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld albums" = "%lld 張專輯";
+
+/* Number of playlists, e.g. in a subtitle. Short. Used in LocalizedFormat. */
+"%lld playlists" = "%lld 個播放清單";
+
+/* How many times a track was played (scrobble count). Short. Used in LocalizedFormat. */
+"%lld plays" = "%lld 次播放";
+
+/* Duration in whole hours (sleep timer). Used in PlaybackAudio. */
+"%lld hours" = "%lld 小時";
+
+/* Sleep timer preset (90 minutes). Short. Used in PlaybackAudio. */
+"1.5 hours" = "1.5 小時";
+
+/* Sleep timer badge next to the moon icon meaning playback stops at the end of the song. Very short (≤4 chars ideally). Used in PlaybackAudio. */
+"END" = "結束";
+
+/* Sleep timer status: playback stops after the current song. Used in PlaybackAudio. */
+"After this track" = "播完這首後";
+
+/* Duration in minutes (sleep timer toast). Used in PlaybackAudio. */
+"%lld minutes" = "%lld 分鐘";
+
+/* Compact duration, hours and minutes, e.g. "1h 30m". Very short. Used in PlaybackAudio. */
+"%lldh %lldm" = "%lld 小時 %lld 分";
+
+/* Title of the playback verification banner when the check failed. Used in ChallengeHost. */
+"Couldn't verify playback" = "無法驗證播放";
+
+/* Title of the banner shown while a short anti-abuse check runs before playback. Used in ChallengeHost. */
+"Quick check before playback" = "播放前的快速驗證";
+
+/* Message shown when the playback verification check failed. Used in ChallengeHost. */
+"The check didn't complete. Try again in a moment." = "驗證未完成，請稍後再試。";
+
+/* Button: hide the verification banner. Short. Used in ChallengeHost. */
+"Dismiss" = "關閉";
+
+/* Button: retry the verification check. Short. Used in ChallengeHost. */
+"Try again" = "再試一次";
+
+/* Explicit-content badge shown next to a track. One letter. Short. Used in Components. */
+"E" = "E";
+
+/* Noun: subtitle marking an item as an artist. Short. Used in Components, DetailScreens, HomeScreen, SearchScreen, TrackMenuExtras. */
+"Artist" = "藝人";
+
+/* Button state: all songs are downloaded. Short. Used in Downloads, LibraryScreen, LikedTracksList. */
+"Downloaded" = "已下載";
+
+/* Status / toast / section header: download in progress. Short. Used in Downloads, LibraryScreen, Sheets. */
+"Downloading" = "正在下載";
+
+/* VoiceOver label: track is queued for download. Used in Downloads. */
+"Waiting to download" = "等待下載";
+
+/* Alert title: confirm removing downloaded files. Used in Downloads. */
+"Remove download?" = "要移除下載嗎？";
+
+/* Button: export downloaded audio files to the iOS Files app. Short. Used in Downloads, Sheets. */
+"Export to Files" = "匯出至「檔案」";
+
+/* Toast after deleting a downloaded file. Used in Downloads, Sheets. */
+"Download removed" = "已移除下載";
+
+/* Message of the 'Remove download?' alert. Used in Downloads. */
+"These songs won't be available offline anymore." = "這些歌曲將無法再離線收聽。";
+
+/* VoiceOver label of the download button when some songs are downloaded. %1$lld = downloaded count, %2$lld = total. Used in Downloads. */
+"Download remaining, %lld of %lld downloaded" = "下載其餘歌曲，已下載 %1$lld/%2$lld 首";
+
+/* VoiceOver label of the download button while downloading; %lld is the percentage. Used in Downloads. */
+"Downloading, %lld percent. Tap to cancel" = "正在下載，已完成百分之 %lld。點一下即可取消";
+
+/* Banner at the top when offline mode is on. Used in Downloads. */
+"Offline mode · only downloads play" = "離線模式 · 只能播放已下載的歌曲";
+
+/* Banner at the top when there is no internet connection. Used in Downloads. */
+"No connection · only downloads play" = "沒有網路連線 · 只能播放已下載的歌曲";
+
+/* Accessibility label for the like button when liked. Used in Sheets, TrackScreen. */
+"Remove from Liked Songs" = "從「喜歡的歌曲」中移除";
+
+/* Accessibility label for the like button. Used in Sheets, TrackScreen. */
+"Add to Liked Songs" = "加入「喜歡的歌曲」";
+
+/* Menu action: opens the add-to-playlist sheet. Short. Used in Sheets. */
+"Add to playlist…" = "加入播放清單…";
+
+/* Menu action: retry a failed download. Short. Used in Sheets. */
+"Retry download" = "重試下載";
+
+/* Menu action: delete the downloaded file. Short. Used in Sheets. */
+"Remove download" = "移除下載";
+
+/* Menu action placeholder while the album loads. Short. Used in Sheets. */
+"Loading album…" = "正在載入專輯…";
+
+/* Menu action: add the whole album to a playlist. Short. Used in Sheets. */
+"Add album to playlist…" = "將專輯加入播放清單…";
+
+/* Toast when the album could not be loaded. Used in Sheets. */
+"Couldn't load album" = "無法載入專輯";
+
+/* Menu action: play this track right after the current one. Short. Used in Sheets. */
+"Play next" = "下一首播放";
+
+/* Toast after choosing 'Play next'. Used in Sheets. */
+"Playing next" = "將在下一首播放";
+
+/* Menu/bar action: add to the end of the play queue. Short. Used in Sheets, TrackSelection. */
+"Add to queue" = "加入播放佇列";
+
+/* Toast after adding a track to the queue. Used in Sheets. */
+"Added to queue" = "已加入播放佇列";
+
+/* Menu action: start endless radio based on this item. Short. Used in Sheets. */
+"Start radio" = "開始電台";
+
+/* Menu action: open an auto-generated mix based on this track. Short. Used in Sheets. */
+"Start mix" = "開始混合歌單";
+
+/* Menu action. Short. Used in Sheets. */
+"Go to album" = "前往專輯";
+
+/* Menu action. Short. Used in Sheets. */
+"Go to artist" = "前往藝人";
+
+/* Accessibility label for the share button. Short. Used in Sheets, TrackMenuExtras, TrackScreen. */
+"Share" = "分享";
+
+/* Menu action: stop the running download. Short. Used in Sheets. */
+"Cancel download" = "取消下載";
+
+/* Menu action with progress; %@ is a percentage like 45%. Used in Sheets. */
+"Cancel download · %@" = "取消下載 · %@";
+
+/* Title of the add-to-playlist sheet. The singular form omits the number (one song is being added). Used in Sheets. */
+"Add %lld songs to playlist" = "將 %lld 首歌曲加入播放清單";
+
+/* Shown next to a playlist that already contains the song. Short. Used in Sheets. */
+"Already added" = "已加入";
+
+/* Empty state in the add-to-playlist sheet. Used in Sheets. */
+"You don't have any playlists yet." = "你還沒有任何播放清單。";
+
+/* Toast; %@ is the playlist name. Used in Sheets. */
+"Added to %@" = "已加入「%@」";
+
+/* Toast when the songs were already in the playlist; %@ is the playlist name. Used in Sheets. */
+"Already in %@" = "已在「%@」中";
+
+/* Toast after adding songs to a playlist. %1$lld = number of songs, %2$@ = playlist name. The singular form omits the number. Used in Sheets. */
+"Added %lld songs to %@" = "已將 %lld 首歌曲加入「%@」";
+
+/* Sheet title. Short. Used in Sheets. */
+"Edit playlist" = "編輯播放清單";
+
+/* Button: create the new playlist or folder. Short. Used in Sheets. */
+"Create" = "建立";
+
+/* Form field label: web address of a cover image. Used in Sheets. */
+"Cover image URL" = "封面圖片網址";
+
+/* Hint under the playlist cover URL field. Used in Sheets. */
+"Leave empty to use album covers" = "留空即使用專輯封面";
+
+/* Description of the 'Public' toggle. Used in Sheets. */
+"Anyone with the link can view it" = "任何擁有連結的人都能查看";
+
+/* Sheet title. Short. Used in Sheets. */
+"Edit folder" = "編輯資料夾";
+
+/* Hint under an optional form field. Short. Used in Sheets. */
+"Optional" = "選填";
+
+/* Subtitle: the playlist is in the folder named %@. Short. Used in Sheets. */
+"In %@" = "位於「%@」";
+
+/* Menu action: unpin the item from the Library. Short. Used in Sheets, TrackMenuExtras. */
+"Unpin" = "取消釘選";
+
+/* Menu action: pin the playlist to the top of the Library. Short. Used in Sheets. */
+"Pin to top" = "釘選至頂端";
+
+/* Menu action / section header. Short. Used in Sheets. */
+"Move to folder" = "移至資料夾";
+
+/* Menu action. Short. Used in Sheets. */
+"Move to another folder" = "移至其他資料夾";
+
+/* Menu action; %@ is the folder name. Used in Sheets. */
+"Remove from %@" = "從「%@」移除";
+
+/* Toast; %@ is the folder name. Used in Sheets. */
+"Removed from %@" = "已從「%@」移除";
+
+/* Toast; %@ is the folder name. Used in Sheets. */
+"Moved to %@" = "已移至「%@」";
+
+/* Sheet title; %@ is the folder name. Used in Sheets. */
+"Add to %@" = "加入「%@」";
+
+/* Button: add the selected playlists to the folder. Short. Used in Sheets. */
+"Add" = "加入";
+
+/* Empty state of the add-to-folder sheet. Used in Sheets. */
+"All your playlists are already in this folder." = "你的所有播放清單都已在此資料夾中。";
+
+/* Menu action: copy a share link. Short. Used in TrackMenuExtras. */
+"Copy link" = "複製連結";
+
+/* Toast after copying a share link. Used in TrackMenuExtras. */
+"Link copied to clipboard!" = "已將連結複製到剪貼簿！";
+
+/* Menu action: show track details. Short. Used in TrackMenuExtras. */
+"Track info" = "歌曲資訊";
+
+/* Menu action: stop hiding this track. Short. Used in TrackMenuExtras. */
+"Unblock track" = "解除封鎖歌曲";
+
+/* Menu action: hide this track everywhere. Short. Used in TrackMenuExtras. */
+"Block track" = "封鎖歌曲";
+
+/* Menu action: stop hiding this album. Short. Used in TrackMenuExtras. */
+"Unblock album" = "解除封鎖專輯";
+
+/* Menu action: hide this album everywhere. Short. Used in TrackMenuExtras. */
+"Block album" = "封鎖專輯";
+
+/* Fallback when a track has no album title. Used in TrackMenuExtras. */
+"Unknown Album" = "未知專輯";
+
+/* Menu action: stop hiding this artist. Short. Used in TrackMenuExtras. */
+"Unblock artist" = "解除封鎖藝人";
+
+/* Menu action: hide this artist everywhere. Short. Used in TrackMenuExtras. */
+"Block artist" = "封鎖藝人";
+
+/* Track info field label: track title. Short. Used in TrackMenuExtras. */
+"Title" = "標題";
+
+/* Fallback value in the track info sheet when a field is missing. Short. Used in TrackMenuExtras. */
+"Unknown" = "未知";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Album Artist" = "專輯藝人";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Track Number" = "曲目編號";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Disc Number" = "光碟編號";
+
+/* Track info field label: track length. Short. Used in TrackMenuExtras. */
+"Duration" = "長度";
+
+/* Track info field label. Short. Used in TrackMenuExtras. */
+"Release Date" = "發行日期";
+
+/* Track info value for 'Explicit'. Short. Used in TrackMenuExtras. */
+"Yes" = "是";
+
+/* Track info value for 'Explicit'. Short. Used in TrackMenuExtras. */
+"No" = "否";
+
+/* Track info field label: whether the track has explicit lyrics. Short. Used in TrackMenuExtras. */
+"Explicit" = "兒少不宜";
+
+/* Track info field label: audio quality. Short. Used in TrackMenuExtras. */
+"Quality" = "音質";
+
+/* Track info field label: internal identifier. Short. Used in TrackMenuExtras. */
+"Track ID" = "歌曲 ID";
+
+/* Track info field label: internal identifier. Short. Used in TrackMenuExtras. */
+"Album ID" = "專輯 ID";
+
+/* Audio bitrate in kilobits per second. Short. Used in TrackMenuExtras. */
+"%lld kbps" = "%lld kbps";
+
+/* VoiceOver label of the '…' menu button. Used in TrackMenuExtras. */
+"More options" = "更多選項";
+
+/* Menu action: pin the item to the top of the Library. Short. Used in TrackMenuExtras. */
+"Pin" = "釘選";
+
+/* Toast after pinning an item. Used in TrackMenuExtras. */
+"Pinned to Library" = "已釘選至音樂庫";
+
+/* Toast after unpinning an item. Used in TrackMenuExtras. */
+"Unpinned from Library" = "已從音樂庫取消釘選";
+
+/* Section header: pinned items in the Library. Short. Used in TrackMenuExtras. */
+"Pinned" = "已釘選";
+
+/* Header of the multi-select bar: number of selected tracks. Short. Used in TrackSelection. */
+"%lld selected" = "已選取 %lld 項";
+
+/* Toast after adding the selected tracks to the play queue. Used in TrackSelection. */
+"Added %lld tracks to queue" = "已將 %lld 首歌曲加入播放佇列";
+
+/* Toast after starting downloads of the selected tracks. Used in TrackSelection. */
+"Downloading %lld tracks" = "正在下載 %lld 首歌曲";
+
+/* Bar action: remove selected tracks from Liked Songs. Short. Used in TrackSelection. */
+"Unlike" = "取消喜歡";
+
+/* Bar action (verb): add selected tracks to Liked Songs. Short. Used in TrackSelection. */
+"Like" = "喜歡";
+
+/* Toast. 'Liked Songs' is the name of the user's liked-tracks collection. Used in TrackSelection. */
+"Removed from Liked Songs" = "已從「喜歡的歌曲」中移除";
+
+/* Toast. 'Liked Songs' is the name of the user's liked-tracks collection. Used in TrackSelection. */
+"Added to Liked Songs" = "已加入「喜歡的歌曲」";
+
+/* Sheet title: list of devices (phones, computers, speakers) the user can play music on. Short. Used in DevicesSheet. */
+"Devices" = "裝置";
+
+/* Devices sheet hint when cross-device sync is off. "Sync Across Devices" is the name of a setting. Used in DevicesSheet. */
+"Turn on Sync Across Devices in Settings to control playback on your other devices." = "在「設定」中開啟「跨裝置同步」，即可控制你其他裝置上的播放。";
+
+/* Devices sheet hint while not connected/signed in. Used in DevicesSheet. */
+"Sign in to see your other devices. Connecting…" = "登入後即可查看你的其他裝置。連線中…";
+
+/* Devices sheet hint when only this device is available. Used in DevicesSheet. */
+"Open Monochrome on another device signed in to the same account." = "在其他已登入相同帳號的裝置上開啟 Monochrome。";
+
+/* Device list row; %@ is the device name (e.g. iPhone). Marks the device the user is holding. Used in DevicesSheet. */
+"%@ (this device)" = "%@（此裝置）";
+
+/* Device list: status under the device that is currently playing. Short. Used in DevicesSheet. */
+"Playing" = "播放中";
+
+/* Shown while music plays on another device; %@ is the device name or "another device". Used in DevicesSheet, MiniPlayer. */
+"Playing on %@" = "正在「%@」上播放";
+
+/* Fallback device name used in "Playing on %@" when the name is unknown. Used in DevicesSheet, MiniPlayer. */
+"another device" = "其他裝置";
+
+/* Button: move playback from the remote device to this device. Short. Used in DevicesSheet. */
+"Play here" = "在此播放";
+
+/* Full player header label above the album/playlist name the music comes from. All caps in English. Short. Used in FullPlayer. */
+"PLAYING FROM" = "播放來源";
+
+/* Settings toggle: keep playing similar songs when the queue ends. Short. Used in FullPlayer, QueuePanel, SettingsScreens. */
+"Autoplay" = "自動播放";
+
+/* Full player header: music is playing from the user's manual queue. Short. Used in FullPlayer. */
+"Your queue" = "你的播放佇列";
+
+/* Playback error line in the full player; %@ is the error message. Used in FullPlayer. */
+"%@ · tap play to retry" = "%@ · 點一下播放即可重試";
+
+/* Credit under lyrics; %@ is the lyrics provider name (e.g. LRCLIB). Used in LyricsPanel. */
+"Lyrics from %@" = "歌詞來源：%@";
+
+/* Lyrics panel: the song has no vocals. Short. Used in LyricsPanel. */
+"Instrumental" = "純音樂";
+
+/* Lyrics panel message for instrumental songs. Used in LyricsPanel. */
+"Sit back and enjoy." = "放鬆享受吧。";
+
+/* Lyrics panel empty state title. Used in LyricsPanel. */
+"No lyrics for this song" = "這首歌曲沒有歌詞";
+
+/* Lyrics panel empty state; lrc.red and LRCLIB are lyrics provider names, do not translate them. Used in LyricsPanel. */
+"lrc.red and LRCLIB don't have this one yet." = "lrc.red 和 LRCLIB 目前還沒有這首歌的歌詞。";
+
+/* Lyrics chip: show romanized (Latin-script) lines. Short. Used in LyricsPanel. */
+"Romanization" = "羅馬拼音";
+
+/* Lyrics chip: show English translation of lyric lines. Short. Used in LyricsPanel. */
+"Translate to English" = "翻譯成英文";
+
+/* Lyrics menu section title; %@ is a signed offset like +0.5s. Used in LyricsPanel. */
+"Sync offset %@" = "同步偏移 %@";
+
+/* Lyrics menu: shift lyric timing earlier by half a second. Used in LyricsPanel. */
+"Lyrics earlier (−0.5s)" = "歌詞提前（−0.5 秒）";
+
+/* Lyrics menu: shift lyric timing later by half a second. Used in LyricsPanel. */
+"Lyrics later (+0.5s)" = "歌詞延後（+0.5 秒）";
+
+/* Lyrics menu: reset lyric timing shift to zero. Used in LyricsPanel. */
+"Reset offset" = "重設偏移";
+
+/* Lyrics menu toggle: show Japanese lyrics in romaji (Latin letters). Used in LyricsPanel. */
+"Romaji lyrics" = "羅馬拼音歌詞";
+
+/* Lyrics menu: share synced lyrics as an .lrc file. LRC is a file format, keep it. Used in LyricsPanel. */
+"Share LRC" = "分享 LRC";
+
+/* Lyrics menu: share lyrics as plain text. Used in LyricsPanel. */
+"Share text" = "分享文字";
+
+/* Accessibility label for the lyrics "more" menu button. Used in LyricsPanel. */
+"Lyrics options" = "歌詞選項";
+
+/* Playback settings section header (shown uppercase). Short. Used in PlaybackControls, PlaybackSettingsScreen. */
+"Speed" = "速度";
+
+/* Toggle in the playback speed menu: keep pitch unchanged when speed changes. Used in PlaybackControls. */
+"Preserve pitch" = "保持音高";
+
+/* Accessibility label for the playback speed button. Used in PlaybackControls. */
+"Playback speed" = "播放速度";
+
+/* Title of the sleep timer sheet and accessibility label of its button. Short. Used in PlaybackControls. */
+"Sleep timer" = "睡眠定時器";
+
+/* Sleep timer status; %@ is a countdown like 12:30. Used in PlaybackControls. */
+"%@ remaining" = "剩餘 %@";
+
+/* Sleep timer option: stop playback when the current song ends. Used in PlaybackControls. */
+"End of current track" = "目前歌曲結束時";
+
+/* Toast after choosing "End of current track". Used in PlaybackControls. */
+"Playback will stop after this track" = "播完這首歌曲後將停止播放";
+
+/* Placeholder of a number field for a custom sleep timer length in minutes. Used in PlaybackControls. */
+"Custom minutes" = "自訂分鐘數";
+
+/* Button: apply the custom sleep timer minutes. Short. Used in PlaybackControls. */
+"Set" = "設定";
+
+/* Sleep timer button: extend the timer by this many minutes. Short. Used in PlaybackControls. */
+"+%lld min" = "+%lld 分鐘";
+
+/* Button: cancel the sleep timer. Short. Used in PlaybackControls. */
+"Turn off" = "關閉";
+
+/* Toast after cancelling the sleep timer. Used in PlaybackControls. */
+"Sleep timer turned off" = "已關閉睡眠定時器";
+
+/* Toast; %@ is a duration like "30 minutes", "2 hours" or "1h 30m". Used in PlaybackControls. */
+"Sleep timer set for %@" = "睡眠定時器已設為 %@";
+
+/* Bar action: add selected tracks to a playlist. Short. Used in QueueActions, TrackSelection. */
+"Add to playlist" = "加入播放清單";
+
+/* Queue action chip: like every song in the queue. Short. Used in QueueActions. */
+"Like all" = "全部加入「喜歡」";
+
+/* Toast after clearing the queue. Used in QueueActions. */
+"Queue cleared" = "已清除播放佇列";
+
+/* Toast. Used in QueueActions. */
+"All tracks in queue are already liked" = "播放佇列中的所有歌曲都已加入「喜歡」";
+
+/* Toast after liking all songs in the queue. Used in QueueActions. */
+"Added %lld tracks to Liked" = "已將 %lld 首歌曲加入「喜歡」";
+
+/* Toast. Used in QueueActions. */
+"Queue is already downloaded" = "播放佇列已全部下載";
+
+/* Hint under the Autoplay toggle in the queue. Used in QueuePanel. */
+"Turn on to keep the music going with similar songs when your queue ends." = "開啟後，播放佇列結束時會繼續播放相似的歌曲。";
+
+/* Queue section header: songs the user queued manually. Short. Used in QueuePanel. */
+"Next in queue" = "播放佇列中的下一首";
+
+/* Queue section header; %@ is the album, playlist or other source name. Used in QueuePanel. */
+"Next from %@" = "接下來播放：%@";
+
+/* Queue section header when shuffle is on. Short. Used in QueuePanel. */
+"Up next · Shuffling" = "即將播放 · 隨機播放中";
+
+/* Queue section header. Short. Used in QueuePanel. */
+"Up next" = "即將播放";
+
+/* Subtitle under the Autoplay queue section. Used in QueuePanel. */
+"Similar to what you're playing" = "與正在播放的內容相似";
+
+/* Subtitle under the queue section when a radio station is playing. Short. Used in QueuePanel. */
+"Infinite radio" = "無限電台";
+
+/* Audio quality popover row label: where the stream comes from. Short. Used in SeekBar. */
+"Source" = "來源";
+
+/* Audio quality popover value: source chosen automatically. Short. Used in SeekBar. */
+"Auto" = "自動";
+
+/* Audio quality popover row label: audio codec/format. Short. Used in SeekBar. */
+"Format" = "格式";
+
+/* Section title; %@ is an artist name. Used in AlbumSections. */
+"More from %@" = "更多 %@ 的作品";
+
+/* Section title; %@ is an artist name. Used in AlbumSections. */
+"EPs & Singles from %@" = "%@ 的 EP 與單曲";
+
+/* Section title. Short. Used in AlbumSections, ArtistSections. */
+"Similar artists" = "相似藝人";
+
+/* Section title. Short. Used in AlbumSections. */
+"Similar albums" = "相似專輯";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Theme" = "主題";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Colors" = "色彩";
+
+/* Appearance toggle: tint UI with artwork colors. Short. Used in AppearanceScreen. */
+"Dynamic colors" = "動態色彩";
+
+/* Subtitle of Dynamic colors. Used in AppearanceScreen. */
+"Tint the player and pages with colors from the artwork" = "依封面的色彩調整播放器和頁面的色調";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Text size" = "文字大小";
+
+/* Label / accessibility label of the font size slider. Short. Used in AppearanceScreen. */
+"Font size" = "字型大小";
+
+/* Sample letter shown at both ends of the font size slider (small and large). Use a typical letter of your script. Short. Used in AppearanceScreen. */
+"A" = "字";
+
+/* Font size preview text. Used in AppearanceScreen. */
+"Songs, albums and playlists will look like this." = "歌曲、專輯和播放清單會像這樣顯示。";
+
+/* Button: reset font size to the default. Used in AppearanceScreen. */
+"Reset to 100%" = "重設為 100%";
+
+/* Appearance section header (shown uppercase). Short. Used in AppearanceScreen. */
+"Player" = "播放器";
+
+/* Appearance toggle. Short. Used in AppearanceScreen. */
+"Square album cover" = "方形專輯封面";
+
+/* Subtitle of Square album cover. Used in AppearanceScreen. */
+"Show the cover without rounded corners in the full player" = "在完整播放器中以直角顯示封面";
+
+/* Settings row and screen title: theme, colors, text size. Short. Used in AppearanceScreen, SettingsScreens. */
+"Appearance" = "外觀";
+
+/* Appearance setting: highlight color. Short. Used in AppearanceScreen. */
+"Accent color" = "強調色";
+
+/* Accent color explanation when dynamic colors are on. Used in AppearanceScreen. */
+"Used when there's no artwork. Turn off dynamic colors to use it everywhere." = "沒有封面時使用。關閉動態色彩即可在所有地方使用。";
+
+/* Accent color explanation when dynamic colors are off. Used in AppearanceScreen. */
+"Used for the player, playing songs and highlights" = "用於播放器、正在播放的歌曲和醒目標示";
+
+/* Accessibility label: use the theme's own accent color. Used in AppearanceScreen. */
+"Theme default" = "主題預設";
+
+/* Accessibility label of the custom color picker. Used in AppearanceScreen. */
+"Custom accent color" = "自訂強調色";
+
+/* Sample text in theme preview tiles. Use a typical sample of your script. Short. Used in AppearanceScreen. */
+"Aa" = "文字";
+
+/* Artist popularity percentage, e.g. "73% Popularity". Short. Used in ArtistSections. */
+"%lld%% Popularity" = "熱門度 %lld%%";
+
+/* Button: opens the full artist biography. Short. Used in ArtistSections. */
+"Read more" = "閱讀更多";
+
+/* Menu label grouping an artist's website links. Short. Used in ArtistSections. */
+"Websites" = "網站";
+
+/* Accessibility label for the menu with more artist links. Used in ArtistSections. */
+"More links" = "更多連結";
+
+/* Sheet title. Used in ArtistSections. */
+"Artist Biography" = "藝人簡介";
+
+/* Credit under an artist biography; %@ is the source name (e.g. Wikipedia). Used in ArtistSections. */
+"Source: %@" = "來源：%@";
+
+/* Section title: the artist's most popular tracks. Short. Used in ArtistSections. */
+"Popular" = "熱門";
+
+/* Button: shows more tracks. Short. Used in ArtistSections. */
+"Show more" = "顯示更多";
+
+/* Button: loads more tracks. Short. Used in ArtistSections, SearchScreen. */
+"Load more" = "載入更多";
+
+/* Button: shows fewer tracks. Short. Used in ArtistSections. */
+"Show less" = "顯示較少";
+
+/* Section title on an artist page: their music in your library. Used in ArtistSections. */
+"In your library" = "在你的音樂庫中";
+
+/* Accessibility value of a collapsible section. Short. Used in ArtistSections. */
+"Expanded" = "已展開";
+
+/* Accessibility value of a collapsible section. Short. Used in ArtistSections. */
+"Collapsed" = "已收合";
+
+/* Button: opens the sheet to download all of an artist's releases. Used in ArtistSections. */
+"Download discography" = "下載所有作品";
+
+/* Sheet title. Used in ArtistSections. */
+"Download Discography" = "下載所有作品";
+
+/* %@ is an artist name. Used in ArtistSections. */
+"Select which releases to download for %@:" = "選擇要下載的 %@ 作品類型：";
+
+/* Section header (shown uppercase). Short. Used in ArtistSections, BlockedContentScreen, DetailScreens, LibraryScreen, SearchScreen. */
+"Albums" = "專輯";
+
+/* Checkbox label: release type. Short. Used in ArtistSections. */
+"EPs" = "EP";
+
+/* Checkbox label: release type. Short. Used in ArtistSections. */
+"Singles" = "單曲";
+
+/* Error in the discography sheet. Used in ArtistSections. */
+"Couldn't load releases." = "無法載入作品。";
+
+/* Button. Short. Used in ArtistSections, AudioEffectsScreen, BlockedContentScreen, DataScreen, DetailScreens, Downloads, LibraryScreen, PlaylistImport, ScrobblingScreen, SettingsScreens, Sheets. */
+"Cancel" = "取消";
+
+/* Button: starts downloading. Short. Used in ArtistSections, Downloads, LyricsPanel, QueueActions, Sheets, TrackSelection. */
+"Download" = "下載";
+
+/* Toast. Used in ArtistSections. */
+"Please select at least one type of release to download." = "請至少選擇一種要下載的作品類型。";
+
+/* Toast. Used in ArtistSections. */
+"Nothing to download" = "沒有可下載的內容";
+
+/* Toast after starting downloads. Used in ArtistSections, Downloads, LikedTracksList, QueueActions. */
+"Downloading %lld songs" = "正在下載 %lld 首歌曲";
+
+/* EQ band frequency; %@ is a number like "1k" or "250". Short. Used in AudioEffectsScreen. */
+"%@ Hz" = "%@ Hz";
+
+/* EQ band slider label. Short. Used in AudioEffectsScreen. */
+"Frequency" = "頻率";
+
+/* EQ band slider label: Q factor (filter width). Usually kept as "Q". Very short. Used in AudioEffectsScreen. */
+"Q" = "Q";
+
+/* Button. Short. Used in AudioEffectsScreen. */
+"Disable band" = "停用頻段";
+
+/* Button. Short. Used in AudioEffectsScreen. */
+"Enable band" = "啟用頻段";
+
+/* Button. Short. Used in AudioEffectsScreen, Downloads, QueuePanel. */
+"Remove" = "移除";
+
+/* Abbreviation of "Peaking" EQ filter type. Very short (2-3 letters). Used in AudioEffectsScreen. */
+"PK" = "PK";
+
+/* Abbreviation of "Low shelf" EQ filter type. Very short (2-3 letters). Used in AudioEffectsScreen. */
+"LS" = "LS";
+
+/* Abbreviation of "High shelf" EQ filter type. Very short (2-3 letters). Used in AudioEffectsScreen. */
+"HS" = "HS";
+
+/* EQ filter type. Short. Used in AudioEffectsScreen. */
+"Peaking" = "峰值";
+
+/* EQ filter type. Short. Used in AudioEffectsScreen. */
+"Low shelf" = "低頻擱架";
+
+/* EQ filter type. Short. Used in AudioEffectsScreen. */
+"High shelf" = "高頻擱架";
+
+/* Audio effects section header and toggle. Short. Used in AudioEffectsScreen. */
+"Equalizer" = "等化器";
+
+/* Subtitle of the Equalizer toggle. AutoEQ is a product name. Used in AudioEffectsScreen. */
+"Graphic and parametric EQ with presets and AutoEQ" = "圖形和參數式 EQ，附預設和 AutoEQ";
+
+/* Equalizer toggle: automatically lower volume. Short. Used in AudioEffectsScreen. */
+"Auto preamp" = "自動前級增益";
+
+/* Subtitle of Auto preamp. Used in AudioEffectsScreen. */
+"Lower the volume to leave headroom for boosts" = "降低音量，為提升的頻段保留餘裕";
+
+/* Equalizer slider: gain before the EQ. Short. Used in AudioEffectsScreen. */
+"Preamp" = "前級增益";
+
+/* Equalizer: number of EQ frequency bands. Short. Used in AudioEffectsScreen. */
+"Bands" = "頻段";
+
+/* Button: add an EQ band. Short. Used in AudioEffectsScreen. */
+"Add band" = "新增頻段";
+
+/* Button: reset to default. Short. Used in AudioEffectsScreen, DataScreen, PlaybackSettingsScreen. */
+"Reset" = "重設";
+
+/* Section header for saved EQ profiles (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Saved profiles" = "已儲存的設定檔";
+
+/* Saved EQ profile subtitle; %@ is a gain like "-3.5 dB". Used in AudioEffectsScreen. */
+"%lld bands · %@ preamp" = "%lld 個頻段 · 前級增益 %@";
+
+/* Button: save the current EQ as a named profile. Used in AudioEffectsScreen. */
+"Save current as profile" = "將目前設定儲存為設定檔";
+
+/* Audio effects section header (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Channels" = "聲道";
+
+/* Audio effects toggle. Short. Used in AudioEffectsScreen. */
+"Mono audio" = "單聲道音訊";
+
+/* Subtitle of Mono audio. Used in AudioEffectsScreen. */
+"Combine left and right channels" = "合併左右聲道";
+
+/* Audio effects section header (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Spatial" = "空間";
+
+/* Audio effects toggle for headphone spatial processing. Short. Used in AudioEffectsScreen. */
+"Spatial DSP" = "空間 DSP";
+
+/* Subtitle of Spatial DSP. Used in AudioEffectsScreen. */
+"Crossfeed and stereo width for headphones" = "耳機專用的交叉饋送和立體聲寬度";
+
+/* Audio effects toggle: blend left and right channels like speakers. Short. Used in AudioEffectsScreen. */
+"Crossfeed" = "交叉饋送";
+
+/* Subtitle of Crossfeed. Used in AudioEffectsScreen. */
+"Simulate speaker presentation on headphones" = "在耳機上模擬喇叭的聆聽效果";
+
+/* Streaming quality option (about 320 kbps). Short. */
+"High" = "高";
+
+/* Audio effects toggle. Short. Used in AudioEffectsScreen. */
+"Stereo width" = "立體聲寬度";
+
+/* Subtitle of Stereo width. Used in AudioEffectsScreen. */
+"Adjust spatial width (0 = mono, 1 = neutral, 2 = wide)" = "調整空間寬度（0 = 單聲道，1 = 中性，2 = 寬廣）";
+
+/* Slider label for stereo width. Short. Used in AudioEffectsScreen. */
+"Width amount" = "寬度";
+
+/* Settings row / screen title for equalizer and DSP. Short. Used in AudioEffectsScreen, SettingsScreens. */
+"Audio effects" = "音效";
+
+/* Alert title: name a new EQ profile. Used in AudioEffectsScreen. */
+"Save profile" = "儲存設定檔";
+
+/* Text field placeholder. Short. Used in AudioEffectsScreen. */
+"Profile name" = "設定檔名稱";
+
+/* Button: save changes. Short. Used in AudioEffectsScreen, ProfileEditor, ScrobblingScreen, SettingsScreens, Sheets. */
+"Save" = "儲存";
+
+/* Toast after saving an EQ profile. Used in AudioEffectsScreen, ProfileEditor. */
+"Profile saved" = "已儲存";
+
+/* AutoEQ section explanation. AutoEq is a product name. Used in AudioEffectsScreen. */
+"Correct your headphones' frequency response to a target curve using AutoEq measurements." = "使用 AutoEq 測量資料，將耳機的頻率響應校正至目標曲線。";
+
+/* Headphone type (earbuds/IEMs). Short. Used in AudioEffectsScreen. */
+"In-ear" = "入耳式";
+
+/* Headphone type. Short. Used in AudioEffectsScreen. */
+"Over-ear" = "耳罩式";
+
+/* Button: apply the AutoEQ correction again. Short. Used in AudioEffectsScreen. */
+"Re-apply" = "重新套用";
+
+/* AutoEQ option: target frequency curve (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Target" = "目標";
+
+/* AutoEQ option: number of filters (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Filter bands" = "濾波器頻段";
+
+/* AutoEQ option: highest corrected frequency (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Max Hz" = "最高 Hz";
+
+/* AutoEQ option (shown uppercase). Short. Used in AudioEffectsScreen. */
+"Sample rate" = "取樣率";
+
+/* Search field placeholder. Used in AudioEffectsScreen. */
+"Search headphone model" = "搜尋耳機型號";
+
+/* Filter chip: show all headphone types. Short. Used in AudioEffectsScreen, HomeScreen, SearchScreen. */
+"All" = "全部";
+
+/* List header for popular headphones (already uppercase). Short. Used in AudioEffectsScreen. */
+"POPULAR" = "熱門";
+
+/* AutoEQ status; %@ is the headphone model. Used in AudioEffectsScreen. */
+"Loading %@…" = "正在載入 %@…";
+
+/* AutoEQ status after applying a headphone correction; %@ is the headphone model. Used in AudioEffectsScreen. */
+"Applied %lld bands for %@" = "已為 %2$@ 套用 %1$lld 個頻段";
+
+/* AutoEQ status. Used in AudioEffectsScreen. */
+"No correction needed" = "不需要校正";
+
+/* AutoEQ error; %@ is the headphone model. Used in AudioEffectsScreen. */
+"Couldn't load measurements for %@" = "無法載入 %@ 的測量資料";
+
+/* Empty state title. Used in BlockedContentScreen. */
+"No blocked content" = "沒有已封鎖的內容";
+
+/* Empty state message on the blocked content screen. Used in BlockedContentScreen. */
+"Blocked artists, albums and tracks are hidden from search, recommendations and your queue." = "已封鎖的藝人、專輯和歌曲不會出現在搜尋、推薦和播放佇列中。";
+
+/* Section header (shown uppercase). Short. Used in BlockedContentScreen, LibraryScreen, SearchScreen. */
+"Artists" = "藝人";
+
+/* Section header (shown uppercase). Short. Used in BlockedContentScreen. */
+"Tracks" = "歌曲";
+
+/* Settings row / screen title: artists, albums and tracks the user blocked. Short. Used in BlockedContentScreen, SettingsScreens. */
+"Blocked content" = "已封鎖的內容";
+
+/* Toolbar button: unblock everything. Short. Used in BlockedContentScreen. */
+"Clear all" = "全部清除";
+
+/* Alert title. Used in BlockedContentScreen. */
+"Clear all blocked content?" = "要清除所有已封鎖的內容嗎？";
+
+/* Destructive alert button. Short. Used in BlockedContentScreen. */
+"Unblock all" = "全部解除封鎖";
+
+/* Toast. Used in BlockedContentScreen. */
+"All content unblocked" = "已解除封鎖所有內容";
+
+/* Alert message. Used in BlockedContentScreen. */
+"Are you sure you want to unblock all artists, albums, and tracks?" = "確定要解除封鎖所有藝人、專輯和歌曲嗎？";
+
+/* Button: unblock one item. Short. Used in BlockedContentScreen. */
+"Unblock" = "解除封鎖";
+
+/* Toast; %@ is the name of an artist, album or track. Used in BlockedContentScreen. */
+"Unblocked %@" = "已解除封鎖「%@」";
+
+/* Data screen section header (shown uppercase). Short. Used in DataScreen. */
+"Backups" = "備份";
+
+/* Data screen row. Short. Used in DataScreen. */
+"Library Backup" = "音樂庫備份";
+
+/* Subtitle of Library Backup. Used in DataScreen. */
+"Export or import your library and history as JSON" = "以 JSON 格式匯出或匯入你的音樂庫和播放紀錄";
+
+/* Button. Short. Used in DataScreen, LibraryScreen. */
+"Export" = "匯出";
+
+/* Button. Short. Used in DataScreen, PlaylistImport. */
+"Import" = "匯入";
+
+/* Data screen row. Short. Used in DataScreen. */
+"Settings Backup" = "設定備份";
+
+/* Subtitle of Settings Backup. Used in DataScreen. */
+"Export or import all app settings as JSON" = "以 JSON 格式匯出或匯入所有 App 設定";
+
+/* Data screen section header (shown uppercase). Short. Used in DataScreen. */
+"Exported files" = "匯出的檔案";
+
+/* Hint below export formats. Used in DataScreen. */
+"Lossless downloads are converted when you export them. Other downloads keep their format." = "無損下載會在匯出時轉換格式，其他下載則保留原本的格式。";
+
+/* Data screen row / picker: size of artwork embedded in exported files. Short. Used in DataScreen. */
+"Cover Art Size" = "封面圖片大小";
+
+/* Subtitle; the numbers are width and height in pixels. Used in DataScreen. */
+"%dx%d · Size of embedded cover art" = "%1$dx%1$d · 內嵌封面圖片的大小";
+
+/* Data screen row. Used in DataScreen. */
+"Export all downloads" = "匯出所有下載內容";
+
+/* Subtitle when there are no downloads. Used in DataScreen. */
+"No downloaded songs yet" = "還沒有已下載的歌曲";
+
+/* Data settings row subtitle: export every downloaded song to the Files app. Used in DataScreen. */
+"Save %lld songs to Files, one folder per album" = "將 %lld 首歌曲儲存至「檔案」，每張專輯一個資料夾";
+
+/* Settings section header (shown uppercase). Short. Used in DataScreen, SettingsScreens. */
+"Storage" = "儲存空間";
+
+/* Data screen row. Short. Used in DataScreen. */
+"Cache" = "快取";
+
+/* Cache row subtitle while measuring. Used in DataScreen. */
+"Artwork and audio · Calculating…" = "圖片和音訊 · 計算中…";
+
+/* Cache row subtitle; %@ is a size like "12 MB". Used in DataScreen. */
+"Artwork and audio · %@" = "圖片和音訊 · %@";
+
+/* Button. Short. Used in DataScreen. */
+"Clear Cache" = "清除快取";
+
+/* Data screen row (destructive). Used in DataScreen. */
+"Reset local data" = "重設本機資料";
+
+/* Subtitle of Reset local data. Used in DataScreen. */
+"Clear settings, cache, downloads and library on this device. Cloud-synced data will not be affected." = "清除此裝置上的設定、快取、下載內容和音樂庫。雲端同步的資料不受影響。";
+
+/* Settings row / screen title: backups, export and local data. Short. Used in DataScreen, SettingsScreens. */
+"Data" = "資料";
+
+/* Alert title. Used in DataScreen. */
+"Reset Local Data" = "重設本機資料";
+
+/* Alert message. Used in DataScreen. */
+"This will clear all local data including settings, cache, and library. Cloud-synced data will not be affected.\n\nAre you sure you want to continue?" = "這會清除所有本機資料，包括設定、快取和音樂庫。雲端同步的資料不受影響。\n\n確定要繼續嗎？";
+
+/* Toast. Used in DataScreen. */
+"Library exported" = "已匯出音樂庫";
+
+/* Toast. Used in DataScreen. */
+"Settings exported" = "已匯出設定";
+
+/* Toast. Used in DataScreen. */
+"Couldn't create the backup" = "無法建立備份";
+
+/* Toast. Used in DataScreen. */
+"Library imported successfully!" = "已成功匯入音樂庫！";
+
+/* Toast. Used in DataScreen. */
+"Failed to import library. Please check the file format." = "無法匯入音樂庫，請檢查檔案格式。";
+
+/* Toast. Used in DataScreen. */
+"Settings imported successfully!" = "已成功匯入設定！";
+
+/* Toast. Used in DataScreen. */
+"Failed to import settings. Please check the file format." = "無法匯入設定，請檢查檔案格式。";
+
+/* Toast after clearing a cache. Used in DataScreen, SettingsScreens. */
+"Cache cleared" = "已清除快取";
+
+/* Toast. Used in DataScreen. */
+"Local data reset" = "已重設本機資料";
+
+/* Export progress pill; %@ is a percentage like "40%". Used in DataScreen. */
+"Preparing export · %@" = "正在準備匯出 · %@";
+
+/* Toast after exporting downloaded songs to Files. The singular form intentionally has no number. Used in DataScreen. */
+"Exported %lld songs" = "已匯出 %lld 首歌曲";
+
+/* Toast. Used in DataScreen. */
+"Couldn't export downloads" = "無法匯出下載內容";
+
+/* Message shown under a load error. Used in DetailScreens, ProfileScreen, SearchScreen, TrackScreen. */
+"Check your connection and try again." = "請檢查網路連線，然後再試一次。";
+
+/* Button. Short. Used in DetailScreens, HomeExtras, LibraryScreen, MixScreen, ProfileScreen, ScrobblingScreen, SearchScreen, TrackScreen. */
+"Retry" = "重試";
+
+/* Error title when an album page fails to load. Used in DetailScreens. */
+"Couldn't load this album" = "無法載入此專輯";
+
+/* Toast after removing an item from the library. Used in DetailScreens, LibraryScreen, MixScreen. */
+"Removed from Library" = "已從音樂庫移除";
+
+/* Toast after saving an album and also liking its songs. Used in DetailScreens. */
+"Saved to Library and liked %lld songs" = "已儲存至音樂庫，並喜歡 %lld 首歌曲";
+
+/* Toast after saving an item to the library. Used in DetailScreens, MixScreen. */
+"Saved to Library" = "已儲存至音樂庫";
+
+/* Accessibility label for the saved-album button. Used in DetailScreens. */
+"Remove album from Library" = "從音樂庫移除專輯";
+
+/* Accessibility label for the save-album button. Used in DetailScreens. */
+"Save album to Library" = "將專輯儲存至音樂庫";
+
+/* Header above the tracks of one disc of a multi-disc album. Short. Used in DetailScreens. */
+"Disc %lld" = "光碟 %lld";
+
+/* Album page footer; %@ is a year. Used in DetailScreens. */
+"Originally released %@" = "最初發行於 %@ 年";
+
+/* Error title when an artist page fails to load. Used in DetailScreens. */
+"Couldn't load this artist" = "無法載入此藝人";
+
+/* Button state: you follow this artist. Short. Used in DetailScreens. */
+"Following" = "追蹤中";
+
+/* Button: follow this artist. Short. Used in DetailScreens. */
+"Follow" = "追蹤";
+
+/* Section title on an artist page. Short. Used in DetailScreens. */
+"Singles & EPs" = "單曲與 EP";
+
+/* Section title on an artist page. Short. Used in DetailScreens. */
+"Compilations" = "合輯";
+
+/* Title of the collection of songs the user liked. Used in DetailScreens, HomeScreen. */
+"Liked Songs" = "喜歡的歌曲";
+
+/* Title of the listening-history collection. Used in DetailScreens. */
+"Recently played" = "最近播放";
+
+/* Button: clear the cache. Short. Used in DetailScreens, QueueActions, QueuePanel, SearchScreen, SettingsScreens, TrackSelection. */
+"Clear" = "清除";
+
+/* Empty state title for liked songs. Used in DetailScreens. */
+"Songs you like will appear here" = "你喜歡的歌曲會顯示在這裡";
+
+/* Empty state hint for liked songs. Used in DetailScreens. */
+"Tap the heart in the player to save a song." = "點一下播放器中的愛心即可儲存歌曲。";
+
+/* Empty state title for listening history. Used in DetailScreens. */
+"Nothing played yet" = "還沒有播放任何內容";
+
+/* Empty state message for listening history. Used in DetailScreens. */
+"Your listening history stays on this device." = "你的收聽紀錄只會保留在此裝置上。";
+
+/* Error title when a playlist fails to load. Used in DetailScreens. */
+"Couldn't load playlist" = "無法載入播放清單";
+
+/* Error title. Used in DetailScreens. */
+"Playlist not found" = "找不到播放清單";
+
+/* Explains why a playlist was not found. Used in DetailScreens. */
+"It may be private or deleted." = "這可能是私人播放清單，或已被刪除。";
+
+/* Button: navigates back. Short. Used in DetailScreens, ProfileScreen. */
+"Go back" = "返回";
+
+/* Empty state title. Used in DetailScreens. */
+"This playlist is empty" = "此播放清單是空的";
+
+/* "Add to playlist" is the name of a song menu action; translate it the same way. Used in DetailScreens. */
+"Long-press any song and choose Add to playlist." = "長按任何歌曲，然後選擇「加入播放清單」。";
+
+/* Noun: subtitle marking an item as a playlist. Short. Used in DetailScreens, HomeScreen, SearchScreen, Sheets. */
+"Playlist" = "播放清單";
+
+/* Button: deletes the playlist. Short. Used in DetailScreens, LibraryScreen. */
+"Delete" = "刪除";
+
+/* Toast. Used in DetailScreens. */
+"Playlist deleted" = "已刪除播放清單";
+
+/* Button: makes the playlist public. Short. Used in DetailScreens. */
+"Make public" = "設為公開";
+
+/* Button / title: sign in to a Monochrome account. Short. Used in DetailScreens, SettingsScreens. */
+"Sign in" = "登入";
+
+/* Delete-playlist alert message; %@ is the playlist name. Used in DetailScreens. */
+"\"%@\" will be removed from all your devices." = "「%@」將從你的所有裝置中移除。";
+
+/* Alert message before sharing a private playlist. Used in DetailScreens. */
+"Only public playlists can be opened from a link. Anyone with the link will be able to view it." = "只有公開的播放清單才能透過連結開啟。任何擁有連結的人都能查看。";
+
+/* Alert message when sharing while signed out. Used in DetailScreens. */
+"Playlists are shared from your Monochrome account. Sign in so the link works for others." = "播放清單是透過你的 Monochrome 帳號分享的。登入後，其他人才能使用這個連結。";
+
+/* Alert title. Used in DetailScreens. */
+"Delete playlist?" = "要刪除播放清單嗎？";
+
+/* Alert title. Used in DetailScreens. */
+"Make playlist public?" = "要將播放清單設為公開嗎？";
+
+/* Alert title. Used in DetailScreens. */
+"Sign in to share" = "登入以分享";
+
+/* Playlist visibility: anyone can view it. Short. Used in DetailScreens, PlaylistImport, Sheets. */
+"Public" = "公開";
+
+/* Playlist visibility: only you can view it. Short. Used in DetailScreens. */
+"Private" = "私人";
+
+/* Accessibility label for the saved-playlist button. Used in DetailScreens, LibraryScreen. */
+"Remove from Library" = "從音樂庫移除";
+
+/* Accessibility label for the save-playlist button. Used in DetailScreens. */
+"Save to Library" = "儲存至音樂庫";
+
+/* Toast after copying someone else's playlist into your playlists. Used in DetailScreens. */
+"Saved to your playlists" = "已儲存至你的播放清單";
+
+/* Button: finishes reordering tracks. Short. Used in DetailScreens. */
+"Done" = "完成";
+
+/* Home section / filter chip with curated albums. Short. Used in HomeExtras, HomeScreen. */
+"Editor's picks" = "編輯精選";
+
+/* Empty state of the Editor's picks section. Used in HomeExtras. */
+"No editor's picks available." = "目前沒有編輯精選。";
+
+/* Error state of the Editor's picks section. Used in HomeExtras. */
+"Failed to load editor's picks." = "無法載入編輯精選。";
+
+/* Toast when an editor's pick could not be resolved. Used in HomeExtras. */
+"Couldn't find this in the catalog" = "在曲庫中找不到此項目";
+
+/* Error state of a genre page. Used in HomeExtras. */
+"Failed to load genre content." = "無法載入曲風內容。";
+
+/* Empty state of a genre page. Used in HomeExtras. */
+"No content available for this genre." = "此曲風目前沒有內容。";
+
+/* Home/genre section title: new releases. Short. Used in HomeExtras, HomeScreen. */
+"New & Noteworthy" = "新鮮推薦";
+
+/* Empty state of the New & Noteworthy section. Used in HomeExtras, HomeScreen. */
+"No new releases found." = "找不到新發行作品。";
+
+/* Error state of the New & Noteworthy section. Used in HomeExtras, HomeScreen. */
+"Failed to load new releases." = "無法載入新發行作品。";
+
+/* Section title; also shown as playback source. Short. Used in HomeExtras, HomeScreen. */
+"Trending Tracks" = "熱門歌曲";
+
+/* Empty state. Used in HomeExtras, HomeScreen. */
+"No trending tracks found." = "找不到熱門歌曲。";
+
+/* Error state. Used in HomeExtras, HomeScreen. */
+"Failed to load trending tracks." = "無法載入熱門歌曲。";
+
+/* Section title. Short. Used in HomeExtras, HomeScreen. */
+"Trending Albums" = "熱門專輯";
+
+/* Empty state. Used in HomeExtras, HomeScreen. */
+"No trending albums found." = "找不到熱門專輯。";
+
+/* Error state. Used in HomeExtras, HomeScreen. */
+"Failed to load trending albums." = "無法載入熱門專輯。";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Show Recommended Songs" = "顯示推薦歌曲";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display recommended songs section on home page" = "在首頁顯示推薦歌曲區塊";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Show Recommended Albums" = "顯示推薦專輯";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display recommended albums section on home page" = "在首頁顯示推薦專輯區塊";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Show Recommended Artists" = "顯示推薦藝人";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display recommended artists section on home page" = "在首頁顯示推薦藝人區塊";
+
+/* Home page settings toggle. "Jump Back In" is the name of a Home section. Used in HomePageSettings. */
+"Show Jump Back In" = "顯示「繼續聆聽」";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display jump back in section on home page" = "在首頁顯示「繼續聆聽」區塊";
+
+/* Home page settings toggle. "Editor's Picks" is the name of a Home section. Used in HomePageSettings. */
+"Show Editor's Picks" = "顯示編輯精選";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Display editor's picks section on home page" = "在首頁顯示編輯精選區塊";
+
+/* Home page settings toggle. Used in HomePageSettings. */
+"Shuffle Editor's Picks" = "隨機排列編輯精選";
+
+/* Home page settings toggle subtitle. Used in HomePageSettings. */
+"Randomize the order of editor's picks" = "隨機排列編輯精選的順序";
+
+/* Settings row / screen title: choose sections shown on the Home tab. Short. Used in HomePageSettings, SettingsScreens. */
+"Home page" = "首頁";
+
+/* Home filter chip: explore genres and charts. Short. Used in HomeScreen. */
+"Explore" = "探索";
+
+/* Home greeting (5–11 h). Used in HomeScreen. */
+"Good morning" = "早安";
+
+/* Home greeting (12–17 h). Used in HomeScreen. */
+"Good afternoon" = "午安";
+
+/* Home greeting (evening and night). Used in HomeScreen. */
+"Good evening" = "晚安";
+
+/* Home section title: recently played items. Short. Used in HomeScreen. */
+"Jump back in" = "繼續聆聽";
+
+/* Home section title; also shown as playback source. Short. Used in HomeScreen. */
+"Recommended songs" = "推薦歌曲";
+
+/* Empty state. Used in HomeScreen. */
+"No song recommendations found." = "找不到推薦歌曲。";
+
+/* Error state. Used in HomeScreen. */
+"Failed to load song recommendations." = "無法載入推薦歌曲。";
+
+/* Home section title. Short. Used in HomeScreen. */
+"Recommended albums" = "推薦專輯";
+
+/* Empty state of the Recommended albums section. Used in HomeScreen. */
+"Tell us more about what you like so we can recommend albums!" = "多告訴我們一些你喜歡的音樂，我們才能為你推薦專輯！";
+
+/* Error state. Used in HomeScreen. */
+"Failed to load album recommendations." = "無法載入推薦專輯。";
+
+/* Home section title. Short. Used in HomeScreen. */
+"Recommended artists" = "推薦藝人";
+
+/* Empty state of the Recommended artists section. Used in HomeScreen. */
+"Listen to more music to get artist recommendations." = "多聽一些音樂，就能獲得藝人推薦。";
+
+/* Error state. Used in HomeScreen. */
+"Failed to load artist recommendations." = "無法載入推薦藝人。";
+
+/* Noun: an auto-generated mix (header label and accessibility label of the button that opens a mix). Short. Used in HomeScreen, MixScreen. */
+"Mix" = "混合歌單";
+
+/* Home empty state title. Used in HomeScreen. */
+"Welcome to Monochrome" = "歡迎使用 Monochrome";
+
+/* Home empty state message. Used in HomeScreen. */
+"You haven't listened to anything yet. Search for your favorite songs to get started!" = "你還沒有聽過任何音樂。搜尋你最愛的歌曲，開始聆聽吧！";
+
+/* Placeholder of the search field. Used in HomeScreen, SearchScreen. */
+"Artists, songs or albums" = "藝人、歌曲或專輯";
+
+/* Shown as the source of the playing queue (the liked songs collection). Used in LibraryScreen, LikedTracksList. */
+"Liked Tracks" = "喜歡的歌曲";
+
+/* Library tab. Short. Used in LibraryScreen. */
+"Playlists and Mixes" = "播放清單和混合歌單";
+
+/* Settings row: downloaded songs on this device. Short. Used in LibraryScreen, SettingsScreens. */
+"Downloads" = "下載";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked tracks yet." = "還沒有喜歡的歌曲。";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Tap the heart on any song to save it here." = "點一下任何歌曲上的愛心，即可儲存到這裡。";
+
+/* Button: play in random order. Short. Used in LibraryScreen. */
+"Shuffle" = "隨機播放";
+
+/* Button: start playback. Short. Used in LibraryScreen, TrackSelection. */
+"Play" = "播放";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked albums yet." = "還沒有喜歡的專輯。";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Save albums to find them here." = "儲存專輯後，就能在這裡找到。";
+
+/* Button: open the full list of saved albums. Short. Used in LibraryScreen. */
+"View list" = "查看清單";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked artists yet." = "還沒有喜歡的藝人。";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Follow artists to find them here." = "追蹤藝人後，就能在這裡找到。";
+
+/* Button / sheet title: create a new playlist. Short. Used in LibraryScreen, Sheets. */
+"New playlist" = "新增播放清單";
+
+/* Button / sheet title: create a playlist folder. Short. Used in LibraryScreen, Sheets. */
+"New folder" = "新增資料夾";
+
+/* Empty state. Used in LibraryScreen. */
+"No liked playlists or mixes yet." = "還沒有喜歡的播放清單或混合歌單。";
+
+/* Empty state hint. Used in LibraryScreen. */
+"Create a playlist or save one to see it here." = "建立或儲存播放清單後，就會顯示在這裡。";
+
+/* Section header in the Library. Short. Used in LibraryScreen. */
+"Saved playlists and mixes" = "已儲存的播放清單和混合歌單";
+
+/* Button: delete every downloaded song. Short. Used in LibraryScreen, SettingsScreens. */
+"Remove all" = "全部移除";
+
+/* Empty state. Used in LibraryScreen. */
+"No downloads yet." = "還沒有下載內容。";
+
+/* Empty state hint. 'Download' refers to the menu action of the same name. Used in LibraryScreen. */
+"Tap the download button on an album or playlist, or choose Download from a song's menu." = "點一下專輯或播放清單上的下載按鈕，或從歌曲選單中選擇「下載」。";
+
+/* Section header in Downloads: downloads in progress and how many failed. Used in LibraryScreen. */
+"Downloading · %lld failed" = "下載中 · %lld 個失敗";
+
+/* Alert title. Used in LibraryScreen, SettingsScreens. */
+"Remove all downloads?" = "要移除所有下載內容嗎？";
+
+/* Toast after deleting all downloads. Used in LibraryScreen, SettingsScreens. */
+"Downloads removed" = "已移除下載內容";
+
+/* Message of the 'Remove all downloads?' confirmation. Used in LibraryScreen. */
+"%lld songs will be removed from this device. Your library isn't affected." = "%lld 首歌曲將從此裝置移除，你的音樂庫不受影響。";
+
+/* Free storage space; %@ is a size like 12.3 GB. Short. Used in LibraryScreen. */
+"%@ free" = "可用空間 %@";
+
+/* Subtitle of Offline mode. Used in LibraryScreen, SettingsScreens. */
+"Only play downloaded songs" = "只播放已下載的歌曲";
+
+/* Settings toggle: only play downloaded songs. Short. Used in LibraryScreen, SettingsScreens. */
+"Offline mode" = "離線模式";
+
+/* VoiceOver value: toggle is on. Short. Used in LibraryScreen. */
+"On" = "開啟";
+
+/* VoiceOver value: toggle is off. Short. Used in LibraryScreen, PlaybackControls. */
+"Off" = "關閉";
+
+/* Item type label for a playlist folder. Short. Used in LibraryScreen, Sheets. */
+"Folder" = "資料夾";
+
+/* Button: add playlists to this folder. Short. Used in LibraryScreen. */
+"Add playlists" = "加入播放清單";
+
+/* Empty state of a playlist folder. Used in LibraryScreen. */
+"This folder is empty." = "此資料夾是空的。";
+
+/* Empty state hint of a playlist folder. Used in LibraryScreen. */
+"Add playlists here, or use a playlist's menu to move it into this folder." = "在這裡加入播放清單，或使用播放清單的選單將其移至此資料夾。";
+
+/* Alert title. Used in LibraryScreen. */
+"Delete folder?" = "要刪除資料夾嗎？";
+
+/* Delete-folder alert message; %@ is the folder name. Used in LibraryScreen. */
+"\"%@\" will be deleted. Its playlists stay in your library." = "「%@」將被刪除，其中的播放清單仍會保留在你的音樂庫中。";
+
+/* Search field placeholder. Used in LikedTracksList. */
+"Search liked songs" = "搜尋喜歡的歌曲";
+
+/* Accessibility label for the button that clears a search field. Used in LikedTracksList, PlaylistTools, ProfileEditor. */
+"Clear search" = "清除搜尋";
+
+/* Accessibility label: switch to list layout. Short. Used in LikedTracksList. */
+"List view" = "清單檢視";
+
+/* Accessibility label: switch to card layout. Short. Used in LikedTracksList. */
+"Card view" = "卡片檢視";
+
+/* Shown when filtering a list finds nothing. Used in LikedTracksList, PlaylistTools. */
+"No matching songs" = "沒有相符的歌曲";
+
+/* Toast. Used in LikedTracksList. */
+"All liked songs are downloaded" = "所有喜歡的歌曲都已下載";
+
+/* Button state while downloading; tapping cancels. Short. Used in LikedTracksList. */
+"Downloading…" = "下載中…";
+
+/* Button. Short. Used in LikedTracksList. */
+"Download all" = "全部下載";
+
+/* Toast. Used in MixScreen. */
+"Could not start infinite radio: No tracks found" = "無法開始無限電台：找不到歌曲";
+
+/* Toast; %@ is the album title. Used in MixScreen. */
+"Started radio based on album: %@" = "已根據專輯開始電台：%@";
+
+/* Toast; %@ is the artist name. Used in MixScreen. */
+"Started radio based on artist: %@" = "已根據藝人開始電台：%@";
+
+/* Toast; %@ is the playlist name. Used in MixScreen. */
+"Started radio based on playlist: %@" = "已根據播放清單開始電台：%@";
+
+/* Toast; %@ is the mix title. Used in MixScreen. */
+"Started radio based on mix: %@" = "已根據混合歌單開始電台：%@";
+
+/* Toast; %@ is the track title. Used in MixScreen. */
+"Started radio based on track: %@" = "已根據歌曲開始電台：%@";
+
+/* Toast while a radio station is prepared. Used in MixScreen. */
+"Starting radio…" = "正在開始電台…";
+
+/* Shown while radio loads more songs. Used in MixScreen. */
+"Finding more songs for you..." = "正在為你尋找更多歌曲…";
+
+/* Accessibility label of the button that starts a radio station. Short. Used in MixScreen. */
+"Radio" = "電台";
+
+/* Error title. Used in MixScreen. */
+"Could not load mix details." = "無法載入混合歌單詳細資料。";
+
+/* Accessibility label for the saved-mix button. Used in MixScreen. */
+"Remove mix from Library" = "從音樂庫移除混合歌單";
+
+/* Accessibility label for the save-mix button. Used in MixScreen. */
+"Save mix to Library" = "將混合歌單儲存至音樂庫";
+
+/* Playback speed subtitle; %@ is a speed like "1.5x". Used in PlaybackSettingsScreen. */
+"Currently %@" = "目前為「%@」";
+
+/* Playback settings row. Short. Used in PlaybackSettingsScreen. */
+"Playback Speed" = "播放速度";
+
+/* Minimum playback speed label. Short. Used in PlaybackSettingsScreen. */
+"0.25x" = "0.25x";
+
+/* Maximum playback speed label. Short. Used in PlaybackSettingsScreen. */
+"4x" = "4x";
+
+/* Subtitle of Preserve Pitch. Used in PlaybackSettingsScreen. */
+"Keep the original pitch when changing speed" = "變更速度時保持原本的音高";
+
+/* Playback settings toggle. Short. Used in PlaybackSettingsScreen. */
+"Preserve Pitch" = "保持音高";
+
+/* Playback settings section header (shown uppercase). Short. Used in PlaybackSettingsScreen. */
+"Transitions" = "轉場";
+
+/* Subtitle of Gapless Playback. Used in PlaybackSettingsScreen. */
+"Start the next track with no silence in between" = "歌曲之間不留空白，直接播放下一首";
+
+/* Playback settings toggle. Short. Used in PlaybackSettingsScreen. */
+"Gapless Playback" = "無縫播放";
+
+/* Subtitle of Crossfade. Used in PlaybackSettingsScreen. */
+"Overlap the end and start of tracks" = "讓歌曲的結尾與下一首的開頭重疊";
+
+/* Playback settings toggle: fade between tracks. Short. Used in PlaybackSettingsScreen. */
+"Crossfade" = "交叉淡入淡出";
+
+/* Subtitle of Crossfade Duration. Used in PlaybackSettingsScreen. */
+"How long tracks overlap" = "歌曲重疊的時間長度";
+
+/* Playback settings row / picker. Short. Used in PlaybackSettingsScreen. */
+"Crossfade Duration" = "交叉淡入淡出長度";
+
+/* Playback settings section header (shown uppercase). Short. Used in PlaybackSettingsScreen. */
+"Volume" = "音量";
+
+/* Subtitle of ReplayGain Mode. Used in PlaybackSettingsScreen. */
+"Normalize volume across tracks" = "統一各歌曲之間的音量";
+
+/* Playback settings row / picker. ReplayGain is a technical name. Short. Used in PlaybackSettingsScreen. */
+"ReplayGain Mode" = "ReplayGain 模式";
+
+/* Subtitle of ReplayGain Pre-Amp. Used in PlaybackSettingsScreen. */
+"Extra gain in dB" = "額外增益（dB）";
+
+/* Playback settings row: extra gain in decibels. Short. Used in PlaybackSettingsScreen. */
+"ReplayGain Pre-Amp" = "ReplayGain 前級增益";
+
+/* Hint below the volume settings. Used in PlaybackSettingsScreen. */
+"ReplayGain is applied when the stream provides loudness data." = "串流提供響度資料時，才會套用 ReplayGain。";
+
+/* Settings section header / screen title for playback options. Short. Used in PlaybackSettingsScreen, SettingsScreens. */
+"Playback" = "播放";
+
+/* Crossfade duration option. Short. Used in PlaybackSettingsScreen. */
+"%lld seconds" = "%lld 秒";
+
+/* Button / sheet title. Used in PlaylistImport. */
+"Import playlist" = "匯入播放清單";
+
+/* Progress text before the first track is processed. Used in PlaylistImport. */
+"Preparing import..." = "正在準備匯入…";
+
+/* Sheet title shown above the list of tracks that could not be imported. Short. Used in PlaylistImport. */
+"Note" = "注意";
+
+/* Field label: device name. Short. Used in PlaylistImport, SettingsScreens, Sheets. */
+"Name" = "名稱";
+
+/* Field label: playlist description. Short. Used in PlaylistImport, Sheets. */
+"Description" = "說明";
+
+/* Description of the Public toggle. Used in PlaylistImport. */
+"Anyone with the link can view it." = "任何擁有連結的人都能查看。";
+
+/* Section heading. Used in PlaylistImport. */
+"Import tracks from a file" = "從檔案匯入歌曲";
+
+/* Toggle title. Used in PlaylistImport. */
+"Strict album matching" = "嚴格比對專輯";
+
+/* Toggle description. Used in PlaylistImport. */
+"Only match tracks from the same album." = "只比對來自相同專輯的歌曲。";
+
+/* Button. Short. Used in PlaylistImport. */
+"Choose file" = "選擇檔案";
+
+/* Button. Short. Used in PlaylistImport. */
+"Change file" = "變更檔案";
+
+/* Hint under the import form. Used in PlaylistImport. */
+"Matching isn't perfect, so check the playlist after importing." = "比對結果不一定完全準確，匯入後請檢查播放清單。";
+
+/* Progress title; %@ is a file format name such as CSV. Used in PlaylistImport. */
+"Importing Tracks from %@" = "正在從 %@ 匯入歌曲";
+
+/* Progress message. Used in PlaylistImport. */
+"This can take a while depending on your playlist size. Please be patient." = "視播放清單大小而定，這可能需要一段時間，請耐心等候。";
+
+/* Shown after import when some tracks were not found. Used in PlaylistImport. */
+"Unfortunately, some songs weren't able to be added. This could be an issue with our import system - try searching for the song and adding it. It could also be due to Monochrome not having the song :(" = "很抱歉，有些歌曲無法加入。這可能是我們的匯入系統有問題，請試著搜尋並手動加入這些歌曲。也可能是 Monochrome 沒有這些歌曲 :(";
+
+/* Heading above the list of tracks that were not found. Used in PlaylistImport. */
+"Missing Tracks:" = "找不到的歌曲：";
+
+/* Button state after copying. Short. Used in PlaylistImport. */
+"Copied!" = "已複製！";
+
+/* Button. Short. Used in PlaylistImport. */
+"Copy to Clipboard" = "複製到剪貼簿";
+
+/* Menu item / button. Keep "CSV". Used in PlaylistImport, PlaylistTools. */
+"Export as CSV" = "匯出為 CSV";
+
+/* Toast. Used in PlaylistImport. */
+"Couldn't export file" = "無法匯出檔案";
+
+/* Button. Short. Used in PlaylistImport. */
+"OK" = "確定";
+
+/* Import hint; keep the URL and ".csv" unchanged. Used in PlaylistImport. */
+"Spotify: Export with Exportify (https://exportify.app/), then pick the .csv." = "Spotify：使用 Exportify（https://exportify.app/）匯出，然後選擇 .csv 檔案。";
+
+/* Import hint; keep the URL and ".csv" unchanged. Used in PlaylistImport. */
+"Apple Music: Export with TuneMyMusic (https://www.tunemymusic.com/transfer/spotify-to-apple-music), then pick the .csv. Apple Music exports match less reliably." = "Apple Music：使用 TuneMyMusic（https://www.tunemymusic.com/transfer/spotify-to-apple-music）匯出，然後選擇 .csv 檔案。Apple Music 匯出的比對準確度較低。";
+
+/* Import hint: column names in the CSV file must be English. Used in PlaylistImport. */
+"CSV headers must be in English." = "CSV 標頭必須是英文。";
+
+/* Import hint for the JSPF format. Used in PlaylistImport. */
+"JSON playlists, including MusicBrainz IDs." = "JSON 播放清單，包含 MusicBrainz ID。";
+
+/* Import hint for the XSPF format (app names). Used in PlaylistImport. */
+"From VLC, Audacious, Clementine and others." = "來自 VLC、Audacious、Clementine 等。";
+
+/* Import hint for the XML format. Used in PlaylistImport. */
+"iTunes, Winamp and other XML playlists." = "iTunes、Winamp 和其他 XML 播放清單。";
+
+/* Import hint for the M3U format. Used in PlaylistImport. */
+"Extended M3U / M3U8 files." = "擴充 M3U / M3U8 檔案。";
+
+/* Error; %@ is a file format name such as CSV. Used in PlaylistImport. */
+"Failed to parse %@ file! Couldn't read the file." = "無法解析 %@ 檔案！無法讀取檔案。";
+
+/* Validation error. Used in PlaylistImport. */
+"Please enter a playlist name." = "請輸入播放清單名稱。";
+
+/* Fallback title while importing. Used in PlaylistImport. */
+"Unknown track" = "未知歌曲";
+
+/* Toast after a successful import. Used in PlaylistImport. */
+"Imported %lld songs" = "已匯入 %lld 首歌曲";
+
+/* Accessibility label / toast. Used in PlaylistTools, TrackMenuExtras. */
+"Remove from playlist" = "從播放清單移除";
+
+/* Search field placeholder. Used in PlaylistTools. */
+"Search in playlist" = "在播放清單中搜尋";
+
+/* Picker label for the sort order. Short. Used in PlaylistTools. */
+"Sort" = "排序";
+
+/* Accessibility label; %@ is the current sort order. Used in PlaylistTools. */
+"Sort: %@" = "排序：%@";
+
+/* Section title under a playlist. Used in PlaylistTools. */
+"Recommended Songs" = "推薦歌曲";
+
+/* Section subtitle. Used in PlaylistTools. */
+"Suggested Songs From Your Playlist" = "根據你的播放清單推薦的歌曲";
+
+/* Accessibility label. Used in PlaylistTools. */
+"Refresh Recommendations" = "重新整理推薦";
+
+/* Empty text. Used in PlaylistTools. */
+"No suggestions right now" = "目前沒有推薦";
+
+/* Accessibility label of the add button on a suggested song. Used in PlaylistTools. */
+"Add to this playlist" = "加入此播放清單";
+
+/* Toast. Used in PlaylistTools, TrackMenuExtras. */
+"Removed from playlist" = "已從播放清單移除";
+
+/* Toast; %@ is a track title. Used in PlaylistTools. */
+"Added \"%@\" to playlist" = "已將「%@」加入播放清單";
+
+/* Toast. Used in PlaylistTools. */
+"Already in playlist" = "已在播放清單中";
+
+/* Menu item. Keep "JSON". Used in PlaylistTools. */
+"Export as JSON" = "匯出為 JSON";
+
+/* Accessibility label of the export menu. Used in PlaylistTools. */
+"Export playlist" = "匯出播放清單";
+
+/* Toast. Used in PlaylistTools. */
+"Fetching track details for export…" = "正在取得歌曲詳細資料以進行匯出…";
+
+/* Toast. Used in PlaylistTools. */
+"Failed to export playlist." = "無法匯出播放清單。";
+
+/* Account row: edit the public profile. Short. Used in ProfileEditor, ProfileScreen, SettingsScreens. */
+"Edit profile" = "編輯個人檔案";
+
+/* Button state while saving. Short. Used in ProfileEditor. */
+"Saving…" = "儲存中…";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Display name" = "顯示名稱";
+
+/* Field label / placeholder. Short. Used in ProfileEditor, ScrobblingScreen. */
+"Username" = "使用者名稱";
+
+/* Field validation hint. Used in ProfileEditor. */
+"Username cannot be empty" = "使用者名稱不能空白";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Avatar image URL" = "大頭貼圖片網址";
+
+/* Field validation hint; keep "https://" as is. Used in ProfileEditor, Sheets. */
+"Use an https:// image link" = "請使用 https:// 圖片連結";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Banner image URL" = "橫幅圖片網址";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"About me" = "關於我";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Website" = "網站";
+
+/* Field validation hint; keep "https://" as is. Used in ProfileEditor. */
+"Use an https:// link" = "請使用 https:// 連結";
+
+/* Profile editor field label. Used in ProfileEditor. */
+"Last.fm username" = "Last.fm 使用者名稱";
+
+/* Profile editor section heading. Short. Used in ProfileEditor. */
+"Privacy" = "隱私";
+
+/* Section title on a profile page / privacy toggle title. Used in ProfileEditor, ProfileScreen. */
+"Public playlists" = "公開播放清單";
+
+/* Privacy toggle description. Used in ProfileEditor. */
+"Show your public playlists on your profile" = "在你的個人檔案中顯示公開的播放清單";
+
+/* Privacy toggle title. Used in ProfileEditor. */
+"Show Last.fm link & stats" = "顯示 Last.fm 連結和統計資料";
+
+/* Privacy toggle description. Used in ProfileEditor. */
+"Show your scrobbles and top music on your profile" = "在你的個人檔案中顯示 Scrobble 紀錄和最常聽的音樂";
+
+/* Field validation error. Used in ProfileEditor. */
+"Username is already taken" = "此使用者名稱已被使用";
+
+/* Profile editor field label: pick the song/album shown as your status. Used in ProfileEditor. */
+"Status (Listening to…)" = "狀態（正在聆聽…）";
+
+/* Search field placeholder. Used in ProfileEditor. */
+"Search for a song or album…" = "搜尋歌曲或專輯…";
+
+/* Search result subtitle; %@ is the artist name. Used in ProfileEditor. */
+"Song · %@" = "歌曲 · %@";
+
+/* Search result subtitle; %@ is the artist name. Used in ProfileEditor. */
+"Album · %@" = "專輯 · %@";
+
+/* Shown when a search finds nothing. Short. Used in ProfileEditor. */
+"No results" = "沒有結果";
+
+/* Accessibility label. Used in ProfileEditor. */
+"Clear status" = "清除狀態";
+
+/* Profile editor field label; %lld is the maximum number of albums. Used in ProfileEditor. */
+"Favorite albums (max %lld)" = "最愛專輯（最多 %lld 張）";
+
+/* Accessibility label; %@ is an album title. Used in ProfileEditor. */
+"Remove %@" = "移除「%@」";
+
+/* Text field placeholder for a note about a favorite album. Used in ProfileEditor. */
+"Why is this a favorite?" = "為什麼這是你的最愛？";
+
+/* Accessibility label; %@ is an album title. Used in ProfileEditor. */
+"Why is %@ a favorite?" = "為什麼「%@」是你的最愛？";
+
+/* Shown when the favorite albums limit is reached. Used in ProfileEditor. */
+"Max %lld albums reached" = "已達 %lld 張專輯的上限";
+
+/* Search field placeholder. Used in ProfileEditor. */
+"Search for an album…" = "搜尋專輯…";
+
+/* Shown when an album search finds nothing. Used in ProfileEditor. */
+"No albums found" = "找不到專輯";
+
+/* Error title on a profile page. Used in ProfileScreen. */
+"User not found" = "找不到使用者";
+
+/* %@ is a username (shown after @). Used in ProfileScreen. */
+"@%@ doesn't exist." = "@%@ 不存在。";
+
+/* Error title when a user profile fails to load. Used in ProfileScreen. */
+"Couldn't load this profile" = "無法載入此個人檔案";
+
+/* Fallback display name when a profile has no name. Short. Used in ProfileScreen. */
+"User" = "使用者";
+
+/* Section title on a profile page. Used in ProfileScreen. */
+"Favorite albums" = "最愛專輯";
+
+/* Empty text on a profile page. Used in ProfileScreen. */
+"No public playlists." = "沒有公開的播放清單。";
+
+/* Toast when a Last.fm item can't be found in the catalog. Used in ProfileScreen. */
+"Not available on Monochrome" = "Monochrome 上沒有此內容";
+
+/* Label above the track a user is currently listening to (profile status). Short. Used in ProfileScreen. */
+"Listening to" = "正在聆聽";
+
+/* Empty text on a profile page. Used in ProfileScreen. */
+"No Last.fm stats yet." = "還沒有 Last.fm 統計資料。";
+
+/* Section title: recently scrobbled tracks. Used in ProfileScreen. */
+"Recent scrobbles" = "最近的 Scrobble";
+
+/* Section title. Short. Used in ProfileScreen. */
+"Top artists" = "熱門藝人";
+
+/* Section title. Short. Used in ProfileScreen. */
+"Top albums" = "熱門專輯";
+
+/* Section title. Short. Used in ProfileScreen. */
+"Top tracks" = "熱門歌曲";
+
+/* Shown next to the track being scrobbled right now. Short. Used in ProfileScreen. */
+"Scrobbling now" = "正在 Scrobble";
+
+/* Screen title. Used in SavedAlbumsScreen. */
+"Saved albums" = "已儲存的專輯";
+
+/* Empty state title. Used in SavedAlbumsScreen. */
+"No saved albums" = "沒有已儲存的專輯";
+
+/* Empty state hint. Used in SavedAlbumsScreen. */
+"Tap + on any album to save it." = "點一下任何專輯上的 + 即可儲存。";
+
+/* Scrobbling section header (shown uppercase). Short. Used in ScrobblingScreen. */
+"General" = "一般";
+
+/* Scrobbling setting. Short. Used in ScrobblingScreen. */
+"Scrobble threshold" = "Scrobble 門檻";
+
+/* Subtitle of Scrobble threshold. Used in ScrobblingScreen. */
+"How much of a track to play before scrobbling, up to 4 minutes" = "歌曲要播放多少才會 Scrobble，最多 4 分鐘";
+
+/* Scrobbling row: scrobbles queued offline. Short. Used in ScrobblingScreen. */
+"Waiting to send" = "等待傳送";
+
+/* Scrobbling settings: number of scrobbles queued while offline. Used in ScrobblingScreen. */
+"%lld items will be sent when you're online" = "恢復連線後，將傳送 %lld 個項目";
+
+/* ListenBrainz access token field / row. Short. Used in ScrobblingScreen. */
+"User token" = "使用者權杖";
+
+/* Hint where to find the ListenBrainz token. Used in ScrobblingScreen. */
+"Found on your ListenBrainz profile page" = "可在你的 ListenBrainz 個人檔案頁面找到";
+
+/* ListenBrainz status when no user name is known. Used in ScrobblingScreen. */
+"Token saved" = "已儲存權杖";
+
+/* Toggle. ListenBrainz is a brand name. Short. Used in ScrobblingScreen. */
+"ListenBrainz scrobbling" = "ListenBrainz Scrobble";
+
+/* Subtitle of the ListenBrainz toggle. Used in ScrobblingScreen. */
+"Submit listens to ListenBrainz" = "將收聽紀錄傳送至 ListenBrainz";
+
+/* Toggle: mark a track as loved on the service when liked in the app. Short. Used in ScrobblingScreen. */
+"Love on like" = "喜歡時同步 Love";
+
+/* Subtitle of Love on like. Used in ScrobblingScreen. */
+"Love tracks on ListenBrainz when you like them" = "喜歡歌曲時，同時在 ListenBrainz 上 Love";
+
+/* Button: disconnect a scrobbling service. Short. Used in ScrobblingScreen. */
+"Disconnect" = "中斷連結";
+
+/* Subtitle of Disconnect. Used in ScrobblingScreen. */
+"Remove your ListenBrainz token from this device" = "從此裝置移除你的 ListenBrainz 權杖";
+
+/* Maloja server row. Short. Used in ScrobblingScreen. */
+"Server" = "伺服器";
+
+/* Maloja row subtitle when not connected. Used in ScrobblingScreen. */
+"Submit listens to a self-hosted Maloja server" = "將收聽紀錄傳送至自架的 Maloja 伺服器";
+
+/* Toggle. Maloja is a brand name. Short. Used in ScrobblingScreen. */
+"Maloja scrobbling" = "Maloja Scrobble";
+
+/* Subtitle of the Maloja toggle. Used in ScrobblingScreen. */
+"Submit listens to your Maloja server" = "將收聽紀錄傳送至你的 Maloja 伺服器";
+
+/* Subtitle of Disconnect for Maloja. Used in ScrobblingScreen. */
+"Remove your Maloja API key from this device" = "從此裝置移除你的 Maloja API 金鑰";
+
+/* Settings row / screen title: sending listening history to Last.fm etc. Short. Used in ScrobblingScreen, SettingsScreens. */
+"Scrobbling" = "Scrobble";
+
+/* Alert title; %@ is a service name (Last.fm, ListenBrainz, …). Used in ScrobblingScreen. */
+"Disconnect from %@?" = "要中斷與 %@ 的連結嗎？";
+
+/* Alert message. Used in ScrobblingScreen. */
+"Unsent scrobbles for this service will be discarded." = "此服務尚未傳送的 Scrobble 紀錄將被捨棄。";
+
+/* Scrobbling status; %@ is the user name on the service. Used in ScrobblingScreen. */
+"Connected as %@" = "已連結為 %@";
+
+/* Scrobbling status. Short. Used in ScrobblingScreen. */
+"Not connected" = "尚未連結";
+
+/* Status subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Scrobbles go to your %@ profile" = "Scrobble 紀錄會傳送至你的 %@ 個人檔案";
+
+/* Status subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Connect your %@ account to scrobble tracks" = "連結你的 %@ 帳號以 Scrobble 歌曲";
+
+/* Button: connect a scrobbling service. Short. Used in ScrobblingScreen. */
+"Connect" = "連結";
+
+/* Toggle. Short. Used in ScrobblingScreen. */
+"Enable scrobbling" = "啟用 Scrobble";
+
+/* Subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Scrobble played tracks to %@" = "將播放過的歌曲 Scrobble 至 %@";
+
+/* Subtitle; %@ is a service name. Used in ScrobblingScreen. */
+"Love tracks on %@ when you like them" = "喜歡歌曲時，同時在 %@ 上 Love";
+
+/* Last.fm row: sign in with username and password instead of the browser. Used in ScrobblingScreen. */
+"Sign in with password" = "使用密碼登入";
+
+/* Subtitle of Sign in with password. Used in ScrobblingScreen. */
+"Use your Last.fm username and password instead" = "改用你的 Last.fm 使用者名稱和密碼";
+
+/* Last.fm row / editor title: use your own API key. Used in ScrobblingScreen. */
+"Custom API credentials" = "自訂 API 憑證";
+
+/* Status subtitle. Used in ScrobblingScreen. */
+"Using your own API key" = "正在使用你自己的 API 金鑰";
+
+/* Subtitle / explanation. Used in ScrobblingScreen. */
+"Use your own Last.fm API key and secret" = "使用你自己的 Last.fm API 金鑰和密鑰";
+
+/* Toast; first %@ is the service name, second the user name. Used in ScrobblingScreen. */
+"Connected to %@ as %@" = "已以 %2$@ 的身分連結至 %1$@";
+
+/* Error: the scrobbling session is no longer valid. Used in ScrobblingScreen. */
+"Session expired" = "登入階段已過期";
+
+/* Button label while signing in. Short. Used in ScrobblingScreen. */
+"Signing in…" = "登入中…";
+
+/* Button: sign in to Last.fm. Short. Used in ScrobblingScreen. */
+"Login" = "登入";
+
+/* Last.fm sign-in explanation. Used in ScrobblingScreen. */
+"Enter your Last.fm credentials. Your password is sent only to Last.fm." = "輸入你的 Last.fm 登入資訊。你的密碼只會傳送給 Last.fm。";
+
+/* Text field placeholder / label. Short. Used in ScrobblingScreen, SettingsScreens. */
+"Password" = "密碼";
+
+/* Toggle in the Last.fm credentials editor. Used in ScrobblingScreen. */
+"Use custom API credentials" = "使用自訂 API 憑證";
+
+/* Field label / placeholder. Short. Used in ScrobblingScreen. */
+"API key" = "API 金鑰";
+
+/* Field label / placeholder. Short. Used in ScrobblingScreen. */
+"API secret" = "API 密鑰";
+
+/* Hint below the API secret field. Used in ScrobblingScreen. */
+"Reconnect after saving" = "儲存後請重新連結";
+
+/* Shown while validating a server or token. Short. Used in ScrobblingScreen, SeekBar, SettingsScreens. */
+"Checking…" = "檢查中…";
+
+/* ListenBrainz editor explanation. Used in ScrobblingScreen. */
+"Submit listens to ListenBrainz. Leave the token empty to disconnect." = "將收聽紀錄傳送至 ListenBrainz。將權杖留空即可中斷連結。";
+
+/* Placeholder. Short. Used in ScrobblingScreen. */
+"Enter token" = "輸入權杖";
+
+/* Editor title / field label: address of a self-hosted API server. Short. Used in ScrobblingScreen, SettingsScreens. */
+"Custom API URL" = "自訂 API 網址";
+
+/* Hint below the custom ListenBrainz URL field. Used in ScrobblingScreen. */
+"Optional; leave empty for the official server" = "選填；留空即使用官方伺服器";
+
+/* Maloja editor explanation. Used in ScrobblingScreen. */
+"Submit listens to a self-hosted Maloja server." = "將收聽紀錄傳送至自架的 Maloja 伺服器。";
+
+/* Field label. Short. Used in ScrobblingScreen. */
+"Server URL" = "伺服器網址";
+
+/* Hint below the Maloja URL field. Used in ScrobblingScreen. */
+"Your Maloja instance URL" = "你的 Maloja 執行個體網址";
+
+/* Placeholder. Short. Used in ScrobblingScreen. */
+"Enter API key" = "輸入 API 金鑰";
+
+/* Hint below the Maloja API key field. Used in ScrobblingScreen. */
+"Found in your Maloja settings" = "可在你的 Maloja 設定中找到";
+
+/* Search filter chip / section title. Short. Used in SearchScreen. */
+"Songs" = "歌曲";
+
+/* Search filter chip / section title. Short. Used in SearchScreen. */
+"Playlists" = "播放清單";
+
+/* Error when the search request failed. Used in SearchScreen. */
+"Search is unavailable right now" = "目前無法使用搜尋";
+
+/* Toast for catalog playlists that the app cannot open. Used in SearchScreen. */
+"This playlist can't be opened in the app" = "無法在 App 中開啟此播放清單";
+
+/* Toast when a linked track failed to load. Used in SearchScreen. */
+"Couldn't open this track" = "無法開啟此歌曲";
+
+/* Search empty state; %@ is the search query. Used in SearchScreen. */
+"No results for “%@”" = "找不到「%@」的結果";
+
+/* Search empty state hint. Used in SearchScreen. */
+"Try a different spelling or fewer words." = "試試其他拼法或減少關鍵字。";
+
+/* Search screen idle title. Used in SearchScreen. */
+"Find your music" = "找到你的音樂";
+
+/* Search screen idle message. Used in SearchScreen. */
+"Search millions of songs in lossless quality." = "搜尋數百萬首無損音質的歌曲。";
+
+/* Section header. Short. Used in SearchScreen. */
+"Recent searches" = "最近的搜尋";
+
+/* Search empty state for the Playlists filter. Used in SearchScreen. */
+"No playlists found." = "找不到播放清單。";
+
+/* Item type label for a track in the top search result. Short. Used in SearchScreen. */
+"Song" = "歌曲";
+
+/* Search section title: best match. Short. Used in SearchScreen. */
+"Top result" = "最佳結果";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Account" = "帳號";
+
+/* Fallback name when the signed-in user has no display name. Used in SettingsScreens. */
+"Your account" = "你的帳號";
+
+/* Settings account row subtitle when signed out. Used in SettingsScreens. */
+"Sync your library and playlists with monochrome.st" = "與 monochrome.st 同步你的音樂庫和播放清單";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Display" = "顯示";
+
+/* Settings row subtitle for Appearance. Used in SettingsScreens. */
+"Theme, colors and text size" = "主題、色彩和文字大小";
+
+/* Settings row: app language. Opens the system Settings page for the app. Short. Used in SettingsScreens. */
+"Language" = "語言";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Streaming quality" = "串流音質";
+
+/* Hint below the streaming quality options. Used in SettingsScreens. */
+"Applies to songs you start after changing it." = "變更後，將套用於之後開始播放的歌曲。";
+
+/* Subtitle of the Autoplay setting. Used in SettingsScreens. */
+"Keep playing similar songs when your queue ends" = "播放佇列結束後，繼續播放相似的歌曲";
+
+/* Settings toggle title. Short. Used in SettingsScreens. */
+"Like album tracks" = "喜歡專輯中的歌曲";
+
+/* Subtitle of "Like album tracks". "Liked Songs" is the name of the user's liked songs list. Used in SettingsScreens. */
+"Add every song to Liked Songs when you save an album" = "儲存專輯時，將所有歌曲加入「喜歡的歌曲」";
+
+/* Settings toggle name for remote control between the user's devices. Short. Used in SettingsScreens. */
+"Sync Across Devices" = "跨裝置同步";
+
+/* Subtitle of Sync Across Devices. Used in SettingsScreens. */
+"Control and switch playback between your signed-in devices" = "在你已登入的裝置之間控制和切換播放";
+
+/* Settings row / editor title: name of this device shown to other devices. Short. Used in SettingsScreens. */
+"Device Name" = "裝置名稱";
+
+/* Settings row that opens playback options. Used in SettingsScreens. */
+"Speed, crossfade & volume" = "速度、交叉淡入淡出與音量";
+
+/* Subtitle of the playback options row. ReplayGain is a technical name; keep it. Used in SettingsScreens. */
+"Playback speed, gapless, crossfade and ReplayGain" = "播放速度、無縫播放、交叉淡入淡出和 ReplayGain";
+
+/* Subtitle of Blocked content. Used in SettingsScreens. */
+"Manage blocked artists, albums and tracks" = "管理已封鎖的藝人、專輯和歌曲";
+
+/* Subtitle of Home page settings. Used in SettingsScreens. */
+"Choose what shows on Home" = "選擇「首頁」要顯示的內容";
+
+/* Subtitle of Audio effects. AutoEQ is a product name. Used in SettingsScreens. */
+"Equalizer, AutoEQ, mono and spatial audio" = "等化器、AutoEQ、單聲道和空間音訊";
+
+/* Subtitle of Scrobbling; service names, do not translate them. Used in SettingsScreens. */
+"Last.fm, ListenBrainz, Libre.fm and more" = "Last.fm、ListenBrainz、Libre.fm 等";
+
+/* Settings row / picker: audio quality used for downloads. Short. Used in SettingsScreens. */
+"Download quality" = "下載音質";
+
+/* Download quality option: use the streaming quality setting. Used in SettingsScreens. */
+"Same as streaming" = "與串流相同";
+
+/* Settings toggle. Short. Used in SettingsScreens. */
+"Download liked songs" = "下載喜歡的歌曲";
+
+/* Subtitle of "Download liked songs". Used in SettingsScreens. */
+"Keep every liked song available offline" = "讓所有喜歡的歌曲都能離線收聽";
+
+/* Settings row: disk cache for cover images. Short. Used in SettingsScreens. */
+"Artwork cache" = "圖片快取";
+
+/* Shown while computing a storage size. Short. Used in SettingsScreens. */
+"Calculating…" = "計算中…";
+
+/* Artwork cache usage; %@ is a decimal number of megabytes. Used in SettingsScreens. */
+"%@ MB of 256 MB used" = "已使用 %@ MB / 256 MB";
+
+/* Subtitle of the Data settings row. Used in SettingsScreens. */
+"Backups, export formats, cache and local data" = "備份、匯出格式、快取和本機資料";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"Advanced" = "進階";
+
+/* Settings row: custom server address. Short. Used in SettingsScreens. */
+"API URL" = "API 網址";
+
+/* API URL value when no custom server is set. Short. Used in SettingsScreens. */
+"Default" = "預設";
+
+/* Settings section header (shown uppercase). Short. Used in SettingsScreens. */
+"About" = "關於";
+
+/* About row subtitle; %@ is the app version number. Used in SettingsScreens. */
+"Version %@ · monochrome.st" = "版本 %@ · monochrome.st";
+
+/* Settings row that opens the donation page. Used in SettingsScreens. */
+"Support Monochrome" = "支持 Monochrome";
+
+/* Subtitle of Support Monochrome. Used in SettingsScreens. */
+"Monochrome is free and runs on donations." = "Monochrome 是免費的，仰賴大家的贊助營運。";
+
+/* Screen title / tab name. Short. Used in SettingsScreens. */
+"Settings" = "設定";
+
+/* Alert message when removing all downloads. Used in SettingsScreens. */
+"Downloaded songs will be removed from this device. Your library isn't affected." = "已下載的歌曲將從此裝置移除，你的音樂庫不受影響。";
+
+/* Custom API editor explanation. Used in SettingsScreens. */
+"Point the app at your own Monochrome-compatible API. Search, albums, artists and streaming will use it." = "讓 App 改用你自己的 Monochrome 相容 API。搜尋、專輯、藝人和串流都會透過它進行。";
+
+/* Button: go back to the default API server. Used in SettingsScreens. */
+"Reset to default" = "重設為預設值";
+
+/* Toast after resetting the API URL. Used in SettingsScreens. */
+"Using default API" = "正在使用預設 API";
+
+/* Validation error for the API URL field. Used in SettingsScreens. */
+"Enter a valid URL" = "請輸入有效的網址";
+
+/* Toast. Used in SettingsScreens. */
+"API URL saved" = "已儲存 API 網址";
+
+/* Validation error for the API URL field. Used in SettingsScreens. */
+"Couldn't reach a compatible API at that URL" = "無法在該網址連線至相容的 API";
+
+/* Device name editor explanation. Used in SettingsScreens. */
+"Shown to your other devices when switching where music plays." = "切換播放裝置時，會向你的其他裝置顯示此名稱。";
+
+/* Login screen title / button. Short. Used in SettingsScreens. */
+"Create account" = "建立帳號";
+
+/* Login screen title. Short. Used in SettingsScreens. */
+"Reset password" = "重設密碼";
+
+/* Password reset explanation. Used in SettingsScreens. */
+"Enter your email and we'll send you a link to set a new password." = "輸入你的電子郵件，我們會寄給你設定新密碼的連結。";
+
+/* Login screen explanation. Used in SettingsScreens. */
+"Your liked songs, albums, artists, history and playlists stay in sync with monochrome.st." = "你喜歡的歌曲、專輯、藝人、播放紀錄和播放清單會與 monochrome.st 保持同步。";
+
+/* Sign-in button. Discord is a brand name. Used in SettingsScreens. */
+"Continue with Discord" = "使用 Discord 繼續";
+
+/* Sign-in button; %@ is a provider brand name (Google, GitHub). Used in SettingsScreens. */
+"Continue with %@" = "使用 %@ 繼續";
+
+/* Divider between social sign-in buttons and the email form. Short. Used in SettingsScreens. */
+"or" = "或";
+
+/* Text field placeholder. Short. Used in SettingsScreens. */
+"Email" = "電子郵件";
+
+/* Password requirement hint on sign-up. Used in SettingsScreens. */
+"At least 8 characters" = "至少 8 個字元";
+
+/* Button: send the password reset email. Short. Used in SettingsScreens. */
+"Send reset link" = "傳送重設連結";
+
+/* Link button on the login screen. Used in SettingsScreens. */
+"Forgot password?" = "忘記密碼？";
+
+/* Link button on the login screen. Used in SettingsScreens. */
+"New here? Create an account" = "第一次使用？建立帳號";
+
+/* Link button on the sign-up screen. Used in SettingsScreens. */
+"Already have an account? Sign in" = "已經有帳號了？登入";
+
+/* Privacy hint below the login form. Used in SettingsScreens. */
+"Your password is sent only to api.monochrome.st." = "你的密碼只會傳送至 api.monochrome.st。";
+
+/* Notice after creating an account. Used in SettingsScreens. */
+"Check your inbox to verify your email, then sign in." = "請到收件匣驗證你的電子郵件，然後再登入。";
+
+/* Notice after requesting a password reset. Used in SettingsScreens. */
+"If an account exists for that email, a reset link is on its way." = "如果該電子郵件有對應的帳號，我們已寄出重設連結。";
+
+/* Account screen section header (shown uppercase). Short. Used in SettingsScreens. */
+"Profile" = "個人檔案";
+
+/* Subtitle of Edit profile. Used in SettingsScreens. */
+"Name, avatar, banner, status, favorite albums and more" = "名稱、大頭貼、橫幅、狀態、最愛專輯等";
+
+/* Account row: open your public profile in the app. Used in SettingsScreens. */
+"View my profile" = "查看我的個人檔案";
+
+/* Account row: open your public profile in the browser. Used in SettingsScreens. */
+"View profile on the web" = "在網頁上查看個人檔案";
+
+/* Account screen section header (shown uppercase). Short. Used in SettingsScreens. */
+"Sync" = "同步";
+
+/* Account row: sync library with the server now. Short. Used in SettingsScreens. */
+"Sync now" = "立即同步";
+
+/* Account row: delete synced data from the server. Used in SettingsScreens. */
+"Clear cloud data" = "清除雲端資料";
+
+/* Subtitle of Clear cloud data. Used in SettingsScreens. */
+"Remove your synced library, history and playlists from the server" = "從伺服器移除你已同步的音樂庫、播放紀錄和播放清單";
+
+/* Account screen section header (shown uppercase). Short. Used in SettingsScreens. */
+"Session" = "登入階段";
+
+/* Button / row: sign out of the account. Short. Used in SettingsScreens. */
+"Sign out" = "登出";
+
+/* Subtitle of Sign out. Used in SettingsScreens. */
+"Your library stays on this device" = "你的音樂庫會保留在此裝置上";
+
+/* Alert title. Used in SettingsScreens. */
+"Sign out?" = "要登出嗎？";
+
+/* Sign-out alert message. Used in SettingsScreens. */
+"Your library and playlists stay on this device but stop syncing until you sign in again." = "你的音樂庫和播放清單會保留在此裝置上，但在你重新登入前將停止同步。";
+
+/* Toast. Used in SettingsScreens. */
+"Cloud data cleared" = "已清除雲端資料";
+
+/* Sync status. Short. Used in SettingsScreens. */
+"Syncing…" = "同步中…";
+
+/* Sync status; %@ is a relative time such as "5 minutes ago". Used in SettingsScreens. */
+"Last synced %@" = "上次同步：%@";
+
+/* Sync status when never synced. Used in SettingsScreens. */
+"Library, history and playlists sync automatically" = "音樂庫、播放紀錄和播放清單會自動同步";
+
+/* Sheet title. Used in SettingsScreens. */
+"Clear cloud data?" = "要清除雲端資料嗎？";
+
+/* Clear cloud data warning. Used in SettingsScreens. */
+"This permanently removes your liked songs, albums, artists, history, playlists and folders from your Monochrome account, then signs you out. This can't be undone." = "這會從你的 Monochrome 帳號永久移除你喜歡的歌曲、專輯、藝人、播放紀錄、播放清單和資料夾，然後將你登出。此操作無法復原。";
+
+/* Checkbox: also delete local data. Used in SettingsScreens. */
+"Also clear this device" = "同時清除此裝置";
+
+/* Error title when a track page fails to load. Used in TrackScreen. */
+"Couldn't load this track" = "無法載入此歌曲";
+
+/* Accessibility label for the button that opens lyrics. Short. Used in TrackScreen. */
+"Lyrics" = "歌詞";
+
+/* Section title: other tracks of the same album. Used in TrackScreen. */
+"More from album" = "此專輯的其他歌曲";
+
+/* Section title. Short. Used in TrackScreen. */
+"Similar tracks" = "相似歌曲";
+
+/* Toast when the saved sign-in is no longer valid. Used in CoreText. */
+"Your session expired. Sign in again." = "你的登入階段已過期，請重新登入。";
+
+/* Toast when signing in through a browser/provider failed. %@ is the reason returned by the sign-in provider (may be English). Used in CoreText. */
+"Sign in failed: %@" = "登入失敗：%@";
+
+/* Toast after a successful sign-in when the account details could not be loaded. Used in CoreText. */
+"Signed in, but couldn't load your account. Check your connection." = "已登入，但無法載入你的帳號，請檢查網路連線。";
+
+/* Error when the browser sign-in (Google, GitHub, …) could not be started. Used in CoreText. */
+"Couldn't start sign in. Try again." = "無法開始登入，請再試一次。";
+
+/* Sign-in error for a wrong email address or password. Used in CoreText. */
+"Invalid email or password" = "電子郵件或密碼無效";
+
+/* Sign-in error when the server rate-limits the user. Used in CoreText. */
+"Too many attempts. Try again in a moment." = "嘗試次數過多，請稍後再試。";
+
+/* Generic account error. %lld is the HTTP status code, e.g. 500. Used in CoreText. */
+"Something went wrong (%lld)" = "發生錯誤（%lld）";
+
+/* Error when the server answered with data the app could not read. Used in CoreText. */
+"Malformed response" = "回應格式錯誤";
+
+/* Error when the server sent unreadable song data. Used in CoreText. */
+"Malformed track" = "歌曲資料格式錯誤";
+
+/* Error when the server sent unreadable album data. Used in CoreText. */
+"Malformed album" = "專輯資料格式錯誤";
+
+/* Error when the server sent unreadable artist data. Used in CoreText. */
+"Malformed artist" = "藝人資料格式錯誤";
+
+/* Error when a network request took too long. Used in CoreText. */
+"Request timed out" = "要求逾時";
+
+/* Error when the device could not reach the server. Used in CoreText. */
+"Couldn't connect. Check your connection." = "無法連線，請檢查網路連線。";
+
+/* Generic network request error. Used in CoreText. */
+"Request failed" = "要求失敗";
+
+/* Network request error. %lld is the HTTP status code, e.g. 404. Used in CoreText. */
+"Request failed (%lld)" = "要求失敗（%lld）";
+
+/* Error when the playback session could not be set up. %lld is the HTTP status code. Used in CoreText. */
+"Session request failed (%lld)" = "播放工作階段要求失敗（%lld）";
+
+/* Error when the music server is overloaded. Used in CoreText. */
+"Server busy" = "伺服器忙碌中";
+
+/* Sync error when the server returned nothing. Used in CoreText. */
+"Empty response from server" = "伺服器沒有回應任何資料";
+
+/* Sync status when the library could not be synced with the account server. Used in CoreText. */
+"Couldn't reach the sync server" = "無法連線至同步伺服器";
+
+/* Error when the song a mix is based on no longer exists. Used in CoreText. */
+"Track not found" = "找不到歌曲";
+
+/* Error when an auto-generated mix could not be built. Used in CoreText. */
+"Could not load mix details. No tracks found" = "無法載入混合歌單詳細資料：找不到歌曲";
+
+/* Error when a saved mix is gone. Used in CoreText. */
+"Could not load mix details. This mix is no longer available" = "無法載入混合歌單詳細資料：此混合歌單已無法使用";
+
+/* Error when a song cannot be streamed. %lld is the HTTP status code. Used in CoreText. */
+"No stream available (%lld)" = "沒有可用的串流（%lld）";
+
+/* Download error: the download was restarted and this attempt dropped. Used in CoreText. */
+"Download restarted" = "已重新開始下載";
+
+/* Download error: the connection dropped while downloading. Used in CoreText. */
+"Download interrupted" = "下載中斷";
+
+/* Download error. %lld is the HTTP status code. Used in CoreText. */
+"Download failed (%lld)" = "下載失敗（%lld）";
+
+/* Download error when the song's stream format cannot be saved. Used in CoreText. */
+"This stream can't be downloaded" = "無法下載此串流";
+
+/* Playlist import error. The first %@ is the file format (CSV, JSPF, XSPF, XML, M3U), the second a technical detail (English). Used in CoreText. */
+"Failed to parse %@ file! %@" = "無法解析 %1$@ 檔案！%2$@";
+
+/* Playlist import error. %@ is the file format (CSV, JSPF, XSPF, XML, M3U). Used in CoreText. */
+"No valid tracks found in the %@ file! Please check the format." = "在 %@ 檔案中找不到有效的歌曲！請檢查格式。";
+
+/* AutoEQ error when headphone measurement data could not be downloaded. %@ is the headphone model name. Used in CoreText. */
+"Failed to fetch data for %@" = "無法取得 %@ 的資料";
+
+/* AutoEQ error when the chosen target curve is unknown. Used in CoreText. */
+"Invalid target curve" = "目標曲線無效";
+
+/* Scrobbling error when the user did not finish authorizing the app in the browser. Used in CoreText. */
+"Authorization was not completed" = "授權未完成";
+
+/* Scrobbling error when the entered ListenBrainz token is rejected. Keep "ListenBrainz". Used in CoreText. */
+"Invalid ListenBrainz token" = "ListenBrainz 權杖無效";
+
+/* Title of an auto-generated mix based on a song or artist. %@ is the song title or artist name. Used in CoreText. */
+"%@ Mix" = "%@ 混合歌單";
+
+/* Separator placed between artist names in a list, e.g. "Artist A, Artist B". Keep the trailing space if your language uses one. Used in CoreText. */
+", " = "、";
+
+/* Mix description listing some of its artists when there are more. %@ is a list of up to three artist names. Used in CoreText. */
+"%@ and more" = "%@ 等";
+
+/* Part of a saved playlist's subtitle naming its creator, e.g. "Playlist · by Ann · 12 songs". %@ is the user name. Short. Used in CoreText. */
+"by %@" = "建立者：%@";
+
+/* Queue name of a radio station. %@ is the album/artist/song/playlist name it is based on. Used in CoreText. */
+"%@ Radio" = "%@ 電台";
+
+/* First line of the copied list of songs that could not be imported. %@ is the playlist name. Used in CoreText. */
+"Missing songs from %@ import:" = "「%@」匯入時找不到的歌曲：";
+
+/* Playback speed, e.g. "1.25x". %@ is a localized number. Short. Used in CoreText. */
+"%@x" = "%@x";
+
+/* Codec name used when the lossy codec is unknown, e.g. in the player quality badge. Short. Used in CoreText. */
+"LOSSY" = "有損";
+
+/* Value in the audio quality popup for lossless FLAC audio. FLAC is a format name; do not translate. Used in CoreText. */
+"FLAC (lossless)" = "FLAC（無損）";
+
+/* Row label in the audio quality popup. Short. Used in CoreText. */
+"Bit depth" = "位元深度";
+
+/* Bit depth value, e.g. "24-bit". %lld is the number of bits. Short. Used in CoreText. */
+"%lld-bit" = "%lld 位元";
+
+/* Sample rate value. %@ is a localized number such as "44.1". Short. Used in CoreText. */
+"%@ kHz" = "%@ kHz";
+
+/* Value in the audio quality popup for compressed audio. %@ is a codec name such as AAC. Used in CoreText. */
+"%@ (lossy)" = "%@（有損）";
+
+/* Row label in the audio quality popup. Short. Used in CoreText. */
+"Bitrate" = "位元率";
+
+/* Audio channel layout with two channels. Short. Used in CoreText. */
+"Stereo" = "立體聲";
+
+/* Audio channel layout with one channel (not the app name). Short. Used in CoreText. */
+"Mono" = "單聲道";
+
+/* Audio quality note: playback switched to another stream source after some failed. %lld is how many sources failed. Used in CoreText. */
+"Switched after %lld sources failed" = "%lld 個來源失敗後已切換";
+
+/* Theme name: follows the system light/dark setting. Short. Used in AppearanceScreen. */
+"System" = "系統";
+
+/* Theme name: pure black theme. Short. Used in AppearanceScreen. */
+"Black" = "純黑";
+
+/* Theme name. Short. Used in AppearanceScreen. */
+"Dark" = "深色";
+
+/* Theme name: light theme. Short. Used in AppearanceScreen. */
+"White" = "白色";
+
+/* Theme name: blue color theme. Short. Used in AppearanceScreen. */
+"Ocean" = "海洋";
+
+/* Theme name: purple color theme. Short. Used in AppearanceScreen. */
+"Purple" = "紫色";
+
+/* Theme name: green color theme. Short. Used in AppearanceScreen. */
+"Forest" = "森林";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Red" = "紅色";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Orange" = "橘色";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Amber" = "琥珀色";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Lime" = "萊姆綠";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Green" = "綠色";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Teal" = "藍綠色";
+
+/* Accent color name (light blue). Short. Used in AppearanceScreen. */
+"Sky" = "天藍色";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Blue" = "藍色";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Violet" = "紫羅蘭色";
+
+/* Accent color name. Short. Used in AppearanceScreen. */
+"Pink" = "粉紅色";
+
+/* Player error: the stream could not be verified (playback session check failed). Used in PlayerEngine. */
+"Verification didn't complete" = "驗證未完成";
+
+/* Player error: a downloaded file is missing from the device. Used in PlayerEngine. */
+"Download missing" = "下載的檔案遺失";
+
+/* Player error for any other playback failure. Used in PlayerEngine. */
+"Playback error" = "播放錯誤";
+
+/* Sign-in error when the user closed the browser sign-in sheet. Used in AccountStore. */
+"Sign-in was cancelled" = "已取消登入";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.low" = "低";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.medium" = "中";
+
+/* Crossfeed strength option. Short. */
+"crossfeed.high" = "高";
+

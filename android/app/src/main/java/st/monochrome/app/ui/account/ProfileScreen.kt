@@ -74,6 +74,10 @@ import st.monochrome.core.LastfmStats
 import st.monochrome.core.LastfmTarget
 import st.monochrome.core.ProfileStatus
 import st.monochrome.core.PublicProfile
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
+import st.monochrome.app.R
+import java.text.NumberFormat
 
 private sealed interface ProfileLoad {
     data object Loading : ProfileLoad
@@ -95,11 +99,11 @@ fun ProfileScreen(username: String, contentPadding: PaddingValues) {
 
     when (val s = state) {
         is ProfileLoad.Ready -> s.page?.let { ProfileContent(it, contentPadding) } ?: Placeholder {
-            MessageState("User not found", "@$username doesn't exist.", Icons.Rounded.PersonOff, "Go back", mono.back)
+            MessageState(stringResource(R.string.profile_not_found_title), stringResource(R.string.profile_not_found_body, username), Icons.Rounded.PersonOff, stringResource(R.string.profile_go_back), mono.back)
         }
         ProfileLoad.Loading -> Placeholder { LoadingState() }
         ProfileLoad.Failed -> Placeholder {
-            MessageState("Couldn't load this profile", "Check your connection and try again.", action = "Retry", onAction = { attempt++ })
+            MessageState(stringResource(R.string.profile_load_failed), stringResource(R.string.error_check_connection), action = stringResource(R.string.action_retry), onAction = { attempt++ })
         }
     }
 }
@@ -110,7 +114,7 @@ private fun Placeholder(content: @Composable () -> Unit) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         content()
         IconButton(onClick = mono.back, modifier = Modifier.align(Alignment.TopStart).statusBarsPadding().padding(4.dp)) {
-            Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back", tint = Mono.Text)
+            Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text)
         }
     }
 }
@@ -121,7 +125,7 @@ private fun ProfileContent(page: PublicProfile, contentPadding: PaddingValues) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val p = page.profile
-    val name = p.displayName?.ifBlank { null } ?: p.username ?: "User"
+    val name = p.displayName?.ifBlank { null } ?: p.username ?: stringResource(R.string.profile_fallback_name)
     val lastfm = if (page.showLastfm) p.lastfmUsername?.ifBlank { null } else null
     val accent by rememberAccent(p.banner ?: p.avatarUrl)
     val listState = rememberLazyListState()
@@ -138,7 +142,7 @@ private fun ProfileContent(page: PublicProfile, contentPadding: PaddingValues) {
                 is LastfmTarget.Track -> mono.player.play(listOf(t.track), from = t.track.title)
                 is LastfmTarget.Album -> mono.openAlbum(t.id)
                 is LastfmTarget.Artist -> mono.openArtist(t.id)
-                else -> mono.toast("Not available on Monochrome")
+                else -> mono.toast(mono.str(R.string.profile_toast_not_available))
             }
         }
     }
@@ -160,9 +164,9 @@ private fun ProfileContent(page: PublicProfile, contentPadding: PaddingValues) {
                 Column(Modifier.offset(y = (-40).dp).padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Column {
                         Text(name, style = MaterialTheme.typography.headlineMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                        p.username?.let { Text("@$it", style = MaterialTheme.typography.bodyLarge, color = Mono.Muted) }
+                        p.username?.let { Text(stringResource(R.string.profile_handle, it), style = MaterialTheme.typography.bodyLarge, color = Mono.Muted) }
                     }
-                    if (page.isOwner) PillButton("Edit profile", icon = Icons.Rounded.Edit) { editing = true }
+                    if (page.isOwner) PillButton(stringResource(R.string.account_edit_profile), icon = Icons.Rounded.Edit) { editing = true }
                     Profiles.status(p.status)?.let { s ->
                         StatusCard(s) {
                             val id = s.id
@@ -180,7 +184,7 @@ private fun ProfileContent(page: PublicProfile, contentPadding: PaddingValues) {
                 }
             }
             if (p.favoriteAlbums.isNotEmpty()) {
-                item { SectionHeader("Favorite albums", Modifier.offset(y = (-40).dp)) }
+                item { SectionHeader(stringResource(R.string.profile_favorite_albums), Modifier.offset(y = (-40).dp)) }
                 item {
                     LazyRow(Modifier.offset(y = (-40).dp), contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                         items(p.favoriteAlbums, key = { it.id }) { a ->
@@ -193,14 +197,14 @@ private fun ProfileContent(page: PublicProfile, contentPadding: PaddingValues) {
                 }
             }
             if (page.showPlaylists) {
-                item { SectionHeader("Public playlists", Modifier.offset(y = (-40).dp)) }
+                item { SectionHeader(stringResource(R.string.profile_editor_public_playlists), Modifier.offset(y = (-40).dp)) }
                 item {
                     if (page.playlists.isEmpty()) {
-                        Text("No public playlists.", style = MaterialTheme.typography.bodyMedium, color = Mono.Muted, modifier = Modifier.offset(y = (-40).dp).padding(horizontal = 20.dp))
+                        Text(stringResource(R.string.profile_no_public_playlists), style = MaterialTheme.typography.bodyMedium, color = Mono.Muted, modifier = Modifier.offset(y = (-40).dp).padding(horizontal = 20.dp))
                     } else {
                         LazyRow(Modifier.offset(y = (-40).dp), contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                             items(page.playlists, key = { it.id }) { pl ->
-                                MediaCard(pl.name, "${pl.trackCount} track${if (pl.trackCount == 1) "" else "s"}", pl.cover, { mono.openPlaylist(pl.id) })
+                                MediaCard(pl.name, pluralStringResource(R.plurals.profile_playlist_tracks, pl.trackCount, pl.trackCount), pl.cover, { mono.openPlaylist(pl.id) })
                             }
                         }
                     }
@@ -227,11 +231,11 @@ private fun StatusCard(status: ProfileStatus, onClick: () -> Unit) {
         Artwork(status.image, Modifier.size(44.dp), radius = 4.dp)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text("LISTENING TO", style = MaterialTheme.typography.labelSmall, color = Mono.Faint)
+            Text(stringResource(R.string.profile_listening_to), style = MaterialTheme.typography.labelSmall, color = Mono.Faint)
             Text(status.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             status.subtitle?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Mono.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis) }
         }
-        if (status.kind != "album") Icon(Icons.Rounded.PlayArrow, "Play", tint = Mono.Muted)
+        if (status.kind != "album") Icon(Icons.Rounded.PlayArrow, stringResource(R.string.action_play), tint = Mono.Muted)
     }
 }
 
@@ -244,7 +248,10 @@ private fun LinkLabel(title: String, onClick: () -> Unit) {
     }
 }
 
-private fun plays(item: LastfmItem): String? = item.plays?.let { "$it play${if (it == 1L) "" else "s"}" }
+@Composable
+private fun plays(item: LastfmItem): String? = item.plays?.let {
+    pluralStringResource(R.plurals.profile_lastfm_plays, it.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(), NumberFormat.getIntegerInstance().format(it))
+}
 
 private fun LazyListScope.lastfmSections(stats: LastfmStats?, select: (LastfmKind, String, String?) -> Unit) {
     val mod = Modifier.offset(y = (-40).dp)
@@ -255,20 +262,20 @@ private fun LazyListScope.lastfmSections(stats: LastfmStats?, select: (LastfmKin
     }
     if (stats.recent.isEmpty() && stats.topArtists.isEmpty() && stats.topAlbums.isEmpty() && stats.topTracks.isEmpty()) {
         item { SectionHeader("Last.fm", mod) }
-        item { Text("No Last.fm stats yet.", style = MaterialTheme.typography.bodyMedium, color = Mono.Muted, modifier = mod.padding(horizontal = 20.dp)) }
+        item { Text(stringResource(R.string.profile_lastfm_empty), style = MaterialTheme.typography.bodyMedium, color = Mono.Muted, modifier = mod.padding(horizontal = 20.dp)) }
         return
     }
     if (stats.recent.isNotEmpty()) {
-        item { SectionHeader("Recent scrobbles", mod) }
+        item { SectionHeader(stringResource(R.string.profile_recent_scrobbles), mod) }
         items(stats.recent) { item ->
-            val detail = if (item.nowPlaying) "Scrobbling now" else item.playedAt?.let {
+            val detail = if (item.nowPlaying) stringResource(R.string.profile_scrobbling_now) else item.playedAt?.let {
                 DateUtils.getRelativeTimeSpanString(it * 1000, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString()
             }
             LastfmRow(item, detail, mod) { select(LastfmKind.TRACK, item.name, item.artist) }
         }
     }
     if (stats.topArtists.isNotEmpty()) {
-        item { SectionHeader("Top artists", mod) }
+        item { SectionHeader(stringResource(R.string.profile_top_artists), mod) }
         item {
             LazyRow(mod, contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 items(stats.topArtists) { a -> MediaCard(a.name, plays(a), a.image, { select(LastfmKind.ARTIST, a.name, null) }, width = 120.dp, circle = true) }
@@ -276,7 +283,7 @@ private fun LazyListScope.lastfmSections(stats: LastfmStats?, select: (LastfmKin
         }
     }
     if (stats.topAlbums.isNotEmpty()) {
-        item { SectionHeader("Top albums", mod) }
+        item { SectionHeader(stringResource(R.string.profile_top_albums), mod) }
         item {
             LazyRow(mod, contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 items(stats.topAlbums) { a ->
@@ -286,7 +293,7 @@ private fun LazyListScope.lastfmSections(stats: LastfmStats?, select: (LastfmKin
         }
     }
     if (stats.topTracks.isNotEmpty()) {
-        item { SectionHeader("Top tracks", mod) }
+        item { SectionHeader(stringResource(R.string.profile_top_tracks), mod) }
         items(stats.topTracks) { t -> LastfmRow(t, plays(t), mod) { select(LastfmKind.TRACK, t.name, t.artist) } }
     }
 }

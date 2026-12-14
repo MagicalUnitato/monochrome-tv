@@ -1,3 +1,2128 @@
 <resources>
-    <string name="app_name">Monochrome</string>
+    <string name="app_name" translatable="false">Monochrome</string>
+
+    <!-- Content description for the back/up navigation button. -->
+    <string name="action_back">Back</string>
+    <!-- Button: dismisses a dialog without doing anything. Short. -->
+    <string name="action_cancel">Cancel</string>
+    <!-- Button: saves changes. Short. -->
+    <string name="action_save">Save</string>
+    <!-- Button: tries a failed operation again. Short. -->
+    <string name="action_retry">Retry</string>
+    <!-- Button: deletes something permanently. Short. -->
+    <string name="action_delete">Delete</string>
+    <!-- Button: removes an item from a list. Short. -->
+    <string name="action_remove">Remove</string>
+    <!-- Button: clears a field or list. Short. -->
+    <string name="action_clear">Clear</string>
+    <!-- Button: restores default values. Short. -->
+    <string name="action_reset">Reset</string>
+    <!-- Button: shares a link to the item. Short. -->
+    <string name="action_share">Share</string>
+    <!-- Button: starts playback (verb). Short. -->
+    <string name="action_play">Play</string>
+    <!-- Button: plays the items in random order (verb). Short. -->
+    <string name="action_shuffle">Shuffle</string>
+    <!-- Button: downloads music for offline listening (verb). Short. -->
+    <string name="action_download">Download</string>
+    <!-- Content description for a button that opens a menu with more options. Short. -->
+    <string name="action_more">More</string>
+    <!-- Button / menu item: opens a sheet to add songs to a playlist. -->
+    <string name="action_add_to_playlist">Add to playlist</string>
+    <!-- Menu item: starts a radio station based on the selected item. -->
+    <string name="action_start_radio">Start radio</string>
+    <!-- Button: signs in to an account. Short. -->
+    <string name="action_sign_in">Sign in</string>
+    <!-- Menu item: saves an album/playlist/mix to the user's library. -->
+    <string name="action_save_to_library">Save to library</string>
+    <!-- Menu item: removes an album/playlist/mix from the user's library. -->
+    <string name="action_remove_from_library">Remove from library</string>
+
+    <!-- Toast after saving an item to the library. -->
+    <string name="toast_saved_to_library">Saved to Library</string>
+    <!-- Toast after removing an item from the library. -->
+    <string name="toast_removed_from_library">Removed from Library</string>
+    <!-- Toast when the user taps a catalog playlist that the app cannot open. -->
+    <string name="toast_playlist_cannot_open">This playlist can\'t be opened in the app</string>
+
+    <!-- Secondary text of an error state shown when content failed to load. -->
+    <string name="error_check_connection">Check your connection and try again.</string>
+    <!-- Generic error shown when no specific message is available. -->
+    <string name="error_generic">Something went wrong</string>
+
+    <!-- Settings row title: opens the app language picker. -->
+    <string name="settings_language_title">Language</string>
+    <!-- Language picker option: follow the device language. -->
+    <string name="settings_language_system">System default</string>
+
+    <!-- Bottom navigation tab: home feed. Short. -->
+    <string name="tab_home">Home</string>
+    <!-- Bottom navigation tab: search screen. Short. -->
+    <string name="tab_search">Search</string>
+    <!-- Bottom navigation tab: the user's library. Short. -->
+    <string name="tab_library">Library</string>
+
+    <!-- Toast after starting the download of a single song. Short. -->
+    <string name="root_downloading_one">Downloading</string>
+    <!-- Toast after starting the download of several songs. %1$d = number of songs. -->
+    <plurals name="root_downloading_count">
+        <item quantity="one">Downloading %1$d song</item>
+        <item quantity="other">Downloading %1$d songs</item>
+    </plurals>
+    <!-- Toast after the user signs in to their account. Short. -->
+    <string name="root_signed_in">Signed in</string>
+    <!-- Toast shown when the login session has expired. -->
+    <string name="root_session_expired">Session expired. Please sign in again</string>
+
+    <!-- Banner shown when offline mode is on and only downloaded songs can play. -->
+    <string name="offline_banner_mode">Offline mode · only downloads play</string>
+    <!-- Banner shown when there is no internet connection and only downloaded songs can play. -->
+    <string name="offline_banner_no_connection">No connection · only downloads play</string>
+
+    <!-- Toast when exporting downloaded songs to a folder failed. -->
+    <string name="export_failed">Couldn\'t export downloads</string>
+    <!-- Toast after one song was exported to a folder. -->
+    <string name="export_single_done">Song exported</string>
+    <!-- Toast after songs were exported to a folder. %1$d = number of songs. -->
+    <plurals name="export_done">
+        <item quantity="one">Exported %1$d song</item>
+        <item quantity="other">Exported %1$d songs</item>
+    </plurals>
+    <!-- Progress pill while exporting songs to a folder. %1$s = formatted percentage, e.g. "45%". Short. -->
+    <string name="export_progress">Exporting · %1$s</string>
+
+    <!-- Title of a small panel shown while a human-verification check runs before playback. -->
+    <string name="challenge_title">Quick check before playback</string>
+    <!-- Title shown when the human-verification check before playback failed. -->
+    <string name="challenge_failed_title">Couldn\'t verify playback</string>
+    <!-- Body text shown when the human-verification check before playback failed. -->
+    <string name="challenge_failed_body">The check didn\'t complete. Try again in a moment.</string>
+    <!-- Button: hides the failed verification panel. Short. -->
+    <string name="challenge_dismiss">Dismiss</string>
+    <!-- Button: runs the verification check again. Short. -->
+    <string name="challenge_try_again">Try again</string>
+
+    <!-- Separator placed between artist names in a list, e.g. "Artist A, Artist B". Keep the trailing space if your language uses one. -->
+    <string name="common_list_separator">", "</string>
+    <!-- Hours part of a long duration, e.g. "1 hr". Abbreviated. %1$d = number of hours. -->
+    <plurals name="common_duration_hours">
+        <item quantity="one">%1$d hr</item>
+        <item quantity="other">%1$d hr</item>
+    </plurals>
+    <!-- Minutes part of a long duration, e.g. "5 min". Abbreviated. %1$d = number of minutes. -->
+    <plurals name="common_duration_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <!-- Long duration with hours and minutes, e.g. "1 hr 5 min". %1$s = hours part, %2$s = minutes part. -->
+    <string name="common_duration_hours_minutes">%1$s %2$s</string>
+    <!-- One-letter badge marking explicit content next to a song title. Must be a single character. -->
+    <string name="common_explicit_badge">E</string>
+    <!-- Label under a name in a menu header: the item is an album (noun). Short. -->
+    <string name="common_album">Album</string>
+    <!-- Label under a name in a menu header: the item is an artist (noun). Short. -->
+    <string name="common_artist">Artist</string>
+    <!-- Answer value: yes. Short. -->
+    <string name="common_yes">Yes</string>
+    <!-- Answer value: no. Short. -->
+    <string name="common_no">No</string>
+    <!-- Button / menu item: adds songs to the end of the play queue. -->
+    <string name="common_add_to_queue">Add to queue</string>
+    <!-- Button / menu item: likes a song (adds it to Liked Songs). -->
+    <string name="common_add_to_liked">Add to Liked Songs</string>
+    <!-- Button / menu item: unlikes a song (removes it from Liked Songs). -->
+    <string name="common_remove_from_liked">Remove from Liked Songs</string>
+    <!-- Toast after liking a song. -->
+    <string name="common_added_to_liked">Added to Liked Songs</string>
+    <!-- Toast after unliking a song. -->
+    <string name="common_removed_from_liked">Removed from Liked Songs</string>
+    <!-- Button / menu item: copies downloaded songs to a folder the user picks. -->
+    <string name="common_export_to_folder">Export to folder</string>
+    <!-- Section header: list of artists similar to the current one. -->
+    <string name="common_similar_artists">Similar artists</string>
+
+    <!-- Content description: cancels the download in progress. -->
+    <string name="download_button_cancel">Cancel download</string>
+    <!-- Content description / menu item: deletes the downloaded copy of a song. -->
+    <string name="download_button_remove">Remove download</string>
+    <!-- Dialog title asking to confirm removing a download. -->
+    <string name="download_button_remove_title">Remove download?</string>
+    <!-- Dialog body when removing a download. %1$s = album, playlist or song name. -->
+    <string name="download_button_remove_body">\"%1$s\" will no longer be available offline.</string>
+
+    <!-- Content description of the icon next to a song that has been downloaded. -->
+    <string name="track_row_downloaded">Downloaded</string>
+    <!-- Content description of the icon next to a song waiting to be downloaded. -->
+    <string name="track_row_queued">Queued</string>
+    <!-- Content description of the icon next to a song whose download failed. -->
+    <string name="track_row_download_failed">Download failed</string>
+
+    <!-- Title of the multi-select bar. %1$d = number of selected songs. -->
+    <plurals name="selection_count">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <!-- Toast after adding the selected songs to the queue. %1$d = number of songs. -->
+    <plurals name="selection_added_to_queue">
+        <item quantity="one">Added %1$d track to queue</item>
+        <item quantity="other">Added %1$d tracks to queue</item>
+    </plurals>
+    <!-- Selection bar button: likes all selected songs (verb). Short. -->
+    <string name="selection_like">Like</string>
+    <!-- Selection bar button: unlikes all selected songs (verb). Short. -->
+    <string name="selection_unlike">Unlike</string>
+    <!-- Content description of a checked selection mark. -->
+    <string name="selection_selected">Selected</string>
+    <!-- Content description of an unchecked selection mark. -->
+    <string name="selection_not_selected">Not selected</string>
+
+    <!-- Song menu item: opens the sheet to add the song to a playlist. -->
+    <string name="track_menu_add_to_playlist">Add to playlist…</string>
+    <!-- Song menu item: adds every song of the song's album to a playlist. -->
+    <string name="track_menu_add_album_to_playlist">Add album to playlist…</string>
+    <!-- Song menu item text while the album is being loaded. -->
+    <string name="track_menu_loading_album">Loading album…</string>
+    <!-- Toast when the album could not be loaded. -->
+    <string name="track_menu_album_load_failed">Couldn\'t load album</string>
+    <!-- Toast after removing a song\'s download. -->
+    <string name="track_menu_download_removed">Download removed</string>
+    <!-- Song menu item: tries a failed download again. -->
+    <string name="track_menu_retry_download">Retry download</string>
+    <!-- Song menu item: plays this song right after the current one. -->
+    <string name="track_menu_play_next">Play next</string>
+    <!-- Toast after choosing "Play next". Short. -->
+    <string name="track_menu_playing_next">Playing next</string>
+    <!-- Toast after adding a song to the queue. Short. -->
+    <string name="track_menu_added_to_queue">Added to queue</string>
+    <!-- Song menu item: opens a generated mix based on this song. -->
+    <string name="track_menu_start_mix">Start mix</string>
+    <!-- Song menu item: opens the song\'s album. -->
+    <string name="track_menu_go_to_album">Go to album</string>
+    <!-- Song menu item: opens the song\'s artist. -->
+    <string name="track_menu_go_to_artist">Go to artist</string>
+
+    <!-- Menu item: copies a link to the item. -->
+    <string name="menu_copy_link">Copy link</string>
+    <!-- Toast after copying a link. -->
+    <string name="menu_link_copied">Link copied to clipboard!</string>
+    <!-- Menu item: shows technical details about the song. -->
+    <string name="menu_track_info">Track info</string>
+    <!-- Menu item: removes the song from the playlist it was opened from. -->
+    <string name="menu_remove_from_playlist">Remove from playlist</string>
+    <!-- Toast after removing a song from a playlist. -->
+    <string name="menu_removed_from_playlist">Removed from playlist</string>
+    <!-- Menu item: hides this song everywhere in the app. -->
+    <string name="menu_block_track">Block track</string>
+    <!-- Menu item: stops hiding this song. -->
+    <string name="menu_unblock_track">Unblock track</string>
+    <!-- Menu item: hides this album everywhere in the app. -->
+    <string name="menu_block_album">Block album</string>
+    <!-- Menu item: stops hiding this album. -->
+    <string name="menu_unblock_album">Unblock album</string>
+    <!-- Menu item: hides this artist everywhere in the app. -->
+    <string name="menu_block_artist">Block artist</string>
+    <!-- Menu item: stops hiding this artist. -->
+    <string name="menu_unblock_artist">Unblock artist</string>
+    <!-- Toast after blocking a song. %1$s = song title. -->
+    <string name="menu_blocked_track">Blocked track: %1$s</string>
+    <!-- Toast after unblocking a song. %1$s = song title. -->
+    <string name="menu_unblocked_track">Unblocked track: %1$s</string>
+    <!-- Toast after blocking an album. %1$s = album title. -->
+    <string name="menu_blocked_album">Blocked album: %1$s</string>
+    <!-- Toast after unblocking an album. %1$s = album title. -->
+    <string name="menu_unblocked_album">Unblocked album: %1$s</string>
+    <!-- Toast after blocking an artist. %1$s = artist name. -->
+    <string name="menu_blocked_artist">Blocked artist: %1$s</string>
+    <!-- Toast after unblocking an artist. %1$s = artist name. -->
+    <string name="menu_unblocked_artist">Unblocked artist: %1$s</string>
+    <!-- Fallback album title when a song has no album name. -->
+    <string name="menu_unknown_album">Unknown Album</string>
+    <!-- Content description of the button that opens the album/artist menu. -->
+    <string name="menu_more_options">More options</string>
+    <!-- Menu item: pins the album/artist to the top of the library (verb). Short. -->
+    <string name="menu_pin">Pin</string>
+    <!-- Menu item: removes the pin (verb). Short. -->
+    <string name="menu_unpin">Unpin</string>
+    <!-- Toast after pinning an item. -->
+    <string name="menu_pinned_to_library">Pinned to Library</string>
+    <!-- Toast after unpinning an item. -->
+    <string name="menu_unpinned_from_library">Unpinned from Library</string>
+    <!-- Header above the row of pinned items (adjective/plural noun). Short. -->
+    <string name="menu_pinned">Pinned</string>
+
+    <!-- Track info sheet label: song title. Short. -->
+    <string name="track_info_title">Title</string>
+    <!-- Track info sheet label: artist. Short. -->
+    <string name="track_info_artist">Artist</string>
+    <!-- Track info sheet label: album. Short. -->
+    <string name="track_info_album">Album</string>
+    <!-- Track info sheet label: album artist. Short. -->
+    <string name="track_info_album_artist">Album Artist</string>
+    <!-- Track info sheet label: position of the song on the album. Short. -->
+    <string name="track_info_track_number">Track Number</string>
+    <!-- Track info sheet label: disc number on a multi-disc album. Short. -->
+    <string name="track_info_disc_number">Disc Number</string>
+    <!-- Track info sheet label: song length. Short. -->
+    <string name="track_info_duration">Duration</string>
+    <!-- Track info sheet label: album release date. Short. -->
+    <string name="track_info_release_date">Release Date</string>
+    <!-- Track info sheet label: whether the song has explicit lyrics. Short. -->
+    <string name="track_info_explicit">Explicit</string>
+    <!-- Track info sheet label: audio quality. Short. -->
+    <string name="track_info_quality">Quality</string>
+    <!-- Track info sheet label: internal song identifier. Short. -->
+    <string name="track_info_track_id">Track ID</string>
+    <!-- Track info sheet label: internal album identifier. Short. -->
+    <string name="track_info_album_id">Album ID</string>
+    <!-- Track info sheet value when a field is unknown. Short. -->
+    <string name="track_info_unknown">Unknown</string>
+
+    <!-- Error title when an album page failed to load. -->
+    <string name="album_load_failed">Couldn\'t load this album</string>
+    <!-- Toast after saving an album and liking its songs. %1$d = number of songs liked. -->
+    <plurals name="album_saved_and_liked">
+        <item quantity="one">Saved to Library and liked %1$d song</item>
+        <item quantity="other">Saved to Library and liked %1$d songs</item>
+    </plurals>
+    <!-- Header above the songs of one disc on a multi-disc album. %1$s = disc number. Short. -->
+    <string name="album_disc_number">Disc %1$s</string>
+    <!-- Footer on an album page. %1$s = year the album was first released. -->
+    <string name="album_originally_released">Originally released %1$s</string>
+    <!-- Section header: more albums by the artist. %1$s = artist name. -->
+    <string name="album_more_from">More from %1$s</string>
+    <!-- Section header: EPs and singles by the artist. %1$s = artist name. -->
+    <string name="album_eps_singles_from">EPs &amp; Singles from %1$s</string>
+    <!-- Section header: albums similar to this one. -->
+    <string name="album_similar_albums">Similar albums</string>
+
+    <!-- Error title when an artist page failed to load. -->
+    <string name="artist_load_failed">Couldn\'t load this artist</string>
+    <!-- Button: follows the artist (verb). Short. -->
+    <string name="artist_follow">Follow</string>
+    <!-- Button state: the user already follows the artist. Short. -->
+    <string name="artist_following">Following</string>
+    <!-- Section header: the artist\'s albums. -->
+    <string name="artist_albums">Albums</string>
+    <!-- Section header: the artist\'s singles and EPs. -->
+    <string name="artist_singles_eps">Singles &amp; EPs</string>
+    <!-- Section header: compilations featuring the artist. -->
+    <string name="artist_compilations">Compilations</string>
+    <!-- Artist popularity score. %1$s = formatted percentage, e.g. "85%". -->
+    <string name="artist_popularity">%1$s Popularity</string>
+    <!-- Link under a shortened artist biography; opens the full text. Short. -->
+    <string name="artist_read_more">Read more</string>
+    <!-- Content description of the button that shows more external links for the artist. -->
+    <string name="artist_more_links">More links</string>
+    <!-- Section header: the artist\'s most popular songs (adjective used as a title). -->
+    <string name="artist_popular">Popular</string>
+    <!-- Button: shows more popular songs. Short. -->
+    <string name="artist_show_more">Show more</string>
+    <!-- Button: loads more popular songs from the server. Short. -->
+    <string name="artist_load_more">Load more</string>
+    <!-- Button: shows fewer popular songs. Short. -->
+    <string name="artist_show_less">Show less</string>
+    <!-- Section header: the user\'s saved albums and liked songs by this artist. -->
+    <string name="artist_in_your_library">In your library</string>
+    <!-- Content description: collapses a section. Short. -->
+    <string name="artist_collapse">Collapse</string>
+    <!-- Content description: expands a section. Short. -->
+    <string name="artist_expand">Expand</string>
+    <!-- Button: opens the sheet to download the artist\'s releases. -->
+    <string name="artist_download_discography">Download discography</string>
+    <!-- Title of the sheet with the artist\'s full biography. -->
+    <string name="artist_biography">Artist Biography</string>
+    <!-- Attribution under an artist biography. %1$s = source name, e.g. a website. -->
+    <string name="artist_bio_source">Source: %1$s</string>
+    <!-- Title of the sheet for downloading an artist\'s releases. -->
+    <string name="artist_discography_title">Download Discography</string>
+    <!-- Instruction in the discography download sheet. %1$s = artist name. -->
+    <string name="artist_discography_body">Select which releases to download for %1$s:</string>
+    <!-- Checkbox label: include albums. Short. -->
+    <string name="artist_discography_albums">Albums</string>
+    <!-- Checkbox label: include EPs. Short. -->
+    <string name="artist_discography_eps">EPs</string>
+    <!-- Checkbox label: include singles. Short. -->
+    <string name="artist_discography_singles">Singles</string>
+    <!-- Error when the artist\'s releases could not be loaded. -->
+    <string name="artist_discography_failed">Couldn\'t load releases.</string>
+    <!-- Toast when no release type is selected. -->
+    <string name="artist_discography_select_one">Please select at least one type of release to download.</string>
+    <!-- Toast when the selected releases contain no downloadable songs. -->
+    <string name="artist_discography_nothing">Nothing to download</string>
+
+    <!-- Error title when a song page failed to load. -->
+    <string name="track_load_failed">Couldn\'t load this track</string>
+    <!-- Content description: opens the lyrics of the song. Short. -->
+    <string name="track_lyrics">Lyrics</string>
+    <!-- Section header: other songs from the same album. -->
+    <string name="track_more_from_album">More from album</string>
+    <!-- Section header: songs similar to this one. -->
+    <string name="track_similar_tracks">Similar tracks</string>
+
+    <!-- Album release type label: a full-length album. Short. -->
+    <string name="album_type_album">Album</string>
+    <!-- Album release type label: a single. Short. -->
+    <string name="album_type_single">Single</string>
+    <!-- Album release type label: an EP (extended play). Short. -->
+    <string name="album_type_ep">EP</string>
+    <!-- Album release type label: a compilation. Short. -->
+    <string name="album_type_compilation">Compilation</string>
+
+    <!-- Streaming quality option name: lossless audio. Short. -->
+    <string name="quality_lossless">Lossless</string>
+    <!-- Streaming quality option name: high-quality compressed audio. Short. -->
+    <string name="quality_high">High</string>
+    <!-- Streaming quality option name: low bitrate to save mobile data. Short. -->
+    <string name="quality_low">Data saver</string>
+    <!-- Description of the Lossless quality option. FLAC is a codec name. -->
+    <string name="quality_lossless_detail">FLAC, up to 24-bit</string>
+    <!-- Description of the High quality option. -->
+    <string name="quality_high_detail">Compressed, about 320 kbps</string>
+    <!-- Description of the Data saver quality option. -->
+    <string name="quality_low_detail">Compressed, lower bitrate</string>
+
+    <!-- Settings screen title. -->
+    <string name="settings_title">Settings</string>
+    <!-- Settings section header (shown uppercased). Short. -->
+    <string name="settings_group_account">Account</string>
+    <!-- Settings section header (shown uppercased). Short. -->
+    <string name="settings_group_display">Display</string>
+    <!-- Settings section header (shown uppercased). -->
+    <string name="settings_group_streaming_quality">Streaming quality</string>
+    <!-- Settings section header (shown uppercased). Short. -->
+    <string name="settings_group_playback">Playback</string>
+    <!-- Settings section header (shown uppercased). Short. -->
+    <string name="settings_group_downloads">Downloads</string>
+    <!-- Settings section header (shown uppercased). Short. -->
+    <string name="settings_group_storage">Storage</string>
+    <!-- Settings section header (shown uppercased). Short. -->
+    <string name="settings_group_advanced">Advanced</string>
+    <!-- Settings section header (shown uppercased). Short. -->
+    <string name="settings_group_about">About</string>
+    <!-- Account row title when the user has no display name. -->
+    <string name="settings_account_fallback">Your account</string>
+    <!-- Account row subtitle when signed out. monochrome.st is a domain name; keep as is. -->
+    <string name="settings_account_signed_out_detail">Sync your library and playlists with monochrome.st</string>
+    <!-- Account row subtitle when signed in and no email is known. -->
+    <string name="settings_account_manage">Manage your account</string>
+    <!-- Settings row title: opens appearance settings. -->
+    <string name="settings_appearance_title">Appearance</string>
+    <!-- Settings row subtitle for Appearance. -->
+    <string name="settings_appearance_detail">Theme, colors and text size</string>
+    <!-- Note under the streaming quality options. -->
+    <string name="settings_quality_applies_note">Applies to songs you start after changing it.</string>
+    <!-- Settings toggle title: keep playing similar songs after the queue ends. -->
+    <string name="settings_autoplay_title">Autoplay</string>
+    <!-- Settings toggle subtitle for Autoplay. -->
+    <string name="settings_autoplay_detail">Keep playing similar songs when your queue ends</string>
+    <!-- Settings toggle title: also like every track when saving an album. -->
+    <string name="settings_like_album_tracks_title">Like album tracks</string>
+    <!-- Settings toggle subtitle. "Liked Songs" is the name of the user's liked-songs collection. -->
+    <string name="settings_like_album_tracks_detail">Add every song to Liked Songs when you save an album</string>
+    <!-- Settings row title: opens playback settings. -->
+    <string name="settings_playback_more_title">Speed, crossfade &amp; volume</string>
+    <!-- Settings row subtitle. ReplayGain is a technical term (volume normalization standard). -->
+    <string name="settings_playback_more_detail">Playback speed, gapless, crossfade and ReplayGain</string>
+    <!-- Settings row title: opens home page settings. -->
+    <string name="settings_home_page_title">Home page</string>
+    <!-- Settings row subtitle for Home page. "Home" is the name of the Home tab. -->
+    <string name="settings_home_page_detail">Choose what shows on Home</string>
+    <!-- Settings row title: opens scrobbling settings (sending play history to services like Last.fm). -->
+    <string name="settings_scrobbling_title">Scrobbling</string>
+    <!-- Settings row subtitle listing scrobbling services; service names are brands. -->
+    <string name="settings_scrobbling_detail">Last.fm, ListenBrainz, Libre.fm and more</string>
+    <!-- Download quality option: use the same quality as streaming. -->
+    <string name="settings_download_quality_same">Same as streaming</string>
+    <!-- Subtitle of the "Same as streaming" option. %1$s is the current streaming quality name, e.g. "Lossless". -->
+    <string name="settings_download_quality_current">Currently %1$s</string>
+    <!-- Settings toggle title: automatically download all liked songs. -->
+    <string name="settings_download_liked_title">Download liked songs</string>
+    <!-- Settings toggle subtitle for Download liked songs. -->
+    <string name="settings_download_liked_detail">Keep every liked song available offline</string>
+    <!-- Downloads summary. %1$d is the number of downloaded songs, %2$s is the storage used, e.g. "1.2 GB". "Library" is the name of the Library tab. -->
+    <plurals name="settings_downloads_summary">
+        <item quantity="one">%1$d song · %2$s used. Manage them in Library.</item>
+        <item quantity="other">%1$d songs · %2$s used. Manage them in Library.</item>
+    </plurals>
+    <!-- Settings row title: cache of recently streamed audio. -->
+    <string name="settings_audio_cache_title">Audio cache</string>
+    <!-- Shown while the cache size is being computed. -->
+    <string name="settings_audio_cache_calculating">Calculating…</string>
+    <!-- Audio cache usage. %1$.1f is megabytes used (decimal number), %2$d is the cache limit in megabytes. -->
+    <string name="settings_audio_cache_usage">%1$.1f MB of %2$d MB used</string>
+    <!-- Toast after clearing the audio cache. -->
+    <string name="settings_toast_cache_cleared">Cache cleared</string>
+    <!-- Settings row title: opens the list of blocked artists/albums/tracks. -->
+    <string name="settings_blocked_title">Blocked content</string>
+    <!-- Settings row subtitle for Blocked content. -->
+    <string name="settings_blocked_detail">Manage blocked artists, albums and tracks</string>
+    <!-- About row subtitle. %1$s is the app version, e.g. "0.2.10". monochrome.st is a domain name. -->
+    <string name="settings_about_version">Version %1$s · monochrome.st</string>
+    <!-- Settings row title: opens the donation page. Monochrome is the app name. -->
+    <string name="settings_support_title">Support Monochrome</string>
+    <!-- Settings row subtitle for Support Monochrome. -->
+    <string name="settings_support_detail">Monochrome is free and runs on donations.</string>
+    <!-- Settings row title: the server address the app uses. "API" and "URL" are technical terms. -->
+    <string name="settings_api_title">API URL</string>
+    <!-- Value shown when the default API URL is used. Short. -->
+    <string name="settings_api_default">Default</string>
+    <!-- Dialog title for entering a custom API URL. -->
+    <string name="settings_api_dialog_title">Custom API URL</string>
+    <!-- Dialog body for the custom API URL dialog. Monochrome is the app name. -->
+    <string name="settings_api_dialog_body">Point the app at your own Monochrome-compatible API. Search, albums, artists and streaming will use it.</string>
+    <!-- Shown while testing a custom API URL. -->
+    <string name="settings_api_checking">Checking…</string>
+    <!-- Validation error: the entered text is not a URL. -->
+    <string name="settings_api_error_invalid">Enter a valid URL</string>
+    <!-- Validation error: the URL did not respond like a compatible API. -->
+    <string name="settings_api_error_unreachable">Couldn\'t reach a compatible API at that URL</string>
+    <!-- Toast after saving a custom API URL. -->
+    <string name="settings_api_toast_saved">API URL saved</string>
+    <!-- Toast after resetting to the default API URL. -->
+    <string name="settings_api_toast_default">Using default API</string>
+
+    <!-- Home page settings toggle title. -->
+    <string name="home_settings_songs_title">Show Recommended Songs</string>
+    <!-- Home page settings toggle subtitle. -->
+    <string name="home_settings_songs_detail">Display recommended songs section on home page</string>
+    <!-- Home page settings toggle title. -->
+    <string name="home_settings_albums_title">Show Recommended Albums</string>
+    <!-- Home page settings toggle subtitle. -->
+    <string name="home_settings_albums_detail">Display recommended albums section on home page</string>
+    <!-- Home page settings toggle title. -->
+    <string name="home_settings_artists_title">Show Recommended Artists</string>
+    <!-- Home page settings toggle subtitle. -->
+    <string name="home_settings_artists_detail">Display recommended artists section on home page</string>
+    <!-- Home page settings toggle title. "Jump Back In" is the name of a Home section with recently played items. -->
+    <string name="home_settings_jump_title">Show Jump Back In</string>
+    <!-- Home page settings toggle subtitle. -->
+    <string name="home_settings_jump_detail">Display jump back in section on home page</string>
+    <!-- Home page settings toggle title. "Editor's Picks" is the name of a Home section with curated albums. -->
+    <string name="home_settings_picks_title">Show Editor\'s Picks</string>
+    <!-- Home page settings toggle subtitle. -->
+    <string name="home_settings_picks_detail">Display editor\'s picks section on home page</string>
+    <!-- Home page settings toggle title: randomize the Editor's Picks section. -->
+    <string name="home_settings_shuffle_title">Shuffle Editor\'s Picks</string>
+    <!-- Home page settings toggle subtitle. -->
+    <string name="home_settings_shuffle_detail">Randomize the order of editor\'s picks</string>
+
+    <!-- Button: unblocks all blocked content. Short. -->
+    <string name="blocked_clear_all">Clear all</string>
+    <!-- Empty state title on the Blocked content screen. -->
+    <string name="blocked_empty_title">No blocked content</string>
+    <!-- Empty state description on the Blocked content screen. -->
+    <string name="blocked_empty_detail">Blocked artists, albums and tracks are hidden from search, recommendations and your queue.</string>
+    <!-- Section header on the Blocked content screen (shown uppercased). Short. -->
+    <string name="blocked_section_artists">Artists</string>
+    <!-- Section header on the Blocked content screen (shown uppercased). Short. -->
+    <string name="blocked_section_albums">Albums</string>
+    <!-- Section header on the Blocked content screen (shown uppercased). Short. -->
+    <string name="blocked_section_tracks">Tracks</string>
+    <!-- Section header with item count. %1$s is the section name (e.g. "ARTISTS"), %2$d is the number of items. -->
+    <string name="blocked_section_header">%1$s (%2$d)</string>
+    <!-- Confirmation dialog title. -->
+    <string name="blocked_clear_dialog_title">Clear all blocked content?</string>
+    <!-- Confirmation dialog body. -->
+    <string name="blocked_clear_dialog_body">Are you sure you want to unblock all artists, albums, and tracks?</string>
+    <!-- Confirmation dialog button. Short. -->
+    <string name="blocked_clear_dialog_confirm">Unblock all</string>
+    <!-- Toast after unblocking everything. -->
+    <string name="blocked_toast_all_unblocked">All content unblocked</string>
+    <!-- Button: unblocks one item. Short. -->
+    <string name="blocked_unblock">Unblock</string>
+    <!-- Toast after unblocking an item. %1$s is the artist, album or track name. -->
+    <string name="blocked_toast_unblocked">Unblocked %1$s</string>
+
+    <!-- Playback settings section header (shown uppercased). Short. -->
+    <string name="playback_settings_group_speed">Speed</string>
+    <!-- Playback settings option title. -->
+    <string name="playback_settings_speed_title">Playback Speed</string>
+    <!-- Playback speed value. %1$s is a localized number such as "1.25"; "x" means "times". Short. -->
+    <string name="playback_settings_speed_value">%1$sx</string>
+    <!-- Playback settings toggle title: keep pitch when changing speed. -->
+    <string name="playback_settings_pitch_title">Preserve Pitch</string>
+    <!-- Playback settings toggle subtitle. -->
+    <string name="playback_settings_pitch_detail">Keep the original pitch when changing speed</string>
+    <!-- Playback settings section header (shown uppercased). Short. -->
+    <string name="playback_settings_group_transitions">Transitions</string>
+    <!-- Playback settings toggle title: no silence between tracks. -->
+    <string name="playback_settings_gapless_title">Gapless Playback</string>
+    <!-- Playback settings toggle subtitle. -->
+    <string name="playback_settings_gapless_detail">Start the next track with no silence in between</string>
+    <!-- Playback settings toggle title: fade one track into the next. -->
+    <string name="playback_settings_crossfade_title">Crossfade</string>
+    <!-- Playback settings toggle subtitle. -->
+    <string name="playback_settings_crossfade_detail">Overlap the end and start of tracks</string>
+    <!-- Playback settings option title. -->
+    <string name="playback_settings_crossfade_duration_title">Crossfade Duration</string>
+    <!-- Playback settings option subtitle. -->
+    <string name="playback_settings_crossfade_duration_detail">How long tracks overlap</string>
+    <!-- Crossfade duration option. %1$d is a number of seconds. -->
+    <plurals name="playback_settings_seconds">
+        <item quantity="one">%1$d second</item>
+        <item quantity="other">%1$d seconds</item>
+    </plurals>
+    <!-- Playback settings section header (shown uppercased). Short. -->
+    <string name="playback_settings_group_volume">Volume</string>
+    <!-- Playback settings option title. ReplayGain is a technical term (volume normalization standard). -->
+    <string name="playback_settings_replaygain_title">ReplayGain Mode</string>
+    <!-- Playback settings option subtitle. -->
+    <string name="playback_settings_replaygain_detail">Normalize volume across tracks</string>
+    <!-- Playback settings option title: extra amplification applied with ReplayGain. -->
+    <string name="playback_settings_preamp_title">ReplayGain Pre-Amp</string>
+    <!-- Playback settings option subtitle. dB = decibels. -->
+    <string name="playback_settings_preamp_detail">Extra gain in dB</string>
+    <!-- Content description for the button that lowers the pre-amp value. Short. -->
+    <string name="playback_settings_decrease">Decrease</string>
+    <!-- Content description for the button that raises the pre-amp value. Short. -->
+    <string name="playback_settings_increase">Increase</string>
+    <!-- Gain value in decibels with a sign, e.g. "+1.5 dB". Short. -->
+    <string name="playback_settings_db_value">%1$+.1f dB</string>
+    <!-- Note under the ReplayGain options. -->
+    <string name="playback_settings_replaygain_note">ReplayGain is applied when the stream provides loudness data.</string>
+    <!-- Playback settings section header (shown uppercased). Short. -->
+    <string name="playback_settings_group_devices">Devices</string>
+    <!-- Playback settings toggle title: control playback across the user's devices. -->
+    <string name="playback_settings_sync_title">Sync Across Devices</string>
+    <!-- Playback settings toggle subtitle. -->
+    <string name="playback_settings_sync_detail">See and control playback on your other signed-in devices</string>
+    <!-- Text field label: the name this device shows to the user's other devices. -->
+    <string name="playback_settings_device_name">Device Name</string>
+
+    <!-- Appearance settings section header (shown uppercased). Short. -->
+    <string name="appearance_group_theme">Theme</string>
+    <!-- Appearance settings section header (shown uppercased). Short. -->
+    <string name="appearance_group_colors">Colors</string>
+    <!-- Appearance settings section header (shown uppercased). Short. -->
+    <string name="appearance_group_text">Text</string>
+    <!-- Appearance settings section header (shown uppercased): settings for the full-screen player. Short. -->
+    <string name="appearance_group_player">Player</string>
+    <!-- Appearance toggle title: tint the UI with colors from album artwork. -->
+    <string name="appearance_dynamic_colors_title">Dynamic colors</string>
+    <!-- Appearance toggle subtitle. -->
+    <string name="appearance_dynamic_colors_detail">Tint screens with colors from the album art</string>
+    <!-- Appearance setting title: text size. -->
+    <string name="appearance_font_size">Font size</string>
+    <!-- Appearance toggle title. -->
+    <string name="appearance_square_cover_title">Square album cover</string>
+    <!-- Appearance toggle subtitle. -->
+    <string name="appearance_square_cover_detail">Use square corners for artwork in the full player</string>
+    <!-- Appearance setting title: the highlight color of the app. -->
+    <string name="appearance_accent_title">Accent color</string>
+    <!-- Accent color description when dynamic colors are on. -->
+    <string name="appearance_accent_detail_dynamic">Used when there\'s no artwork. Turn off dynamic colors to use it everywhere.</string>
+    <!-- Accent color description when dynamic colors are off. -->
+    <string name="appearance_accent_detail">Used for the player, playing songs and highlights</string>
+    <!-- Content description of the swatch that uses the theme's default accent color. -->
+    <string name="appearance_accent_theme_default">Theme default</string>
+    <!-- Content description of the swatch that lets the user pick any color. -->
+    <string name="appearance_accent_custom">Custom color</string>
+    <!-- Content description of the hue slider for the custom accent color. -->
+    <string name="appearance_accent_hue">Custom accent hue</string>
+    <!-- Theme name: follows the system light/dark setting. Short. -->
+    <string name="appearance_theme_system">System</string>
+    <!-- Theme name: pure black theme. Short. -->
+    <string name="appearance_theme_black">Black</string>
+    <!-- Theme name. Short. -->
+    <string name="appearance_theme_dark">Dark</string>
+    <!-- Theme name: light theme. Short. -->
+    <string name="appearance_theme_white">White</string>
+    <!-- Theme name: blue color theme. Short. -->
+    <string name="appearance_theme_ocean">Ocean</string>
+    <!-- Theme name: purple color theme. Short. -->
+    <string name="appearance_theme_purple">Purple</string>
+    <!-- Theme name: green color theme. Short. -->
+    <string name="appearance_theme_forest">Forest</string>
+    <!-- Accent color name. Short. -->
+    <string name="appearance_accent_red">Red</string>
+    <!-- Accent color name. Short. -->
+    <string name="appearance_accent_orange">Orange</string>
+    <!-- Accent color name. Short. -->
+    <string name="appearance_accent_amber">Amber</string>
+    <!-- Accent color name. Short. -->
+    <string name="appearance_accent_lime">Lime</string>
+    <!-- Accent color name. Short. -->
+    <string name="appearance_accent_green">Green</string>
+    <!-- Accent color name. Short. -->
+    <string name="appearance_accent_teal">Teal</string>
+    <!-- Accent color name (light blue). Short. -->
+    <string name="appearance_accent_sky">Sky</string>
+    <!-- Accent color name. Short. -->
+    <string name="appearance_accent_blue">Blue</string>
+    <!-- Accent color name. Short. -->
+    <string name="appearance_accent_violet">Violet</string>
+    <!-- Accent color name. Short. -->
+    <string name="appearance_accent_pink">Pink</string>
+
+    <!-- Data settings screen title, also the row title that opens it. Short. -->
+    <string name="data_settings_title">Data</string>
+    <!-- Export format description: the original downloaded file. "· .flac" is the file extension. -->
+    <string name="data_settings_format_original_detail">Original file · .flac</string>
+    <!-- Export format description; ".m4a" is the file extension. -->
+    <string name="data_settings_format_alac_detail">Lossless · .m4a</string>
+    <!-- Export format description; ".m4a" is the file extension. -->
+    <string name="data_settings_format_aac_detail">Lossy · .m4a</string>
+    <!-- Export format description; ".opus" is the file extension. -->
+    <string name="data_settings_format_opus_detail">Lossy · .opus</string>
+    <!-- Toast when writing a backup file failed. -->
+    <string name="data_settings_toast_backup_failed">Couldn\'t create the backup</string>
+    <!-- Toast after the library backup was written. -->
+    <string name="data_settings_toast_library_exported">Library exported</string>
+    <!-- Toast after the settings backup was written. -->
+    <string name="data_settings_toast_settings_exported">Settings exported</string>
+    <!-- Toast after a library backup was imported. -->
+    <string name="data_settings_toast_library_imported">Library imported successfully!</string>
+    <!-- Toast when a library backup file couldn't be imported. -->
+    <string name="data_settings_toast_library_import_failed">Failed to import library. Please check the file format.</string>
+    <!-- Toast after a settings backup was imported. -->
+    <string name="data_settings_toast_settings_imported">Settings imported successfully!</string>
+    <!-- Toast when a settings backup file couldn't be imported. -->
+    <string name="data_settings_toast_settings_import_failed">Failed to import settings. Please check the file format.</string>
+    <!-- Data settings section header (shown uppercased). Short. -->
+    <string name="data_settings_group_backups">Backups</string>
+    <!-- Row title. -->
+    <string name="data_settings_library_backup_title">Library Backup</string>
+    <!-- Row subtitle. JSON is a file format, don't translate. -->
+    <string name="data_settings_library_backup_detail">Export or import your library and history as JSON</string>
+    <!-- Row title. -->
+    <string name="data_settings_settings_backup_title">Settings Backup</string>
+    <!-- Row subtitle. JSON is a file format, don't translate. -->
+    <string name="data_settings_settings_backup_detail">Export or import all app settings as JSON</string>
+    <!-- Button: save data to a file. Short. -->
+    <string name="data_settings_export">Export</string>
+    <!-- Button: load data from a file. Short. -->
+    <string name="data_settings_import">Import</string>
+    <!-- Data settings section header (shown uppercased): formats used when exporting downloads. Short. -->
+    <string name="data_settings_group_exported_files">Exported files</string>
+    <!-- Note under the export format list. -->
+    <string name="data_settings_formats_note">Lossless downloads are converted when you export them. Other downloads keep their format.</string>
+    <!-- Row title, also content description of its picker button. -->
+    <string name="data_settings_cover_size_title">Cover Art Size</string>
+    <!-- Row subtitle. %1$d is the image size in pixels (e.g. 640x640). -->
+    <string name="data_settings_cover_size_detail">%1$dx%1$d · Size of embedded cover art</string>
+    <!-- Cover size menu option. %1$d is the size in pixels (e.g. 640x640). Short. -->
+    <string name="data_settings_cover_size_value">%1$dx%1$d</string>
+    <!-- Row title. -->
+    <string name="data_settings_export_all_title">Export all downloads</string>
+    <!-- Row subtitle when nothing is downloaded. -->
+    <string name="data_settings_export_all_empty">No downloaded songs yet</string>
+    <!-- Row subtitle. %1$d is the number of downloaded songs. -->
+    <plurals name="data_settings_export_all_detail">
+        <item quantity="one">Save %1$d song to a folder, one folder per album</item>
+        <item quantity="other">Save %1$d songs to a folder, one folder per album</item>
+    </plurals>
+    <!-- Row title. Short. -->
+    <string name="data_settings_cache_title">Cache</string>
+    <!-- Row subtitle. %1$s is the cache size (e.g. "12 MB") or "Calculating…". -->
+    <string name="data_settings_cache_detail">Artwork and audio · %1$s</string>
+    <!-- Button. Short. -->
+    <string name="data_settings_clear_cache">Clear Cache</string>
+    <!-- Row title. -->
+    <string name="data_settings_reset_title">Reset local data</string>
+    <!-- Row subtitle. -->
+    <string name="data_settings_reset_detail">Clear settings, cache, downloads and library on this device. Cloud-synced data will not be affected.</string>
+    <!-- Confirmation dialog title. -->
+    <string name="data_settings_reset_dialog_title">Reset Local Data</string>
+    <!-- Confirmation dialog body. -->
+    <string name="data_settings_reset_dialog_body">This will clear all local data including settings, cache, and library. Cloud-synced data will not be affected.\n\nAre you sure you want to continue?</string>
+    <!-- Toast after local data was reset. -->
+    <string name="data_settings_toast_reset">Local data reset</string>
+    <!-- Row title: toggle that only allows playing downloaded songs. -->
+    <string name="data_settings_offline_title">Offline mode</string>
+    <!-- Row subtitle. -->
+    <string name="data_settings_offline_detail">Only play downloaded songs</string>
+    <!-- Row title, also confirmation dialog context. -->
+    <string name="data_settings_remove_downloads_title">Remove all downloads</string>
+    <!-- Row subtitle. %1$d is the number of downloaded songs, %2$s is their total size (e.g. "1.2 GB"). -->
+    <plurals name="data_settings_remove_downloads_detail">
+        <item quantity="one">%1$d song · %2$s</item>
+        <item quantity="other">%1$d songs · %2$s</item>
+    </plurals>
+    <!-- Button and dialog confirm button: delete every download. Short. -->
+    <string name="data_settings_remove_all">Remove all</string>
+    <!-- Confirmation dialog title. -->
+    <string name="data_settings_remove_downloads_dialog_title">Remove all downloads?</string>
+    <!-- Confirmation dialog body. -->
+    <string name="data_settings_remove_downloads_dialog_body">Downloaded songs will be removed from this device. Your library isn\'t affected.</string>
+    <!-- Toast after all downloads were removed. -->
+    <string name="data_settings_toast_downloads_removed">Downloads removed</string>
+    <!-- Fallback name for a folder the user picked when its real name is unknown. -->
+    <string name="data_settings_selected_folder">Selected folder</string>
+    <!-- Toast after picking a download folder. %1$s is the folder name. -->
+    <string name="data_settings_toast_location_set">Downloads will be saved to %1$s</string>
+    <!-- Row title. -->
+    <string name="data_settings_location_title">Download location</string>
+    <!-- Row subtitle when downloads are stored privately inside the app. -->
+    <string name="data_settings_location_in_app">Inside the app · only Monochrome can see these files</string>
+    <!-- Row subtitle when downloads go to a user folder. %1$s is the folder name. "Artist/Album/Track" describes the folder layout. -->
+    <string name="data_settings_location_folder">%1$s · Artist/Album/Track, visible to other apps</string>
+    <!-- Button: store downloads inside the app again. Short. -->
+    <string name="data_settings_location_reset">In app</string>
+    <!-- Toast after switching downloads back to app storage. -->
+    <string name="data_settings_toast_location_in_app">New downloads stay inside the app</string>
+    <!-- Button: pick a download folder. Short. -->
+    <string name="data_settings_location_choose">Choose</string>
+    <!-- Button: pick a different download folder. Short. -->
+    <string name="data_settings_location_change">Change</string>
+    <!-- Note under the download location row when a folder is set. -->
+    <string name="data_settings_location_note">Songs you already downloaded move there too. Removing a download deletes its file.</string>
+    <!-- Note under the download location row. %1$d is the number of songs still stored in a previously chosen folder. -->
+    <plurals name="data_settings_location_left_behind">
+        <item quantity="one">%1$d song stays in the folder you picked before.</item>
+        <item quantity="other">%1$d songs stay in the folder you picked before.</item>
+    </plurals>
+    <!-- Subtitle of the row that opens the Data settings screen. -->
+    <string name="data_settings_link_detail">Backups, export formats, cache and local data</string>
+
+    <!-- Audio effects screen title and the settings row that opens it. -->
+    <string name="audio_effects_title">Audio effects</string>
+    <!-- Subtitle of the Audio effects settings row. AutoEQ is a product name, don't translate. -->
+    <string name="audio_effects_row_detail">Equalizer, AutoEQ, mono and spatial audio</string>
+    <!-- Decibel value. %1$s is a number like "+3.5". -->
+    <string name="audio_effects_db_value">%1$s dB</string>
+    <!-- Frequency value in hertz. %1$s is a number like "1.2k". -->
+    <string name="audio_effects_hz_value">%1$s Hz</string>
+    <!-- Equalizer band details. %1$s is the filter type abbreviation (e.g. PK), %2$s is the Q (bandwidth) factor number. "Q" is a technical symbol. -->
+    <string name="audio_effects_band_detail">%1$s · Q %2$s</string>
+    <!-- Equalizer filter type. Short. -->
+    <string name="audio_effects_filter_peaking">Peaking</string>
+    <!-- Equalizer filter type. Short. -->
+    <string name="audio_effects_filter_low_shelf">Low shelf</string>
+    <!-- Equalizer filter type. Short. -->
+    <string name="audio_effects_filter_high_shelf">High shelf</string>
+    <!-- Two-letter abbreviation of the "Peaking" filter type. Short. -->
+    <string name="audio_effects_filter_peaking_short">PK</string>
+    <!-- Two-letter abbreviation of the "Low shelf" filter type. Short. -->
+    <string name="audio_effects_filter_low_shelf_short">LS</string>
+    <!-- Two-letter abbreviation of the "High shelf" filter type. Short. -->
+    <string name="audio_effects_filter_high_shelf_short">HS</string>
+    <!-- Label of the band frequency slider. Short. -->
+    <string name="audio_effects_frequency">Frequency</string>
+    <!-- Button: turn off one equalizer band. Short. -->
+    <string name="audio_effects_band_disable">Disable band</string>
+    <!-- Button: turn on one equalizer band. Short. -->
+    <string name="audio_effects_band_enable">Enable band</string>
+    <!-- Section header (shown uppercased) and toggle title. Short. -->
+    <string name="audio_effects_equalizer">Equalizer</string>
+    <!-- Equalizer toggle subtitle. AutoEQ is a product name, don't translate. -->
+    <string name="audio_effects_equalizer_detail">Graphic and parametric EQ with presets and AutoEQ</string>
+    <!-- Toggle title: automatically lower the preamp. -->
+    <string name="audio_effects_auto_preamp_title">Auto preamp</string>
+    <!-- Toggle subtitle. -->
+    <string name="audio_effects_auto_preamp_detail">Lower the volume to leave headroom for boosts</string>
+    <!-- Slider label: gain applied before the equalizer. Short. -->
+    <string name="audio_effects_preamp">Preamp</string>
+    <!-- Heading of the equalizer band list. Short. -->
+    <string name="audio_effects_bands">Bands</string>
+    <!-- Content description: remove one equalizer band. -->
+    <string name="audio_effects_fewer_bands">Fewer bands</string>
+    <!-- Content description: add one equalizer band. -->
+    <string name="audio_effects_more_bands">More bands</string>
+    <!-- Button. Short. -->
+    <string name="audio_effects_add_band">Add band</string>
+    <!-- Section header (shown uppercased). Short. -->
+    <string name="audio_effects_saved_profiles">Saved profiles</string>
+    <!-- Saved EQ profile details. %1$d is the number of bands, %2$s is the preamp value (e.g. "+2.0 dB"). -->
+    <plurals name="audio_effects_profile_detail">
+        <item quantity="one">%1$d band · %2$s preamp</item>
+        <item quantity="other">%1$d bands · %2$s preamp</item>
+    </plurals>
+    <!-- Button: save the current EQ as a named profile. -->
+    <string name="audio_effects_save_profile_button">Save current as profile</string>
+    <!-- Dialog title. -->
+    <string name="audio_effects_save_profile_title">Save profile</string>
+    <!-- Text field placeholder. -->
+    <string name="audio_effects_profile_name">Profile name</string>
+    <!-- Section header (shown uppercased): audio channels. Short. -->
+    <string name="audio_effects_channels">Channels</string>
+    <!-- Toggle title. -->
+    <string name="audio_effects_mono_title">Mono audio</string>
+    <!-- Toggle subtitle. -->
+    <string name="audio_effects_mono_detail">Combine left and right channels</string>
+    <!-- Section header (shown uppercased): spatial audio. Short. -->
+    <string name="audio_effects_spatial">Spatial</string>
+    <!-- Toggle title. DSP = digital signal processing. -->
+    <string name="audio_effects_spatial_title">Spatial DSP</string>
+    <!-- Toggle subtitle. -->
+    <string name="audio_effects_spatial_detail">Crossfeed and stereo width for headphones</string>
+    <!-- Toggle title: mixes some of each stereo channel into the other. -->
+    <string name="audio_effects_crossfeed_title">Crossfeed</string>
+    <!-- Toggle subtitle. -->
+    <string name="audio_effects_crossfeed_detail">Simulate speaker presentation on headphones</string>
+    <!-- Crossfeed strength option. Short. -->
+    <string name="audio_effects_crossfeed_low">Low</string>
+    <!-- Crossfeed strength option. Short. -->
+    <string name="audio_effects_crossfeed_medium">Medium</string>
+    <!-- Crossfeed strength option. Short. -->
+    <string name="audio_effects_crossfeed_high">High</string>
+    <!-- Toggle title. -->
+    <string name="audio_effects_width_title">Stereo width</string>
+    <!-- Toggle subtitle. -->
+    <string name="audio_effects_width_detail">Adjust spatial width (0 = mono, 1 = neutral, 2 = wide)</string>
+    <!-- Slider label. Short. -->
+    <string name="audio_effects_width_amount">Width amount</string>
+    <!-- Status while headphone measurements load. %1$s is the headphone model. -->
+    <string name="audio_effects_autoeq_loading">Loading %1$s…</string>
+    <!-- Status after AutoEQ applied a correction. %1$d is the number of EQ bands, %2$s is the headphone model. -->
+    <plurals name="audio_effects_autoeq_applied">
+        <item quantity="one">Applied %1$d band for %2$s</item>
+        <item quantity="other">Applied %1$d bands for %2$s</item>
+    </plurals>
+    <!-- Status when the headphones need no EQ correction. -->
+    <string name="audio_effects_autoeq_no_correction">No correction needed</string>
+    <!-- Status when measurements couldn't be loaded. %1$s is the headphone model. -->
+    <string name="audio_effects_autoeq_failed">Couldn\'t load measurements for %1$s</string>
+    <!-- Section header (shown uppercased). Product name, don't translate. Short. -->
+    <string name="audio_effects_autoeq">AutoEQ</string>
+    <!-- AutoEQ explanation. AutoEq is a project name, don't translate. -->
+    <string name="audio_effects_autoeq_detail">Correct your headphones\' frequency response to a target curve using AutoEq measurements.</string>
+    <!-- Headphone type. Short. -->
+    <string name="audio_effects_in_ear">In-ear</string>
+    <!-- Headphone type. Short. -->
+    <string name="audio_effects_over_ear">Over-ear</string>
+    <!-- Headphone type filter chip: show all types. Short. -->
+    <string name="audio_effects_kind_all">All</string>
+    <!-- Button: apply AutoEQ correction again. Short. -->
+    <string name="audio_effects_reapply">Re-apply</string>
+    <!-- Menu label (shown uppercased): target frequency curve. Short. -->
+    <string name="audio_effects_target">Target</string>
+    <!-- Menu label (shown uppercased): number of EQ bands to generate. Short. -->
+    <string name="audio_effects_filter_bands">Filter bands</string>
+    <!-- Menu label (shown uppercased): highest corrected frequency. Short. -->
+    <string name="audio_effects_max_hz">Max Hz</string>
+    <!-- Menu label (shown uppercased). Short. -->
+    <string name="audio_effects_sample_rate">Sample rate</string>
+    <!-- Search field placeholder. -->
+    <string name="audio_effects_search_headphones">Search headphone model</string>
+    <!-- List header (shown uppercased): popular headphone models. Short. -->
+    <string name="audio_effects_popular">Popular</string>
+    <!-- EQ preset name. Short. -->
+    <string name="audio_effects_preset_flat">Flat</string>
+    <!-- EQ preset name. Short. -->
+    <string name="audio_effects_preset_bass_boost">Bass Boost</string>
+    <!-- EQ preset name. Short. -->
+    <string name="audio_effects_preset_bass_reducer">Bass Reducer</string>
+    <!-- EQ preset name. Short. -->
+    <string name="audio_effects_preset_treble_boost">Treble Boost</string>
+    <!-- EQ preset name. Short. -->
+    <string name="audio_effects_preset_treble_reducer">Treble Reducer</string>
+    <!-- EQ preset name. Short. -->
+    <string name="audio_effects_preset_vocal_boost">Vocal Boost</string>
+    <!-- EQ preset name. Short. -->
+    <string name="audio_effects_preset_loudness">Loudness</string>
+    <!-- EQ preset name (music genre). Short. -->
+    <string name="audio_effects_preset_rock">Rock</string>
+    <!-- EQ preset name (music genre). Short. -->
+    <string name="audio_effects_preset_pop">Pop</string>
+    <!-- EQ preset name (music genre). Short. -->
+    <string name="audio_effects_preset_classical">Classical</string>
+    <!-- EQ preset name (music genre). Short. -->
+    <string name="audio_effects_preset_jazz">Jazz</string>
+    <!-- EQ preset name (music genre). Short. -->
+    <string name="audio_effects_preset_electronic">Electronic</string>
+    <!-- EQ preset name (music genre). Short. -->
+    <string name="audio_effects_preset_hip_hop">Hip-Hop</string>
+    <!-- EQ preset name (music genre: rhythm and blues). Short. -->
+    <string name="audio_effects_preset_r_and_b">R&amp;B</string>
+    <!-- EQ preset name. Short. -->
+    <string name="audio_effects_preset_acoustic">Acoustic</string>
+    <!-- EQ preset name: for spoken audio. Short. -->
+    <string name="audio_effects_preset_podcast">Podcast / Speech</string>
+
+    <!-- Toast after connecting a scrobbling account. %1$s is the service name (e.g. Last.fm), %2$s is the account user name. -->
+    <string name="scrobbling_toast_connected">Connected to %1$s as %2$s</string>
+    <!-- Error when connecting a scrobbling service failed. %1$s is the service name (e.g. Last.fm). -->
+    <string name="scrobbling_error_connect">Couldn\'t connect to %1$s</string>
+    <!-- Scrobbling section header (shown uppercased). Short. -->
+    <string name="scrobbling_group_general">General</string>
+    <!-- Setting title: how much of a track must play before it is scrobbled. -->
+    <string name="scrobbling_threshold_title">Scrobble threshold</string>
+    <!-- Setting subtitle. -->
+    <string name="scrobbling_threshold_detail">How much of a track to play before scrobbling, up to 4 minutes</string>
+    <!-- Row title: scrobbles queued while offline. -->
+    <string name="scrobbling_queue_title">Waiting to send</string>
+    <!-- Row subtitle. %1$d is the number of queued scrobbles. -->
+    <plurals name="scrobbling_queue_detail">
+        <item quantity="one">%1$d item will be sent when you\'re online</item>
+        <item quantity="other">%1$d items will be sent when you\'re online</item>
+    </plurals>
+    <!-- Row title when connected. %1$s is the account user name or service name. -->
+    <string name="scrobbling_connected_as">Connected as %1$s</string>
+    <!-- Row title when no account is connected. -->
+    <string name="scrobbling_not_connected">Not connected</string>
+    <!-- Row subtitle when connected. %1$s is the service name (e.g. Last.fm). -->
+    <string name="scrobbling_connected_detail">Scrobbles go to your %1$s profile</string>
+    <!-- Row subtitle when not connected. %1$s is the service name (e.g. Last.fm). -->
+    <string name="scrobbling_not_connected_detail">Connect your %1$s account to scrobble tracks</string>
+    <!-- Button and dialog confirm: disconnect a scrobbling account. Short. -->
+    <string name="scrobbling_disconnect">Disconnect</string>
+    <!-- Button: connect a scrobbling account. Short. -->
+    <string name="scrobbling_connect">Connect</string>
+    <!-- Toggle title. -->
+    <string name="scrobbling_enable_title">Enable scrobbling</string>
+    <!-- Toggle subtitle. %1$s is the service name (e.g. Last.fm). -->
+    <string name="scrobbling_enable_detail">Scrobble played tracks to %1$s</string>
+    <!-- Toggle title: also "love" tracks on the service when liking them in the app. -->
+    <string name="scrobbling_love_on_like_title">Love on like</string>
+    <!-- Toggle subtitle. %1$s is the service name (e.g. Last.fm). -->
+    <string name="scrobbling_love_on_like_detail">Love tracks on %1$s when you like them</string>
+    <!-- Row title. -->
+    <string name="scrobbling_lastfm_password_title">Sign in with password</string>
+    <!-- Row subtitle. -->
+    <string name="scrobbling_lastfm_password_detail">Use your Last.fm username and password instead</string>
+    <!-- Row title and dialog title. -->
+    <string name="scrobbling_lastfm_keys_title">Custom API credentials</string>
+    <!-- Row subtitle when custom credentials are on. -->
+    <string name="scrobbling_lastfm_keys_custom">Using your own API key</string>
+    <!-- Row and toggle subtitle. -->
+    <string name="scrobbling_lastfm_keys_detail">Use your own Last.fm API key and secret</string>
+    <!-- Toggle title in the custom credentials dialog. -->
+    <string name="scrobbling_lastfm_keys_toggle">Use custom API credentials</string>
+    <!-- Row title and text field label: ListenBrainz user token. -->
+    <string name="scrobbling_listenbrainz_token">User token</string>
+    <!-- Row subtitle when a token is saved but no user name is known. -->
+    <string name="scrobbling_listenbrainz_token_saved">Token saved</string>
+    <!-- Hint where to find the ListenBrainz token. -->
+    <string name="scrobbling_listenbrainz_token_hint">Found on your ListenBrainz profile page</string>
+    <!-- Toggle title. -->
+    <string name="scrobbling_listenbrainz_enable_title">ListenBrainz scrobbling</string>
+    <!-- Toggle subtitle. -->
+    <string name="scrobbling_listenbrainz_enable_detail">Submit listens to ListenBrainz</string>
+    <!-- Row subtitle of Disconnect. -->
+    <string name="scrobbling_listenbrainz_disconnect_detail">Remove your ListenBrainz token from this device</string>
+    <!-- Row title: Maloja server. Short. -->
+    <string name="scrobbling_maloja_server">Server</string>
+    <!-- Row subtitle when Maloja isn't set up. -->
+    <string name="scrobbling_maloja_server_detail">Submit listens to a self-hosted Maloja server</string>
+    <!-- Toggle title. -->
+    <string name="scrobbling_maloja_enable_title">Maloja scrobbling</string>
+    <!-- Toggle subtitle. -->
+    <string name="scrobbling_maloja_enable_detail">Submit listens to your Maloja server</string>
+    <!-- Row subtitle of Disconnect. -->
+    <string name="scrobbling_maloja_disconnect_detail">Remove your Maloja API key from this device</string>
+    <!-- Confirmation dialog title. %1$s is the service name (e.g. Last.fm). -->
+    <string name="scrobbling_disconnect_dialog_title">Disconnect from %1$s?</string>
+    <!-- Confirmation dialog body. -->
+    <string name="scrobbling_disconnect_dialog_body">Unsent scrobbles for this service will be discarded.</string>
+    <!-- Dialog confirm button while signing in. Short. -->
+    <string name="scrobbling_signing_in">Signing in…</string>
+    <!-- Dialog confirm button: sign in. Short. -->
+    <string name="scrobbling_login">Login</string>
+    <!-- Error when Last.fm sign-in failed without details. -->
+    <string name="scrobbling_error_sign_in">Couldn\'t sign in</string>
+    <!-- Last.fm login dialog explanation. -->
+    <string name="scrobbling_lastfm_login_body">Enter your Last.fm credentials. Your password is sent only to Last.fm.</string>
+    <!-- Text field label. Short. -->
+    <string name="scrobbling_username">Username</string>
+    <!-- Text field label. Short. -->
+    <string name="scrobbling_password">Password</string>
+    <!-- Text field label. Short. -->
+    <string name="scrobbling_api_key">API key</string>
+    <!-- Text field label. Short. -->
+    <string name="scrobbling_api_secret">API secret</string>
+    <!-- Hint under the API secret field. -->
+    <string name="scrobbling_reconnect_hint">Reconnect after saving</string>
+    <!-- Dialog confirm button while the token is verified. Short. -->
+    <string name="scrobbling_checking">Checking…</string>
+    <!-- Error when saving the ListenBrainz token failed without details. -->
+    <string name="scrobbling_error_save_token">Couldn\'t save token</string>
+    <!-- ListenBrainz dialog explanation. -->
+    <string name="scrobbling_listenbrainz_body">Submit listens to ListenBrainz. Leave the token empty to disconnect.</string>
+    <!-- Text field label. -->
+    <string name="scrobbling_listenbrainz_url">Custom API URL</string>
+    <!-- Hint under the custom API URL field. -->
+    <string name="scrobbling_listenbrainz_url_hint">Optional; leave empty for the official server</string>
+    <!-- Maloja dialog explanation. -->
+    <string name="scrobbling_maloja_body">Submit listens to a self-hosted Maloja server.</string>
+    <!-- Text field label. -->
+    <string name="scrobbling_maloja_url">Server URL</string>
+    <!-- Hint under the server URL field. -->
+    <string name="scrobbling_maloja_url_hint">Your Maloja instance URL</string>
+    <!-- Hint under the Maloja API key field. -->
+    <string name="scrobbling_maloja_key_hint">Found in your Maloja settings</string>
+
+    <!-- Content description for the button that pauses playback. Short. -->
+    <string name="player_pause">Pause</string>
+    <!-- Content description for the button that skips to the next track. Short. -->
+    <string name="player_next">Next</string>
+    <!-- Content description for the button that goes to the previous track. Short. -->
+    <string name="player_previous">Previous</string>
+    <!-- Content description for the button that cycles the repeat mode (off / all / one). Short. -->
+    <string name="player_repeat">Repeat</string>
+    <!-- Content description for the button that adds the current track to liked songs. Short. -->
+    <string name="player_like">Like</string>
+    <!-- Content description for the button that removes the current track from liked songs. Short. -->
+    <string name="player_unlike">Unlike</string>
+    <!-- Content description for the button that shows or hides the lyrics panel. Short. -->
+    <string name="player_lyrics">Lyrics</string>
+    <!-- Content description for the button that shows or hides the play queue. Short. -->
+    <string name="player_queue">Queue</string>
+    <!-- Content description for the button that collapses the full-screen player. Short. -->
+    <string name="player_close">Close</string>
+    <!-- Small all-caps label above the name of the album/playlist/radio the music is playing from. Short. -->
+    <string name="player_playing_from">PLAYING FROM</string>
+    <!-- Shown under "PLAYING FROM" when the user is playing tracks they manually queued. -->
+    <string name="player_your_queue">Your queue</string>
+    <!-- Content description for an icon showing the current track is downloaded. -->
+    <string name="player_downloaded">Downloaded</string>
+    <!-- Badge on the seek bar for a downloaded track whose format is unknown. Short. -->
+    <string name="player_offline_badge">Offline</string>
+    <!-- Row label in the audio quality popup: where the stream comes from. Short. -->
+    <string name="player_quality_source">Source</string>
+    <!-- Value in the audio quality popup: the source is picked automatically. Short. -->
+    <string name="player_quality_auto">Auto</string>
+    <!-- Row label in the audio quality popup: audio file format. Short. -->
+    <string name="player_quality_format">Format</string>
+    <!-- Value in the audio quality popup while the format is being detected. Short. -->
+    <string name="player_quality_checking">Checking…</string>
+    <!-- Value in the audio quality popup for lossless FLAC audio. FLAC is a format name; do not translate. -->
+    <string name="player_quality_flac_lossless">FLAC (lossless)</string>
+    <!-- Value in the audio quality popup for compressed audio. %1$s is a codec name such as AAC. -->
+    <string name="player_quality_lossy">%1$s (lossy)</string>
+    <!-- Codec name used when the lossy codec is unknown, shown in "%1$s (lossy)". Short. -->
+    <string name="player_quality_lossy_codec">LOSSY</string>
+    <!-- Row label in the audio quality popup. Short. -->
+    <string name="player_quality_bit_depth">Bit depth</string>
+    <!-- Bit depth value, e.g. "24-bit". %1$d is the number of bits. Short. -->
+    <string name="player_quality_bit_depth_value">%1$d-bit</string>
+    <!-- Row label in the audio quality popup. Short. -->
+    <string name="player_quality_sample_rate">Sample rate</string>
+    <!-- Sample rate value. %1$s is a localized number such as "44.1". Short. -->
+    <string name="player_quality_khz">%1$s kHz</string>
+    <!-- Row label in the audio quality popup. Short. -->
+    <string name="player_quality_bitrate">Bitrate</string>
+    <!-- Bitrate value. %1$d is kilobits per second. Short. -->
+    <string name="player_quality_kbps">%1$d kbps</string>
+    <!-- Row label in the audio quality popup: number of audio channels. Short. -->
+    <string name="player_quality_channels">Channels</string>
+    <!-- Audio channel layout with two channels. Short. -->
+    <string name="player_quality_stereo">Stereo</string>
+    <!-- Audio channel layout with one channel (not the app name). Short. -->
+    <string name="player_quality_mono">Mono</string>
+    <!-- Row label in the audio quality popup for an extra remark. Short. -->
+    <string name="player_quality_note">Note</string>
+    <!-- Audio quality note: playback switched to another stream source after some failed. %d is how many sources failed. -->
+    <plurals name="player_quality_switched">
+        <item quantity="one">Switched after %d source failed</item>
+        <item quantity="other">Switched after %d sources failed</item>
+    </plurals>
+    <!-- Playback error under the player controls. %1$s is the error message. -->
+    <string name="player_error_retry">%1$s · tap play to retry</string>
+    <!-- Playback speed shown in the player, e.g. "1.5x". %1$s is the localized speed number. Short. -->
+    <string name="player_speed">%1$sx</string>
+    <!-- Toggle in the playback speed menu: keep the original pitch when changing speed. -->
+    <string name="player_preserve_pitch">Preserve pitch</string>
+    <!-- Title of the sleep timer sheet and content description of its button. -->
+    <string name="player_sleep_timer">Sleep timer</string>
+    <!-- Tiny badge next to the sleep timer icon when playback will stop at the end of the track. Very short (3-4 characters). -->
+    <string name="player_sleep_end_badge">END</string>
+    <!-- Sleep timer status: playback stops when the current track ends. -->
+    <string name="player_sleep_after_track">After this track</string>
+    <!-- Sleep timer status. %1$s is the remaining time, e.g. "12:30". -->
+    <string name="player_sleep_remaining">%1$s remaining</string>
+    <!-- Sleep timer status: no timer is set. Short. -->
+    <string name="player_sleep_off">Off</string>
+    <!-- Sleep timer preset with a fractional number of hours. %1$s is a localized number such as "1.5". -->
+    <string name="player_sleep_preset_hours_fraction">%1$s hours</string>
+    <!-- Sleep timer option: stop playback when the current track ends. -->
+    <string name="player_sleep_end_of_track">End of current track</string>
+    <!-- Toast after choosing to stop playback at the end of the current track. -->
+    <string name="player_sleep_stop_after_track">Playback will stop after this track</string>
+    <!-- Text field label for a custom sleep timer length. %1$d and %2$d are the minimum and maximum minutes. -->
+    <string name="player_sleep_custom_minutes">Custom minutes (%1$d–%2$d)</string>
+    <!-- Button: starts the sleep timer with the custom number of minutes. Short. -->
+    <string name="player_sleep_set">Set</string>
+    <!-- Button: cancels the sleep timer. Short. -->
+    <string name="player_sleep_turn_off">Turn off</string>
+    <!-- Toast after cancelling the sleep timer. -->
+    <string name="player_sleep_turned_off">Sleep timer turned off</string>
+    <!-- Toast after starting the sleep timer. %1$s is a duration such as "30 minutes" or "2 hours". -->
+    <string name="player_sleep_set_for">Sleep timer set for %1$s</string>
+    <!-- Duration of hours and minutes in compact form, e.g. "1h 30m". %1$d is hours, %2$d is minutes. Short. -->
+    <string name="player_sleep_hours_minutes">%1$dh %2$dm</string>
+
+    <!-- Sleep timer preset, abbreviated minutes, e.g. "15 min". Short. -->
+    <plurals name="player_sleep_preset_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <!-- Sleep timer preset in whole hours, e.g. "2 hours". -->
+    <plurals name="player_sleep_preset_hours">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <!-- Duration in minutes used in "Sleep timer set for …". -->
+    <plurals name="player_sleep_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <!-- Duration in whole hours used in "Sleep timer set for …". -->
+    <plurals name="player_sleep_hours">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <!-- Sleep timer action: adds minutes to the running timer, e.g. "+15 min". Short. -->
+    <plurals name="player_sleep_extend">
+        <item quantity="one">+%d min</item>
+        <item quantity="other">+%d min</item>
+    </plurals>
+
+    <!-- Content description for the button that opens the device picker (play on another device). Short. -->
+    <string name="devices_button">Devices</string>
+    <!-- Title of the sheet listing devices the music can be played on. -->
+    <string name="devices_play_on_title">Play on</string>
+    <!-- Device list entry for the phone the user is holding. %1$s is the device name. -->
+    <string name="devices_this_device">%1$s (this device)</string>
+    <!-- Status under the device that is currently playing. Short. -->
+    <string name="devices_playing">Playing</string>
+    <!-- Hint shown when no other devices are available. -->
+    <string name="devices_empty_hint">Open Monochrome on another device signed in to the same account to play there.</string>
+    <!-- Button: moves playback from the other device to this phone. Short. -->
+    <string name="devices_play_here">Play here</string>
+
+    <!-- Queue section header for songs the user added to the queue. -->
+    <string name="queue_next_in_queue">Next in queue</string>
+    <!-- Queue section header. %1$s is the name of an album, playlist or artist. -->
+    <string name="queue_next_from">Next from %1$s</string>
+    <!-- Queue section header for upcoming songs. -->
+    <string name="queue_up_next">Up next</string>
+    <!-- Queue section header for upcoming songs while shuffle is on. -->
+    <string name="queue_up_next_shuffling">Up next · Shuffling</string>
+    <!-- Queue section header: automatically added similar songs after the queue ends (noun). Short. -->
+    <string name="queue_autoplay">Autoplay</string>
+    <!-- Queue hint while more radio songs are loading. -->
+    <string name="queue_finding_more">Finding more songs for you…</string>
+    <!-- Queue hint under the Autoplay header when autoplay is off. -->
+    <string name="queue_autoplay_hint">Turn on to keep the music going with similar songs when your queue ends.</string>
+    <!-- Subtitle of the Autoplay section when a radio station is playing. -->
+    <string name="queue_infinite_radio">Infinite radio</string>
+    <!-- Subtitle of the Autoplay section: the upcoming songs are similar to the current one. -->
+    <string name="queue_similar">Similar to what you\'re playing</string>
+    <!-- Content description for the drag handle used to reorder queue items. Short. -->
+    <string name="queue_reorder">Reorder</string>
+    <!-- Chip: likes every song in the queue. Short. -->
+    <string name="queue_like_all">Like all</string>
+    <!-- Toast when every queued song is already liked. -->
+    <string name="queue_all_liked">All tracks in queue are already liked</string>
+    <!-- Toast when every queued song is already downloaded. -->
+    <string name="queue_already_downloaded">Queue is already downloaded</string>
+    <!-- Toast after clearing the queue. -->
+    <string name="queue_cleared">Queue cleared</string>
+    <!-- Toast after liking all songs in the queue. %d is the number of songs added. -->
+    <plurals name="queue_added_to_liked">
+        <item quantity="one">Added %d track to Liked</item>
+        <item quantity="other">Added %d tracks to Liked</item>
+    </plurals>
+
+    <!-- Small attribution under the lyrics. %1$s is the lyrics provider (e.g. LRCLIB). -->
+    <string name="lyrics_source">Lyrics from %1$s</string>
+    <!-- Lyrics empty state title for a track without vocals. -->
+    <string name="lyrics_instrumental_title">Instrumental</string>
+    <!-- Lyrics empty state body for a track without vocals. -->
+    <string name="lyrics_instrumental_body">Sit back and enjoy.</string>
+    <!-- Lyrics empty state title when no lyrics were found. -->
+    <string name="lyrics_empty_title">No lyrics for this song</string>
+    <!-- Lyrics empty state body. lrc.red and LRCLIB are lyrics providers; do not translate them. -->
+    <string name="lyrics_empty_body">lrc.red and LRCLIB don\'t have this one yet.</string>
+    <!-- Chip: shows lyrics transliterated into Latin script. Short. -->
+    <string name="lyrics_romanization">Romanization</string>
+    <!-- Chip: shows an English translation under each lyric line. The target language is always English. Short. -->
+    <string name="lyrics_translate_english">Translate to English</string>
+    <!-- Content description for the lyrics options menu button. -->
+    <string name="lyrics_options">Lyrics options</string>
+    <!-- Header in the lyrics menu. %1$s is a signed number of seconds such as "+0.5"; the trailing "s" means seconds. -->
+    <string name="lyrics_sync_offset">Sync offset %1$ss</string>
+    <!-- Menu item: shows the lyrics half a second earlier. -->
+    <string name="lyrics_earlier">Lyrics earlier (−0.5s)</string>
+    <!-- Menu item: shows the lyrics half a second later. -->
+    <string name="lyrics_later">Lyrics later (+0.5s)</string>
+    <!-- Menu item: resets the lyrics timing offset to zero. -->
+    <string name="lyrics_reset_offset">Reset offset</string>
+    <!-- Menu toggle: shows Japanese lyrics in Latin letters (romaji). -->
+    <string name="lyrics_romaji">Romaji lyrics</string>
+    <!-- Menu item: shares the synced lyrics in LRC format. LRC is a file format; do not translate. -->
+    <string name="lyrics_share_lrc">Share LRC</string>
+    <!-- Menu item: saves the synced lyrics as an .lrc file. LRC is a file format; do not translate. -->
+    <string name="lyrics_save_lrc">Save LRC file</string>
+    <!-- Menu item: shares the lyrics as plain text. -->
+    <string name="lyrics_share_text">Share text</string>
+    <!-- Menu item: saves the lyrics as a plain text file. -->
+    <string name="lyrics_save_text">Save text file</string>
+
+    <!-- Android Auto browse folder: songs the user liked. -->
+    <string name="auto_liked_songs">Liked songs</string>
+    <!-- Android Auto browse folder: listening history. -->
+    <string name="auto_recently_played">Recently played</string>
+    <!-- Android Auto browse folder: the user's playlists. -->
+    <string name="auto_playlists">Playlists</string>
+    <!-- Android Auto browse folder: albums saved to the library. -->
+    <string name="auto_saved_albums">Saved albums</string>
+    <!-- Android Auto browse folder: downloaded songs. -->
+    <string name="auto_downloads">Downloads</string>
+    <!-- Android Auto browse folder: recommended songs. -->
+    <string name="auto_recommended">Recommended</string>
+    <!-- Android Auto: subtitle of a playlist showing how many songs it has. -->
+    <plurals name="auto_playlist_songs">
+        <item quantity="one">%1$d song</item>
+        <item quantity="other">%1$d songs</item>
+    </plurals>
+
+    <!-- Name of the notification channel for download progress (shown in system settings). -->
+    <string name="notification_channel_downloads">Downloads</string>
+    <!-- Download notification title: number of songs still downloading. -->
+    <plurals name="notification_downloading_songs">
+        <item quantity="one">Downloading %1$d song</item>
+        <item quantity="other">Downloading %1$d songs</item>
+    </plurals>
+    <!-- Download notification text while the next download has not started yet. -->
+    <string name="notification_download_waiting">Waiting</string>
+
+    <!-- Toast: playback moved to another device of the user (name unknown). -->
+    <string name="connect_playing_on_other_device">Playing on another device</string>
+    <!-- Toast: playback moved to another device. %1$s is the device name. -->
+    <string name="connect_playing_on_device">Playing on %1$s</string>
+
+    <!-- Player error: network failure while streaming. -->
+    <string name="playback_error_connection">Connection problem</string>
+    <!-- Player error: the server refused the audio stream. -->
+    <string name="playback_error_stream_unavailable">Stream unavailable</string>
+    <!-- Player error: the track could not be loaded. -->
+    <string name="playback_error_load_track">Couldn\'t load this track</string>
+    <!-- Player error: any other playback failure. -->
+    <string name="playback_error_generic">Playback error</string>
+
+    <!-- ReplayGain mode option: disabled. Short. -->
+    <string name="replaygain_mode_off">Off</string>
+    <!-- ReplayGain mode option: normalize loudness per track. Short. -->
+    <string name="replaygain_mode_track">Track</string>
+    <!-- ReplayGain mode option: normalize loudness per album. Short. -->
+    <string name="replaygain_mode_album">Album</string>
+
+    <!-- File size in gigabytes. %1$s is the formatted number. -->
+    <string name="size_gb">%1$s GB</string>
+    <!-- File size in megabytes. %1$s is the formatted number. -->
+    <string name="size_mb">%1$s MB</string>
+    <!-- File size in kilobytes. %1$s is the formatted number. -->
+    <string name="size_kb">%1$s KB</string>
+    <!-- File size in bytes. %1$s is the formatted number. -->
+    <string name="size_bytes">%1$s B</string>
+
+    <!-- Number of songs, e.g. "12 songs". -->
+    <plurals name="common_song_count">
+        <item quantity="one">%1$d song</item>
+        <item quantity="other">%1$d songs</item>
+    </plurals>
+    <!-- Number of albums, e.g. "4 albums". -->
+    <plurals name="common_album_count">
+        <item quantity="one">%1$d album</item>
+        <item quantity="other">%1$d albums</item>
+    </plurals>
+
+    <!-- Title of the collection screen listing liked songs. -->
+    <string name="collection_liked_title">Liked Songs</string>
+    <!-- Title of the collection screen listing recently played songs. -->
+    <string name="collection_history_title">Recently played</string>
+    <!-- Title of the collection screen listing saved albums. -->
+    <string name="collection_albums_title">Saved albums</string>
+    <!-- Empty state title when no albums are saved. -->
+    <string name="collection_albums_empty_title">No saved albums</string>
+    <!-- Empty state hint when no albums are saved. "+" is the save button. -->
+    <string name="collection_albums_empty_body">Tap + on any album to save it.</string>
+    <!-- Empty state title when no songs are liked. -->
+    <string name="collection_liked_empty_title">Songs you like will appear here</string>
+    <!-- Empty state hint when no songs are liked. -->
+    <string name="collection_liked_empty_body">Tap the heart in the player to save a song.</string>
+    <!-- Empty state title when listening history is empty. -->
+    <string name="collection_history_empty_title">Nothing played yet</string>
+    <!-- Empty state hint when listening history is empty. -->
+    <string name="collection_history_empty_body">Your listening history stays on this device.</string>
+
+    <!-- Shown after the downloaded size, e.g. "1.2 GB · 34 songs". %1$s is the song count text. -->
+    <string name="downloads_storage_song_count">" · %1$s"</string>
+    <!-- Free storage space on the device, e.g. "12 GB free". -->
+    <string name="downloads_storage_free">%1$s free</string>
+    <!-- Toggle title: only play downloaded songs. -->
+    <string name="downloads_storage_offline_title">Offline mode</string>
+    <!-- Description of the offline mode toggle. -->
+    <string name="downloads_storage_offline_body">Only play downloaded songs</string>
+
+    <!-- Name of the playback source shown in the player when playing from liked songs. -->
+    <string name="liked_play_source">Liked Tracks</string>
+    <!-- Empty state title on the liked songs list. -->
+    <string name="liked_empty_title">No liked tracks yet.</string>
+    <!-- Empty state hint on the liked songs list. -->
+    <string name="liked_empty_body">Tap the heart on any song to save it here.</string>
+    <!-- Shown when the liked songs search filter matches nothing. -->
+    <string name="liked_no_match">No matching songs</string>
+    <!-- Placeholder of the search field on the liked songs list. -->
+    <string name="liked_search_hint">Search liked songs</string>
+    <!-- Content description: switch liked songs to a list layout. -->
+    <string name="liked_list_view">List view</string>
+    <!-- Content description: switch liked songs to a card grid layout. -->
+    <string name="liked_card_view">Card view</string>
+    <!-- Pill button state while liked songs are downloading; tapping stops it. Short. -->
+    <string name="liked_downloading">Downloading…</string>
+    <!-- Pill button state when all liked songs are downloaded. Short. -->
+    <string name="liked_downloaded">Downloaded</string>
+    <!-- Pill button: download all liked songs. Short. -->
+    <string name="liked_download_all">Download all</string>
+    <!-- Toast when all liked songs are already downloaded. -->
+    <string name="liked_all_downloaded">All liked songs are downloaded</string>
+
+    <!-- Title of the Library tab screen. -->
+    <string name="library_title">Library</string>
+    <!-- Content description: opens settings. Short. -->
+    <string name="library_settings">Settings</string>
+    <!-- Library tab: liked songs. Short. -->
+    <string name="library_tab_liked">Liked Tracks</string>
+    <!-- Library tab: saved albums. Short. -->
+    <string name="library_tab_albums">Albums</string>
+    <!-- Library tab: followed artists. Short. -->
+    <string name="library_tab_artists">Artists</string>
+    <!-- Library tab: playlists and mixes. Short. -->
+    <string name="library_tab_playlists">Playlists and Mixes</string>
+    <!-- Library tab: downloaded songs. Also used as the playback source name. Short. -->
+    <string name="library_tab_downloads">Downloads</string>
+    <!-- Empty state title on the albums tab. -->
+    <string name="library_albums_empty_title">No liked albums yet.</string>
+    <!-- Empty state hint on the albums tab. -->
+    <string name="library_albums_empty_body">Save albums to find them here.</string>
+    <!-- Empty state title on the artists tab. -->
+    <string name="library_artists_empty_title">No liked artists yet.</string>
+    <!-- Empty state hint on the artists tab. -->
+    <string name="library_artists_empty_body">Follow artists to find them here.</string>
+    <!-- Pill button: create a new playlist. Short. -->
+    <string name="library_new_playlist">New playlist</string>
+    <!-- Pill button: create a new playlist folder. Short. -->
+    <string name="library_new_folder">New folder</string>
+    <!-- Empty state title on the playlists tab. -->
+    <string name="library_playlists_empty_title">No liked playlists or mixes yet.</string>
+    <!-- Empty state hint on the playlists tab. -->
+    <string name="library_playlists_empty_body">Create a playlist or save one to see it here.</string>
+    <!-- Section header for playlists and mixes saved from other users / the catalog. -->
+    <string name="library_saved_header">Saved playlists and mixes</string>
+    <!-- Empty state title on the downloads tab. -->
+    <string name="library_downloads_empty_title">No downloads yet.</string>
+    <!-- Empty state hint on the downloads tab. -->
+    <string name="library_downloads_empty_body">Download songs, albums and playlists to listen offline.</string>
+    <!-- Downloads summary, e.g. "34 songs · 1.2 GB". %1$s is the song count text, %2$s the size. -->
+    <string name="library_downloads_summary">%1$s · %2$s</string>
+    <!-- Number of songs still downloading. -->
+    <plurals name="library_downloads_pending">
+        <item quantity="one">Downloading %1$d more</item>
+        <item quantity="other">Downloading %1$d more</item>
+    </plurals>
+    <!-- Pill button: retry the downloads that failed. Short. -->
+    <plurals name="library_downloads_retry_failed">
+        <item quantity="one">Retry %1$d failed</item>
+        <item quantity="other">Retry %1$d failed</item>
+    </plurals>
+    <!-- Pill button: export downloaded files to a folder. Short. -->
+    <string name="library_downloads_export">Export</string>
+    <!-- Button: remove all downloads. Short. -->
+    <string name="library_downloads_remove_all">Remove all</string>
+    <!-- Confirmation dialog title for removing all downloads. -->
+    <string name="library_downloads_remove_all_title">Remove all downloads?</string>
+    <!-- Confirmation dialog body. %1$s is a file size like "1.2 GB". -->
+    <string name="library_downloads_remove_all_body">This frees %1$s. Songs will no longer be available offline.</string>
+    <!-- Toast after all downloads were removed. -->
+    <string name="library_downloads_removed">Downloads removed</string>
+
+    <!-- Number of playlists, e.g. "3 playlists". -->
+    <plurals name="common_playlist_count">
+        <item quantity="one">%1$d playlist</item>
+        <item quantity="other">%1$d playlists</item>
+    </plurals>
+    <!-- Subtitle of a playlist folder row, e.g. "Folder · 3 playlists". %1$s is the playlist count text. -->
+    <string name="folders_subtitle">Folder · %1$s</string>
+    <!-- Small label above a folder's name on the folder screen. Short. -->
+    <string name="folders_label">Folder</string>
+    <!-- Shows which folder a playlist is in, e.g. "In Workout". %1$s is the folder name. -->
+    <string name="folders_in_folder">In %1$s</string>
+    <!-- Menu action: unpin a playlist from the top of the list. Short. -->
+    <string name="folders_unpin">Unpin</string>
+    <!-- Menu action: pin a playlist to the top of the list. -->
+    <string name="folders_pin_to_top">Pin to top</string>
+    <!-- Menu action / section title: move a playlist into a folder. -->
+    <string name="folders_move_to_folder">Move to folder</string>
+    <!-- Menu action: move a playlist that is already in a folder into a different folder. -->
+    <string name="folders_move_to_another_folder">Move to another folder</string>
+    <!-- Menu action: take a playlist out of its folder. %1$s is the folder name. -->
+    <string name="folders_remove_from">Remove from %1$s</string>
+    <!-- Toast after taking a playlist out of a folder. %1$s is the folder name. -->
+    <string name="folders_removed_from">Removed from %1$s</string>
+    <!-- Toast after moving a playlist into a folder. %1$s is the folder name. -->
+    <string name="folders_moved_to">Moved to %1$s</string>
+    <!-- Dialog title / content description: edit a playlist folder. -->
+    <string name="folders_edit">Edit folder</string>
+    <!-- Content description: delete a playlist folder. -->
+    <string name="folders_delete">Delete folder</string>
+    <!-- Text field label: folder or playlist name. Short. -->
+    <string name="folders_field_name">Name</string>
+    <!-- Text field label: URL of a cover image. -->
+    <string name="folders_field_cover_url">Cover image URL</string>
+    <!-- Error under the cover URL field when the link is not an https URL. Do not translate "https://". -->
+    <string name="folders_cover_url_invalid">Use an https:// image link</string>
+    <!-- Helper text under an optional text field. Short. -->
+    <string name="folders_field_optional">Optional</string>
+    <!-- Button: create a new folder. Short. -->
+    <string name="folders_create">Create</string>
+    <!-- Sheet title: add playlists to a folder. %1$s is the folder name. -->
+    <string name="folders_add_to">Add to %1$s</string>
+    <!-- Button: confirm adding the selected playlists. Short. -->
+    <string name="folders_add">Add</string>
+    <!-- Shown when every playlist is already in the folder. -->
+    <string name="folders_all_in_folder">All your playlists are already in this folder.</string>
+    <!-- Pill button: add playlists to this folder. Short. -->
+    <string name="folders_add_playlists">Add playlists</string>
+    <!-- Empty state title for a folder with no playlists. -->
+    <string name="folders_empty_title">This folder is empty.</string>
+    <!-- Empty state hint for a folder with no playlists. -->
+    <string name="folders_empty_body">Add playlists here, or use a playlist\'s menu to move it into this folder.</string>
+    <!-- Confirmation dialog title for deleting a folder. -->
+    <string name="folders_delete_title">Delete folder?</string>
+    <!-- Confirmation dialog body. %1$s is the folder name. -->
+    <string name="folders_delete_body">"\"%1$s\" will be deleted. Its playlists stay in your library."</string>
+
+    <!-- Subtitle of a user playlist row, e.g. "Playlist · 12 songs". %1$s is the song count text. -->
+    <string name="playlist_subtitle">Playlist · %1$s</string>
+    <!-- Toast when the song is already in the chosen playlist. %1$s is the playlist name. -->
+    <string name="playlist_already_in">Already in %1$s</string>
+    <!-- Toast after adding a single song to a playlist. %1$s is the playlist name. -->
+    <string name="playlist_added_to">Added to %1$s</string>
+    <!-- Toast after adding several songs to a playlist. %1$d is the number of songs, %2$s the playlist name. -->
+    <plurals name="playlist_added_songs_to">
+        <item quantity="one">Added %1$d song to %2$s</item>
+        <item quantity="other">Added %1$d songs to %2$s</item>
+    </plurals>
+    <!-- Sheet title when adding several selected songs to a playlist. -->
+    <plurals name="playlist_add_songs_title">
+        <item quantity="one">Add %1$d song to playlist</item>
+        <item quantity="other">Add %1$d songs to playlist</item>
+    </plurals>
+    <!-- Shown under a playlist that already contains the song. Short. -->
+    <string name="playlist_already_added">Already added</string>
+    <!-- Shown in the add-to-playlist sheet when the user has no playlists. -->
+    <string name="playlist_none_yet">You don\'t have any playlists yet.</string>
+    <!-- Dialog title / menu item: edit a playlist\'s details. -->
+    <string name="playlist_edit">Edit playlist</string>
+    <!-- Text field label: playlist description. -->
+    <string name="playlist_field_description">Description</string>
+    <!-- Helper text under the playlist cover URL field. -->
+    <string name="playlist_cover_hint">Leave empty to use album covers</string>
+    <!-- Toggle title: make the playlist public. Short. -->
+    <string name="playlist_public">Public</string>
+    <!-- Description of the public playlist toggle. -->
+    <string name="playlist_public_body">Anyone with the link can view it</string>
+
+    <!-- Playlist sort option: the user's own order. -->
+    <string name="playlist_sort_custom">Playlist Order</string>
+    <!-- Playlist sort option: most recently added first. -->
+    <string name="playlist_sort_added_newest">Date Added (Newest)</string>
+    <!-- Playlist sort option: oldest added first. -->
+    <string name="playlist_sort_added_oldest">Date Added (Oldest)</string>
+    <!-- Playlist sort option: alphabetical by song title. -->
+    <string name="playlist_sort_title">Title (A-Z)</string>
+    <!-- Playlist sort option: alphabetical by artist. -->
+    <string name="playlist_sort_artist">Artist (A-Z)</string>
+    <!-- Playlist sort option: alphabetical by album. -->
+    <string name="playlist_sort_album">Album (A-Z)</string>
+    <!-- Content description of the sort button. %1$s is the current sort option, e.g. "Title (A-Z)". -->
+    <string name="playlist_sort_description">Sort: %1$s</string>
+    <!-- Content description: clears the search field. -->
+    <string name="playlist_clear_search">Clear search</string>
+    <!-- Placeholder of the search field inside a playlist. -->
+    <string name="playlist_search_hint">Search in playlist</string>
+    <!-- Toast after removing a song from a playlist. -->
+    <string name="playlist_removed">Removed from playlist</string>
+    <!-- Content description: removes this song from the playlist. -->
+    <string name="playlist_remove_track">Remove from playlist</string>
+    <!-- Section title for song recommendations under a playlist. -->
+    <string name="playlist_recommended_title">Recommended Songs</string>
+    <!-- Section subtitle for song recommendations under a playlist. -->
+    <string name="playlist_recommended_subtitle">Suggested Songs From Your Playlist</string>
+    <!-- Content description: reload song recommendations. -->
+    <string name="playlist_recommended_refresh">Refresh Recommendations</string>
+    <!-- Shown when there are no song recommendations. -->
+    <string name="playlist_recommended_empty">No suggestions right now</string>
+    <!-- Toast after adding a recommended song. %1$s is the song title. -->
+    <string name="playlist_added_track">"Added \"%1$s\" to playlist"</string>
+    <!-- Toast when the recommended song is already in the playlist. -->
+    <string name="playlist_already_in_playlist">Already in playlist</string>
+    <!-- Content description: adds a recommended song to this playlist. -->
+    <string name="playlist_add_to_this">Add to this playlist</string>
+    <!-- Toast while preparing a playlist export. -->
+    <string name="playlist_export_fetching">Fetching track details for export…</string>
+    <!-- Toast after a playlist was exported to a file. -->
+    <string name="playlist_exported">Playlist exported</string>
+    <!-- Toast when exporting a playlist failed. -->
+    <string name="playlist_export_failed">Failed to export playlist.</string>
+    <!-- Menu item: export the playlist as a CSV file. Do not translate "CSV". -->
+    <string name="playlist_export_csv">Export as CSV</string>
+    <!-- Menu item: export the playlist as a JSON file. Do not translate "JSON". -->
+    <string name="playlist_export_json">Export as JSON</string>
+
+    <!-- Error title when a shared playlist could not be loaded. -->
+    <string name="playlist_load_failed">Couldn\'t load playlist</string>
+    <!-- Title when a playlist link points to a missing playlist. -->
+    <string name="playlist_not_found_title">Playlist not found</string>
+    <!-- Explanation when a playlist link points to a missing playlist. -->
+    <string name="playlist_not_found_body">It may be private or deleted.</string>
+    <!-- Button: return to the previous screen. Short. -->
+    <string name="playlist_go_back">Go back</string>
+    <!-- Visibility label of a private playlist. Short. -->
+    <string name="playlist_private">Private</string>
+    <!-- Content description: pin the playlist to the top of the library. Short. -->
+    <string name="playlist_pin">Pin</string>
+    <!-- Menu item: edit the playlist name, description and cover. -->
+    <string name="playlist_edit_details">Edit details</string>
+    <!-- Menu item: enter reorder mode. -->
+    <string name="playlist_reorder">Reorder songs</string>
+    <!-- Button: leave reorder mode. Short. -->
+    <string name="playlist_reorder_done">Done</string>
+    <!-- Menu item: delete the playlist. -->
+    <string name="playlist_delete">Delete playlist</string>
+    <!-- Toast after copying someone else\'s playlist into the user\'s playlists. -->
+    <string name="playlist_copy_saved">Saved to your playlists</string>
+    <!-- Content description: save a copy of someone else\'s playlist. -->
+    <string name="playlist_save_copy">Save a copy</string>
+    <!-- Empty state title for a playlist with no songs. -->
+    <string name="playlist_empty_title">This playlist is empty</string>
+    <!-- Empty state hint. "Add to playlist" refers to the menu item of the same name. -->
+    <string name="playlist_empty_body">Long-press any song and choose Add to playlist.</string>
+    <!-- Confirmation dialog title for deleting a playlist. -->
+    <string name="playlist_delete_title">Delete playlist?</string>
+    <!-- Confirmation dialog body. %1$s is the playlist name. -->
+    <string name="playlist_delete_body">"\"%1$s\" will be removed from all your devices."</string>
+    <!-- Toast after deleting a playlist. -->
+    <string name="playlist_deleted">Playlist deleted</string>
+    <!-- Dialog title before sharing a private playlist. -->
+    <string name="playlist_make_public_title">Make playlist public?</string>
+    <!-- Dialog body before sharing a private playlist. -->
+    <string name="playlist_make_public_body">Only public playlists can be opened from a link. Anyone with the link will be able to view it.</string>
+    <!-- Button: make the playlist public and share it. Short. -->
+    <string name="playlist_make_public">Make public</string>
+    <!-- Dialog title when sharing requires signing in. -->
+    <string name="playlist_sign_in_title">Sign in to share</string>
+    <!-- Dialog body when sharing requires signing in. Keep "Monochrome" untranslated. -->
+    <string name="playlist_sign_in_body">Playlists are shared from your Monochrome account. Sign in so the link works for others.</string>
+    <!-- Content description of the drag handle in reorder mode. -->
+    <string name="playlist_drag_reorder">Drag to reorder</string>
+
+    <!-- Pill button / dialog title: import a playlist from a file. -->
+    <string name="playlist_import_title">Import playlist</string>
+    <!-- Import hint for Spotify users. %1$s is a URL. Keep "Spotify", "Exportify" and ".csv" untranslated. -->
+    <string name="playlist_import_hint_spotify">Spotify: Export with Exportify (%1$s), then pick the .csv.</string>
+    <!-- Import hint for Apple Music users. %1$s is a URL. Keep "Apple Music", "TuneMyMusic" and ".csv" untranslated. -->
+    <string name="playlist_import_hint_apple_music">Apple Music: Export with TuneMyMusic (%1$s), then pick the .csv. Apple Music exports match less reliably.</string>
+    <!-- Import hint: the CSV column headers must be the English ones. -->
+    <string name="playlist_import_hint_csv_headers">CSV headers must be in English.</string>
+    <!-- Import hint for the JSPF format. Keep "JSON" and "MusicBrainz" untranslated. -->
+    <string name="playlist_import_hint_jspf">JSON playlists, including MusicBrainz IDs.</string>
+    <!-- Import hint for the XSPF format. App names stay untranslated. -->
+    <string name="playlist_import_hint_xspf">From VLC, Audacious, Clementine and others.</string>
+    <!-- Import hint for XML playlists. App names stay untranslated. -->
+    <string name="playlist_import_hint_xml">iTunes, Winamp and other XML playlists.</string>
+    <!-- Import hint for M3U playlists. -->
+    <string name="playlist_import_hint_m3u">Extended M3U / M3U8 files.</string>
+    <!-- Progress text before the first track is matched. -->
+    <string name="playlist_import_preparing">Preparing import…</string>
+    <!-- Error when the selected file could not be read. %1$s is a format name like "CSV". -->
+    <string name="playlist_import_read_failed">Failed to parse %1$s file! Couldn\'t read the file.</string>
+    <!-- Error when the selected file could not be parsed. %1$s is a format name like "CSV". -->
+    <string name="playlist_import_parse_failed">Failed to parse %1$s file!</string>
+    <!-- Toast after saving the list of songs that could not be imported. -->
+    <string name="playlist_import_missing_saved">Saved missing tracks</string>
+    <!-- Toast when saving the list of missing songs failed. -->
+    <string name="playlist_import_missing_save_failed">Couldn\'t export file</string>
+    <!-- Error when the playlist name is empty. -->
+    <string name="playlist_import_name_required">Please enter a playlist name.</string>
+    <!-- Shown during import when the current entry has no title. -->
+    <string name="playlist_import_unknown_track">Unknown track</string>
+    <!-- Toast after a successful import with no missing songs. -->
+    <plurals name="playlist_import_done">
+        <item quantity="one">Imported %1$d song</item>
+        <item quantity="other">Imported %1$d songs</item>
+    </plurals>
+    <!-- Generic import error. -->
+    <string name="playlist_import_failed">Import failed</string>
+    <!-- Dialog title of the report listing songs that could not be imported. Short. -->
+    <string name="playlist_import_note">Note</string>
+    <!-- Explanation of the missing songs report. Keep "Monochrome" untranslated. -->
+    <string name="playlist_import_missing_body">Unfortunately, some songs weren\'t able to be added. This could be an issue with our import system - try searching for the song and adding it. It could also be due to Monochrome not having the song :(</string>
+    <!-- Heading of the list of songs that could not be imported. -->
+    <string name="playlist_import_missing_title">Missing Tracks:</string>
+    <!-- Pill button state after copying. Short. -->
+    <string name="playlist_import_copied">Copied!</string>
+    <!-- Pill button: copy the list of missing songs. Short. -->
+    <string name="playlist_import_copy">Copy to Clipboard</string>
+    <!-- Clipboard label for the copied list of missing songs. -->
+    <string name="playlist_import_missing_clip_label">Missing tracks</string>
+    <!-- Title while importing. %1$s is a format name like "CSV". -->
+    <string name="playlist_import_progress_title">Importing Tracks from %1$s</string>
+    <!-- Body text while importing. -->
+    <string name="playlist_import_progress_body">This can take a while depending on your playlist size. Please be patient.</string>
+    <!-- Label above the file format chips. -->
+    <string name="playlist_import_from_file">Import tracks from a file</string>
+    <!-- Toggle title: only match songs from the same album during CSV import. -->
+    <string name="playlist_import_strict_title">Strict album matching</string>
+    <!-- Description of the strict album matching toggle. -->
+    <string name="playlist_import_strict_body">Only match tracks from the same album.</string>
+    <!-- Pill button: pick a playlist file. Short. -->
+    <string name="playlist_import_choose_file">Choose file</string>
+    <!-- Pill button: pick a different playlist file. Short. -->
+    <string name="playlist_import_change_file">Change file</string>
+    <!-- Disclaimer under the import form. -->
+    <string name="playlist_import_disclaimer">Matching isn\'t perfect, so check the playlist after importing.</string>
+    <!-- Button: close the missing songs report and open the playlist. Short. -->
+    <string name="playlist_import_ok">OK</string>
+    <!-- Button: start importing. Short. -->
+    <string name="playlist_import_action">Import</string>
+
+    <!-- Fallback display name when the signed-in user has no name set. -->
+    <string name="account_your_account">Your account</string>
+    <!-- Screen title of the account screen. Short. -->
+    <string name="account_title">Account</string>
+    <!-- A user handle shown with an at-sign prefix. %1$s is the username. -->
+    <string name="profile_handle">\@%1$s</string>
+    <!-- Account screen section header (shown uppercased). Short. -->
+    <string name="account_section_profile">Profile</string>
+    <!-- Account screen row: opens the profile editor. -->
+    <string name="account_edit_profile">Edit profile</string>
+    <!-- Subtitle of the "Edit profile" row listing what can be edited. -->
+    <string name="account_edit_profile_subtitle">Name, avatar, banner, status, favorite albums and more</string>
+    <!-- Account screen row: opens the user's own public profile in the app. -->
+    <string name="account_view_my_profile">View my profile</string>
+    <!-- Account screen row: opens the user's public profile in the browser. -->
+    <string name="account_view_profile_web">View profile on the web</string>
+    <!-- Account screen section header for cloud sync (shown uppercased). Short. -->
+    <string name="account_section_sync">Sync</string>
+    <!-- Account screen row: starts a cloud sync immediately. -->
+    <string name="account_sync_now">Sync now</string>
+    <!-- Status text while a cloud sync is in progress. -->
+    <string name="account_syncing">Syncing…</string>
+    <!-- Status text after a sync. %1$s is a relative time such as "5 minutes ago". -->
+    <string name="account_last_synced">Last synced %1$s</string>
+    <!-- Status text explaining that sync happens automatically. -->
+    <string name="account_sync_auto">Library, history and playlists sync automatically</string>
+    <!-- Account screen row (destructive): deletes synced data from the server. -->
+    <string name="account_clear_cloud">Clear cloud data</string>
+    <!-- Subtitle of the "Clear cloud data" row. -->
+    <string name="account_clear_cloud_subtitle">Remove your synced library, history and playlists from the server</string>
+    <!-- Account screen section header for sign-in session (shown uppercased). Short. -->
+    <string name="account_section_session">Session</string>
+    <!-- Row and dialog button: signs the user out. Short. -->
+    <string name="account_sign_out">Sign out</string>
+    <!-- Subtitle of the "Sign out" row. -->
+    <string name="account_sign_out_subtitle">Your library stays on this device</string>
+    <!-- Title of the sign-out confirmation dialog. -->
+    <string name="account_sign_out_confirm_title">Sign out?</string>
+    <!-- Body of the sign-out confirmation dialog. -->
+    <string name="account_sign_out_confirm_body">Your library and playlists stay on this device but stop syncing until you sign in again.</string>
+    <!-- Toast after signing out. -->
+    <string name="account_toast_signed_out">Signed out</string>
+    <!-- Title of the clear-cloud-data confirmation dialog. -->
+    <string name="account_clear_cloud_confirm_title">Clear cloud data?</string>
+    <!-- Body of the clear-cloud-data confirmation dialog. -->
+    <string name="account_clear_cloud_confirm_body">This permanently removes your liked songs, albums, artists, history, playlists and folders from your Monochrome account, then signs you out. This can\'t be undone.</string>
+    <!-- Toast after the cloud data was deleted. -->
+    <string name="account_toast_cloud_cleared">Cloud data cleared</string>
+    <!-- Toast when deleting cloud data failed. -->
+    <string name="account_toast_clear_failed">Couldn\'t clear cloud data</string>
+    <!-- Checkbox label in the clear-cloud-data dialog: also delete local data. -->
+    <string name="account_clear_also_device">Also clear this device</string>
+    <!-- Error under the username field when the name is in use. -->
+    <string name="profile_editor_username_taken">Username is already taken</string>
+    <!-- Toast after the profile was saved. -->
+    <string name="profile_editor_toast_saved">Profile saved</string>
+    <!-- Error when saving the profile failed. -->
+    <string name="profile_editor_save_failed">Couldn\'t save profile</string>
+    <!-- Profile editor field label. -->
+    <string name="profile_editor_display_name">Display name</string>
+    <!-- Profile editor field label. -->
+    <string name="profile_editor_username">Username</string>
+    <!-- Error under the username field when it is blank. -->
+    <string name="profile_editor_username_empty">Username cannot be empty</string>
+    <!-- Profile editor field label: URL of the profile picture. -->
+    <string name="profile_editor_avatar_url">Avatar image URL</string>
+    <!-- Profile editor field label: URL of the profile header image. -->
+    <string name="profile_editor_banner_url">Banner image URL</string>
+    <!-- Profile editor field label: free-text biography. -->
+    <string name="profile_editor_about">About me</string>
+    <!-- Profile editor field label: personal website URL. -->
+    <string name="profile_editor_website">Website</string>
+    <!-- Validation hint when the website is not an https link. "https://" must stay as is. -->
+    <string name="profile_editor_https_link_hint">Use an https:// link</string>
+    <!-- Validation hint when an image URL is not an https link. "https://" must stay as is. -->
+    <string name="profile_editor_https_image_hint">Use an https:// image link</string>
+    <!-- Profile editor field label. Last.fm is a brand name. -->
+    <string name="profile_editor_lastfm_username">Last.fm username</string>
+    <!-- Profile editor section header, all caps. Short. -->
+    <string name="profile_editor_privacy">PRIVACY</string>
+    <!-- Profile editor toggle title. -->
+    <string name="profile_editor_public_playlists">Public playlists</string>
+    <!-- Profile editor toggle subtitle. -->
+    <string name="profile_editor_public_playlists_subtitle">Show your public playlists on your profile</string>
+    <!-- Profile editor toggle title. Last.fm is a brand name. -->
+    <string name="profile_editor_public_lastfm">Show Last.fm link &amp; stats</string>
+    <!-- Profile editor toggle subtitle. -->
+    <string name="profile_editor_public_lastfm_subtitle">Show your scrobbles and top music on your profile</string>
+    <!-- Profile editor label for the "now listening to" status picker. -->
+    <string name="profile_editor_status">Status (Listening to…)</string>
+    <!-- Placeholder of the status search field. -->
+    <string name="profile_editor_status_search">Search for a song or album…</string>
+    <!-- Search result subtitle for a song. %1$s is the artist names. -->
+    <string name="profile_editor_song_by">Song · %1$s</string>
+    <!-- Search result subtitle for an album. %1$s is the artist names. -->
+    <string name="profile_editor_album_by">Album · %1$s</string>
+    <!-- Shown when a search returned nothing. -->
+    <string name="profile_editor_no_results">No results</string>
+    <!-- Content description of the button that clears the listening status. -->
+    <string name="profile_editor_clear_status">Clear status</string>
+    <!-- Content description of the button removing a favorite album. %1$s is the album title. -->
+    <string name="profile_editor_remove_album">Remove %1$s</string>
+    <!-- Placeholder of the note field for a favorite album. -->
+    <string name="profile_editor_favorite_reason">Why is this a favorite?</string>
+    <!-- Placeholder of the album search field. -->
+    <string name="profile_editor_album_search">Search for an album…</string>
+    <!-- Shown when an album search returned nothing. -->
+    <string name="profile_editor_no_albums">No albums found</string>
+    <!-- Label of the favorite albums editor. %1$d is the maximum number of albums. -->
+    <plurals name="profile_editor_favorite_albums_max">
+        <item quantity="one">Favorite albums (max %1$d)</item>
+        <item quantity="other">Favorite albums (max %1$d)</item>
+    </plurals>
+    <!-- Shown when the maximum number of favorite albums is selected. %1$d is that maximum. -->
+    <plurals name="profile_editor_favorites_reached">
+        <item quantity="one">Max %1$d album reached</item>
+        <item quantity="other">Max %1$d albums reached</item>
+    </plurals>
+    <!-- Notice after sign-up when the email must be verified first. -->
+    <string name="login_notice_verify_email">Check your inbox to verify your email, then sign in.</string>
+    <!-- Notice after requesting a password reset. -->
+    <string name="login_notice_reset_sent">If an account exists for that email, a reset link is on its way.</string>
+    <!-- Login screen title and button: register a new account. Short. -->
+    <string name="login_create_account">Create account</string>
+    <!-- Login screen title in password-reset mode. -->
+    <string name="login_reset_password">Reset password</string>
+    <!-- Explanation in password-reset mode. -->
+    <string name="login_reset_intro">Enter your email and we\'ll send you a link to set a new password.</string>
+    <!-- Explanation on the sign-in screen. monochrome.st is a domain name, keep as is. -->
+    <string name="login_intro">Your liked songs, albums, artists, history and playlists stay in sync with monochrome.st.</string>
+    <!-- Social sign-in button. %1$s is a provider brand name (Discord, Google, GitHub). -->
+    <string name="login_continue_with">Continue with %1$s</string>
+    <!-- Divider between social sign-in buttons and the email form. Short. -->
+    <string name="login_or">or</string>
+    <!-- Text field label. Short. -->
+    <string name="login_email">Email</string>
+    <!-- Text field label. Short. -->
+    <string name="login_password">Password</string>
+    <!-- Content description of the button that hides the typed password. -->
+    <string name="login_hide_password">Hide password</string>
+    <!-- Content description of the button that reveals the typed password. -->
+    <string name="login_show_password">Show password</string>
+    <!-- Button: sends a password reset email. Short. -->
+    <string name="login_send_reset_link">Send reset link</string>
+    <!-- Link button on the sign-in screen. -->
+    <string name="login_forgot_password">Forgot password?</string>
+    <!-- Link button switching to sign-up. -->
+    <string name="login_new_here">New here? Create an account</string>
+    <!-- Link button switching back to sign-in. -->
+    <string name="login_have_account">Already have an account? Sign in</string>
+    <!-- Privacy note under the form. api.monochrome.st is a domain name, keep as is. -->
+    <string name="login_password_privacy">Your password is sent only to api.monochrome.st.</string>
+    <!-- Hint under the password field when signing up. %1$d is the minimum length. -->
+    <plurals name="login_password_min_length">
+        <item quantity="one">At least %1$d character</item>
+        <item quantity="other">At least %1$d characters</item>
+    </plurals>
+    <!-- Title of the empty state when a profile username does not exist. -->
+    <string name="profile_not_found_title">User not found</string>
+    <!-- Body of the user-not-found state. %1$s is the username (shown after an at-sign). -->
+    <string name="profile_not_found_body">\@%1$s doesn\'t exist.</string>
+    <!-- Button: navigates back from the user-not-found state. Short. -->
+    <string name="profile_go_back">Go back</string>
+    <!-- Error title when a public profile failed to load. -->
+    <string name="profile_load_failed">Couldn\'t load this profile</string>
+    <!-- Fallback display name for a user without a name. Short. -->
+    <string name="profile_fallback_name">User</string>
+    <!-- Toast when a Last.fm item has no match in the Monochrome catalog. -->
+    <string name="profile_toast_not_available">Not available on Monochrome</string>
+    <!-- Profile section title. -->
+    <string name="profile_favorite_albums">Favorite albums</string>
+    <!-- Shown when the user has no public playlists. -->
+    <string name="profile_no_public_playlists">No public playlists.</string>
+    <!-- Label above the profile's listening status, all caps. Short. -->
+    <string name="profile_listening_to">LISTENING TO</string>
+    <!-- Shown when Last.fm returned no stats. Last.fm is a brand name. -->
+    <string name="profile_lastfm_empty">No Last.fm stats yet.</string>
+    <!-- Profile section title: recently scrobbled tracks from Last.fm. -->
+    <string name="profile_recent_scrobbles">Recent scrobbles</string>
+    <!-- Badge on a Last.fm track that is currently playing. Short. -->
+    <string name="profile_scrobbling_now">Scrobbling now</string>
+    <!-- Profile section title (Last.fm stats). -->
+    <string name="profile_top_artists">Top artists</string>
+    <!-- Profile section title (Last.fm stats). -->
+    <string name="profile_top_albums">Top albums</string>
+    <!-- Profile section title (Last.fm stats). -->
+    <string name="profile_top_tracks">Top tracks</string>
+    <!-- Subtitle of a playlist card. %1$d is the number of tracks. -->
+    <plurals name="profile_playlist_tracks">
+        <item quantity="one">%1$d track</item>
+        <item quantity="other">%1$d tracks</item>
+    </plurals>
+    <!-- Last.fm play count. %1$s is the formatted number of plays. -->
+    <plurals name="profile_lastfm_plays">
+        <item quantity="one">%1$s play</item>
+        <item quantity="other">%1$s plays</item>
+    </plurals>
+    <!-- Home screen greeting before noon. -->
+    <string name="home_greeting_morning">Good morning</string>
+    <!-- Home screen greeting in the afternoon. -->
+    <string name="home_greeting_afternoon">Good afternoon</string>
+    <!-- Home screen greeting in the evening and at night. -->
+    <string name="home_greeting_evening">Good evening</string>
+    <!-- Home shortcut tile opening the user's liked songs. Short. -->
+    <string name="home_liked_songs">Liked Songs</string>
+    <!-- Card subtitle: the item is an album (noun). Short. -->
+    <string name="home_kind_album">Album</string>
+    <!-- Card subtitle: the item is an artist (noun). Short. -->
+    <string name="home_kind_artist">Artist</string>
+    <!-- Card subtitle: the item is an auto-generated mix (noun). Short. -->
+    <string name="home_kind_mix">Mix</string>
+    <!-- Card subtitle: the item is a playlist (noun). Short. -->
+    <string name="home_kind_playlist">Playlist</string>
+    <!-- Content description of the button that opens listening history. Short. -->
+    <string name="home_history">History</string>
+    <!-- Content description of the button that opens settings. Short. -->
+    <string name="home_settings">Settings</string>
+    <!-- Home tab chip: personalized home feed. Short. -->
+    <string name="home_tab_home">Home</string>
+    <!-- Home tab chip: browse new and trending music by genre. Short. -->
+    <string name="home_tab_explore">Explore</string>
+    <!-- Home tab chip and section title: curated picks by the editors. Short. -->
+    <string name="home_tab_editors_picks">Editor\'s picks</string>
+    <!-- Home section title: recently opened albums/playlists/artists. -->
+    <string name="home_jump_back_in">Jump back in</string>
+    <!-- Content description of the button that clears the recents list. -->
+    <string name="home_clear_recents">Clear recents</string>
+    <!-- Content description of the button that reloads a recommendation shelf. Short. -->
+    <string name="home_refresh">Refresh</string>
+    <!-- Home section title; also shown as the playback source. -->
+    <string name="home_recommended_songs">Recommended songs</string>
+    <!-- Shown when no song recommendations were returned. -->
+    <string name="home_songs_empty">No song recommendations found.</string>
+    <!-- Shown when song recommendations failed to load. -->
+    <string name="home_songs_failed">Failed to load song recommendations.</string>
+    <!-- Home section title. -->
+    <string name="home_recommended_albums">Recommended albums</string>
+    <!-- Shown when no album recommendations were returned. -->
+    <string name="home_albums_empty">Tell us more about what you like so we can recommend albums!</string>
+    <!-- Shown when album recommendations failed to load. -->
+    <string name="home_albums_failed">Failed to load album recommendations.</string>
+    <!-- Home section title. -->
+    <string name="home_recommended_artists">Recommended artists</string>
+    <!-- Shown when no artist recommendations were returned. -->
+    <string name="home_artists_empty">Listen to more music to get artist recommendations.</string>
+    <!-- Shown when artist recommendations failed to load. -->
+    <string name="home_artists_failed">Failed to load artist recommendations.</string>
+    <!-- Genre filter chip showing all genres. Short. -->
+    <string name="home_genre_all">All</string>
+    <!-- Explore section title: new releases. -->
+    <string name="home_new_noteworthy">New &amp; Noteworthy</string>
+    <!-- Shown when there are no new releases. -->
+    <string name="home_new_empty">No new releases found.</string>
+    <!-- Shown when new releases failed to load. -->
+    <string name="home_new_failed">Failed to load new releases.</string>
+    <!-- Explore section title; also shown as the playback source. -->
+    <string name="home_trending_tracks">Trending Tracks</string>
+    <!-- Shown when there are no trending tracks. -->
+    <string name="home_trending_tracks_empty">No trending tracks found.</string>
+    <!-- Shown when trending tracks failed to load. -->
+    <string name="home_trending_tracks_failed">Failed to load trending tracks.</string>
+    <!-- Explore section title. -->
+    <string name="home_trending_albums">Trending Albums</string>
+    <!-- Shown when there are no trending albums. -->
+    <string name="home_trending_albums_empty">No trending albums found.</string>
+    <!-- Shown when trending albums failed to load. -->
+    <string name="home_trending_albums_failed">Failed to load trending albums.</string>
+    <!-- Title of the welcome card for new users. Monochrome is the app name. -->
+    <string name="home_welcome_title">Welcome to Monochrome</string>
+    <!-- Body of the welcome card for new users. -->
+    <string name="home_welcome_body">You haven\'t listened to anything yet. Search for your favorite songs to get started!</string>
+    <!-- Placeholder text of the fake search field on the welcome card. -->
+    <string name="home_search_placeholder">Artists, songs or albums</string>
+    <!-- Shown when editor's picks failed to load. -->
+    <string name="home_picks_failed">Failed to load editor\'s picks.</string>
+    <!-- Shown when there are no editor's picks. -->
+    <string name="home_picks_empty">No editor\'s picks available.</string>
+    <!-- Toast when an editor's pick has no match in the catalog. -->
+    <string name="home_pick_not_found">Couldn\'t find this in the catalog</string>
+    <!-- Error when a genre page failed to load. -->
+    <string name="home_genre_failed">Failed to load genre content.</string>
+    <!-- Empty state of a genre page. -->
+    <string name="home_genre_empty">No content available for this genre.</string>
+    <!-- Search filter chip showing all result types. Short. -->
+    <string name="search_filter_all">All</string>
+    <!-- Search filter chip and results section title. Short. -->
+    <string name="search_songs">Songs</string>
+    <!-- Search filter chip and results section title. Short. -->
+    <string name="search_albums">Albums</string>
+    <!-- Search filter chip and results section title. Short. -->
+    <string name="search_artists">Artists</string>
+    <!-- Search filter chip and results section title. Short. -->
+    <string name="search_playlists">Playlists</string>
+    <!-- Name of the playback source when a song was started from search (shown as "playing from"). Short. -->
+    <string name="search_play_source">Search</string>
+    <!-- Toast when a pasted track link could not be opened. -->
+    <string name="search_toast_track_failed">Couldn\'t open this track</string>
+    <!-- Title of the search screen. Short. -->
+    <string name="search_title">Search</string>
+    <!-- Error title when the search request failed. -->
+    <string name="search_unavailable">Search is unavailable right now</string>
+    <!-- Empty result title. %1$s is the user's search query (keep the quotes around it). -->
+    <string name="search_no_results">No results for “%1$s”</string>
+    <!-- Empty result hint. -->
+    <string name="search_no_results_hint">Try a different spelling or fewer words.</string>
+    <!-- Title of the search screen before anything was searched. -->
+    <string name="search_empty_title">Find your music</string>
+    <!-- Body of the search screen before anything was searched. -->
+    <string name="search_empty_body">Search millions of songs in lossless quality.</string>
+    <!-- Header above the list of recent search queries. -->
+    <string name="search_recent">Recent searches</string>
+    <!-- Shown when the Playlists filter has no results. -->
+    <string name="search_no_playlists">No playlists found.</string>
+    <!-- Button that loads the next page of results. Short. -->
+    <string name="search_load_more">Load more</string>
+    <!-- Subtitle of the top album result. %1$s is the release type (Album, Single, EP…), %2$s the artist names. -->
+    <string name="search_top_album_subtitle">%1$s · %2$s</string>
+    <!-- Title above the best matching search result. -->
+    <string name="search_top_result">Top result</string>
+    <!-- Subtitle of a catalog playlist result. %1$d is the number of tracks. -->
+    <plurals name="search_playlist_subtitle">
+        <item quantity="one">Playlist · %1$d track</item>
+        <item quantity="other">Playlist · %1$d tracks</item>
+    </plurals>
+    <!-- Toast when a radio station could not be started because no playable songs were found. -->
+    <string name="mix_toast_radio_no_tracks">Could not start infinite radio: No tracks found</string>
+    <!-- Queue name of a radio station without a seed name. Short. -->
+    <string name="mix_radio">Radio</string>
+    <!-- Queue name of a radio station. %1$s is the album/artist/song/playlist name it is based on. -->
+    <string name="mix_radio_named">%1$s Radio</string>
+    <!-- Toast after starting radio from an album. %1$s is the album title. -->
+    <string name="mix_toast_radio_album">Started radio based on album: %1$s</string>
+    <!-- Toast after starting radio from an artist. %1$s is the artist name. -->
+    <string name="mix_toast_radio_artist">Started radio based on artist: %1$s</string>
+    <!-- Toast after starting radio from a song. %1$s is the song title. -->
+    <string name="mix_toast_radio_track">Started radio based on track: %1$s</string>
+    <!-- Toast after starting radio from a playlist. %1$s is the playlist name. -->
+    <string name="mix_toast_radio_playlist">Started radio based on playlist: %1$s</string>
+    <!-- Toast after starting radio from another kind of item. %1$s is its name. -->
+    <string name="mix_toast_radio_started">Started radio based on %1$s</string>
+    <!-- Content description of the button that opens an auto-generated mix. -->
+    <string name="mix_start_mix">Start mix</string>
+    <!-- Label shown while the radio fetches more songs. -->
+    <string name="mix_radio_loading">Finding more songs for you…</string>
+    <!-- Error title when a mix failed to load. -->
+    <string name="mix_load_failed">Could not load mix details.</string>
+    <!-- Label above a mix title, all caps. Short. -->
+    <string name="mix_label">MIX</string>
+    <!-- Number of songs in a mix. %1$d is the count. -->
+    <plurals name="mix_song_count">
+        <item quantity="one">%1$d song</item>
+        <item quantity="other">%1$d songs</item>
+    </plurals>
+
+    <!-- Messages from the shared app core (sign-in, network, sync, downloads, imports). Shown as toasts or inline errors. -->
+    <!-- Toast when the saved sign-in is no longer valid. -->
+    <string name="core_session_expired">Your session expired. Sign in again.</string>
+    <!-- Toast when signing in through a browser/provider failed. %1$s is the reason returned by the sign-in provider (may be English). -->
+    <string name="core_sign_in_failed">Sign in failed: %1$s</string>
+    <!-- Toast after a successful sign-in when the account details could not be loaded. -->
+    <string name="core_account_load_failed">Signed in, but couldn\'t load your account. Check your connection.</string>
+    <!-- Sign-in error when the account still needs email verification. -->
+    <string name="core_verify_email">Check your inbox to verify your email, then sign in.</string>
+    <!-- Error when the browser sign-in (Google, GitHub, …) could not be started. -->
+    <string name="core_sign_in_start_failed">Couldn\'t start sign in. Try again.</string>
+    <!-- Sign-in error for a wrong email address or password. -->
+    <string name="core_invalid_credentials">Invalid email or password</string>
+    <!-- Sign-in error when the server rate-limits the user. -->
+    <string name="core_too_many_attempts">Too many attempts. Try again in a moment.</string>
+    <!-- Generic account error. %1$s is the HTTP status code, e.g. 500. -->
+    <string name="core_something_went_wrong">Something went wrong (%1$s)</string>
+    <!-- Error when the server answered with data the app could not read. -->
+    <string name="core_malformed_response">Malformed response</string>
+    <!-- Error when the server sent unreadable song data. -->
+    <string name="core_malformed_track">Malformed track</string>
+    <!-- Error when the server sent unreadable album data. -->
+    <string name="core_malformed_album">Malformed album</string>
+    <!-- Error when the server sent unreadable artist data. -->
+    <string name="core_malformed_artist">Malformed artist</string>
+    <!-- Error when a network request took too long. -->
+    <string name="core_request_timed_out">Request timed out</string>
+    <!-- Error when the device could not reach the server. -->
+    <string name="core_connection_failed">Couldn\'t connect. Check your connection.</string>
+    <!-- Generic network request error. -->
+    <string name="core_request_failed">Request failed</string>
+    <!-- Network request error. %1$s is the HTTP status code, e.g. 404. -->
+    <string name="core_request_failed_code">Request failed (%1$s)</string>
+    <!-- Error when the playback session could not be set up. %1$s is the HTTP status code. -->
+    <string name="core_session_request_failed">Session request failed (%1$s)</string>
+    <!-- Error when the music server is overloaded. -->
+    <string name="core_server_busy">Server busy</string>
+    <!-- Sync error when the server returned nothing. -->
+    <string name="core_empty_response">Empty response from server</string>
+    <!-- Sync status when the library could not be synced with the account server. -->
+    <string name="core_sync_unreachable">Couldn\'t reach the sync server</string>
+    <!-- Error when the song a mix is based on no longer exists. -->
+    <string name="core_track_not_found">Track not found</string>
+    <!-- Error when an auto-generated mix could not be built. -->
+    <string name="core_mix_no_tracks">Could not load mix details. No tracks found</string>
+    <!-- Error when a saved mix is gone. -->
+    <string name="core_mix_unavailable">Could not load mix details. This mix is no longer available</string>
+    <!-- Error when a song cannot be streamed. %1$s is the HTTP status code. -->
+    <string name="core_no_stream">No stream available (%1$s)</string>
+    <!-- Download error: the download was restarted and this attempt dropped. -->
+    <string name="core_download_restarted">Download restarted</string>
+    <!-- Download error: the connection dropped while downloading. -->
+    <string name="core_download_interrupted">Download interrupted</string>
+    <!-- Download error. %1$s is the HTTP status code. -->
+    <string name="core_download_failed">Download failed (%1$s)</string>
+    <!-- Download error when the song's stream format cannot be saved. -->
+    <string name="core_download_unsupported">This stream can\'t be downloaded</string>
+    <!-- Profile editor error when the username field is empty. -->
+    <string name="core_username_empty">Username cannot be empty</string>
+    <!-- Error when an imported library backup file is invalid. -->
+    <string name="core_library_import_failed">Failed to import library. Please check the file format.</string>
+    <!-- Error when an imported settings backup file is invalid. -->
+    <string name="core_settings_import_failed">Failed to import settings. Please check the file format.</string>
+    <!-- Playlist import error. %1$s is the file format (CSV, JSPF, XSPF, XML, M3U), %2$s is a technical detail (English). -->
+    <string name="core_playlist_parse_failed">Failed to parse %1$s file! %2$s</string>
+    <!-- Playlist import error. %1$s is the file format (CSV, JSPF, XSPF, XML, M3U). -->
+    <string name="core_playlist_no_tracks">No valid tracks found in the %1$s file! Please check the format.</string>
+    <!-- AutoEQ error when headphone measurement data could not be downloaded. %1$s is the headphone model name. -->
+    <string name="core_eq_data_fetch_failed">Failed to fetch data for %1$s</string>
+    <!-- AutoEQ error when the chosen target curve is unknown. -->
+    <string name="core_invalid_target_curve">Invalid target curve</string>
+    <!-- Scrobbling error when the user did not finish authorizing the app in the browser. -->
+    <string name="core_scrobble_auth_incomplete">Authorization was not completed</string>
+    <!-- Scrobbling error when the entered ListenBrainz token is rejected. Keep "ListenBrainz". -->
+    <string name="core_invalid_listenbrainz_token">Invalid ListenBrainz token</string>
+
+    <!-- Title of an auto-generated mix based on a song or artist. %1$s is the song title or artist name. -->
+    <string name="mix_title_seeded">%1$s Mix</string>
+    <!-- Name of an auto-generated mix that has no title or description. Short. -->
+    <string name="mix_fallback_name">Mix</string>
+    <!-- Mix description listing some of its artists when there are more. %1$s is a list of up to three artist names. -->
+    <string name="mix_summary_more">%1$s and more</string>
+    <!-- First part of a saved playlist's subtitle in the library, e.g. "Playlist · by Ann · 12 songs" (noun). Short. -->
+    <string name="library_saved_playlist_kind">Playlist</string>
+    <!-- Part of a saved playlist's subtitle naming its creator. %1$s is the user name. Short. -->
+    <string name="library_saved_playlist_by">by %1$s</string>
+    <!-- Shown instead of artist names when a song has none. -->
+    <string name="common_unknown_artist">Unknown artist</string>
+    <!-- Title of a downloaded album whose name is unknown (noun). Short. -->
+    <string name="album_untitled_offline">Album</string>
+    <!-- First line of the copied list of songs that could not be imported. %1$s is the playlist name. -->
+    <string name="playlist_import_missing_text_header">Missing songs from %1$s import:</string>
 </resources>

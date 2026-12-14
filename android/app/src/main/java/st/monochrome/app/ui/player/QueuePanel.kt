@@ -50,6 +50,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import android.content.res.Resources
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
+import st.monochrome.app.R
 import st.monochrome.app.data.Track
 import st.monochrome.app.data.artistLine
 import st.monochrome.app.playback.QueueEntry
@@ -68,26 +72,27 @@ private sealed interface QueueItem {
     data class Hint(override val key: String, val text: String) : QueueItem
 }
 
-private fun buildItems(upcoming: List<QueueEntry>, autoplay: Boolean, shuffle: Boolean, radio: String? = null, loading: Boolean = false): List<QueueItem> {
+private fun buildItems(res: Resources, upcoming: List<QueueEntry>, autoplay: Boolean, shuffle: Boolean, radio: String? = null, loading: Boolean = false): List<QueueItem> {
     val out = ArrayList<QueueItem>()
     var last: Pair<QueueSource, String?>? = null
     upcoming.forEach { e ->
         val group = e.source to (if (e.source == QueueSource.Context) e.from else null)
         if (group != last) {
             val title = when (e.source) {
-                QueueSource.Queue -> "Next in queue"
-                QueueSource.Context -> e.from?.let { "Next from $it" } ?: if (shuffle) "Up next · Shuffling" else "Up next"
-                QueueSource.Auto -> radio ?: "Autoplay"
+                QueueSource.Queue -> res.getString(R.string.queue_next_in_queue)
+                QueueSource.Context -> e.from?.let { res.getString(R.string.queue_next_from, it) }
+                    ?: res.getString(if (shuffle) R.string.queue_up_next_shuffling else R.string.queue_up_next)
+                QueueSource.Auto -> radio ?: res.getString(R.string.queue_autoplay)
             }
             out.add(QueueItem.Header("h-${out.size}-${e.source}", title, e.source))
             last = group
         }
         out.add(QueueItem.Song(e))
     }
-    if (loading) out.add(QueueItem.Hint("radio-loading", "Finding more songs for you..."))
+    if (loading) out.add(QueueItem.Hint("radio-loading", res.getString(R.string.queue_finding_more)))
     if (radio == null && upcoming.none { it.source == QueueSource.Auto }) {
-        out.add(QueueItem.Header("h-auto", "Autoplay", QueueSource.Auto))
-        if (!autoplay) out.add(QueueItem.Hint("hint-auto", "Turn on to keep the music going with similar songs when your queue ends."))
+        out.add(QueueItem.Header("h-auto", res.getString(R.string.queue_autoplay), QueueSource.Auto))
+        if (!autoplay) out.add(QueueItem.Hint("hint-auto", res.getString(R.string.queue_autoplay_hint)))
     }
     return out
 }
@@ -99,7 +104,8 @@ fun QueuePanel(modifier: Modifier = Modifier) {
     val lib by mono.library.state.collectAsStateWithLifecycle()
     val radio by mono.container.radio.state.collectAsStateWithLifecycle()
     val radioLoading by mono.container.radio.loading.collectAsStateWithLifecycle()
-    val items = remember(state.upcoming, lib.autoplay, state.shuffle, radio, radioLoading) { buildItems(state.upcoming, lib.autoplay, state.shuffle, radio?.name, radioLoading) }
+    val res = LocalResources.current
+    val items = remember(res, state.upcoming, lib.autoplay, state.shuffle, radio, radioLoading) { buildItems(res, state.upcoming, lib.autoplay, state.shuffle, radio?.name, radioLoading) }
 
     var draggingKey by remember { mutableStateOf<String?>(null) }
     var dragOffset by remember { mutableFloatStateOf(0f) }
@@ -204,13 +210,13 @@ private fun SectionHeader(
         Column(Modifier.weight(1f)) {
             Text(header.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (header.source == QueueSource.Auto) Text(
-                if (radio) "Infinite radio" else "Similar to what you're playing",
+                stringResource(if (radio) R.string.queue_infinite_radio else R.string.queue_similar),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color.White.copy(alpha = 0.55f),
             )
         }
         when (header.source) {
-            QueueSource.Queue -> TextButton(onClick = onClear) { Text("Clear", color = Color.White.copy(alpha = 0.8f)) }
+            QueueSource.Queue -> TextButton(onClick = onClear) { Text(stringResource(R.string.action_clear), color = Color.White.copy(alpha = 0.8f)) }
             QueueSource.Auto -> if (!radio) Switch(
                 checked = autoplay,
                 onCheckedChange = onAutoplay,
@@ -241,7 +247,7 @@ private fun SwipeRow(
             if (dismiss.dismissDirection == SwipeToDismissBoxValue.EndToStart) Box(
                 Modifier.fillMaxSize().background(Color(0xFF8E2A2A)).padding(horizontal = 24.dp),
                 contentAlignment = Alignment.CenterEnd,
-            ) { Icon(Icons.Rounded.Delete, "Remove", tint = Color.White) }
+            ) { Icon(Icons.Rounded.Delete, stringResource(R.string.action_remove), tint = Color.White) }
         },
     ) {
         Row(
@@ -261,7 +267,7 @@ private fun SwipeRow(
             if (canDrag) Box(
                 Modifier.size(48.dp).clip(RoundedCornerShape(8.dp)).then(dragModifier),
                 contentAlignment = Alignment.Center,
-            ) { Icon(Icons.Rounded.DragHandle, "Reorder", tint = Color.White.copy(alpha = 0.5f)) }
+            ) { Icon(Icons.Rounded.DragHandle, stringResource(R.string.queue_reorder), tint = Color.White.copy(alpha = 0.5f)) }
         }
     }
 }

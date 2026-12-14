@@ -29,28 +29,31 @@ import st.monochrome.app.data.HomePrefs
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.monoSwitchColors
 import st.monochrome.app.ui.theme.Mono
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
+import st.monochrome.app.R
 
 @Composable
 fun HomePageSettingsScreen(contentPadding: PaddingValues) {
     val mono = LocalMono.current
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(contentPadding)) {
         Row(Modifier.statusBarsPadding().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back", tint = Mono.Text) }
-            Text("Home page", style = MaterialTheme.typography.titleLarge)
+            IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text) }
+            Text(stringResource(R.string.settings_home_page_title), style = MaterialTheme.typography.titleLarge)
         }
         Spacer(Modifier.height(12.dp))
-        HomeToggle(HomePrefs.SONGS, "Show Recommended Songs", "Display recommended songs section on home page")
-        HomeToggle(HomePrefs.ALBUMS, "Show Recommended Albums", "Display recommended albums section on home page")
-        HomeToggle(HomePrefs.ARTISTS, "Show Recommended Artists", "Display recommended artists section on home page")
-        HomeToggle(HomePrefs.JUMP, "Show Jump Back In", "Display jump back in section on home page")
-        HomeToggle(HomePrefs.PICKS, "Show Editor's Picks", "Display editor's picks section on home page")
-        HomeToggle(HomePrefs.SHUFFLE, "Shuffle Editor's Picks", "Randomize the order of editor's picks")
+        HomeToggle(HomePrefs.SONGS, R.string.home_settings_songs_title, R.string.home_settings_songs_detail)
+        HomeToggle(HomePrefs.ALBUMS, R.string.home_settings_albums_title, R.string.home_settings_albums_detail)
+        HomeToggle(HomePrefs.ARTISTS, R.string.home_settings_artists_title, R.string.home_settings_artists_detail)
+        HomeToggle(HomePrefs.JUMP, R.string.home_settings_jump_title, R.string.home_settings_jump_detail)
+        HomeToggle(HomePrefs.PICKS, R.string.home_settings_picks_title, R.string.home_settings_picks_detail)
+        HomeToggle(HomePrefs.SHUFFLE, R.string.home_settings_shuffle_title, R.string.home_settings_shuffle_detail)
         Spacer(Modifier.height(24.dp))
     }
 }
 
 @Composable
-private fun HomeToggle(key: String, title: String, subtitle: String) {
+private fun HomeToggle(key: String, @StringRes title: Int, @StringRes subtitle: Int) {
     val prefs = LocalMono.current.container.homePrefs
     val on by prefs.flow(key).collectAsStateWithLifecycle()
     Row(
@@ -58,8 +61,8 @@ private fun HomeToggle(key: String, title: String, subtitle: String) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
+            Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(subtitle), style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
         }
         Switch(checked = on, onCheckedChange = { prefs.set(key, it) }, colors = monoSwitchColors())
     }

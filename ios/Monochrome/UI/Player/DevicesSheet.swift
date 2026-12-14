@@ -47,7 +47,7 @@ struct DevicesSheet: View {
                     .foregroundStyle(d.active ? Mono.text : Mono.muted)
                     .frame(width: 28)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(d.isSelf ? "\(d.name) (this device)" : d.name)
+                    Text(d.isSelf ? String(localized: "\(d.name) (this device)") : d.name)
                         .mono(d.active ? .titleMedium : .bodyLarge).foregroundStyle(Mono.text).lineLimit(1)
                     if d.active { Text("Playing").mono(.bodySmall).foregroundStyle(Mono.muted) }
                 }
@@ -63,7 +63,7 @@ struct DevicesSheet: View {
         .disabled(d.active)
     }
 
-    private func note(_ text: String) -> some View {
+    private func note(_ text: LocalizedStringKey) -> some View {
         Text(text).mono(.bodyMedium).foregroundStyle(Mono.muted)
             .padding(.horizontal, 20).padding(.vertical, 12)
     }
@@ -104,13 +104,14 @@ struct RemoteCard: View {
                     }
                     .mono(.labelMedium).foregroundStyle(Mono.muted)
                 }
+                .environment(\.layoutDirection, .leftToRight)
             }
             HStack(spacing: 10) {
                 Image(systemName: "hifispeaker.fill").foregroundStyle(.white)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("Playing on \(devices.status.activeName ?? "another device")").mono(.labelLarge).foregroundStyle(.white).lineLimit(1)
+                    Text("Playing on \(devices.status.activeName ?? String(localized: "another device"))").mono(.labelLarge).foregroundStyle(.white).lineLimit(1)
                     if let t = remote.track {
-                        Text("\(t.title) · \(Track(t).artistLine)").mono(.bodySmall).foregroundStyle(.white.opacity(0.7)).lineLimit(1)
+                        Text(verbatim: "\(t.title) · \(Track(t).artistLine)").mono(.bodySmall).foregroundStyle(.white.opacity(0.7)).lineLimit(1)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

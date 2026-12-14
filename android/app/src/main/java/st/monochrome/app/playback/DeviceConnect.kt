@@ -5,6 +5,8 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import java.util.UUID
+import st.monochrome.app.R
+import st.monochrome.app.i18n.UiText
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -36,7 +38,7 @@ class DeviceConnect(context: Context, private val connect: Connect) {
     val name: StateFlow<String> = _name.asStateFlow()
     private val _status = MutableStateFlow(EMPTY)
     val status: StateFlow<ConnectStatus> = _status.asStateFlow()
-    val messages = MutableSharedFlow<String>(extraBufferCapacity = 4)
+    val messages = MutableSharedFlow<UiText>(extraBufferCapacity = 4)
 
     var receiver: ConnectReceiver? = null
 
@@ -53,7 +55,7 @@ class DeviceConnect(context: Context, private val connect: Connect) {
             override fun onRelease(byName: String?) {
                 main.post {
                     receiver?.onRelease()
-                    messages.tryEmit(if (byName.isNullOrBlank()) "Playing on another device" else "Playing on $byName")
+                    messages.tryEmit(if (byName.isNullOrBlank()) UiText.Res(R.string.connect_playing_on_other_device) else UiText.Res(R.string.connect_playing_on_device, byName))
                 }
             }
 

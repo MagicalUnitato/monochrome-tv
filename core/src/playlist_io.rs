@@ -1,5 +1,6 @@
 use crate::catalog::parse_track;
 use crate::error::{CoreError, Result};
+use crate::messages::CoreMessage;
 use crate::http::{enc, Ctx};
 use crate::json::*;
 use crate::models::*;
@@ -99,7 +100,7 @@ pub fn parse_playlist(format: ImportFormat, text: String) -> Result<ParsedPlayli
         ImportFormat::Xml => parse_xml_playlist(text),
         ImportFormat::M3u => Ok(parse_m3u(text)),
     };
-    let mut p = parsed.map_err(|e| CoreError::Malformed(format!("Failed to parse {} file! {}", format.label(), e)))?;
+    let mut p = parsed.map_err(|e| CoreError::Malformed(CoreMessage::PlaylistParseFailed { format: format.label().to_string(), detail: e.to_string() }.into()))?;
     if p.entries.is_empty() {
         return Err(no_tracks(format));
     }
@@ -108,7 +109,7 @@ pub fn parse_playlist(format: ImportFormat, text: String) -> Result<ParsedPlayli
 }
 
 fn no_tracks(format: ImportFormat) -> CoreError {
-    CoreError::Malformed(format!("No valid tracks found in the {} file! Please check the format.", format.label()))
+    CoreError::Malformed(CoreMessage::PlaylistNoTracks { format: format.label().to_string() }.into())
 }
 
 #[uniffi::export]

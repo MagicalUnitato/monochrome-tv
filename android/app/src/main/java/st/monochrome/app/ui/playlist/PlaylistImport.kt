@@ -1,5 +1,8 @@
 package st.monochrome.app.ui.playlist
 
+import androidx.compose.ui.res.pluralStringResource
+import st.monochrome.app.R
+import androidx.compose.ui.res.stringResource
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -72,7 +75,7 @@ import st.monochrome.app.ui.theme.Mono
 @Composable
 fun ImportPlaylistButton() {
     var open by remember { mutableStateOf(false) }
-    PillButton("Import playlist", icon = Icons.Rounded.FileUpload) { open = true }
+    PillButton(stringResource(R.string.playlist_import_title), icon = Icons.Rounded.FileUpload) { open = true }
     if (open) PlaylistImportDialog { open = false }
 }
 
@@ -80,16 +83,17 @@ private class MissingReport(val playlistId: String, val name: String, val entrie
 
 private val Formats = listOf(ImportFormat.CSV, ImportFormat.JSPF, ImportFormat.XSPF, ImportFormat.XML, ImportFormat.M3U)
 
+@Composable
 private fun hints(f: ImportFormat): List<String> = when (f) {
     ImportFormat.CSV -> listOf(
-        "Spotify: Export with Exportify (https://exportify.app/), then pick the .csv.",
-        "Apple Music: Export with TuneMyMusic (https://www.tunemymusic.com/transfer/spotify-to-apple-music), then pick the .csv. Apple Music exports match less reliably.",
-        "CSV headers must be in English.",
+        stringResource(R.string.playlist_import_hint_spotify, "https://exportify.app/"),
+        stringResource(R.string.playlist_import_hint_apple_music, "https://www.tunemymusic.com/transfer/spotify-to-apple-music"),
+        stringResource(R.string.playlist_import_hint_csv_headers),
     )
-    ImportFormat.JSPF -> listOf("JSON playlists, including MusicBrainz IDs.")
-    ImportFormat.XSPF -> listOf("From VLC, Audacious, Clementine and others.")
-    ImportFormat.XML -> listOf("iTunes, Winamp and other XML playlists.")
-    ImportFormat.M3U -> listOf("Extended M3U / M3U8 files.")
+    ImportFormat.JSPF -> listOf(stringResource(R.string.playlist_import_hint_jspf))
+    ImportFormat.XSPF -> listOf(stringResource(R.string.playlist_import_hint_xspf))
+    ImportFormat.XML -> listOf(stringResource(R.string.playlist_import_hint_xml))
+    ImportFormat.M3U -> listOf(stringResource(R.string.playlist_import_hint_m3u))
 }
 
 private fun displayName(context: Context, uri: Uri): String =
@@ -113,7 +117,7 @@ private fun PlaylistImportDialog(onDismiss: () -> Unit) {
     var job by remember { mutableStateOf<Job?>(null) }
     var current by remember { mutableIntStateOf(0) }
     var total by remember { mutableIntStateOf(0) }
-    var title by remember { mutableStateOf("Preparing import...") }
+    var title by remember { mutableStateOf(mono.str(R.string.playlist_import_preparing)) }
     var artist by remember { mutableStateOf("") }
     var report by remember { mutableStateOf<MissingReport?>(null) }
     var copied by remember { mutableStateOf(false) }
@@ -128,7 +132,7 @@ private fun PlaylistImportDialog(onDismiss: () -> Unit) {
             val result = withContext(Dispatchers.IO) {
                 runCatching {
                     val text = context.contentResolver.openInputStream(uri)?.use { it.readBytes().decodeToString() }
-                        ?: throw IllegalStateException("Failed to parse ${f.label} file! Couldn't read the file.")
+                        ?: throw IllegalStateException(mono.str(R.string.playlist_import_read_failed, f.label))
                     PlaylistIO.parse(f, text)
                 }
             }
@@ -141,7 +145,7 @@ private fun PlaylistImportDialog(onDismiss: () -> Unit) {
             }.onFailure {
                 parsed = null
                 fileName = null
-                error = it.message ?: "Failed to parse ${f.label} file!"
+                error = it.message?.let(mono::core) ?: mono.str(R.string.playlist_import_parse_failed, f.label)
             }
         }
     }
@@ -153,7 +157,7 @@ private fun PlaylistImportDialog(onDismiss: () -> Unit) {
             val ok = withContext(Dispatchers.IO) {
                 runCatching { context.contentResolver.openOutputStream(uri)?.use { it.write(PlaylistIO.missingCsv(r.entries).toByteArray()) } }.isSuccess
             }
-            mono.toast(if (ok) "Saved missing tracks" else "Couldn't export file")
+            mono.toast(mono.str(if (ok) R.string.playlist_import_missing_saved else R.string.playlist_import_missing_save_failed))
         }
     }
 
@@ -168,13 +172,13 @@ private fun PlaylistImportDialog(onDismiss: () -> Unit) {
         val p = parsed ?: return
         val trimmed = name.trim()
         if (trimmed.isEmpty()) {
-            error = "Please enter a playlist name."
+            error = mono.str(R.string.playlist_import_name_required)
             return
         }
         error = null
         current = 0
         total = p.entries.size
-        title = "Preparing import..."
+        title = mono.str(R.string.playlist_import_preparing)
         artist = ""
         val strict = strictAlbum
         job = scope.launch {
@@ -184,7 +188,7 @@ private fun PlaylistImportDialog(onDismiss: () -> Unit) {
                         current = c
                         total = t
                         if (ti.isNotEmpty() || ar.isNotEmpty()) {
-                            title = ti.ifEmpty { "Unknown track" }
+                            title = ti.ifEmpty { mono.str(R.string.playlist_import_unknown_track) }
                             artist = ar
                         }
                     }
@@ -192,7 +196,7 @@ private fun PlaylistImportDialog(onDismiss: () -> Unit) {
                 val created = mono.playlists.create(trimmed, r.tracks, description, p.cover, isPublic)
                 job = null
                 if (r.missing.isEmpty()) {
-                    mono.toast("Imported ${r.tracks.size} ${if (r.tracks.size == 1) "song" else "songs"}")
+                    mono.toast(mono.plural(R.plurals.playlist_import_done, r.tracks.size, r.tracks.size))
                     onDismiss()
                     mono.openPlaylist(created.id)
                 } else {
@@ -202,7 +206,7 @@ private fun PlaylistImportDialog(onDismiss: () -> Unit) {
                 throw e
             } catch (e: Exception) {
                 job = null
-                error = e.message ?: "Import failed"
+                error = e.message?.let(mono::core) ?: mono.str(R.string.playlist_import_failed)
             }
         }
     }
@@ -220,17 +224,17 @@ private fun PlaylistImportDialog(onDismiss: () -> Unit) {
         properties = DialogProperties(dismissOnClickOutside = !busy && r == null),
         containerColor = Mono.Raised,
         titleContentColor = Mono.Text,
-        title = { Text(if (r != null) "Note" else "Import playlist") },
+        title = { Text(if (r != null) stringResource(R.string.playlist_import_note) else stringResource(R.string.playlist_import_title)) },
         text = {
             Column(Modifier.heightIn(max = 520.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 when {
                     r != null -> {
                         Text(
-                            "Unfortunately, some songs weren't able to be added. This could be an issue with our import system - try searching for the song and adding it. It could also be due to Monochrome not having the song :(",
+                            stringResource(R.string.playlist_import_missing_body),
                             style = MaterialTheme.typography.bodyMedium,
                             color = Mono.Muted,
                         )
-                        Text("Missing Tracks:", style = MaterialTheme.typography.titleMedium, color = Mono.Text)
+                        Text(stringResource(R.string.playlist_import_missing_title), style = MaterialTheme.typography.titleMedium, color = Mono.Text)
                         Column(
                             Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Mono.Elevated).padding(14.dp),
                             verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -240,17 +244,17 @@ private fun PlaylistImportDialog(onDismiss: () -> Unit) {
                             }
                         }
                         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            PillButton(if (copied) "Copied!" else "Copy to Clipboard", icon = Icons.Rounded.ContentCopy) {
+                            PillButton(if (copied) stringResource(R.string.playlist_import_copied) else stringResource(R.string.playlist_import_copy), icon = Icons.Rounded.ContentCopy) {
                                 context.getSystemService(ClipboardManager::class.java)
-                                    ?.setPrimaryClip(ClipData.newPlainText("Missing tracks", PlaylistIO.missingText(r.name, r.entries)))
+                                    ?.setPrimaryClip(ClipData.newPlainText(mono.str(R.string.playlist_import_missing_clip_label), PlaylistIO.missingText(context.resources, r.name, r.entries)))
                                 copied = true
                             }
-                            PillButton("Export as CSV", icon = Icons.Rounded.FileDownload) { saveCsv.launch(PlaylistIO.missingFileName(r.name)) }
+                            PillButton(stringResource(R.string.playlist_export_csv), icon = Icons.Rounded.FileDownload) { saveCsv.launch(PlaylistIO.missingFileName(r.name)) }
                         }
                     }
                     busy -> {
-                        Text("Importing Tracks from ${(parsed?.format ?: format).label}", style = MaterialTheme.typography.titleLarge, color = Mono.Text)
-                        Text("This can take a while depending on your playlist size. Please be patient.", style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
+                        Text(stringResource(R.string.playlist_import_progress_title, (parsed?.format ?: format).label), style = MaterialTheme.typography.titleLarge, color = Mono.Text)
+                        Text(stringResource(R.string.playlist_import_progress_body), style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
                         LinearProgressIndicator(
                             progress = { if (total > 0) current / total.toFloat() else 0f },
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -263,18 +267,18 @@ private fun PlaylistImportDialog(onDismiss: () -> Unit) {
                     }
                     else -> {
                         MonoTextField(
-                            name, { name = it.take(100) }, "Name",
+                            name, { name = it.take(100) }, stringResource(R.string.folders_field_name),
                             Modifier.fillMaxWidth(),
                             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Next),
                         )
                         MonoTextField(
-                            description, { description = it.take(500) }, "Description",
+                            description, { description = it.take(500) }, stringResource(R.string.playlist_field_description),
                             Modifier.fillMaxWidth(),
                             singleLine = false,
                             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                         )
-                        ToggleRow("Public", "Anyone with the link can view it", isPublic) { isPublic = it }
-                        Text("Import tracks from a file", style = MaterialTheme.typography.labelMedium, color = Mono.Muted)
+                        ToggleRow(stringResource(R.string.playlist_public), stringResource(R.string.playlist_public_body), isPublic) { isPublic = it }
+                        Text(stringResource(R.string.playlist_import_from_file), style = MaterialTheme.typography.labelMedium, color = Mono.Muted)
                         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Formats.forEach { f ->
                                 val on = f == format
@@ -288,9 +292,9 @@ private fun PlaylistImportDialog(onDismiss: () -> Unit) {
                             }
                         }
                         hints(format).forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = Mono.Muted) }
-                        if (format == ImportFormat.CSV) ToggleRow("Strict album matching", "Only match tracks from the same album.", strictAlbum) { strictAlbum = it }
+                        if (format == ImportFormat.CSV) ToggleRow(stringResource(R.string.playlist_import_strict_title), stringResource(R.string.playlist_import_strict_body), strictAlbum) { strictAlbum = it }
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            PillButton(if (fileName == null) "Choose file" else "Change file", icon = Icons.Rounded.Description) {
+                            PillButton(if (fileName == null) stringResource(R.string.playlist_import_choose_file) else stringResource(R.string.playlist_import_change_file), icon = Icons.Rounded.Description) {
                                 picker.launch(arrayOf("*/*"))
                             }
                             val p = parsed
@@ -299,7 +303,7 @@ private fun PlaylistImportDialog(onDismiss: () -> Unit) {
                                 Column(Modifier.weight(1f)) {
                                     Text(fileName ?: "", style = MaterialTheme.typography.titleSmall, color = Mono.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                     Text(
-                                        "${p.entries.size} ${if (p.entries.size == 1) "song" else "songs"}",
+                                        pluralStringResource(R.plurals.common_song_count, p.entries.size, p.entries.size),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = Mono.Muted,
                                     )
@@ -307,7 +311,7 @@ private fun PlaylistImportDialog(onDismiss: () -> Unit) {
                             }
                         }
                         error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
-                        Text("Matching isn't perfect, so check the playlist after importing.", style = MaterialTheme.typography.bodySmall, color = Mono.Faint)
+                        Text(stringResource(R.string.playlist_import_disclaimer), style = MaterialTheme.typography.bodySmall, color = Mono.Faint)
                     }
                 }
             }
@@ -317,14 +321,14 @@ private fun PlaylistImportDialog(onDismiss: () -> Unit) {
                 r != null -> TextButton(onClick = {
                     onDismiss()
                     mono.openPlaylist(r.playlistId)
-                }) { Text("OK", color = Mono.Text) }
+                }) { Text(stringResource(R.string.playlist_import_ok), color = Mono.Text) }
                 !busy -> TextButton(enabled = canImport, onClick = ::start) {
-                    Text("Import", color = if (canImport) Mono.Text else Mono.Faint)
+                    Text(stringResource(R.string.playlist_import_action), color = if (canImport) Mono.Text else Mono.Faint)
                 }
             }
         },
         dismissButton = {
-            if (r == null) TextButton(onClick = ::cancel) { Text("Cancel", color = Mono.Muted) }
+            if (r == null) TextButton(onClick = ::cancel) { Text(stringResource(R.string.action_cancel), color = Mono.Muted) }
         },
     )
 }

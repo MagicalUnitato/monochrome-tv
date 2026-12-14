@@ -7,8 +7,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import st.monochrome.app.R
 import st.monochrome.app.data.Album
 import st.monochrome.app.data.Artist
 import st.monochrome.app.ui.MonoActions
@@ -45,19 +47,19 @@ internal fun rememberAlbumMore(album: Album): AlbumMore {
 internal fun LazyListScope.albumMoreSections(album: Album, more: AlbumMore, mono: MonoActions) {
     val name = album.artists.firstOrNull()?.name ?: ""
     if (more.moreAlbums.isNotEmpty()) {
-        item(key = "moreHeader") { SectionHeader("More from $name") }
+        item(key = "moreHeader") { SectionHeader(stringResource(R.string.album_more_from, name)) }
         item(key = "more") { AlbumRow(more.moreAlbums, { mono.open(it) }, showArtist = false) }
     }
     if (more.epsSingles.isNotEmpty()) {
-        item(key = "epsHeader") { SectionHeader("EPs & Singles from $name") }
+        item(key = "epsHeader") { SectionHeader(stringResource(R.string.album_eps_singles_from, name)) }
         item(key = "eps") { AlbumRow(more.epsSingles, { mono.open(it) }, showArtist = false) }
     }
     if (more.similarArtists.isNotEmpty()) {
-        item(key = "simArtistsHeader") { SectionHeader("Similar artists") }
+        item(key = "simArtistsHeader") { SectionHeader(stringResource(R.string.common_similar_artists)) }
         item(key = "simArtists") { ArtistRow(more.similarArtists, { mono.open(it) }) }
     }
     if (more.similarAlbums.isNotEmpty()) {
-        item(key = "simAlbumsHeader") { SectionHeader("Similar albums") }
+        item(key = "simAlbumsHeader") { SectionHeader(stringResource(R.string.album_similar_albums)) }
         item(key = "simAlbums") { AlbumRow(more.similarAlbums, { mono.open(it) }) }
     }
 }

@@ -38,8 +38,8 @@ struct HomePageSettings: View {
 }
 
 private struct HomeToggleRow: View {
-    let title: String
-    let subtitle: String
+    let title: LocalizedStringKey
+    let subtitle: LocalizedStringKey
     @Binding var on: Bool
 
     var body: some View {

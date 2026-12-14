@@ -88,6 +88,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
@@ -103,10 +104,12 @@ import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
@@ -120,7 +123,6 @@ import kotlinx.coroutines.withContext
 import st.monochrome.app.data.Track
 import st.monochrome.app.data.artistLine
 import st.monochrome.app.data.byId
-import st.monochrome.app.data.details
 import st.monochrome.app.data.done
 import st.monochrome.app.data.label
 import st.monochrome.app.data.likedIds
@@ -128,6 +130,11 @@ import st.monochrome.app.data.param
 import st.monochrome.app.playback.PlayerState
 import st.monochrome.app.playback.QueueSource
 import st.monochrome.app.ui.LocalMono
+import android.content.res.Resources
+import androidx.compose.ui.platform.LocalResources
+import java.text.NumberFormat
+import st.monochrome.app.R
+import st.monochrome.core.StreamProbe
 import st.monochrome.app.ui.mix.RadioLoadingLabel
 import st.monochrome.app.ui.components.Artwork
 import st.monochrome.app.ui.theme.Appearance
@@ -235,14 +242,14 @@ fun FullPlayer(onCollapse: () -> Unit) {
                 Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                ToggleIcon(Icons.Rounded.Lyrics, "Lyrics", panel == Panel.Lyrics) {
+                ToggleIcon(Icons.Rounded.Lyrics, stringResource(R.string.player_lyrics), panel == Panel.Lyrics) {
                     panel = if (panel == Panel.Lyrics) Panel.Art else Panel.Lyrics
                 }
                 Spacer(Modifier.weight(1f))
                 PlaybackQuickControls()
                 Spacer(Modifier.weight(1f))
                 DevicesButton()
-                ToggleIcon(Icons.AutoMirrored.Rounded.QueueMusic, "Queue", panel == Panel.Queue) {
+                ToggleIcon(Icons.AutoMirrored.Rounded.QueueMusic, stringResource(R.string.player_queue), panel == Panel.Queue) {
                     panel = if (panel == Panel.Queue) Panel.Art else Panel.Queue
                 }
             }
@@ -257,7 +264,7 @@ private fun TopBar(track: Track, state: PlayerState, onCollapse: () -> Unit) {
     val radioLoading by mono.container.radio.loading.collectAsStateWithLifecycle()
     Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = onCollapse) {
-            Icon(Icons.Rounded.KeyboardArrowDown, "Close", tint = Color.White, modifier = Modifier.size(30.dp))
+            Icon(Icons.Rounded.KeyboardArrowDown, stringResource(R.string.player_close), tint = Color.White, modifier = Modifier.size(30.dp))
         }
         Column(
             Modifier.weight(1f).clickable(enabled = track.albumId != null) {
@@ -266,11 +273,11 @@ private fun TopBar(track: Track, state: PlayerState, onCollapse: () -> Unit) {
             },
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("PLAYING FROM", style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.6f))
+            Text(stringResource(R.string.player_playing_from), style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.6f))
             Text(
                 when (state.currentSource) {
-                    QueueSource.Auto -> radio?.name ?: "Autoplay"
-                    QueueSource.Queue -> "Your queue"
+                    QueueSource.Auto -> radio?.name ?: stringResource(R.string.queue_autoplay)
+                    QueueSource.Queue -> stringResource(R.string.player_your_queue)
                     QueueSource.Context -> state.currentFrom ?: track.albumTitle ?: track.artistLine
                 },
                 style = MaterialTheme.typography.labelLarge,
@@ -280,7 +287,7 @@ private fun TopBar(track: Track, state: PlayerState, onCollapse: () -> Unit) {
             if (radioLoading) RadioLoadingLabel()
         }
         IconButton(onClick = { mono.showTrackMenu(track) }) {
-            Icon(Icons.Rounded.MoreHoriz, "More", tint = Color.White)
+            Icon(Icons.Rounded.MoreHoriz, stringResource(R.string.action_more), tint = Color.White)
         }
     }
 }
@@ -310,25 +317,26 @@ private fun ArtPanel(track: Track, state: PlayerState, s: Shared, modifier: Modi
     val latestNext by rememberUpdatedState(next)
     val density = LocalDensity.current
     val gap = with(density) { 24.dp.toPx() }
+    val dir = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
     BoxWithConstraints(modifier.fillMaxWidth().padding(horizontal = 28.dp), contentAlignment = Alignment.Center) {
         val side = with(density) { minOf(maxWidth, maxHeight).toPx() }
         val stride = side + gap
         Box(
             Modifier.fillMaxWidth().aspectRatio(1f)
-                .pointerInput(Unit) {
+                .pointerInput(dir) {
                     val tracker = VelocityTracker()
                     detectHorizontalDragGestures(
                         onDragStart = { tracker.resetTracking() },
                         onDragEnd = {
                             val v = tracker.calculateVelocity().x
                             val x = offset.value
-                            val goNext = latestNext != null && (x < -stride * 0.28f || (v < -900f && x < 0))
-                            val goPrev = latestPrev != null && (x > stride * 0.28f || (v > 900f && x > 0))
+                            val goNext = latestNext != null && (x * dir < -stride * 0.28f || (v * dir < -900f && x * dir < 0))
+                            val goPrev = latestPrev != null && (x * dir > stride * 0.28f || (v * dir > 900f && x * dir > 0))
                             scope.launch {
                                 when {
                                     goNext -> {
                                         val t = latestNext
-                                        offset.animateTo(-stride, spring(dampingRatio = 1f, stiffness = 700f), v)
+                                        offset.animateTo(-stride * dir, spring(dampingRatio = 1f, stiffness = 700f), v)
                                         swiped = true
                                         pending = t
                                         offset.snapTo(0f)
@@ -336,7 +344,7 @@ private fun ArtPanel(track: Track, state: PlayerState, s: Shared, modifier: Modi
                                     }
                                     goPrev -> {
                                         val t = latestPrev
-                                        offset.animateTo(stride, spring(dampingRatio = 1f, stiffness = 700f), v)
+                                        offset.animateTo(stride * dir, spring(dampingRatio = 1f, stiffness = 700f), v)
                                         swiped = true
                                         pending = t
                                         offset.snapTo(0f)
@@ -351,14 +359,14 @@ private fun ArtPanel(track: Track, state: PlayerState, s: Shared, modifier: Modi
                         change.consume()
                         tracker.addPosition(change.uptimeMillis, change.position)
                         val x = offset.value
-                        val blocked = (x + amount > 0 && latestPrev == null) || (x + amount < 0 && latestNext == null)
+                        val blocked = ((x + amount) * dir > 0 && latestPrev == null) || ((x + amount) * dir < 0 && latestNext == null)
                         scope.launch { offset.snapTo(x + if (blocked) amount * 0.3f else amount) }
                     }
                 },
             contentAlignment = Alignment.Center,
         ) {
-            if (prev != null) Neighbor(prev, scale, { offset.value != 0f }) { offset.value - stride }
-            if (next != null) Neighbor(next, scale, { offset.value != 0f }) { offset.value + stride }
+            if (prev != null) Neighbor(prev, scale, { offset.value != 0f }) { offset.value - stride * dir }
+            if (next != null) Neighbor(next, scale, { offset.value != 0f }) { offset.value + stride * dir }
             Box(
                 Modifier
                     .graphicsLayer { translationX = offset.value }
@@ -452,7 +460,7 @@ private fun LikeButton(track: Track, modifier: Modifier = Modifier) {
     IconButton(onClick = { mono.library.toggleLike(track) }, modifier = modifier) {
         Icon(
             if (liked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
-            if (liked) "Unlike" else "Like",
+            stringResource(if (liked) R.string.player_unlike else R.string.player_like),
             tint = if (liked) Color.White else Color.White.copy(alpha = 0.7f),
             modifier = Modifier.size(26.dp).scale(pop),
         )
@@ -480,10 +488,10 @@ private fun Progress() {
                 Modifier.clip(RoundedCornerShape(4.dp)).background(Color.White.copy(alpha = 0.12f)).padding(horizontal = 7.dp, vertical = 3.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(Icons.Rounded.DownloadForOffline, "Downloaded", tint = Color.White.copy(alpha = 0.8f), modifier = Modifier.size(12.dp))
+                Icon(Icons.Rounded.DownloadForOffline, stringResource(R.string.player_downloaded), tint = Color.White.copy(alpha = 0.8f), modifier = Modifier.size(12.dp))
                 Spacer(Modifier.width(4.dp))
                 Text(
-                    if (d.lossless) "FLAC" else listOfNotNull(d.format.uppercase().ifEmpty { null }, d.bitrate?.toString()).joinToString(" ").ifEmpty { "Offline" },
+                    if (d.lossless) "FLAC" else listOfNotNull(d.format.uppercase().ifEmpty { null }, d.bitrate?.toString()).joinToString(" ").ifEmpty { stringResource(R.string.player_offline_badge) },
                     style = MaterialTheme.typography.labelSmall,
                     color = Color.White.copy(alpha = 0.8f),
                 )
@@ -518,7 +526,7 @@ private fun QualityBadge(trackId: String, playing: Boolean) {
     val shown = remember(trackId, q) { MutableTransitionState(false) }
     var closedAt by remember { mutableLongStateOf(0L) }
     val open = shown.targetState
-    val label = probe?.label ?: if (current?.lossless == true) "FLAC" else current?.bitrate?.let { "${current.format.uppercase()} $it" } ?: "…"
+    val label = probe?.let { badgeLabel(it, LocalResources.current) } ?: if (current?.lossless == true) "FLAC" else current?.bitrate?.let { "${current.format.uppercase()} $it" } ?: "…"
     val chip by animateFloatAsState(if (open) 0.24f else 0.12f, tween(220), label = "chip")
     Box {
         Text(
@@ -541,7 +549,11 @@ private fun QualityBadge(trackId: String, playing: Boolean) {
             },
             properties = PopupProperties(focusable = true),
         ) {
-            val rows = probe?.details(current?.excluded ?: 0) ?: listOf("Source" to "Auto", "Format" to "Checking…")
+            val res = LocalResources.current
+            val rows = probe?.let { probeRows(it, current?.excluded ?: 0, res) } ?: listOf(
+                stringResource(R.string.player_quality_source) to stringResource(R.string.player_quality_auto),
+                stringResource(R.string.player_quality_format) to stringResource(R.string.player_quality_checking),
+            )
             AnimatedVisibility(
                 visibleState = shown,
                 enter = fadeIn(tween(180)) + scaleIn(spring(0.72f, 520f), initialScale = 0.82f, transformOrigin = TransformOrigin(0.5f, 1f)) +
@@ -575,6 +587,40 @@ private fun QualityBadge(trackId: String, playing: Boolean) {
     }
 }
 
+private fun badgeLabel(p: StreamProbe, res: Resources): String {
+    if (p.codec == "flac" || p.lossless || p.codec.isNotEmpty()) return p.label
+    val name = res.getString(R.string.player_quality_lossy_codec)
+    return p.bitrateKbps?.let { "$name $it" } ?: name
+}
+
+private fun probeRows(p: StreamProbe, excluded: Int, res: Resources): List<Pair<String, String>> {
+    val out = ArrayList<Pair<String, String>>()
+    val number = NumberFormat.getNumberInstance(res.configuration.locales[0]).apply { maximumFractionDigits = 1 }
+    out += res.getString(R.string.player_quality_source) to res.getString(R.string.player_quality_auto)
+    if (p.codec == "flac" || p.lossless) {
+        out += res.getString(R.string.player_quality_format) to res.getString(R.string.player_quality_flac_lossless)
+        p.bitDepth?.let { out += res.getString(R.string.player_quality_bit_depth) to res.getString(R.string.player_quality_bit_depth_value, it) }
+        p.sampleRateHz?.let { out += res.getString(R.string.player_quality_sample_rate) to res.getString(R.string.player_quality_khz, number.format(it / 1000.0)) }
+    } else {
+        val codec = when {
+            p.codec.contains("aac") || p.codec.contains("mp4") -> "AAC"
+            p.codec.isEmpty() -> res.getString(R.string.player_quality_lossy_codec)
+            else -> p.codec.uppercase()
+        }
+        out += res.getString(R.string.player_quality_format) to res.getString(R.string.player_quality_lossy, codec)
+        p.bitrateKbps?.let { out += res.getString(R.string.player_quality_bitrate) to res.getString(R.string.player_quality_kbps, it) }
+    }
+    p.channels?.let { c ->
+        out += res.getString(R.string.player_quality_channels) to when (c) {
+            2 -> res.getString(R.string.player_quality_stereo)
+            1 -> res.getString(R.string.player_quality_mono)
+            else -> number.format(c)
+        }
+    }
+    if (excluded > 0) out += res.getString(R.string.player_quality_note) to res.getQuantityString(R.plurals.player_quality_switched, excluded, excluded)
+    return out
+}
+
 @Composable
 private fun Controls() {
     val mono = LocalMono.current
@@ -584,9 +630,9 @@ private fun Controls() {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        ToggleIcon(Icons.Rounded.Shuffle, "Shuffle", state.shuffle, onClick = mono.player::toggleShuffle)
+        ToggleIcon(Icons.Rounded.Shuffle, stringResource(R.string.action_shuffle), state.shuffle, onClick = mono.player::toggleShuffle)
         IconButton(onClick = mono.player::previous, modifier = Modifier.size(60.dp)) {
-            Icon(Icons.Rounded.SkipPrevious, "Previous", tint = Color.White, modifier = Modifier.size(40.dp))
+            Icon(Icons.Rounded.SkipPrevious, stringResource(R.string.player_previous), tint = Color.White, modifier = Modifier.size(40.dp))
         }
         val press = remember { MutableInteractionSource() }
         val pressed by press.collectIsPressedAsState()
@@ -610,18 +656,18 @@ private fun Controls() {
             PlayPauseIcon(state.playWhenReady, Color.Black, Modifier.size(38.dp))
         }
         IconButton(onClick = mono.player::next, enabled = state.hasNext, modifier = Modifier.size(60.dp)) {
-            Icon(Icons.Rounded.SkipNext, "Next", tint = if (state.hasNext) Color.White else Color.White.copy(alpha = 0.3f), modifier = Modifier.size(40.dp))
+            Icon(Icons.Rounded.SkipNext, stringResource(R.string.player_next), tint = if (state.hasNext) Color.White else Color.White.copy(alpha = 0.3f), modifier = Modifier.size(40.dp))
         }
         ToggleIcon(
             if (state.repeat == androidx.media3.common.Player.REPEAT_MODE_ONE) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
-            "Repeat",
+            stringResource(R.string.player_repeat),
             state.repeat != androidx.media3.common.Player.REPEAT_MODE_OFF,
             onClick = mono.player::cycleRepeat,
         )
     }
-    state.error?.let {
+    state.error?.let { stringResource(it) }?.let {
         Text(
-            "$it · tap play to retry",
+            stringResource(R.string.player_error_retry, it),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.error,
             textAlign = TextAlign.Center,

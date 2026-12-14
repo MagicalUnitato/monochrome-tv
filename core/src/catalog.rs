@@ -1,4 +1,5 @@
 use crate::error::{CoreError, Result};
+use crate::messages::CoreMessage;
 use crate::http::{enc, Ctx};
 use crate::json::*;
 use crate::models::*;
@@ -70,7 +71,7 @@ impl Catalog {
         }
         let root = self.get(&format!("/releases/{}", enc(id))).await?;
         let root = root.as_object().ok_or_else(malformed)?;
-        let album = parse_album(root).ok_or_else(|| CoreError::Malformed("Malformed album".into()))?;
+        let album = parse_album(root).ok_or_else(|| CoreError::Malformed(CoreMessage::MalformedAlbum.into()))?;
         let copyright = arr_of(root, "copyrights").first().and_then(Value::as_object).and_then(|o| str_of(o, "text"));
         let tracks = objects(arr_of(root, "tracks"))
             .filter_map(parse_track)
@@ -125,7 +126,7 @@ impl Catalog {
         }
         let root = self.get(&format!("/artists/{}", enc(id))).await?;
         let root = root.as_object().ok_or_else(malformed)?;
-        let artist = parse_artist(root).ok_or_else(|| CoreError::Malformed("Malformed artist".into()))?;
+        let artist = parse_artist(root).ok_or_else(|| CoreError::Malformed(CoreMessage::MalformedArtist.into()))?;
         let releases = |key: &str| {
             let mut seen = std::collections::HashSet::new();
             objects(arr_of(root, key)).filter_map(parse_album).filter(|a| seen.insert(a.id.clone())).collect::<Vec<_>>()
@@ -154,9 +155,9 @@ impl Catalog {
                 Ok(res) => {
                     let code = res.status().as_u16();
                     if (code == 429 || (502..=504).contains(&code)) && attempt < 2 {
-                        last = Some(CoreError::api(code, "Server busy"));
+                        last = Some(CoreError::api(code, CoreMessage::ServerBusy));
                     } else if !res.status().is_success() {
-                        return Err(CoreError::api(code, format!("Request failed ({code})")));
+                        return Err(CoreError::api(code, CoreMessage::RequestFailedCode { code }));
                     } else {
                         match res.text().await {
                             Ok(body) => return Ok(serde_json::from_str(&body)?),
@@ -169,7 +170,7 @@ impl Catalog {
             let wait = if matches!(&last, Some(CoreError::Api { code: 429, .. })) { 1500 } else { 250 };
             tokio::time::sleep(Duration::from_millis(wait * (attempt + 1))).await;
         }
-        Err(last.unwrap_or_else(|| CoreError::msg("Request failed")))
+        Err(last.unwrap_or_else(|| CoreError::msg(CoreMessage::RequestFailed)))
     }
 }
 
@@ -189,7 +190,7 @@ impl Catalog {
 }
 
 fn malformed() -> CoreError {
-    CoreError::Malformed("Malformed response".into())
+    CoreError::Malformed(CoreMessage::MalformedResponse.into())
 }
 
 fn parse_artist_refs(o: &Obj) -> Vec<ArtistRef> {

@@ -1,5 +1,6 @@
 package st.monochrome.app
 
+import st.monochrome.app.i18n.AppText
 import android.app.Application
 import coil3.ImageLoader
 import coil3.PlatformContext
@@ -18,6 +19,7 @@ class MonoApp : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
+        AppText.init(this)
         Appearance.init(this)
         container = AppContainer(this)
         ScrobbleHook.init(this)

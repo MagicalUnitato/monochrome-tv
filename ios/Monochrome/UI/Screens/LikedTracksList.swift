@@ -32,7 +32,7 @@ struct LikedTracksList: View {
             .padding(.vertical, 9)
             .glassField()
             IconButton(icon: cards ? "list.bullet" : "square.grid.2x2", size: 17, color: Mono.muted, frame: 38) { cards.toggle() }
-                .accessibilityLabel(cards ? "List view" : "Card view")
+                .accessibilityLabel(cards ? String(localized: "List view") : String(localized: "Card view"))
         }
         .padding(.horizontal, 20)
         .padding(.bottom, 4)
@@ -42,7 +42,7 @@ struct LikedTracksList: View {
         } else if cards {
             AdaptiveCardGrid(minWidth: 150) { width in
                 ForEach(Array(shown.enumerated()), id: \.element.id) { i, t in
-                    Button { player.play(shown, start: i, from: "Liked Tracks") } label: {
+                    Button { player.play(shown, start: i, from: String(localized: "Liked Tracks")) } label: {
                         MediaCard(artwork: t.artwork, title: t.title, subtitle: t.artistLine, width: width)
                     }
                     .buttonStyle(PressStyle())
@@ -51,7 +51,7 @@ struct LikedTracksList: View {
             }
         } else {
             ForEach(Array(shown.enumerated()), id: \.element.id) { i, t in
-                TrackRow(track: t) { player.play(shown, start: i, from: "Liked Tracks") }
+                TrackRow(track: t) { player.play(shown, start: i, from: String(localized: "Liked Tracks")) }
             }
         }
     }
@@ -61,13 +61,13 @@ struct LikedTracksList: View {
         HStack {
             switch status {
             case .done:
-                PillButton(title: "Downloaded", icon: "arrow.down.circle.fill") { router.showToast("All liked songs are downloaded") }
+                PillButton(title: String(localized: "Downloaded"), icon: "arrow.down.circle.fill") { router.showToast(String(localized: "All liked songs are downloaded")) }
             case .active:
-                PillButton(title: "Downloading…", icon: "stop.circle") { downloads.cancelOrRemove(tracks) }
+                PillButton(title: String(localized: "Downloading…"), icon: "stop.circle") { downloads.cancelOrRemove(tracks) }
             case .none, .partial:
-                PillButton(title: "Download all", icon: "arrow.down.circle") {
+                PillButton(title: String(localized: "Download all"), icon: "arrow.down.circle") {
                     downloads.download(tracks)
-                    router.showToast("Downloading \(plural(tracks.filter(\.playable).count, "song"))")
+                    router.showToast(String(localized: "Downloading \(tracks.filter(\.playable).count) songs"))
                 }
             }
             Spacer()

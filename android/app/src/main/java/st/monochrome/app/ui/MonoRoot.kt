@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
@@ -58,7 +59,11 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
@@ -74,6 +79,7 @@ import androidx.navigation.toRoute
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import st.monochrome.app.AppContainer
+import st.monochrome.app.R
 import st.monochrome.app.data.Track
 import st.monochrome.app.playback.PlayerConnection
 import st.monochrome.app.ui.account.AccountScreen
@@ -108,10 +114,10 @@ import st.monochrome.app.ui.track.TrackScreen
 import st.monochrome.core.AuthEvent
 import st.monochrome.core.LinkTarget
 
-private enum class Tab(val label: String, val icon: ImageVector, val selectedIcon: ImageVector) {
-    Home("Home", Icons.Outlined.Home, Icons.Rounded.Home),
-    Search("Search", Icons.Rounded.Search, Icons.Rounded.Search),
-    Library("Library", Icons.Outlined.LibraryMusic, Icons.Rounded.LibraryMusic),
+private enum class Tab(@StringRes val label: Int, val icon: ImageVector, val selectedIcon: ImageVector) {
+    Home(R.string.tab_home, Icons.Outlined.Home, Icons.Rounded.Home),
+    Search(R.string.tab_search, Icons.Rounded.Search, Icons.Rounded.Search),
+    Library(R.string.tab_library, Icons.Outlined.LibraryMusic, Icons.Rounded.LibraryMusic),
 }
 
 @Composable
@@ -173,8 +179,10 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
     var askedNotify by rememberSaveable { mutableStateOf(false) }
     val notifyPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
-    val actions = remember(container, player, nav) {
+    val resources = LocalResources.current
+    val actions = remember(container, player, nav, resources) {
         MonoActions(
+            resources = resources,
             container = container,
             player = player,
             openAlbum = { expanded = false; nav.navigate(AlbumRoute(it)) },
@@ -202,7 +210,7 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
                     notifyPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
                 }
                 container.downloads.download(tracks)
-                toast = (if (tracks.size == 1) "Downloading" else "Downloading ${tracks.size} songs") to System.nanoTime()
+                toast = (if (tracks.size == 1) resources.getString(R.string.root_downloading_one) else resources.getQuantityString(R.plurals.root_downloading_count, tracks.size, tracks.size)) to System.nanoTime()
             },
             openPlaybackSettings = { nav.navigate(PlaybackSettingsRoute) { launchSingleTop = true } },
             navigate = { nav.navigate(it) },
@@ -232,21 +240,21 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
         container.menu.links.value = null
     }
     LaunchedEffect(container.account) {
-        container.account.messages.collect { actions.toast(it) }
+        container.account.messages.collect { actions.toast(actions.core(it)) }
     }
     LaunchedEffect(container.connect) {
-        container.connect.messages.collect { actions.toast(it) }
+        container.connect.messages.collect { actions.toast(actions.text(it)) }
     }
     LaunchedEffect(container.account) {
         container.account.events.collect { e ->
             val here = nav.currentDestination
             when (e) {
                 is AuthEvent.SignedIn -> if (!e.restored && here?.hasRoute<LoginRoute>() == true) {
-                    actions.toast("Signed in")
+                    actions.toast(actions.str(R.string.root_signed_in))
                     nav.popBackStack()
                 }
                 is AuthEvent.SignedOut -> {
-                    if (e.expired) actions.toast("Session expired. Please sign in again")
+                    if (e.expired) actions.toast(actions.str(R.string.root_session_expired))
                     if (here?.hasRoute<AccountRoute>() == true) nav.popBackStack()
                 }
                 is AuthEvent.ProfileUpdated -> {}
@@ -258,6 +266,7 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
     val bottomPad = navInset + 64.dp + if (playerState.active) 76.dp else 24.dp
     val contentPadding = PaddingValues(bottom = bottomPad)
 
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     CompositionLocalProvider(LocalMono provides actions, LocalAccent provides accent) {
         Box(Modifier.fillMaxSize().background(Mono.Black)) {
             NavHost(
@@ -268,7 +277,7 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
                 popEnterTransition = { fadeIn(tween(220)) },
                 popExitTransition = { fadeOut(tween(180)) },
                 predictivePopEnterTransition = { EnterTransition.None },
-                predictivePopExitTransition = { slideOutHorizontally { it } },
+                predictivePopExitTransition = { slideOutHorizontally { if (rtl) -it else it } },
             ) {
                 page<HomeRoute> { HomeScreen(contentPadding) }
                 page<SearchRoute> { TrackSelectable("search") { SearchScreen(it.toRoute<SearchRoute>().query, contentPadding) } }
@@ -353,14 +362,15 @@ private fun BottomBar(current: Tab, onSelect: (Tab) -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
             ) {
+                val label = stringResource(t.label)
                 Icon(
                     if (selected) t.selectedIcon else t.icon,
-                    t.label,
+                    label,
                     tint = if (selected) Mono.Text else Mono.Muted,
                     modifier = Modifier.size(26.dp),
                 )
                 Text(
-                    t.label,
+                    label,
                     style = MaterialTheme.typography.labelMedium,
                     color = if (selected) Mono.Text else Mono.Muted,
                     modifier = Modifier.padding(top = 3.dp),

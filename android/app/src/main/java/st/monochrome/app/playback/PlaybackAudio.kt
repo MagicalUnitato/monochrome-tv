@@ -2,6 +2,7 @@ package st.monochrome.app.playback
 
 import android.content.Context
 import android.os.SystemClock
+import androidx.annotation.StringRes
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -18,16 +19,18 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import java.text.NumberFormat
+import st.monochrome.app.R
 import st.monochrome.core.replayGainInfo
 import st.monochrome.core.replayGainScale
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-enum class ReplayGainMode(val key: String, val label: String) {
-    Off("off", "Off"),
-    Track("track", "Track"),
-    Album("album", "Album"),
+enum class ReplayGainMode(val key: String, @StringRes val label: Int) {
+    Off("off", R.string.replaygain_mode_off),
+    Track("track", R.string.replaygain_mode_track),
+    Album("album", R.string.replaygain_mode_album),
 }
 
 data class PlaybackConfig(
@@ -81,14 +84,13 @@ class PlaybackSettings private constructor(context: Context) {
 
         fun speedLabel(s: Float): String {
             val r = Math.round(s * 100) / 100f
-            return (if (r == r.toInt().toFloat()) r.toInt().toString() else r.toString().trimEnd('0')) + "x"
+            return NumberFormat.getNumberInstance().apply { maximumFractionDigits = 2 }.format(r) + "x"
         }
     }
 }
 
 object SleepTimer {
     const val FADE_MS = 20_000L
-    val PRESETS = listOf(15 to "15 min", 30 to "30 min", 45 to "45 min", 60 to "1 hour", 90 to "1.5 hours", 120 to "2 hours")
 
     data class State(val endsAt: Long? = null, val atTrackEnd: Boolean = false) {
         val active get() = endsAt != null || atTrackEnd
@@ -119,20 +121,6 @@ object SleepTimer {
         if (!_state.value.atTrackEnd) return false
         cancel()
         return true
-    }
-
-    fun label(s: State, now: Long = SystemClock.elapsedRealtime()): String? {
-        if (s.atTrackEnd) return "END"
-        if (s.endsAt == null) return null
-        val secs = (s.remainingMs(now) + 999) / 1000
-        return if (secs >= 3600) "%d:%02d".format(secs / 3600, (secs % 3600) / 60) else "%d:%02d".format(secs / 60, secs % 60)
-    }
-
-    fun minutesLabel(m: Int): String {
-        if (m < 60) return "$m minute${if (m == 1) "" else "s"}"
-        val h = m / 60
-        val r = m % 60
-        return if (r == 0) "$h hour${if (h == 1) "" else "s"}" else "${h}h ${r}m"
     }
 }
 

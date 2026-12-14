@@ -10,6 +10,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import st.monochrome.app.R
 
 private val PauseL = floatArrayOf(0.25f, 0.2f, 0.42f, 0.2f, 0.42f, 0.8f, 0.25f, 0.8f)
 private val PauseR = floatArrayOf(0.58f, 0.2f, 0.75f, 0.2f, 0.75f, 0.8f, 0.58f, 0.8f)
@@ -20,7 +24,8 @@ private val PlayR = floatArrayOf(0.57f, 0.335f, 0.84f, 0.5f, 0.84f, 0.5f, 0.57f,
 fun PlayPauseIcon(playing: Boolean, color: Color, modifier: Modifier = Modifier) {
     val t = animateFloatAsState(if (playing) 1f else 0f, spring(dampingRatio = 0.72f, stiffness = 380f), label = "pp")
     val path = remember { Path() }
-    Canvas(modifier) {
+    val description = stringResource(if (playing) R.string.player_pause else R.string.action_play)
+    Canvas(modifier.semantics { contentDescription = description }) {
         val p = t.value
         val w = size.width
         val h = size.height

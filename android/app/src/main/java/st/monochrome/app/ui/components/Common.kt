@@ -35,15 +35,27 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import st.monochrome.app.R
+import st.monochrome.app.data.Album
+import st.monochrome.app.data.type
+import st.monochrome.app.i18n.UiText
+import st.monochrome.app.i18n.asString
+import st.monochrome.app.data.typeLabelRes
 import st.monochrome.app.ui.theme.Mono
 
 sealed interface Loadable<out T> {
     data object Loading : Loadable<Nothing>
-    data class Failed(val message: String) : Loadable<Nothing>
+    data class Failed(val text: UiText) : Loadable<Nothing> {
+        constructor(message: String) : this(UiText.Raw(message))
+
+        val message: String @Composable get() = text.asString()
+    }
     data class Ready<T>(val value: T) : Loadable<T>
 }
 
@@ -56,10 +68,17 @@ fun formatDuration(ms: Long): String {
     return if (h > 0) "%d:%02d:%02d".format(h, m, s) else "%d:%02d".format(m, s)
 }
 
+@Composable
 fun formatLongDuration(ms: Long): String {
     val mins = (ms / 60000).toInt()
-    return if (mins >= 60) "${mins / 60} hr ${mins % 60} min" else "$mins min"
+    val minutes = pluralStringResource(R.plurals.common_duration_minutes, mins % 60, mins % 60)
+    if (mins < 60) return pluralStringResource(R.plurals.common_duration_minutes, mins, mins)
+    val hours = pluralStringResource(R.plurals.common_duration_hours, mins / 60, mins / 60)
+    return stringResource(R.string.common_duration_hours_minutes, hours, minutes)
 }
+
+@Composable
+fun Album.typeName(): String = stringResource(typeLabelRes)
 
 @Composable
 fun SectionHeader(title: String, modifier: Modifier = Modifier, action: String? = null, onAction: (() -> Unit)? = null) {
@@ -82,7 +101,7 @@ fun ExplicitBadge(modifier: Modifier = Modifier) {
         modifier.padding(end = 6.dp).size(15.dp).clip(RoundedCornerShape(3.dp)).background(Mono.Muted.copy(alpha = 0.85f)),
         contentAlignment = Alignment.Center,
     ) {
-        Text("E", color = Mono.Black, fontSize = 9.sp, style = MaterialTheme.typography.labelSmall, letterSpacing = 0.sp)
+        Text(stringResource(R.string.common_explicit_badge), color = Mono.Black, fontSize = 9.sp, style = MaterialTheme.typography.labelSmall, letterSpacing = 0.sp)
     }
 }
 

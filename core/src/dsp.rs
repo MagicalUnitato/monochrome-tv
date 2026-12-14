@@ -1,4 +1,5 @@
 use crate::error::{CoreError, Result};
+use crate::messages::CoreMessage;
 use crate::rt::{now_ms, run};
 use crate::store::{read_json, write_atomic, JsonFile};
 use serde::{Deserialize, Serialize};
@@ -776,7 +777,7 @@ impl Dsp {
                     return Ok(points);
                 }
             }
-            Err(CoreError::msg(format!("Failed to fetch data for {name}")))
+            Err(CoreError::msg(CoreMessage::EqDataFetchFailed { name: name.to_string() }))
         })
         .await?;
         Ok(points)
@@ -790,7 +791,7 @@ impl Dsp {
     pub async fn apply_autoeq(self: Arc<Self>, entry: HeadphoneEntry) -> Result<AutoEqResult> {
         let measurement = self.clone().measurement(entry.clone()).await?;
         let mut s = self.settings();
-        let t = target(&s.autoeq_target).ok_or_else(|| CoreError::Malformed("Invalid target curve".into()))?;
+        let t = target(&s.autoeq_target).ok_or_else(|| CoreError::Malformed(CoreMessage::InvalidTargetCurve.into()))?;
         let sr = s.autoeq_sample_rate as f64;
         let mut bands = run_autoeq(&measurement, t, s.autoeq_bands as usize, s.autoeq_max_freq as f64, 20.0, 5.0, sr);
         let applied = bands.len() as u32;

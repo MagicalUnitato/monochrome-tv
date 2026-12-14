@@ -1,5 +1,8 @@
 package st.monochrome.app.ui.library
 
+import androidx.compose.ui.res.pluralStringResource
+import st.monochrome.app.R
+import androidx.compose.ui.res.stringResource
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -53,11 +56,10 @@ import st.monochrome.app.ui.components.TrackRow
 import st.monochrome.app.ui.playlist.InlineSearchField
 import st.monochrome.app.ui.theme.Mono
 
-private const val From = "Liked Tracks"
-
 @Composable
 fun LikedTracksList(tracks: List<Track>, contentPadding: PaddingValues) {
     val mono = LocalMono.current
+    val from = stringResource(R.string.liked_play_source)
     val prefs = LocalContext.current.getSharedPreferences("ui", Context.MODE_PRIVATE)
     var cards by remember { mutableStateOf(prefs.getBoolean("liked_cards", false)) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -67,7 +69,7 @@ fun LikedTracksList(tracks: List<Track>, contentPadding: PaddingValues) {
     if (tracks.isEmpty()) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = contentPadding) {
             item(key = "empty") {
-                MessageState("No liked tracks yet.", "Tap the heart on any song to save it here.", icon = Icons.Rounded.FavoriteBorder)
+                MessageState(stringResource(R.string.liked_empty_title), stringResource(R.string.liked_empty_body), icon = Icons.Rounded.FavoriteBorder)
             }
         }
         return
@@ -81,7 +83,7 @@ fun LikedTracksList(tracks: List<Track>, contentPadding: PaddingValues) {
     }
     val noMatch: @Composable () -> Unit = {
         Text(
-            "No matching songs",
+            stringResource(R.string.liked_no_match),
             style = MaterialTheme.typography.bodyMedium,
             color = Mono.Muted,
             textAlign = TextAlign.Center,
@@ -100,7 +102,7 @@ fun LikedTracksList(tracks: List<Track>, contentPadding: PaddingValues) {
             item(key = "header", span = { GridItemSpan(maxLineSpan) }) { header(Modifier) }
             if (shown.isEmpty()) item(key = "nomatch", span = { GridItemSpan(maxLineSpan) }) { noMatch() }
             itemsIndexed(shown, key = { _, t -> t.id }) { i, t ->
-                MediaCard(t.title, t.artistLine, t.artwork, onClick = { mono.player.play(shown, i, from = From) }, modifier = Modifier.fillMaxWidth())
+                MediaCard(t.title, t.artistLine, t.artwork, onClick = { mono.player.play(shown, i, from = from) }, modifier = Modifier.fillMaxWidth())
             }
         }
     } else {
@@ -108,7 +110,7 @@ fun LikedTracksList(tracks: List<Track>, contentPadding: PaddingValues) {
             item(key = "header") { header(Modifier.padding(horizontal = 20.dp)) }
             if (shown.isEmpty()) item(key = "nomatch") { noMatch() }
             itemsIndexed(shown, key = { _, t -> t.id }) { i, t ->
-                TrackRow(t, onClick = { mono.player.play(shown, i, from = From) })
+                TrackRow(t, onClick = { mono.player.play(shown, i, from = from) })
             }
         }
     }
@@ -117,6 +119,7 @@ fun LikedTracksList(tracks: List<Track>, contentPadding: PaddingValues) {
 @Composable
 private fun LikedHeader(tracks: List<Track>, query: String, onQuery: (String) -> Unit, cards: Boolean, modifier: Modifier, onToggle: () -> Unit) {
     val mono = LocalMono.current
+    val from = stringResource(R.string.liked_play_source)
     val downloads by mono.downloads.state.collectAsStateWithLifecycle()
     val playable = remember(tracks) { tracks.filter { it.playable } }
     val s = remember(downloads, playable) { downloads.summaryOf(playable) }
@@ -128,31 +131,31 @@ private fun LikedHeader(tracks: List<Track>, query: String, onQuery: (String) ->
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(
-                "${tracks.size} ${if (tracks.size == 1) "song" else "songs"}",
+                pluralStringResource(R.plurals.common_song_count, tracks.size, tracks.size),
                 style = MaterialTheme.typography.bodyMedium,
                 color = Mono.Muted,
                 modifier = Modifier.weight(1f),
             )
-            PillButton("Shuffle", icon = Icons.Rounded.Shuffle) { mono.player.play(tracks, shuffle = true, from = From) }
-            PillButton("Play", filled = true, icon = Icons.Rounded.PlayArrow) { mono.player.play(tracks, from = From) }
+            PillButton(stringResource(R.string.action_shuffle), icon = Icons.Rounded.Shuffle) { mono.player.play(tracks, shuffle = true, from = from) }
+            PillButton(stringResource(R.string.action_play), filled = true, icon = Icons.Rounded.PlayArrow) { mono.player.play(tracks, from = from) }
         }
         Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            InlineSearchField(query, onQuery, "Search liked songs", Modifier.weight(1f))
+            InlineSearchField(query, onQuery, stringResource(R.string.liked_search_hint), Modifier.weight(1f))
             IconButton(onClick = onToggle) {
                 Icon(
                     if (cards) Icons.AutoMirrored.Rounded.ViewList else Icons.Rounded.GridView,
-                    if (cards) "List view" else "Card view",
+                    if (cards) stringResource(R.string.liked_list_view) else stringResource(R.string.liked_card_view),
                     tint = Mono.Muted,
                 )
             }
         }
         Row(Modifier.padding(top = 4.dp, bottom = 8.dp)) {
             when {
-                s.pending > 0 -> PillButton("Downloading…", icon = Icons.Rounded.Stop) {
+                s.pending > 0 -> PillButton(stringResource(R.string.liked_downloading), icon = Icons.Rounded.Stop) {
                     mono.downloads.cancel(playable.map { it.id }.filter { downloads.byId[it]?.active == true })
                 }
-                done -> PillButton("Downloaded", icon = Icons.Rounded.DownloadForOffline) { mono.toast("All liked songs are downloaded") }
-                else -> PillButton("Download all", icon = Icons.Rounded.ArrowCircleDown) {
+                done -> PillButton(stringResource(R.string.liked_downloaded), icon = Icons.Rounded.DownloadForOffline) { mono.toast(mono.str(R.string.liked_all_downloaded)) }
+                else -> PillButton(stringResource(R.string.liked_download_all), icon = Icons.Rounded.ArrowCircleDown) {
                     mono.download(playable)
                 }
             }

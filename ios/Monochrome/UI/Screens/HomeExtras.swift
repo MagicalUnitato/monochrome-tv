@@ -10,7 +10,7 @@ struct EditorsPicks: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            ShelfHeader(title: "Editor's picks")
+            ShelfHeader(title: String(localized: "Editor's picks"))
             if let picks {
                 if picks.isEmpty {
                     note("No editor's picks available.")
@@ -40,7 +40,7 @@ struct EditorsPicks: View {
         }
     }
 
-    private func note(_ text: String) -> some View {
+    private func note(_ text: LocalizedStringKey) -> some View {
         Text(text)
             .mono(.bodyMedium)
             .foregroundStyle(Mono.muted)
@@ -56,7 +56,7 @@ struct EditorsPicks: View {
         Task {
             let id = await pages.resolvePick(p)
             opening = nil
-            guard let id else { router.showToast("Couldn't find this in the catalog"); return }
+            guard let id else { router.showToast(String(localized: "Couldn't find this in the catalog")); return }
             router.open(p.kind == "artist" ? .artist(id) : .album(id))
         }
     }
@@ -106,23 +106,23 @@ struct GenreScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: 4) {
-                    IconButton(icon: "chevron.left", size: 18, frame: 44, glass: true) { dismiss() }
+                    IconButton(icon: "chevron.backward", size: 18, frame: 44, glass: true) { dismiss() }
                     Text(name).mono(.titleLarge).foregroundStyle(Mono.text).lineLimit(1)
                     Spacer()
                 }
                 .padding(.horizontal, 4)
                 .padding(.vertical, 4)
                 if failed {
-                    MessageState(icon: "exclamationmark.triangle", title: "Failed to load genre content.", action: "Retry") { feed.ensureExplore(id, force: true) }
+                    MessageState(icon: "exclamationmark.triangle", title: String(localized: "Failed to load genre content."), action: String(localized: "Retry")) { feed.ensureExplore(id, force: true) }
                 } else if empty {
-                    MessageState(icon: "music.note", title: "No content available for this genre.")
+                    MessageState(icon: "music.note", title: String(localized: "No content available for this genre."))
                 } else {
-                    ShelfHeader(title: "New & Noteworthy")
-                    AlbumsShelf(shelf: data.newAlbums, empty: "No new releases found.", failed: "Failed to load new releases.")
-                    ShelfHeader(title: "Trending Tracks")
-                    SongsShelf(shelf: data.tracks, empty: "No trending tracks found.", failed: "Failed to load trending tracks.", from: name)
-                    ShelfHeader(title: "Trending Albums")
-                    AlbumsShelf(shelf: data.albums, empty: "No trending albums found.", failed: "Failed to load trending albums.")
+                    ShelfHeader(title: String(localized: "New & Noteworthy"))
+                    AlbumsShelf(shelf: data.newAlbums, empty: String(localized: "No new releases found."), failed: String(localized: "Failed to load new releases."))
+                    ShelfHeader(title: String(localized: "Trending Tracks"))
+                    SongsShelf(shelf: data.tracks, empty: String(localized: "No trending tracks found."), failed: String(localized: "Failed to load trending tracks."), from: name)
+                    ShelfHeader(title: String(localized: "Trending Albums"))
+                    AlbumsShelf(shelf: data.albums, empty: String(localized: "No trending albums found."), failed: String(localized: "Failed to load trending albums."))
                 }
                 Color.clear.frame(height: 24)
             }

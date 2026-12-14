@@ -1,5 +1,11 @@
 package st.monochrome.app.ui.album
 
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import java.text.NumberFormat
+import java.time.format.FormatStyle
+import st.monochrome.app.R
 import st.monochrome.app.data.HomePrefs
 import android.os.Build
 import androidx.compose.foundation.background
@@ -55,7 +61,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
-import java.util.Locale
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -65,8 +70,8 @@ import st.monochrome.app.data.albumIds
 import st.monochrome.app.data.artistLine
 import st.monochrome.app.data.offlineAlbum
 import st.monochrome.app.data.totalDurationMs
-import st.monochrome.app.data.typeLabel
 import st.monochrome.app.data.year
+import st.monochrome.app.i18n.UiText
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.Artwork
 import st.monochrome.app.ui.components.DetailScaffold
@@ -78,6 +83,7 @@ import st.monochrome.app.ui.components.Loadable
 import st.monochrome.app.ui.components.LoadingState
 import st.monochrome.app.ui.components.MessageState
 import st.monochrome.app.ui.components.TrackRow
+import st.monochrome.app.ui.components.typeName
 import st.monochrome.app.ui.mix.RadioMixButtons
 import st.monochrome.app.ui.components.formatLongDuration
 import st.monochrome.app.ui.theme.LocalAccent
@@ -95,7 +101,7 @@ class AlbumViewModel(private val api: CatalogApi, private val id: String, privat
         _state.value = Loadable.Loading
         viewModelScope.launch {
             _state.value = runCatching { Loadable.Ready(api.album(id)) }
-                .getOrElse { offline()?.let { Loadable.Ready(it) } ?: Loadable.Failed("Couldn't load this album") }
+                .getOrElse { offline()?.let { Loadable.Ready(it) } ?: Loadable.Failed(UiText.Res(R.string.album_load_failed)) }
         }
     }
 }
@@ -108,7 +114,7 @@ fun AlbumScreen(id: String, contentPadding: PaddingValues) {
     when (val s = state) {
         Loadable.Loading -> LoadingState()
         is Loadable.Failed -> Box(Modifier.fillMaxSize().statusBarsPadding(), contentAlignment = Alignment.Center) {
-            MessageState(s.message, "Check your connection and try again.", action = "Retry", onAction = vm::load)
+            MessageState(s.message, stringResource(R.string.error_check_connection), action = stringResource(R.string.action_retry), onAction = vm::load)
         }
         is Loadable.Ready -> AlbumContent(s.value, contentPadding)
     }
@@ -117,7 +123,8 @@ fun AlbumScreen(id: String, contentPadding: PaddingValues) {
 @Composable
 private fun AlbumContent(page: AlbumPage, contentPadding: PaddingValues) {
     val mono = LocalMono.current
-    val album = page.album
+    val untitled = stringResource(R.string.album_untitled_offline)
+    val album = page.album.let { if (it.title.isBlank()) it.copy(title = untitled) else it }
     val accent by rememberAccent(album.artwork)
     val lib by mono.library.state.collectAsStateWithLifecycle()
     val player by mono.player.state.collectAsStateWithLifecycle()
@@ -163,7 +170,7 @@ private fun AlbumContent(page: AlbumPage, contentPadding: PaddingValues) {
                             Row(horizontalArrangement = Arrangement.Center) {
                                 album.artists.forEachIndexed { i, a ->
                                     Text(
-                                        a.name + if (i < album.artists.lastIndex) ", " else "",
+                                        a.name + if (i < album.artists.lastIndex) stringResource(R.string.common_list_separator) else "",
                                         style = MaterialTheme.typography.titleMedium,
                                         color = accent,
                                         modifier = Modifier.clickable(enabled = a.id.isNotEmpty()) { mono.openArtist(a.id) },
@@ -173,9 +180,9 @@ private fun AlbumContent(page: AlbumPage, contentPadding: PaddingValues) {
                             Spacer(Modifier.height(4.dp))
                             Text(
                                 listOfNotNull(
-                                    album.typeLabel,
+                                    album.typeName(),
                                     album.year,
-                                    "${page.tracks.size} ${if (page.tracks.size == 1) "song" else "songs"}",
+                                    pluralStringResource(R.plurals.common_song_count, page.tracks.size, page.tracks.size),
                                     formatLongDuration(page.totalDurationMs).takeIf { page.totalDurationMs > 0 },
                                 ).joinToString(" · "),
                                 style = MaterialTheme.typography.bodyMedium,
@@ -196,15 +203,15 @@ private fun AlbumContent(page: AlbumPage, contentPadding: PaddingValues) {
                             } else 0
                             mono.toast(
                                 when {
-                                    saved -> "Removed from Library"
-                                    likedCount > 0 -> "Saved to Library and liked $likedCount ${if (likedCount == 1) "song" else "songs"}"
-                                    else -> "Saved to Library"
+                                    saved -> mono.str(R.string.toast_removed_from_library)
+                                    likedCount > 0 -> mono.plural(R.plurals.album_saved_and_liked, likedCount, likedCount)
+                                    else -> mono.str(R.string.toast_saved_to_library)
                                 }
                             )
                         }) {
                             Icon(
                                 if (saved) Icons.Rounded.CheckCircle else Icons.Rounded.AddCircleOutline,
-                                if (saved) "Remove from library" else "Save to library",
+                                stringResource(if (saved) R.string.action_remove_from_library else R.string.action_save_to_library),
                                 tint = if (saved) accent else Mono.Muted,
                                 modifier = Modifier.size(28.dp),
                             )
@@ -213,7 +220,7 @@ private fun AlbumContent(page: AlbumPage, contentPadding: PaddingValues) {
                         RadioMixButtons("album", album.title, id = album.id, mixArtist = album.artists.firstOrNull { it.id.isNotEmpty() }?.id)
                         Spacer(Modifier.weight(1f))
                         IconButton(onClick = { mono.player.play(page.tracks, shuffle = true, from = page.album.title) }) {
-                            Icon(Icons.Rounded.Shuffle, "Shuffle", tint = Mono.Muted, modifier = Modifier.size(26.dp))
+                            Icon(Icons.Rounded.Shuffle, stringResource(R.string.action_shuffle), tint = Mono.Muted, modifier = Modifier.size(26.dp))
                         }
                         Spacer(Modifier.width(8.dp))
                         Box(
@@ -224,7 +231,7 @@ private fun AlbumContent(page: AlbumPage, contentPadding: PaddingValues) {
                         ) {
                             Icon(
                                 if (playingHere && player.playWhenReady) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                                "Play",
+                                stringResource(R.string.action_play),
                                 tint = accent.contrasting(),
                                 modifier = Modifier.size(30.dp),
                             )
@@ -234,7 +241,7 @@ private fun AlbumContent(page: AlbumPage, contentPadding: PaddingValues) {
                 itemsIndexed(page.tracks, key = { _, t -> t.id }) { i, t ->
                     if (multiDisc && (i == 0 || page.tracks[i - 1].discNumber != t.discNumber)) {
                         Text(
-                            "Disc ${t.discNumber}",
+                            stringResource(R.string.album_disc_number, NumberFormat.getIntegerInstance().format((t.discNumber ?: 0).toLong())),
                             style = MaterialTheme.typography.labelMedium,
                             color = Mono.Muted,
                             modifier = Modifier.padding(start = 20.dp, top = if (i == 0) 4.dp else 20.dp, bottom = 6.dp),
@@ -253,13 +260,14 @@ private fun AlbumContent(page: AlbumPage, contentPadding: PaddingValues) {
                 item {
                     Column(Modifier.padding(horizontal = 20.dp, vertical = 24.dp)) {
                         album.releaseDate?.let { d ->
+                            val locale = LocalConfiguration.current.locales[0]
                             val pretty = runCatching {
-                                LocalDate.parse(d.take(10)).format(DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.getDefault()))
+                                LocalDate.parse(d.take(10)).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(locale))
                             }.getOrNull()
                             if (pretty != null) Text(pretty, style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
                         }
                         more.originalYear?.let {
-                            Text("Originally released $it", style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
+                            Text(stringResource(R.string.album_originally_released, it), style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
                         }
                         page.copyright?.let {
                             Spacer(Modifier.height(4.dp))

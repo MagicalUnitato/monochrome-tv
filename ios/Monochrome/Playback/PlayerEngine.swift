@@ -440,12 +440,12 @@ final class PlayerEngine {
                             guard self.current?.id == id else { return }
                             self.startCurrent(at: self.positionMs(), play: self.playWhenReady)
                         } else {
-                            await self.handleFailure(MonoError.server("Couldn't load this track"), item: item)
+                            await self.handleFailure(MonoError.server(String(localized: "Couldn't load this track")), item: item)
                         }
                     }
                     return
                 }
-                Task { await handleFailure(MonoError.server("Couldn't load this track"), item: item) }
+                Task { await handleFailure(MonoError.server(String(localized: "Couldn't load this track")), item: item) }
             } else {
                 loaded[id] = nil
             }
@@ -500,14 +500,14 @@ final class PlayerEngine {
         playWhenReady = false
         player.pause()
         error = switch err {
-        case let e as URLError where [.notConnectedToInternet, .networkConnectionLost, .timedOut, .cannotFindHost].contains(e.code): "Connection problem"
-        case MonoError.unavailable, MonoError.notFound: "Stream unavailable"
-        case MonoError.network: "Connection problem"
-        case MonoError.server: "Couldn't load this track"
-        case MonoError.session: "Verification didn't complete"
-        case MonoError.offline: "Not downloaded"
-        case let e as URLError where e.code == .fileDoesNotExist: "Download missing"
-        default: "Playback error"
+        case let e as URLError where [.notConnectedToInternet, .networkConnectionLost, .timedOut, .cannotFindHost].contains(e.code): String(localized: "Connection problem")
+        case MonoError.unavailable, MonoError.notFound: String(localized: "Stream unavailable")
+        case MonoError.network: String(localized: "Connection problem")
+        case MonoError.server: String(localized: "Couldn't load this track")
+        case MonoError.session: String(localized: "Verification didn't complete", comment: "Player error: the stream could not be verified (playback session check failed).")
+        case MonoError.offline: String(localized: "Not downloaded")
+        case let e as URLError where e.code == .fileDoesNotExist: String(localized: "Download missing", comment: "Player error: a downloaded file is missing from the device.")
+        default: String(localized: "Playback error", comment: "Player error for any other playback failure.")
         }
         updateNowPlaying()
     }

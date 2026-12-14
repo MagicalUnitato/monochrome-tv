@@ -2,6 +2,7 @@ mod md5;
 mod services;
 
 use crate::error::{CoreError, Result};
+use crate::messages::CoreMessage;
 use crate::listener::SecureStorage;
 use crate::models::Track;
 use crate::rt::{now_s, run, spawn};
@@ -640,7 +641,7 @@ impl Scrobbler {
         run(async move {
             let from_cb = callback.as_deref().and_then(parse_callback).filter(|(s, _)| *s == service).and_then(|(_, t)| t);
             let pending = self.pending_auth.lock().unwrap().clone().filter(|(s, _)| *s == service).map(|(_, t)| t);
-            let token = from_cb.or(pending).ok_or_else(|| CoreError::msg("Authorization was not completed"))?;
+            let token = from_cb.or(pending).ok_or_else(|| CoreError::msg(CoreMessage::ScrobbleAuthIncomplete))?;
             let c = self.require_as(service)?;
             let v = as_call(&self.http, c.api, &signed(&c.key, &c.secret, "auth.getSession", vec![("token".into(), token)], None)).await?;
             let name = self.connect_session(service, &v)?;

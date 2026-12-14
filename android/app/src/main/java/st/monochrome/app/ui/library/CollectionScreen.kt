@@ -1,5 +1,8 @@
 package st.monochrome.app.ui.library
 
+import st.monochrome.app.R
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -40,7 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import st.monochrome.app.data.artistLine
-import st.monochrome.app.data.typeLabel
+import st.monochrome.app.ui.components.typeName
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.DetailScaffold
 import st.monochrome.app.ui.components.MessageState
@@ -54,9 +57,9 @@ fun CollectionScreen(kind: String, contentPadding: PaddingValues) {
     val lib by mono.library.state.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
     val title = when (kind) {
-        "liked" -> "Liked Songs"
-        "history" -> "Recently played"
-        else -> "Saved albums"
+        "liked" -> stringResource(R.string.collection_liked_title)
+        "history" -> stringResource(R.string.collection_history_title)
+        else -> stringResource(R.string.collection_albums_title)
     }
     val tracks = when (kind) {
         "liked" -> lib.liked.map { it.track }
@@ -77,33 +80,33 @@ fun CollectionScreen(kind: String, contentPadding: PaddingValues) {
                     Text(title, style = MaterialTheme.typography.displayMedium)
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        if (kind == "albums") "${lib.albums.size} albums" else "${tracks.size} ${if (tracks.size == 1) "song" else "songs"}",
+                        if (kind == "albums") pluralStringResource(R.plurals.common_album_count, lib.albums.size, lib.albums.size) else pluralStringResource(R.plurals.common_song_count, tracks.size, tracks.size),
                         style = MaterialTheme.typography.bodyMedium,
                         color = Mono.Muted,
                     )
                     if (tracks.isNotEmpty()) Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        if (kind == "history") TextButton(onClick = mono.library::clearHistory) { Text("Clear", color = Mono.Muted) }
+                        if (kind == "history") TextButton(onClick = mono.library::clearHistory) { Text(stringResource(R.string.action_clear), color = Mono.Muted) }
                         Spacer(Modifier.weight(1f))
                         IconButton(onClick = { mono.player.play(tracks, shuffle = true, from = title) }) {
-                            Icon(Icons.Rounded.Shuffle, "Shuffle", tint = Mono.Muted, modifier = Modifier.size(26.dp))
+                            Icon(Icons.Rounded.Shuffle, stringResource(R.string.action_shuffle), tint = Mono.Muted, modifier = Modifier.size(26.dp))
                         }
                         Spacer(Modifier.width(8.dp))
                         Box(
                             Modifier.size(56.dp).clip(CircleShape).background(Mono.Text).clickable { mono.player.play(tracks, from = title) },
                             contentAlignment = Alignment.Center,
-                        ) { Icon(Icons.Rounded.PlayArrow, "Play", tint = Mono.OnText, modifier = Modifier.size(30.dp)) }
+                        ) { Icon(Icons.Rounded.PlayArrow, stringResource(R.string.action_play), tint = Mono.OnText, modifier = Modifier.size(30.dp)) }
                     }
                 }
             }
             if (kind == "albums") {
-                if (lib.albums.isEmpty()) item { MessageState("No saved albums", "Tap + on any album to save it.", icon = Icons.Rounded.Album) }
+                if (lib.albums.isEmpty()) item { MessageState(stringResource(R.string.collection_albums_empty_title), stringResource(R.string.collection_albums_empty_body), icon = Icons.Rounded.Album) }
                 items(lib.albums, key = { it.album.id }) { s ->
-                    ListRow(s.album.artwork, s.album.title, "${s.album.typeLabel} · ${s.album.artistLine}") { mono.open(s.album) }
+                    ListRow(s.album.artwork, s.album.title, "${s.album.typeName()} · ${s.album.artistLine}") { mono.open(s.album) }
                 }
             } else {
                 if (tracks.isEmpty()) item {
-                    if (kind == "liked") MessageState("Songs you like will appear here", "Tap the heart in the player to save a song.", icon = Icons.Rounded.FavoriteBorder)
-                    else MessageState("Nothing played yet", "Your listening history stays on this device.", icon = Icons.Rounded.History)
+                    if (kind == "liked") MessageState(stringResource(R.string.collection_liked_empty_title), stringResource(R.string.collection_liked_empty_body), icon = Icons.Rounded.FavoriteBorder)
+                    else MessageState(stringResource(R.string.collection_history_empty_title), stringResource(R.string.collection_history_empty_body), icon = Icons.Rounded.History)
                 }
                 itemsIndexed(tracks, key = { i, t -> if (kind == "history") "$i-${t.id}" else t.id }) { i, t ->
                     TrackRow(t, onClick = { mono.player.play(tracks, i, from = title) })

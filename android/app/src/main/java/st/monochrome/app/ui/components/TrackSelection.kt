@@ -41,9 +41,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import st.monochrome.app.R
 import st.monochrome.app.data.PlaylistSlot
 import st.monochrome.app.data.Track
 import st.monochrome.app.data.likedIds
@@ -118,26 +121,26 @@ fun SelectionBar() {
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    "${tracks.size} selected",
+                    pluralStringResource(R.plurals.selection_count, tracks.size, tracks.size),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f).padding(start = 4.dp),
                 )
-                TextButton(onClick = TrackSelection::clear) { Text("Clear", color = Mono.Muted) }
+                TextButton(onClick = TrackSelection::clear) { Text(stringResource(R.string.action_clear), color = Mono.Muted) }
             }
             Row(Modifier.fillMaxWidth()) {
-                BarItem(Icons.Rounded.PlayArrow, "Play") { run { mono.player.play(tracks) } }
-                BarItem(Icons.AutoMirrored.Rounded.QueueMusic, "Add to queue") {
+                BarItem(Icons.Rounded.PlayArrow, stringResource(R.string.action_play)) { run { mono.player.play(tracks) } }
+                BarItem(Icons.AutoMirrored.Rounded.QueueMusic, stringResource(R.string.common_add_to_queue)) {
                     run {
                         tracks.forEach(mono.player::addToQueue)
-                        mono.toast("Added ${tracks.size} ${if (tracks.size == 1) "track" else "tracks"} to queue")
+                        mono.toast(mono.plural(R.plurals.selection_added_to_queue, tracks.size, tracks.size))
                     }
                 }
-                BarItem(Icons.AutoMirrored.Rounded.PlaylistAdd, "Add to playlist") { run { mono.addToPlaylist(tracks) } }
-                BarItem(Icons.Rounded.ArrowCircleDown, "Download") { run { mono.download(tracks.filter { it.playable }) } }
-                BarItem(if (allLiked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, if (allLiked) "Unlike" else "Like") {
+                BarItem(Icons.AutoMirrored.Rounded.PlaylistAdd, stringResource(R.string.action_add_to_playlist)) { run { mono.addToPlaylist(tracks) } }
+                BarItem(Icons.Rounded.ArrowCircleDown, stringResource(R.string.action_download)) { run { mono.download(tracks.filter { it.playable }) } }
+                BarItem(if (allLiked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, stringResource(if (allLiked) R.string.selection_unlike else R.string.selection_like)) {
                     run {
                         tracks.filter { (it.id in library.likedIds) == allLiked }.forEach(mono.library::toggleLike)
-                        mono.toast(if (allLiked) "Removed from Liked Songs" else "Added to Liked Songs")
+                        mono.toast(mono.str(if (allLiked) R.string.common_removed_from_liked else R.string.common_added_to_liked))
                     }
                 }
             }
@@ -161,7 +164,7 @@ private fun RowScope.BarItem(icon: ImageVector, label: String, onClick: () -> Un
 fun SelectionMark(on: Boolean) {
     Icon(
         if (on) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
-        if (on) "Selected" else "Not selected",
+        stringResource(if (on) R.string.selection_selected else R.string.selection_not_selected),
         tint = if (on) Mono.Text else Mono.Muted,
         modifier = Modifier.padding(12.dp).size(24.dp),
     )
