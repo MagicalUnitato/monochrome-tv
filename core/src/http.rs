@@ -5,6 +5,23 @@ use std::time::Duration;
 
 pub const DEFAULT_API_ROOT: &str = "https://conductor.monochrome.st";
 const RETIRED_ROOTS: [&str; 3] = ["apiv2.monochrome.st", "apiv2n2.monochrome.st", "apiv2n3.monochrome.st"];
+const PROXY_SESSION: [(&str, &str); 9] = [
+    ("lrc.red", "/"),
+    ("lrclib.net", "/"),
+    ("translate.googleapis.com", "/translate_a/single"),
+    ("link.binimum.org", "/api/"),
+    ("lyricsplus.binimum.org", "/"),
+    ("lyrics-api.binimum.org", "/"),
+    ("api.spicylyrics.org", "/"),
+    ("unison.boidu.dev", "/"),
+    ("unison.betterlyrics.org", "/"),
+];
+const PROXY_OPEN: [(&str, &str); 4] = [
+    ("api.github.com", "/repos/jaakkopasanen/AutoEq/"),
+    ("api.github.com", "/repos/monochrome-music/"),
+    ("raw.githubusercontent.com", "/jaakkopasanen/AutoEq/"),
+    ("cdn.jsdelivr.net", "/gh/jaakkopasanen/AutoEq@"),
+];
 
 pub fn canonical_root(root: String) -> String {
     match host_of(&root) {
@@ -68,6 +85,45 @@ pub fn host_of(url: &str) -> Option<String> {
     url::Url::parse(url).ok().and_then(|u| u.host_str().map(str::to_string))
 }
 
+pub fn proxied(url: &str, session: Option<&str>) -> Option<String> {
+    let u = url::Url::parse(url).ok().filter(|u| u.scheme() == "https" && u.port().is_none())?;
+    let (host, path) = (u.host_str()?, u.path());
+    let hit = |list: &[(&str, &str)]| list.iter().any(|(h, p)| *h == host && path.starts_with(p));
+    let token = if hit(&PROXY_SESSION) {
+        Some(session.filter(|s| !s.is_empty())?)
+    } else if hit(&PROXY_OPEN) {
+        None
+    } else {
+        return None;
+    };
+    let mut q: Vec<String> = u.query().unwrap_or("").split('&').filter(|p| !p.is_empty() && *p != "s" && !p.starts_with("s=")).map(str::to_string).collect();
+    if let Some(t) = token {
+        q.push(format!("s={}", enc_component(t)));
+    }
+    let mut out = format!("{DEFAULT_API_ROOT}/v2/x/{host}{path}");
+    if !q.is_empty() {
+        out.push('?');
+        out.push_str(&q.join("&"));
+    }
+    Some(out)
+}
+
+pub async fn send_proxied(http: &reqwest::Client, req: reqwest::RequestBuilder, session: Option<&str>) -> reqwest::Result<reqwest::Response> {
+    let proxy = req.try_clone().and_then(|r| r.build().ok()).filter(|r| r.method() == reqwest::Method::GET).and_then(|mut r| {
+        *r.url_mut() = url::Url::parse(&proxied(r.url().as_str(), session)?).ok()?;
+        r.headers_mut().clear();
+        Some(r)
+    });
+    if let Some(r) = proxy {
+        if let Ok(res) = http.execute(r).await {
+            if res.headers().get("x-via").is_some_and(|v| v == "mono") {
+                return Ok(res);
+            }
+        }
+    }
+    req.send().await
+}
+
 pub async fn read_prefix(mut res: reqwest::Response, n: usize) -> Result<Vec<u8>> {
     let mut out = Vec::with_capacity(n);
     while out.len() < n {
@@ -113,6 +169,36 @@ mod tests {
     fn retires_old_roots() {
         assert_eq!(canonical_root("https://apiv2n2.monochrome.st".into()), DEFAULT_API_ROOT);
         assert_eq!(canonical_root("https://my.host/api".into()), "https://my.host/api");
+    }
+
+    #[test]
+    fn proxies_session_hosts() {
+        assert_eq!(proxied("https://lrclib.net/api/get?track_name=a+b&duration=3", Some("t k")), Some("https://conductor.monochrome.st/v2/x/lrclib.net/api/get?track_name=a+b&duration=3&s=t%20k".into()));
+        assert_eq!(proxied("https://lrc.red/s/X.ttml", Some("t")), Some("https://conductor.monochrome.st/v2/x/lrc.red/s/X.ttml?s=t".into()));
+        assert_eq!(proxied("https://translate.googleapis.com/translate_a/single?client=gtx&q=%E3%81%82", Some("t")), Some("https://conductor.monochrome.st/v2/x/translate.googleapis.com/translate_a/single?client=gtx&q=%E3%81%82&s=t".into()));
+        assert_eq!(proxied("https://lrc.red/search.json?s=old&q=x", Some("t")), Some("https://conductor.monochrome.st/v2/x/lrc.red/search.json?q=x&s=t".into()));
+    }
+
+    #[test]
+    fn proxies_open_hosts_without_session() {
+        assert_eq!(proxied("https://api.github.com/repos/jaakkopasanen/AutoEq/git/trees/master?recursive=1", None), Some("https://conductor.monochrome.st/v2/x/api.github.com/repos/jaakkopasanen/AutoEq/git/trees/master?recursive=1".into()));
+        assert_eq!(proxied("https://raw.githubusercontent.com/jaakkopasanen/AutoEq/master/results/a/b%20c.csv", Some("t")), Some("https://conductor.monochrome.st/v2/x/raw.githubusercontent.com/jaakkopasanen/AutoEq/master/results/a/b%20c.csv".into()));
+        assert_eq!(proxied("https://cdn.jsdelivr.net/gh/jaakkopasanen/AutoEq@master/results/a.csv", None), Some("https://conductor.monochrome.st/v2/x/cdn.jsdelivr.net/gh/jaakkopasanen/AutoEq@master/results/a.csv".into()));
+    }
+
+    #[test]
+    fn rejects_unlisted_paths_and_hosts() {
+        assert_eq!(proxied("https://translate.googleapis.com/other?q=x", Some("t")), None);
+        assert_eq!(proxied("https://link.binimum.org/other", Some("t")), None);
+        assert_eq!(proxied("https://api.github.com/repos/other/x", None), None);
+        assert_eq!(proxied("https://musicbrainz.org/ws/2/artist", Some("t")), None);
+        assert_eq!(proxied("http://lrclib.net/api/get", Some("t")), None);
+    }
+
+    #[test]
+    fn requires_session_for_protected_hosts() {
+        assert_eq!(proxied("https://lrclib.net/api/get?q=x", None), None);
+        assert_eq!(proxied("https://lrc.red/search.json?q=x", Some("")), None);
     }
 
     #[test]

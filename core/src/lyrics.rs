@@ -1,8 +1,9 @@
 use crate::downloads::{DownloadIndex, DownloadItem, DownloadState};
-use crate::http::{enc, enc_component, Ctx};
+use crate::http::{enc, enc_component, send_proxied, Ctx};
 use crate::json::*;
 use crate::models::{join_names, LyricLine, LyricWord, Lyrics, Track};
 use crate::rt::{now_ms, run_ok, spawn};
+use crate::session::Session;
 use crate::store::{write_atomic, JsonFile};
 use quick_xml::events::Event;
 use quick_xml::name::{QName, ResolveResult};
@@ -455,6 +456,7 @@ pub struct LyricsExport {
 #[derive(uniffi::Object)]
 pub struct LyricsApi {
     ctx: Arc<Ctx>,
+    session: Arc<Session>,
     index: Arc<DownloadIndex>,
     dir: PathBuf,
     offsets: JsonFile<HashMap<String, i64>>,
@@ -462,11 +464,12 @@ pub struct LyricsApi {
 }
 
 impl LyricsApi {
-    pub(crate) fn new(ctx: Arc<Ctx>, index: Arc<DownloadIndex>) -> Arc<Self> {
+    pub(crate) fn new(ctx: Arc<Ctx>, session: Arc<Session>, index: Arc<DownloadIndex>) -> Arc<Self> {
         let api = Arc::new(LyricsApi {
             dir: ctx.file("lyrics"),
             offsets: JsonFile::load(ctx.file("lyrics-offsets.json")),
             ctx,
+            session,
             index: index.clone(),
             cache: Mutex::default(),
         });
@@ -560,11 +563,16 @@ impl LyricsApi {
         if lrclib {
             req = req.header("Lrclib-Client", &self.ctx.lyrics_ua);
         }
-        let res = req.send().await.map_err(|_| ())?;
+        let res = self.send(req).await.map_err(|_| ())?;
         if !res.status().is_success() {
             return Ok(None);
         }
         res.text().await.map(Some).map_err(|_| ())
+    }
+
+    async fn send(&self, req: reqwest::RequestBuilder) -> reqwest::Result<reqwest::Response> {
+        let session = self.session.is_fresh().then(|| self.session.current());
+        send_proxied(&self.ctx.http, req, session.as_deref()).await
     }
 
     async fn call(&self, url: &str) -> Option<String> {
@@ -680,7 +688,7 @@ impl LyricsApi {
             if attempt > 0 {
                 tokio::time::sleep(Duration::from_millis(1000 * 2u64.pow(attempt - 1))).await;
             }
-            let Ok(res) = self.ctx.http.get(format!("{GOOGLE}?{params}")).timeout(Duration::from_secs(6)).send().await else { continue };
+            let Ok(res) = self.send(self.ctx.http.get(format!("{GOOGLE}?{params}")).timeout(Duration::from_secs(6))).await else { continue };
             if !res.status().is_success() {
                 continue;
             }

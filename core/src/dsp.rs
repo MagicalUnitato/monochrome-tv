@@ -616,7 +616,7 @@ impl Dsp {
         }
         let http = self.http.clone();
         let fetched = run(async move {
-            let res = http.get(INDEX_URL).header("Accept", "application/vnd.github+json").send().await?;
+            let res = crate::http::send_proxied(&http, http.get(INDEX_URL).header("Accept", "application/vnd.github+json"), None).await?;
             if !res.status().is_success() {
                 return Err(CoreError::api(res.status().as_u16(), "GitHub error"));
             }
@@ -763,7 +763,7 @@ impl Dsp {
         let name = entry.name.clone();
         let points = run(async move {
             for url in urls {
-                let Ok(res) = http.get(&url).send().await else { continue };
+                let Ok(res) = crate::http::send_proxied(&http, http.get(&url), None).await else { continue };
                 if !res.status().is_success() {
                     continue;
                 }

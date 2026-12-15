@@ -146,7 +146,7 @@ impl MonoCore {
         let session = Arc::new(Session::new(ctx.clone(), challenge));
         let index = Arc::new(DownloadIndex::new(&ctx.data_dir));
         let streams = Arc::new(Streams::new(ctx.clone(), session.clone(), index.clone()));
-        let lyrics = LyricsApi::new(ctx.clone(), index.clone());
+        let lyrics = LyricsApi::new(ctx.clone(), session.clone(), index.clone());
         let library = Arc::new(Library::new(ctx.file("library.json"), listener.clone()));
         let playlists = Arc::new(Playlists::new(ctx.file("playlists.json"), listener.clone()));
         let recommendations = Arc::new(Recommendations::new(ctx.clone()));
