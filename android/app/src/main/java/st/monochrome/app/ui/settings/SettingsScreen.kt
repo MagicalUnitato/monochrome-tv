@@ -54,6 +54,8 @@ import okhttp3.Request
 import st.monochrome.app.BuildConfig
 import st.monochrome.app.data.CatalogApi
 import st.monochrome.app.data.StreamQuality
+import st.monochrome.app.data.UpdateState
+import st.monochrome.app.i18n.asString
 import st.monochrome.app.data.formatBytes
 import st.monochrome.app.ui.HomeSettingsRoute
 import st.monochrome.app.ui.LocalMono
@@ -282,6 +284,8 @@ fun SettingsScreen(contentPadding: PaddingValues) {
         }
         ApiRow()
         Divider()
+        UpdatesSection()
+        Divider()
         Group(stringResource(R.string.settings_group_about))
         Row(
             Modifier.fillMaxWidth().clickable {
@@ -320,6 +324,59 @@ private fun Group(title: String) {
 @Composable
 private fun Divider() {
     HorizontalDivider(color = Mono.Divider, modifier = Modifier.padding(top = 12.dp))
+}
+
+@Composable
+private fun UpdatesSection() {
+    val updater = LocalMono.current.container.updater
+    val state by updater.state.collectAsStateWithLifecycle()
+    val auto by updater.auto.collectAsStateWithLifecycle()
+    Group(stringResource(R.string.settings_group_updates))
+    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp)) {
+        Column {
+            Text(stringResource(R.string.settings_updates_current_title), style = MaterialTheme.typography.titleMedium)
+            Text(BuildConfig.VERSION_NAME, style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
+        }
+    }
+    if (!updater.enabled) {
+        Text(
+            stringResource(R.string.settings_updates_fdroid),
+            style = MaterialTheme.typography.bodySmall,
+            color = Mono.Faint,
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
+        )
+        return
+    }
+    Row(
+        Modifier.fillMaxWidth().clickable(enabled = state !is UpdateState.Checking) { updater.check() }
+            .padding(horizontal = 20.dp, vertical = 10.dp),
+    ) {
+        Column {
+            Text(stringResource(R.string.settings_updates_check_title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                when (val s = state) {
+                    UpdateState.Checking -> stringResource(R.string.settings_updates_checking)
+                    UpdateState.UpToDate -> stringResource(R.string.settings_updates_latest)
+                    is UpdateState.Available -> stringResource(R.string.settings_updates_available, s.release.version)
+                    is UpdateState.Downloading, is UpdateState.AwaitingPermission, is UpdateState.Installing -> stringResource(R.string.settings_updates_in_progress)
+                    is UpdateState.Failed -> s.message.asString()
+                    UpdateState.Idle -> stringResource(R.string.settings_updates_check_detail)
+                },
+                style = MaterialTheme.typography.bodyMedium,
+                color = Mono.Muted,
+            )
+        }
+    }
+    Row(
+        Modifier.fillMaxWidth().clickable { updater.setAuto(!auto) }.padding(horizontal = 20.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.settings_updates_auto_title), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_updates_auto_detail), style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
+        }
+        Switch(checked = auto, onCheckedChange = updater::setAuto, colors = monoSwitchColors())
+    }
 }
 
 @Composable

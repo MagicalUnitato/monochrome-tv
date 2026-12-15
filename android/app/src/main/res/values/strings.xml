@@ -2327,4 +2327,65 @@
         <item quantity="one">%1$d episode</item>
         <item quantity="other">%1$d episodes</item>
     </plurals>
+
+    <!-- Settings section header (shown uppercased). Short. -->
+    <string name="settings_group_updates">Updates</string>
+    <!-- Settings row title above the installed app version number. -->
+    <string name="settings_updates_current_title">Current version</string>
+    <!-- Settings row title: checks GitHub for a newer version of the app right now. -->
+    <string name="settings_updates_check_title">Check for updates</string>
+    <!-- Subtitle of "Check for updates" before any check has run. GitHub is a website name. -->
+    <string name="settings_updates_check_detail">Look for a newer version on GitHub</string>
+    <!-- Subtitle of "Check for updates" while the check is running. -->
+    <string name="settings_updates_checking">Checking…</string>
+    <!-- Subtitle of "Check for updates" when no newer version exists. -->
+    <string name="settings_updates_latest">You\'re on the latest version</string>
+    <!-- Subtitle of "Check for updates" when a newer version exists. %1$s is the version number, e.g. "0.2.15". -->
+    <string name="settings_updates_available">Version %1$s is available</string>
+    <!-- Subtitle of "Check for updates" while an update is downloading or installing. -->
+    <string name="settings_updates_in_progress">Updating…</string>
+    <!-- Settings toggle title: check for new app versions when the app opens. -->
+    <string name="settings_updates_auto_title">Automatically check for updates</string>
+    <!-- Settings toggle subtitle for automatic update checks. -->
+    <string name="settings_updates_auto_detail">Check when the app opens, at most every 6 hours</string>
+    <!-- Note in the Updates section when the app was installed from F-Droid, which handles updates itself. F-Droid is an app store name. -->
+    <string name="settings_updates_fdroid">Installed from F-Droid. Updates are delivered through F-Droid.</string>
+    <!-- Title of the banner that offers a new app version. -->
+    <string name="update_prompt_title">Update available</string>
+    <!-- Line under the update banner title. %1$s is the new version, %2$s is the installed version, e.g. "0.2.15", "0.2.14". -->
+    <string name="update_prompt_versions">Version %1$s · you have %2$s</string>
+    <!-- Button: downloads and installs the new app version. Short. -->
+    <string name="update_action_update">Update</string>
+    <!-- Button: hides the update banner for now. Short. -->
+    <string name="update_action_later">Later</string>
+    <!-- Button: never offer this particular version again. Short. -->
+    <string name="update_action_skip">Skip this version</string>
+    <!-- Button: opens system settings to allow the app to install updates. Short. -->
+    <string name="update_action_allow">Allow</string>
+    <!-- Button: closes an update error message. Short. -->
+    <string name="update_action_dismiss">Dismiss</string>
+    <!-- Shown while the update file downloads and the size is unknown. -->
+    <string name="update_downloading">Downloading…</string>
+    <!-- Shown while the update file downloads. %1$d is the percentage, e.g. "42". -->
+    <string name="update_downloading_percent">Downloading… %1$d%%</string>
+    <!-- Shown while Android installs the downloaded update. -->
+    <string name="update_installing">Installing…</string>
+    <!-- Explains that Android must allow this app to install apps before it can update itself. "Install unknown apps" is the Android setting name. -->
+    <string name="update_permission_body">Allow “Install unknown apps” for Monochrome in Android settings, then come back to finish the update.</string>
+    <!-- Error when the update check could not reach GitHub. -->
+    <string name="update_error_check">Couldn\'t check for updates. Check your connection and try again.</string>
+    <!-- Error when the update file failed to download. -->
+    <string name="update_error_download">The update couldn\'t be downloaded.</string>
+    <!-- Error when the user returned from settings without allowing app installs. -->
+    <string name="update_error_permission">Monochrome needs permission to install apps to update itself.</string>
+    <!-- Error when the downloaded file is not a valid Monochrome app. -->
+    <string name="update_error_invalid">The downloaded update isn\'t valid.</string>
+    <!-- Error when the update is signed differently from the installed app (e.g. installed from another source). -->
+    <string name="update_error_signature">This update is signed with a different key than the installed app. Reinstall Monochrome from GitHub to get updates.</string>
+    <!-- Error when the device lacks storage space to install the update. -->
+    <string name="update_error_storage">Not enough storage space to install the update.</string>
+    <!-- Generic error when Android refused to install the update. -->
+    <string name="update_error_install">The update couldn\'t be installed.</string>
+    <!-- Error when Android refused to install the update. %1$s is the system's technical reason (not translated). -->
+    <string name="update_error_install_detail">The update couldn\'t be installed: %1$s</string>
 </resources>

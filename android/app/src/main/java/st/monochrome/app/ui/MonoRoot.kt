@@ -307,6 +307,7 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
 
             Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) {
                 SelectionBar()
+                UpdateHost(Modifier.padding(bottom = 10.dp))
                 ExportHost(Modifier.align(Alignment.CenterHorizontally).padding(bottom = 10.dp))
                 OfflineBanner(Modifier.align(Alignment.CenterHorizontally).padding(bottom = 10.dp))
                 toast?.let { (msg, _) ->
