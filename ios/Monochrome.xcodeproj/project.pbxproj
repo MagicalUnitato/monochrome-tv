@@ -22,6 +22,7 @@
 		3EE8005B0FCBE0A4E0DBAFCA /* Backdrop.metal in Sources */ = {isa = PBXBuildFile; fileRef = 6DB6A0CB8F41DFB947CA0593 /* Backdrop.metal */; };
 		4181C19D59442B23E57CAF7F /* LyricsPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277E324C109B4EE24B23DBBB /* LyricsPanel.swift */; };
 		45E01F0D98C29EDC152C7462 /* LocalizedFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12C25262E7B4815A9D92CEA6 /* LocalizedFormat.swift */; };
+		48E1B4128C64F501F7EF74F3 /* ThemeStudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6066FC2CC2E627B45542D12E /* ThemeStudio.swift */; };
 		493641269F4EDD58A845FBC2 /* FullPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6563046BCA0A93E6BAC0FBEA /* FullPlayer.swift */; };
 		498AABF0C528E57AD77A4A53 /* PlaylistTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F16A61171DC1F779B168811 /* PlaylistTools.swift */; };
 		4C715A208D8A3C0AD7E90060 /* AlbumSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED6C7FA98F6E9FD8527D7151 /* AlbumSections.swift */; };
@@ -78,6 +79,7 @@
 		D0F7A2D801C183B01D308047 /* PlaylistIO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28C9A05F6E05C36D71CDB52B /* PlaylistIO.swift */; };
 		D1EB72F4AEBDEC1A66EFEFFF /* Accent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CE97BF4BE99023B9F268843 /* Accent.swift */; };
 		D72334747DAB2C84A9464D01 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 45486E22166506CC1CD20194 /* Localizable.strings */; };
+		DEA86521AC42906C2CCF8167 /* CustomTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74CC43CFA1C235F979718443 /* CustomTheme.swift */; };
 		E0833446FD1C03F65C276B73 /* LibraryScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAF0F69334A1B20E97FA912E /* LibraryScreen.swift */; };
 		E0F0D778CA240CEA07817F89 /* CoreAssetLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = E90F44DE0D6042967B4E83B8 /* CoreAssetLoader.swift */; };
 		E2E67D8A7C3E93B7981ED973 /* MixScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06CD1C1EBD55A3B9011B24E6 /* MixScreen.swift */; };
@@ -155,6 +157,7 @@
 		5A926F0AE5262C8E390525B5 /* AppearanceScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceScreen.swift; sourceTree = "<group>"; };
 		5ACDD50FE42729E58ADEE781 /* ArtistSections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtistSections.swift; sourceTree = "<group>"; };
 		5B44684AFF64D673CC3B11FC /* lv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = lv; path = lv.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		6066FC2CC2E627B45542D12E /* ThemeStudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeStudio.swift; sourceTree = "<group>"; };
 		6117253CC223CE1823CD86F6 /* MonochromeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonochromeApp.swift; sourceTree = "<group>"; };
 		64B43E17B965C1F167E699BE /* DownloadStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadStore.swift; sourceTree = "<group>"; };
 		6563046BCA0A93E6BAC0FBEA /* FullPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullPlayer.swift; sourceTree = "<group>"; };
@@ -165,6 +168,7 @@
 		6CE97BF4BE99023B9F268843 /* Accent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Accent.swift; sourceTree = "<group>"; };
 		6DB6A0CB8F41DFB947CA0593 /* Backdrop.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Backdrop.metal; sourceTree = "<group>"; };
 		74131DD0438DB7F94349C2EF /* ReplayGain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplayGain.swift; sourceTree = "<group>"; };
+		74CC43CFA1C235F979718443 /* CustomTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomTheme.swift; sourceTree = "<group>"; };
 		762C77779C78CC69EC92B7DC /* Romaji.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Romaji.swift; sourceTree = "<group>"; };
 		77318C5F755A8141DFF1B6C4 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/Localizable.strings; sourceTree = "<group>"; };
 		795B48616B67B97C5CBE8A62 /* PlaybackControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackControls.swift; sourceTree = "<group>"; };
@@ -332,6 +336,7 @@
 				6CE97BF4BE99023B9F268843 /* Accent.swift */,
 				7CCC14E6414CB5F3B4D9D348 /* Appearance.swift */,
 				A3F8DC9EA929B31B92E75AA2 /* CoreText.swift */,
+				74CC43CFA1C235F979718443 /* CustomTheme.swift */,
 				FAD461E917805B143FA15497 /* Glass.swift */,
 				10FBC11300977AA4303BAB73 /* ImagePipeline.swift */,
 				12C25262E7B4815A9D92CEA6 /* LocalizedFormat.swift */,
@@ -441,6 +446,7 @@
 				FC81BA1C82A21DB5B9344C95 /* ScrobblingScreen.swift */,
 				1B8DC3E55168819B8F0DEF31 /* SearchScreen.swift */,
 				2CFBADC6F6E80770B66E9496 /* SettingsScreens.swift */,
+				6066FC2CC2E627B45542D12E /* ThemeStudio.swift */,
 				DA3734497BC8CFA89BBE4B9D /* TrackScreen.swift */,
 			);
 			path = Screens;
@@ -593,6 +599,7 @@
 				F2E6B59826817C94EBAF47F9 /* CoreData+Profile.swift in Sources */,
 				C043EF7D6FD865D6A0788F71 /* CoreData.swift in Sources */,
 				102EBABA122161B2F62F600E /* CoreText.swift in Sources */,
+				DEA86521AC42906C2CCF8167 /* CustomTheme.swift in Sources */,
 				5A5AC5E19A1AD6285CC41381 /* DataScreen.swift in Sources */,
 				ADBF05F9BF96D1D22546C47A /* DataTools.swift in Sources */,
 				10E306AA8605623ADE1D0CE6 /* DetailScreens.swift in Sources */,
@@ -650,6 +657,7 @@
 				68936345EEB143A03D0463EA /* SettingsScreens.swift in Sources */,
 				A520FCA4E6A878DC7B19A58B /* Sheets.swift in Sources */,
 				B003D1AB22F2125D2BA61276 /* Theme.swift in Sources */,
+				48E1B4128C64F501F7EF74F3 /* ThemeStudio.swift in Sources */,
 				227FC580D7977EE0633EDA2E /* TrackMenuExtras.swift in Sources */,
 				A7FFDFA32825C8851E90A984 /* TrackRow.swift in Sources */,
 				BBA1A82AEBC85DC6EBB2957B /* TrackScreen.swift in Sources */,

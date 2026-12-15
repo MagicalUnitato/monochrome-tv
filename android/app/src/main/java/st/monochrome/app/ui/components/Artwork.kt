@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.components
 
+import st.monochrome.app.ui.theme.MonoStyle
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -27,8 +28,9 @@ fun Artwork(
     modifier: Modifier = Modifier,
     radius: Dp = 6.dp,
     circle: Boolean = false,
+    shape: Shape? = null,
 ) {
-    val shape: Shape = if (circle) CircleShape else RoundedCornerShape(radius)
+    val shape: Shape = shape ?: if (circle) CircleShape else MonoStyle.artShape(radius)
     Box(modifier.clip(shape).background(Mono.Raised), contentAlignment = Alignment.Center) {
         if (url == null) {
             Placeholder(circle)

@@ -152,11 +152,14 @@ struct AdaptiveCardGrid<Content: View>: View {
     var body: some View {
         GeometryReader { g in
             let avail = g.size.width - 40
-            let count = max(1, Int((avail + 14) / (minWidth + 14)))
-            let width = floor((avail - CGFloat(count - 1) * 14) / CGFloat(count))
-            LazyVGrid(columns: Array(repeating: GridItem(.fixed(width), spacing: 14, alignment: .top), count: count), alignment: .leading, spacing: 16) {
+            let gap = ThemeLook.space(14)
+            let min = minWidth * ThemeLook.cardScale
+            let count = max(1, Int((avail + gap) / (min + gap)))
+            let width = floor((avail - CGFloat(count - 1) * gap) / CGFloat(count))
+            LazyVGrid(columns: Array(repeating: GridItem(.fixed(width), spacing: gap, alignment: .top), count: count), alignment: .leading, spacing: ThemeLook.space(16)) {
                 content(width)
             }
+            .environment(\.gridCard, true)
             .padding(.horizontal, 20)
             .padding(.top, 16)
             .padding(.bottom, 16)

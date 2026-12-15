@@ -134,7 +134,7 @@ fun AddToPlaylistSheet(tracks: List<Track>, onDismiss: () -> Unit) {
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(20.dp),
             )
-            HorizontalDivider(color = Mono.Line)
+            HorizontalDivider(color = Mono.Divider)
             Row(
                 Modifier.fillMaxWidth().clickable { creating = true }.padding(horizontal = 20.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,

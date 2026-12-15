@@ -1,5 +1,7 @@
 package st.monochrome.app.ui.library
 
+import st.monochrome.app.ui.theme.headingCase
+import st.monochrome.app.ui.theme.MonoStyle
 import st.monochrome.app.i18n.savedPlaylistSubtitle
 import st.monochrome.app.i18n.savedMixTitle
 import st.monochrome.app.i18n.savedMixSubtitle
@@ -110,7 +112,7 @@ fun LibraryScreen(contentPadding: PaddingValues) {
             Modifier.statusBarsPadding().fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 16.dp, bottom = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(stringResource(R.string.library_title), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.weight(1f))
+            Text(headingCase(stringResource(R.string.library_title)), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.weight(1f))
             IconButton(onClick = { mono.openCollection("history") }) { Icon(Icons.Rounded.History, stringResource(R.string.collection_history_title), tint = Mono.Text) }
             IconButton(onClick = mono.openSettings) { Icon(Icons.Rounded.Settings, stringResource(R.string.library_settings), tint = Mono.Text) }
         }
@@ -127,7 +129,7 @@ fun LibraryScreen(contentPadding: PaddingValues) {
                     color = if (accent == Mono.DefaultAccent) Mono.Text else accent,
                 )
             },
-            divider = { HorizontalDivider(color = Mono.Line) },
+            divider = { HorizontalDivider(color = Mono.Divider) },
         ) {
             Tabs.forEachIndexed { i, title ->
                 Tab(
@@ -170,7 +172,7 @@ private fun AlbumsPage(contentPadding: PaddingValues) {
         return
     }
     LazyVerticalGrid(
-        GridCells.Adaptive(150.dp),
+        GridCells.Adaptive(MonoStyle.card(150.dp)),
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = contentPadding.calculateBottomPadding() + 16.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -193,7 +195,7 @@ private fun ArtistsPage(contentPadding: PaddingValues) {
         return
     }
     LazyVerticalGrid(
-        GridCells.Adaptive(104.dp),
+        GridCells.Adaptive(MonoStyle.card(104.dp)),
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = contentPadding.calculateBottomPadding() + 16.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),

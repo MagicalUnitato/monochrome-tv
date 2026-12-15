@@ -174,7 +174,7 @@ fun PlaylistMenuSheet(playlistId: String, onDismiss: () -> Unit) {
                     )
                 }
             }
-            HorizontalDivider(color = Mono.Line)
+            HorizontalDivider(color = Mono.Divider)
             if (!picking) {
                 SheetAction(if (pinned) stringResource(R.string.folders_unpin) else stringResource(R.string.folders_pin_to_top), if (pinned) Icons.Rounded.PushPin else Icons.Outlined.PushPin) {
                     mono.playlists.togglePin(playlist.id)
@@ -284,7 +284,7 @@ private fun AddToFolderSheet(folder: UserFolder, onDismiss: () -> Unit) {
                     onDismiss()
                 }) { Text(stringResource(R.string.folders_add), color = if (chosen.isNotEmpty()) Mono.Text else Mono.Faint) }
             }
-            HorizontalDivider(color = Mono.Line)
+            HorizontalDivider(color = Mono.Divider)
             if (candidates.isEmpty()) Text(
                 stringResource(R.string.folders_all_in_folder),
                 style = MaterialTheme.typography.bodyMedium,

@@ -6,7 +6,7 @@ extension EnvironmentValues {
 
 extension View {
     @ViewBuilder func glassCircle(fallback: Color = .clear) -> some View {
-        if #available(iOS 26, *) {
+        if #available(iOS 26, *), ThemeLook.blur {
             glassEffect(.regular.interactive(), in: .circle)
         } else {
             background(fallback, in: Circle())
@@ -14,7 +14,7 @@ extension View {
     }
 
     @ViewBuilder func glassCapsule(fallback: Color) -> some View {
-        if #available(iOS 26, *) {
+        if #available(iOS 26, *), ThemeLook.blur {
             glassEffect(.regular, in: .capsule)
         } else {
             background(fallback, in: Capsule())
@@ -22,7 +22,7 @@ extension View {
     }
 
     @ViewBuilder func glassPanel(radius: CGFloat, fallback: Color) -> some View {
-        if #available(iOS 26, *) {
+        if #available(iOS 26, *), ThemeLook.blur {
             glassEffect(.regular, in: .rect(cornerRadius: radius))
         } else {
             background(fallback, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
@@ -58,7 +58,7 @@ extension View {
 
 extension View {
     @ViewBuilder func glassField(radius: CGFloat? = nil, fallback: Color = Mono.elevated) -> some View {
-        if #available(iOS 26, *) {
+        if #available(iOS 26, *), ThemeLook.blur {
             if let radius { glassEffect(.regular.interactive(), in: .rect(cornerRadius: radius)) }
             else { glassEffect(.regular.interactive(), in: .capsule) }
         } else {
@@ -68,7 +68,7 @@ extension View {
     }
 
     @ViewBuilder func glassChip(selected: Bool, on: Color = Mono.text, off: Color = Mono.elevated) -> some View {
-        if #available(iOS 26, *) {
+        if #available(iOS 26, *), ThemeLook.blur {
             glassEffect(selected ? .regular.tint(on).interactive() : .regular.interactive(), in: .capsule)
         } else {
             background(selected ? on : off, in: Capsule())
@@ -76,7 +76,7 @@ extension View {
     }
 
     @ViewBuilder func glassCircleToggle(selected: Bool, off: Color = Mono.elevated) -> some View {
-        if #available(iOS 26, *) {
+        if #available(iOS 26, *), ThemeLook.blur {
             glassEffect(selected ? .regular.interactive() : .identity, in: .circle)
         } else {
             background(selected ? off : .clear, in: Circle())

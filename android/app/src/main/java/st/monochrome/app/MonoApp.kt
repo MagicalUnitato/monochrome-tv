@@ -22,6 +22,7 @@ class MonoApp : Application(), SingletonImageLoader.Factory {
         AppText.init(this)
         Appearance.init(this)
         container = AppContainer(this)
+        Appearance.attachFonts(container.core.themeFonts())
         ScrobbleHook.init(this)
     }
 

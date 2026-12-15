@@ -21,7 +21,7 @@ struct IconButton: View {
     let action: () -> Void
 
     var body: some View {
-        if glass, #available(iOS 26, *) {
+        if glass, ThemeLook.blur, #available(iOS 26, *) {
             Button(action: action) {
                 Image(systemName: icon)
                     .font(.system(size: size * 0.9, weight: .semibold))
@@ -60,8 +60,8 @@ struct SectionHeader: View {
         }
         .padding(.leading, 20)
         .padding(.trailing, 12)
-        .padding(.top, 28)
-        .padding(.bottom, 12)
+        .padding(.top, ThemeLook.space(28))
+        .padding(.bottom, ThemeLook.space(12))
     }
 }
 
@@ -192,8 +192,10 @@ struct MediaCard: View {
     var subtitle: String?
     var circle = false
     var width: CGFloat = 150
+    @Environment(\.gridCard) private var gridCard
 
     var body: some View {
+        let width = gridCard ? self.width : (self.width * ThemeLook.cardScale).rounded()
         VStack(alignment: circle ? .center : .leading, spacing: 0) {
             Artwork(url: artwork, radius: 6, circle: circle, pixels: Int(width * 3))
                 .frame(width: width, height: width)
@@ -203,7 +205,7 @@ struct MediaCard: View {
                 .lineLimit(circle ? 1 : 2)
                 .multilineTextAlignment(circle ? .center : .leading)
                 .frame(maxWidth: .infinity, alignment: circle ? .center : .leading)
-                .padding(.top, 10)
+                .padding(.top, ThemeLook.space(10))
             if let subtitle {
                 Text(subtitle)
                     .mono(.bodySmall)
@@ -256,7 +258,7 @@ struct HScroller<Content: View>: View {
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            LazyHStack(alignment: .top, spacing: 14) { content }
+            LazyHStack(alignment: .top, spacing: ThemeLook.space(14)) { content }
                 .padding(.horizontal, 20)
         }
         .scrollClipDisabled()
@@ -278,12 +280,12 @@ struct Toast: View {
 
 private struct ToastChrome: ViewModifier {
     func body(content: Content) -> some View {
-        if #available(iOS 26, *) {
+        if #available(iOS 26, *), ThemeLook.blur {
             content.foregroundStyle(Mono.text).glassEffect(.regular, in: .capsule)
         } else {
             content
-                .background(Mono.text, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-                .shadow(color: .black.opacity(0.3), radius: 10, y: 4)
+                .background(Mono.text, in: RoundedRectangle(cornerRadius: ThemeLook.radius(10), style: .continuous))
+                .themedShadow(color: .black.opacity(0.3), radius: 10, y: 4)
         }
     }
 }
@@ -346,6 +348,7 @@ struct DetailScaffold<Content: View>: View {
 
 extension EnvironmentValues {
     @Entry var topInset: CGFloat = 0
+    @Entry var gridCard = false
 }
 
 struct PlayCircle: View {
@@ -361,6 +364,7 @@ struct PlayCircle: View {
                 PlayPauseIcon(playing: playing, color: color.contrasting, size: size * 0.5)
             }
             .frame(width: size, height: size)
+            .themeGlow(color)
         }
         .buttonStyle(PressStyle(scale: 0.9))
     }

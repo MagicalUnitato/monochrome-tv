@@ -95,7 +95,7 @@ fun TrackMenuSheet(track: Track, onDismiss: () -> Unit) {
                     Text(track.artistLine, style = MaterialTheme.typography.bodyMedium, color = Mono.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
-            HorizontalDivider(color = Mono.Line)
+            HorizontalDivider(color = Mono.Divider)
             Spacer(Modifier.height(6.dp))
             MenuItem(if (liked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, stringResource(if (liked) R.string.common_remove_from_liked else R.string.common_add_to_liked)) {
                 act { mono.library.toggleLike(track) }

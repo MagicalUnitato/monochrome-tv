@@ -258,7 +258,7 @@ private struct FloatingArt: View {
     var body: some View {
         let shown = swipe.pending ?? track
         let dragging = swipe.offset != 0
-        let radius: CGFloat = compact ? 6 : Appearance.shared.squareCover ? 0 : 10
+        let radius: CGFloat = compact ? 6 : Appearance.shared.squareCovers ? 0 : 10
         GeometryReader { g in
             ZStack {
                 if !compact, swipe.pending == nil {
@@ -274,8 +274,8 @@ private struct FloatingArt: View {
                         .id(shown.id)
                         .transition(swipe.swiped ? .identity : .opacity.animation(.easeInOut(duration: 0.3)))
                 }
-                .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
-                .shadow(color: .black.opacity(compact ? 0.25 : 0.45), radius: compact ? 8 : 28, y: compact ? 4 : 14)
+                .clipShape(ThemeLook.coverShape(circle: false, radius: radius))
+                .themedShadow(color: .black.opacity(compact ? 0.25 : 0.45), radius: compact ? 8 : 28, y: compact ? 4 : 14)
                 .offset(x: swipe.offset)
             }
             .frame(width: g.size.width, height: g.size.height)
@@ -286,7 +286,7 @@ private struct FloatingArt: View {
 
     private func neighbor(_ t: Track, radius: CGFloat) -> some View {
         Artwork(url: t.artwork, radius: radius, pixels: 1200)
-            .shadow(color: .black.opacity(0.4), radius: 20, y: 10)
+            .themedShadow(color: .black.opacity(0.4), radius: 20, y: 10)
     }
 }
 

@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.components
 
+import st.monochrome.app.ui.theme.headingCase
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -71,7 +72,7 @@ fun DetailScaffold(
                 }
                 Spacer(Modifier.width(4.dp))
                 Text(
-                    title,
+                    headingCase(title),
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

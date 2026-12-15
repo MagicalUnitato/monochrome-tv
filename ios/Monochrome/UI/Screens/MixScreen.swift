@@ -156,7 +156,7 @@ private struct MixHeader: View {
                 let side = g.size.width * 0.68
                 Artwork(url: mix.cover, radius: 8, circle: mix.kind == "artist", pixels: 900)
                     .frame(width: side, height: side)
-                    .shadow(color: accent.opacity(0.45), radius: 24, y: 8)
+                    .themedShadow(color: accent.opacity(0.45), radius: 24, y: 8)
                     .pullGrow(rest: top + 64)
                     .frame(maxWidth: .infinity)
             }

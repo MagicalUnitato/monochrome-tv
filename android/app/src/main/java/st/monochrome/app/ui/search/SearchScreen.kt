@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.search
 
+import st.monochrome.app.ui.theme.headingCase
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -237,7 +238,7 @@ fun SearchScreen(initialQuery: String?, contentPadding: PaddingValues) {
             },
     ) {
         Column(Modifier.statusBarsPadding().padding(start = 16.dp, end = 16.dp, top = 16.dp)) {
-            Text(stringResource(R.string.search_title), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.padding(start = 4.dp, bottom = 14.dp))
+            Text(headingCase(stringResource(R.string.search_title)), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.padding(start = 4.dp, bottom = 14.dp))
             Row(
                 Modifier.fillMaxWidth().height(50.dp).onGloballyPositioned { fieldRect = it.boundsInRoot() }.clip(RoundedCornerShape(12.dp)).background(Mono.Elevated).padding(start = 14.dp, end = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -478,7 +479,7 @@ private fun TopResultCard(top: TopResult, commit: () -> Unit) {
         }
     }
     Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp)) {
-        Text(stringResource(R.string.search_top_result), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(start = 4.dp, bottom = 12.dp))
+        Text(headingCase(stringResource(R.string.search_top_result)), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(start = 4.dp, bottom = 12.dp))
         Row(
             Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Mono.Raised).clickable(onClick = onClick).padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,

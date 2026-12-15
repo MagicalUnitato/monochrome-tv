@@ -7,12 +7,28 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import java.io.File
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import st.monochrome.core.AccentOption
+import st.monochrome.core.ThemeFontsLoader
 import st.monochrome.core.ThemeOption
+import st.monochrome.core.ThemeSpec
 import st.monochrome.core.accentOptions
 import st.monochrome.core.ThemePalette
+import st.monochrome.core.themeDecode
+import st.monochrome.core.themeEncode
 import st.monochrome.core.themeOptions
 import st.monochrome.core.themePalette
+import st.monochrome.core.themeSpecPalette
+import st.monochrome.core.themeValidate
 
 class MonoColors(p: ThemePalette) {
     val light = p.light
@@ -33,6 +49,13 @@ fun UInt.color() = Color(0xFF000000.toInt() or toInt())
 
 object Appearance {
     val FONT_SCALES = 0.85f..1.3f
+    const val CUSTOM = "custom"
+    const val MAX_SAVED = 50
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private var fontLoader: ThemeFontsLoader? = null
+    private var fontJob: Job? = null
+    private val families = HashMap<String, FontFamily>()
 
     private var prefs: SharedPreferences? = null
     val themes: List<ThemeOption> by lazy { themeOptions() }
@@ -52,6 +75,21 @@ object Appearance {
         private set
     var colors by mutableStateOf(MonoColors(themePalette("monochrome", true, "")))
         private set
+    var custom by mutableStateOf<ThemeSpec?>(null)
+        private set
+    var customRevision by mutableStateOf(0)
+        private set
+    var saved by mutableStateOf<List<ThemeSpec>>(emptyList())
+        private set
+    var pending by mutableStateOf<ThemeSpec?>(null)
+        private set
+    var bodyFont by mutableStateOf<FontFamily?>(null)
+        private set
+    var displayFont by mutableStateOf<FontFamily?>(null)
+        private set
+
+    val spec: ThemeSpec? get() = if (theme == CUSTOM) custom else null
+    val dynamicActive: Boolean get() = dynamicColors && theme != CUSTOM
 
     fun init(context: Context) {
         if (prefs != null) return
@@ -62,7 +100,97 @@ object Appearance {
         dynamicColors = p.getBoolean("dynamic_colors", true)
         fontScale = p.getFloat("font_scale", 1f).coerceIn(FONT_SCALES)
         squareCover = p.getBoolean("square_cover", false)
+        custom = p.getString("custom_theme", null)?.let { runCatching { themeDecode(it) }.getOrNull() }
+        saved = p.getString("saved_themes", null).orEmpty().lines().filter { it.isNotBlank() }
+            .mapNotNull { runCatching { themeDecode(it) }.getOrNull() }.take(MAX_SAVED)
+        if (theme == CUSTOM && custom == null) theme = "monochrome"
         resolve()
+    }
+
+    fun attachFonts(loader: ThemeFontsLoader) {
+        fontLoader = loader
+        loadFonts()
+    }
+
+    fun applyCustom(input: ThemeSpec) {
+        val next = themeValidate(input)
+        custom = next
+        customRevision++
+        theme = CUSTOM
+        prefs?.edit()?.putString("custom_theme", themeEncode(next))?.putString("theme", CUSTOM)?.apply()
+        resolve()
+    }
+
+    fun editCustom(input: ThemeSpec) {
+        val next = themeValidate(input)
+        if (next == custom && theme == CUSTOM) return
+        custom = next
+        theme = CUSTOM
+        prefs?.edit()?.putString("custom_theme", themeEncode(next))?.putString("theme", CUSTOM)?.apply()
+        resolve()
+    }
+
+    fun saveTheme(input: ThemeSpec) {
+        val next = themeValidate(input)
+        saved = (listOf(next) + saved.filter { it.name != next.name }).take(MAX_SAVED)
+        persistSaved()
+    }
+
+    fun deleteTheme(input: ThemeSpec) {
+        saved = saved.filter { it.name != input.name }
+        persistSaved()
+    }
+
+    fun offer(text: String): Boolean {
+        if (!text.contains("MT1.")) return false
+        val decoded = runCatching { themeDecode(text) }.getOrNull() ?: return false
+        pending = decoded
+        return true
+    }
+
+    fun resolvePending(accept: Boolean) {
+        val p = pending ?: return
+        pending = null
+        if (!accept) return
+        saveTheme(p)
+        applyCustom(p)
+    }
+
+    private fun persistSaved() {
+        prefs?.edit()?.putString("saved_themes", saved.joinToString("\n") { themeEncode(it) })?.apply()
+    }
+
+    private fun loadFonts() {
+        val s = spec
+        val loader = fontLoader
+        fontJob?.cancel()
+        if (s == null || loader == null) {
+            bodyFont = null
+            displayFont = null
+            return
+        }
+        val body = s.fonts.body
+        val display = s.fonts.display.ifBlank { body }
+        bodyFont = families[body]
+        displayFont = families[display]
+        fontJob = scope.launch {
+            val b = family(loader, body)
+            bodyFont = b
+            displayFont = if (display == body) b else family(loader, display)
+        }
+    }
+
+    private suspend fun family(loader: ThemeFontsLoader, name: String): FontFamily? {
+        if (name.isBlank()) return null
+        families[name]?.let { return it }
+        val fonts = listOf(400 to FontWeight.Normal, 500 to FontWeight.Medium, 700 to FontWeight.Bold).mapNotNull { (w, weight) ->
+            val path = runCatching { loader.fontFile(name, w.toUInt()) }.getOrNull() ?: return@mapNotNull null
+            withContext(Dispatchers.IO) { runCatching { Font(File(path), weight) }.getOrNull() }
+        }
+        if (fonts.isEmpty()) return null
+        val f = runCatching { FontFamily(fonts) }.getOrNull() ?: return null
+        families[name] = f
+        return f
     }
 
     fun updateTheme(id: String) {
@@ -78,7 +206,7 @@ object Appearance {
         resolve()
     }
 
-    fun themeAccent() = themePalette(theme, systemDark, "").accent.color()
+    fun themeAccent() = spec?.let { themeSpecPalette(it).accent.color() } ?: themePalette(theme, systemDark, "").accent.color()
 
     fun updateDynamicColors(on: Boolean) {
         dynamicColors = on
@@ -102,6 +230,8 @@ object Appearance {
     }
 
     private fun resolve() {
-        colors = MonoColors(themePalette(theme, systemDark, accent))
+        val s = spec
+        colors = MonoColors(if (s != null) themeSpecPalette(s) else themePalette(theme, systemDark, accent))
+        loadFonts()
     }
 }

@@ -98,6 +98,7 @@ import st.monochrome.app.ui.library.LibraryScreen
 import st.monochrome.app.ui.mix.MixScreen
 import st.monochrome.app.ui.player.FullPlayer
 import st.monochrome.app.ui.player.MiniPlayer
+import st.monochrome.app.ui.components.ConfirmDialog
 import st.monochrome.app.ui.playlist.AddToPlaylistSheet
 import st.monochrome.app.ui.playlist.PlaylistScreen
 import st.monochrome.app.ui.podcast.PodcastShowScreen
@@ -348,6 +349,18 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
                     .padding(bottom = if (expanded) navInset + 140.dp else bottomPad + 8.dp),
             )
 
+            Appearance.pending?.let { t ->
+                ConfirmDialog(
+                    title = stringResource(R.string.theme_apply_title, t.name),
+                    body = stringResource(R.string.theme_apply_body),
+                    confirm = stringResource(R.string.theme_apply),
+                    onConfirm = {
+                        Appearance.resolvePending(true)
+                        actions.toast(resources.getString(R.string.theme_applied, t.name))
+                    },
+                    onDismiss = { Appearance.resolvePending(false) },
+                )
+            }
             menuTrack?.let { TrackMenuSheet(it) { menuTrack = null } }
             addTracks?.let { AddToPlaylistSheet(it) { addTracks = null } }
         }

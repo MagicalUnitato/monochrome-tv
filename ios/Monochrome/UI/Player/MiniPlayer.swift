@@ -9,11 +9,14 @@ struct MiniPlayer: View {
 
     var body: some View {
         if let track = devices.remoteTrack ?? player.currentTrack {
+            let style = ThemeLook.player
+            let minimal = style == .minimal
+            let radius: CGFloat = style == .docked ? 0 : ThemeLook.radius(minimal ? 8 : 10)
             ZStack(alignment: .bottom) {
                 HStack(spacing: 0) {
                     Artwork(url: track.artwork, radius: 5, pixels: 160)
-                        .frame(width: 44, height: 44)
-                        .padding(.trailing, 12)
+                        .frame(width: minimal ? 32 : 44, height: minimal ? 32 : 44)
+                        .padding(.trailing, minimal ? 10 : 12)
                     ZStack(alignment: .leading) {
                         VStack(alignment: .leading, spacing: 1) {
                             Text(track.title).mono(.titleSmall).foregroundStyle(.white).lineLimit(1)
@@ -22,7 +25,7 @@ struct MiniPlayer: View {
                                     .mono(.bodySmall)
                                     .foregroundStyle(.white)
                                     .lineLimit(1)
-                            } else {
+                            } else if !minimal || player.error != nil {
                                 Text(player.error ?? track.artistLine)
                                     .mono(.bodySmall)
                                     .foregroundStyle(player.error != nil ? Mono.error : .white.opacity(0.7))
@@ -43,17 +46,17 @@ struct MiniPlayer: View {
                             Spinner(color: .white.opacity(0.5), lineWidth: 2)
                                 .frame(width: 36, height: 36)
                                 .opacity(player.buffering && player.playWhenReady ? 1 : 0)
-                            PlayPauseIcon(playing: devices.remote?.playing ?? player.playWhenReady, color: .white, size: 24)
+                            PlayPauseIcon(playing: devices.remote?.playing ?? player.playWhenReady, color: .white, size: minimal ? 20 : 24)
                         }
-                        .frame(width: 48, height: 48)
+                        .frame(width: minimal ? 40 : 48, height: minimal ? 40 : 48)
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(PressStyle(scale: 0.86))
                     Button { player.next() } label: {
                         Image(systemName: "forward.fill")
-                            .font(.system(size: 22))
+                            .font(.system(size: minimal ? 18 : 22))
                             .foregroundStyle(player.hasNext || devices.remote != nil ? .white : Mono.faint)
-                            .frame(width: 48, height: 48)
+                            .frame(width: minimal ? 40 : 48, height: minimal ? 40 : 48)
                     }
                     .buttonStyle(PressStyle(scale: 0.86))
                     .disabled(!player.hasNext && devices.remote == nil)
@@ -64,9 +67,10 @@ struct MiniPlayer: View {
                 MiniProgress()
                     .padding(.horizontal, 10)
             }
-            .frame(height: 60)
-            .background(accent.darken(0.78), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .frame(height: minimal ? 46 : 60)
+            .background(accent.darken(0.78), in: RoundedRectangle(cornerRadius: radius, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
+            .themeGlow(accent, radius: 14)
             .contentShape(Rectangle())
             .offset(x: drag.width * 0.25, y: min(0, drag.height) * 0.25)
             .onTapGesture { expand() }
@@ -81,7 +85,7 @@ struct MiniPlayer: View {
                         withAnimation(.spring(ratio: 0.8, stiffness: 500)) { drag = .zero }
                     }
             )
-            .padding(.horizontal, 8)
+            .padding(.horizontal, style == .docked ? 0 : minimal ? 16 : 8)
         }
     }
 

@@ -137,7 +137,7 @@ fun PlaybackQuickControls() {
                         },
                     )
                 }
-                HorizontalDivider(color = Mono.Line)
+                HorizontalDivider(color = Mono.Divider)
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.player_preserve_pitch), color = Mono.Text) },
                     trailingIcon = {
@@ -206,7 +206,7 @@ fun SleepTimerSheet(onDismiss: () -> Unit) {
                     color = Mono.Muted,
                 )
             }
-            HorizontalDivider(color = Mono.Line)
+            HorizontalDivider(color = Mono.Divider)
             Spacer(Modifier.height(6.dp))
             SLEEP_PRESETS.forEach { m -> Action(Icons.Rounded.Timer, sleepPresetLabel(m, res)) { set(m) } }
             Action(Icons.Rounded.MusicNote, stringResource(R.string.player_sleep_end_of_track)) {
@@ -226,7 +226,7 @@ fun SleepTimerSheet(onDismiss: () -> Unit) {
                 }
             }
             if (sleep.active) {
-                HorizontalDivider(color = Mono.Line, modifier = Modifier.padding(vertical = 6.dp))
+                HorizontalDivider(color = Mono.Divider, modifier = Modifier.padding(vertical = 6.dp))
                 if (!sleep.atTrackEnd) Action(Icons.Rounded.AddCircleOutline, pluralStringResource(R.plurals.player_sleep_extend, 15, 15)) {
                     SleepTimer.extend(15)
                     done(null)

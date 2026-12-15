@@ -272,7 +272,7 @@ fun EntityMenuSheet(target: EntityTarget, onDismiss: () -> Unit) {
                     Text(stringResource(if (target.kind == "album") R.string.common_album else R.string.common_artist), style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
                 }
             }
-            HorizontalDivider(color = Mono.Line)
+            HorizontalDivider(color = Mono.Divider)
             Spacer(Modifier.height(6.dp))
             MenuRow(Icons.Rounded.Share, stringResource(R.string.action_share)) { act { shareLink(context, url) } }
             MenuRow(Icons.Rounded.Link, stringResource(R.string.menu_copy_link)) {

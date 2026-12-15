@@ -32,8 +32,8 @@ struct MonoTextStyle: Sendable {
     let tracking: CGFloat
     let lineHeight: CGFloat
 
-    var font: Font { .system(size: size * Appearance.shared.fontScale, weight: weight) }
-    var lineSpacing: CGFloat { max(0, lineHeight - size * 1.19) * Appearance.shared.fontScale }
+    var font: Font { themedFont }
+    var lineSpacing: CGFloat { max(0, lineHeight - size * 1.19) * ThemeLook.textScale }
 
     static let displayLarge = MonoTextStyle(size: 44, weight: .black, tracking: -1.6, lineHeight: 46)
     static let displayMedium = MonoTextStyle(size: 36, weight: .black, tracking: -1.2, lineHeight: 40)
@@ -53,7 +53,7 @@ struct MonoTextStyle: Sendable {
 
 extension View {
     func mono(_ style: MonoTextStyle) -> some View {
-        font(style.font).tracking(style.tracking).lineSpacing(style.lineSpacing)
+        font(style.font).tracking(style.tracking).lineSpacing(style.lineSpacing).headingCase(style)
     }
 }
 

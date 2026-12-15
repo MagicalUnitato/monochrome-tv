@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.components
 
+import st.monochrome.app.ui.theme.MonoStyle
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
@@ -78,7 +79,7 @@ fun TrackRow(
                 onClick = { if (selecting) TrackSelection.toggle(track) else if (!hidden) onClick() },
                 onLongClick = { if (scope != null && !selecting) TrackSelection.begin(scope, track) else if (!selecting) openMenu() },
             )
-            .padding(start = 20.dp, end = 4.dp, top = 7.dp, bottom = 7.dp)
+            .padding(start = 20.dp, end = 4.dp, top = MonoStyle.space(7.dp), bottom = MonoStyle.space(7.dp))
             .alpha(if (selecting || (track.playable && !hidden)) 1f else 0.4f),
         verticalAlignment = Alignment.CenterVertically,
     ) {

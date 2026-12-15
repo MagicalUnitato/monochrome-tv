@@ -2587,3 +2587,222 @@
 
 /* Button that loads more episodes of a podcast. Used in PodcastScreens. */
 "Load more episodes" = "Load more episodes";
+
+/* Settings row and screen title for creating, importing and sharing custom themes. Used in AppearanceScreen, ThemeStudio. */
+"Custom themes" = "Custom themes";
+
+/* Subtitle of the Custom themes row in Appearance settings. Used in AppearanceScreen. */
+"Create, import and share themes" = "Create, import and share themes";
+
+/* Subtitle of the Custom themes row; %@ is the active custom theme's name. Used in AppearanceScreen. */
+"Using %@" = "Using %@";
+
+/* Menu button with copy options. Short. Used in ThemeStudio. */
+"Copy" = "Copy";
+
+/* Menu item that copies the theme's MT1 share code. Used in ThemeStudio. */
+"Copy theme code" = "Copy theme code";
+
+/* Menu item that copies a monochrome.st link to the theme. Used in ThemeStudio. */
+"Copy theme link" = "Copy theme link";
+
+/* Menu item that copies the theme as JSON. Keep 'JSON'. Used in ThemeStudio. */
+"Copy JSON" = "Copy JSON";
+
+/* Toast after copying a theme code. Used in ThemeStudio. */
+"Theme code copied" = "Theme code copied";
+
+/* Toast after copying a theme link. Used in ThemeStudio. */
+"Theme link copied" = "Theme link copied";
+
+/* Toast after copying theme JSON. Used in ThemeStudio. */
+"Theme JSON copied" = "Theme JSON copied";
+
+/* Title and button for importing a theme from a code, link or JSON. Used in ThemeStudio. */
+"Import theme" = "Import theme";
+
+/* Toast after a theme was imported. Used in ThemeStudio. */
+"Theme imported" = "Theme imported";
+
+/* Hint in the theme import sheet. Keep 'MT1.…' unchanged. Used in ThemeStudio. */
+"Paste a theme code (MT1.…), a theme link or theme JSON." = "Paste a theme code (MT1.…), a theme link or theme JSON.";
+
+/* Error when the pasted text is not a theme. Used in ThemeStudio. */
+"That isn't a valid theme." = "That isn't a valid theme.";
+
+/* Section title: built-in example themes. Short. Used in ThemeStudio. */
+"Gallery" = "Gallery";
+
+/* Section title: themes the user saved or imported. Short. Used in ThemeStudio. */
+"My themes" = "My themes";
+
+/* Empty state of the My themes section. Used in ThemeStudio. */
+"Themes you save or import appear here." = "Themes you save or import appear here.";
+
+/* VoiceOver label for the button that deletes a saved theme. Used in ThemeStudio. */
+"Delete theme" = "Delete theme";
+
+/* Theme author line; %@ is the author's name. Used in ThemeStudio. */
+"By %@" = "By %@";
+
+/* Status: this custom theme is currently in use. Short. Used in ThemeStudio. */
+"Active" = "Active";
+
+/* Status when a built-in theme is in use instead of the custom one. Used in ThemeStudio. */
+"Not active — pick a theme or edit below to use it" = "Not active — pick a theme or edit below to use it";
+
+/* Section title for the custom theme editor. Short. Used in ThemeStudio. */
+"Edit theme" = "Edit theme";
+
+/* Field label: theme author. Short. Used in ThemeStudio. */
+"Author" = "Author";
+
+/* Picker label: dark or light base. Short. Used in ThemeStudio. */
+"Scheme" = "Scheme";
+
+/* Color scheme option. Short. Used in ThemeStudio. */
+"Light" = "Light";
+
+/* Theme color: page background. Short. Used in ThemeStudio. */
+"Background" = "Background";
+
+/* Theme color: cards and panels. Short. Used in ThemeStudio. */
+"Surface" = "Surface";
+
+/* Theme color: raised panels. Short. Used in ThemeStudio. */
+"Raised surface" = "Raised surface";
+
+/* Theme color: menus and popups. Short. Used in ThemeStudio. */
+"Elevated surface" = "Elevated surface";
+
+/* Theme color: outlines and dividers. Short. Used in ThemeStudio. */
+"Border" = "Border";
+
+/* Theme color: main text. Short. Used in ThemeStudio. */
+"Text" = "Text";
+
+/* Theme color: secondary text. Short. Used in ThemeStudio. */
+"Muted text" = "Muted text";
+
+/* Theme color: highlights and buttons. Short. Used in ThemeStudio. */
+"Accent" = "Accent";
+
+/* Theme color: text drawn on the accent color. Short. Used in ThemeStudio. */
+"Text on accent" = "Text on accent";
+
+/* Theme color: errors and destructive actions. Short. Used in ThemeStudio. */
+"Danger" = "Danger";
+
+/* Section title. Short. Used in ThemeStudio. */
+"Fonts" = "Fonts";
+
+/* Field label: font family for regular text. Used in ThemeStudio. */
+"Body font" = "Body font";
+
+/* Field label: font family for titles and headings. Used in ThemeStudio. */
+"Display font" = "Display font";
+
+/* Placeholder when no display font is set. Used in ThemeStudio. */
+"Same as body" = "Same as body";
+
+/* Hint below the font fields. Keep 'Google Fonts' and the font name. Used in ThemeStudio. */
+"Any family from Google Fonts, e.g. Space Grotesk." = "Any family from Google Fonts, e.g. Space Grotesk.";
+
+/* Section title for size sliders. Short. Used in ThemeStudio. */
+"Scale" = "Scale";
+
+/* Slider label. Short. Used in ThemeStudio. */
+"Font weight" = "Font weight";
+
+/* Slider label. Short. Used in ThemeStudio. */
+"Corner radius" = "Corner radius";
+
+/* Slider label: how dense or airy the layout is. Short. Used in ThemeStudio. */
+"Spacing" = "Spacing";
+
+/* Section title. Short. Used in ThemeStudio. */
+"Layout" = "Layout";
+
+/* Picker label: shape of album covers. Short. Used in ThemeStudio. */
+"Covers" = "Covers";
+
+/* Cover shape option. Short. Used in ThemeStudio. */
+"Rounded" = "Rounded";
+
+/* Cover shape option. Short. Used in ThemeStudio. */
+"Square" = "Square";
+
+/* Cover shape option. Short. Used in ThemeStudio. */
+"Circle" = "Circle";
+
+/* Picker label: size of album cards. Short. Used in ThemeStudio. */
+"Cards" = "Cards";
+
+/* Size option. Short. Used in ThemeStudio. */
+"Small" = "Small";
+
+/* Size option. Short. Used in ThemeStudio. */
+"Medium" = "Medium";
+
+/* Size option. Short. Used in ThemeStudio. */
+"Large" = "Large";
+
+/* Mini player style: a floating rounded bar. Short. Used in ThemeStudio. */
+"Floating" = "Floating";
+
+/* Mini player style: a full-width bar. Short. Used in ThemeStudio. */
+"Docked" = "Docked";
+
+/* Mini player style: a compact bar. Short. Used in ThemeStudio. */
+"Minimal" = "Minimal";
+
+/* Picker label: letter case of headings. Short. Used in ThemeStudio. */
+"Headings" = "Headings";
+
+/* Heading case option: unchanged. Short. Used in ThemeStudio. */
+"Normal" = "Normal";
+
+/* Heading case option: UPPERCASE. Short. Used in ThemeStudio. */
+"Upper" = "Upper";
+
+/* Heading case option: lowercase. Short. Used in ThemeStudio. */
+"Lower" = "Lower";
+
+/* Section title. Short. Used in ThemeStudio. */
+"Effects" = "Effects";
+
+/* Toggle: translucent glass effects. Short. Used in ThemeStudio. */
+"Blur" = "Blur";
+
+/* Subtitle of the Blur toggle. Used in ThemeStudio. */
+"Translucent glass bars and controls" = "Translucent glass bars and controls";
+
+/* Toggle. Short. Used in ThemeStudio. */
+"Shadows" = "Shadows";
+
+/* Subtitle of the Shadows toggle. Used in ThemeStudio. */
+"Drop shadows under covers and popups" = "Drop shadows under covers and popups";
+
+/* Toggle. Short. Used in ThemeStudio. */
+"Borders" = "Borders";
+
+/* Subtitle of the Borders toggle. Used in ThemeStudio. */
+"Outlines and dividers" = "Outlines and dividers";
+
+/* Slider label: accent-colored glow strength. Short. Used in ThemeStudio. */
+"Glow" = "Glow";
+
+/* Button and toast: save the edited theme to the user's list. Used in ThemeStudio. */
+"Save to My themes" = "Save to My themes";
+
+/* Alert title when opening a theme link; %@ is the theme name. Used in ThemeStudio. */
+"Apply theme “%@”?" = "Apply theme “%@”?";
+
+/* Alert button that applies a theme. Short. Used in ThemeStudio. */
+"Apply" = "Apply";
+
+/* Alert message when opening a theme link. Used in ThemeStudio. */
+"It will be saved to My themes." = "It will be saved to My themes.";
+
+/* Alert message when opening a theme link; %@ is the theme author. Used in ThemeStudio. */
+"By %@. It will be saved to My themes." = "By %@. It will be saved to My themes.";

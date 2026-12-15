@@ -470,7 +470,7 @@ private struct PodcastHeader: View {
                 let side = g.size.width * 0.6
                 Artwork(url: show.image, radius: 8, pixels: 900)
                     .frame(width: side, height: side)
-                    .shadow(color: accent.opacity(0.45), radius: 24, y: 8)
+                    .themedShadow(color: accent.opacity(0.45), radius: 24, y: 8)
                     .pullGrow(rest: top + 64)
                     .frame(maxWidth: .infinity)
             }

@@ -39,7 +39,7 @@ private fun tune(argb: Int): Color {
 @Composable
 fun rememberAccent(url: String?): State<Color> {
     val context = LocalContext.current
-    val dynamic = Appearance.dynamicColors
+    val dynamic = Appearance.dynamicActive
     val fallback = Mono.DefaultAccent
     var target by remember { mutableStateOf(url?.takeIf { dynamic }?.let { cache[it] } ?: fallback) }
     LaunchedEffect(url, dynamic, fallback) {

@@ -4450,6 +4450,8 @@ public protocol MonoCoreProtocol: AnyObject, Sendable {
     
     func sync()  -> CloudSync
     
+    func themeFonts()  -> ThemeFontsLoader
+    
     func blocking()  -> Blocking
     
     func dataSettings()  -> DataSettings
@@ -4763,6 +4765,15 @@ open func sync() -> CloudSync  {
     return try!  FfiConverterTypeCloudSync_lift(try! rustCall() {
         uniffiCallStatus in
     uniffi_mono_core_fn_method_monocore_sync(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func themeFonts() -> ThemeFontsLoader  {
+    return try!  FfiConverterTypeThemeFontsLoader_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_monocore_theme_fonts(
             self.uniffiCloneHandle(),uniffiCallStatus
     )
 })
@@ -7139,6 +7150,131 @@ public func FfiConverterTypeStreams_lift(_ handle: UInt64) throws -> Streams {
 #endif
 @Sendable public func FfiConverterTypeStreams_lower(_ value: Streams) -> UInt64 {
     return FfiConverterTypeStreams.lower(value)
+}
+
+
+
+
+
+
+public protocol ThemeFontsLoaderProtocol: AnyObject, Sendable {
+    
+    func fontFile(family: String, weight: UInt32) async  -> String?
+    
+}
+open class ThemeFontsLoader: ThemeFontsLoaderProtocol, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_mono_core_fn_clone_themefontsloader(self.handle, $0) }
+    }
+    // No primary constructor declared for this class.
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_mono_core_fn_free_themefontsloader(handle, $0) }
+    }
+
+    
+
+    
+open func fontFile(family: String, weight: UInt32)async  -> String?  {
+    return
+        try!  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_themefontsloader_font_file(
+                        self.uniffiCloneHandle(),FfiConverterString.lower(family),FfiConverterUInt32.lower(weight)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_rust_buffer,
+            completeFunc: ffi_mono_core_rust_future_complete_rust_buffer,
+            freeFunc: ffi_mono_core_rust_future_free_rust_buffer,
+            liftFunc: FfiConverterOptionString.lift,
+            errorHandler: nil
+            
+        )
+}
+    
+
+    
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeThemeFontsLoader: FfiConverter {
+    typealias FfiType = UInt64
+    typealias SwiftType = ThemeFontsLoader
+
+    public static func lift(_ handle: UInt64) throws -> ThemeFontsLoader {
+        return ThemeFontsLoader(unsafeFromHandle: handle)
+    }
+
+    public static func lower(_ value: ThemeFontsLoader) -> UInt64 {
+        return value.uniffiCloneHandle()
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ThemeFontsLoader {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: ThemeFontsLoader, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeThemeFontsLoader_lift(_ handle: UInt64) throws -> ThemeFontsLoader {
+    return try FfiConverterTypeThemeFontsLoader.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeThemeFontsLoader_lower(_ value: ThemeFontsLoader) -> UInt64 {
+    return FfiConverterTypeThemeFontsLoader.lower(value)
 }
 
 
@@ -12824,6 +12960,274 @@ public func FfiConverterTypeSyncStatus_lift(_ buf: RustBuffer) throws -> SyncSta
 }
 
 
+public struct ThemeColors: Equatable, Hashable {
+    public var background: String
+    public var surface: String
+    public var surface2: String
+    public var surface3: String
+    public var border: String
+    public var text: String
+    public var muted: String
+    public var accent: String
+    public var onAccent: String
+    public var danger: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(background: String, surface: String, surface2: String, surface3: String, border: String, text: String, muted: String, accent: String, onAccent: String, danger: String) {
+        self.background = background
+        self.surface = surface
+        self.surface2 = surface2
+        self.surface3 = surface3
+        self.border = border
+        self.text = text
+        self.muted = muted
+        self.accent = accent
+        self.onAccent = onAccent
+        self.danger = danger
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension ThemeColors: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeThemeColors: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ThemeColors {
+        return
+            try ThemeColors(
+                background: FfiConverterString.read(from: &buf), 
+                surface: FfiConverterString.read(from: &buf), 
+                surface2: FfiConverterString.read(from: &buf), 
+                surface3: FfiConverterString.read(from: &buf), 
+                border: FfiConverterString.read(from: &buf), 
+                text: FfiConverterString.read(from: &buf), 
+                muted: FfiConverterString.read(from: &buf), 
+                accent: FfiConverterString.read(from: &buf), 
+                onAccent: FfiConverterString.read(from: &buf), 
+                danger: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ThemeColors, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.background, into: &buf)
+        FfiConverterString.write(value.surface, into: &buf)
+        FfiConverterString.write(value.surface2, into: &buf)
+        FfiConverterString.write(value.surface3, into: &buf)
+        FfiConverterString.write(value.border, into: &buf)
+        FfiConverterString.write(value.text, into: &buf)
+        FfiConverterString.write(value.muted, into: &buf)
+        FfiConverterString.write(value.accent, into: &buf)
+        FfiConverterString.write(value.onAccent, into: &buf)
+        FfiConverterString.write(value.danger, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeThemeColors_lift(_ buf: RustBuffer) throws -> ThemeColors {
+    return try FfiConverterTypeThemeColors.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeThemeColors_lower(_ value: ThemeColors) -> RustBuffer {
+    return FfiConverterTypeThemeColors.lower(value)
+}
+
+
+public struct ThemeEffects: Equatable, Hashable {
+    public var blur: Bool
+    public var shadows: Bool
+    public var glow: Double
+    public var borders: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(blur: Bool, shadows: Bool, glow: Double, borders: Bool) {
+        self.blur = blur
+        self.shadows = shadows
+        self.glow = glow
+        self.borders = borders
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension ThemeEffects: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeThemeEffects: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ThemeEffects {
+        return
+            try ThemeEffects(
+                blur: FfiConverterBool.read(from: &buf), 
+                shadows: FfiConverterBool.read(from: &buf), 
+                glow: FfiConverterDouble.read(from: &buf), 
+                borders: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ThemeEffects, into buf: inout [UInt8]) {
+        FfiConverterBool.write(value.blur, into: &buf)
+        FfiConverterBool.write(value.shadows, into: &buf)
+        FfiConverterDouble.write(value.glow, into: &buf)
+        FfiConverterBool.write(value.borders, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeThemeEffects_lift(_ buf: RustBuffer) throws -> ThemeEffects {
+    return try FfiConverterTypeThemeEffects.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeThemeEffects_lower(_ value: ThemeEffects) -> RustBuffer {
+    return FfiConverterTypeThemeEffects.lower(value)
+}
+
+
+public struct ThemeFonts: Equatable, Hashable {
+    public var body: String
+    public var display: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(body: String, display: String) {
+        self.body = body
+        self.display = display
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension ThemeFonts: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeThemeFonts: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ThemeFonts {
+        return
+            try ThemeFonts(
+                body: FfiConverterString.read(from: &buf), 
+                display: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ThemeFonts, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.body, into: &buf)
+        FfiConverterString.write(value.display, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeThemeFonts_lift(_ buf: RustBuffer) throws -> ThemeFonts {
+    return try FfiConverterTypeThemeFonts.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeThemeFonts_lower(_ value: ThemeFonts) -> RustBuffer {
+    return FfiConverterTypeThemeFonts.lower(value)
+}
+
+
+public struct ThemeLayout: Equatable, Hashable {
+    public var sidebar: String
+    public var player: String
+    public var cards: String
+    public var covers: String
+    public var headings: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(sidebar: String, player: String, cards: String, covers: String, headings: String) {
+        self.sidebar = sidebar
+        self.player = player
+        self.cards = cards
+        self.covers = covers
+        self.headings = headings
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension ThemeLayout: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeThemeLayout: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ThemeLayout {
+        return
+            try ThemeLayout(
+                sidebar: FfiConverterString.read(from: &buf), 
+                player: FfiConverterString.read(from: &buf), 
+                cards: FfiConverterString.read(from: &buf), 
+                covers: FfiConverterString.read(from: &buf), 
+                headings: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ThemeLayout, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.sidebar, into: &buf)
+        FfiConverterString.write(value.player, into: &buf)
+        FfiConverterString.write(value.cards, into: &buf)
+        FfiConverterString.write(value.covers, into: &buf)
+        FfiConverterString.write(value.headings, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeThemeLayout_lift(_ buf: RustBuffer) throws -> ThemeLayout {
+    return try FfiConverterTypeThemeLayout.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeThemeLayout_lower(_ value: ThemeLayout) -> RustBuffer {
+    return FfiConverterTypeThemeLayout.lower(value)
+}
+
+
 public struct ThemeOption: Equatable, Hashable {
     public var id: String
     public var name: String
@@ -12981,6 +13385,150 @@ public func FfiConverterTypeThemePalette_lift(_ buf: RustBuffer) throws -> Theme
 #endif
 @Sendable public func FfiConverterTypeThemePalette_lower(_ value: ThemePalette) -> RustBuffer {
     return FfiConverterTypeThemePalette.lower(value)
+}
+
+
+public struct ThemeScale: Equatable, Hashable {
+    public var text: Double
+    public var radius: Double
+    public var density: Double
+    public var weight: Double
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(text: Double, radius: Double, density: Double, weight: Double) {
+        self.text = text
+        self.radius = radius
+        self.density = density
+        self.weight = weight
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension ThemeScale: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeThemeScale: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ThemeScale {
+        return
+            try ThemeScale(
+                text: FfiConverterDouble.read(from: &buf), 
+                radius: FfiConverterDouble.read(from: &buf), 
+                density: FfiConverterDouble.read(from: &buf), 
+                weight: FfiConverterDouble.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ThemeScale, into buf: inout [UInt8]) {
+        FfiConverterDouble.write(value.text, into: &buf)
+        FfiConverterDouble.write(value.radius, into: &buf)
+        FfiConverterDouble.write(value.density, into: &buf)
+        FfiConverterDouble.write(value.weight, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeThemeScale_lift(_ buf: RustBuffer) throws -> ThemeScale {
+    return try FfiConverterTypeThemeScale.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeThemeScale_lower(_ value: ThemeScale) -> RustBuffer {
+    return FfiConverterTypeThemeScale.lower(value)
+}
+
+
+public struct ThemeSpec: Equatable, Hashable {
+    public var v: UInt32
+    public var name: String
+    public var author: String
+    public var scheme: String
+    public var colors: ThemeColors
+    public var fonts: ThemeFonts
+    public var scale: ThemeScale
+    public var layout: ThemeLayout
+    public var effects: ThemeEffects
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(v: UInt32, name: String, author: String, scheme: String, colors: ThemeColors, fonts: ThemeFonts, scale: ThemeScale, layout: ThemeLayout, effects: ThemeEffects) {
+        self.v = v
+        self.name = name
+        self.author = author
+        self.scheme = scheme
+        self.colors = colors
+        self.fonts = fonts
+        self.scale = scale
+        self.layout = layout
+        self.effects = effects
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension ThemeSpec: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeThemeSpec: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ThemeSpec {
+        return
+            try ThemeSpec(
+                v: FfiConverterUInt32.read(from: &buf), 
+                name: FfiConverterString.read(from: &buf), 
+                author: FfiConverterString.read(from: &buf), 
+                scheme: FfiConverterString.read(from: &buf), 
+                colors: FfiConverterTypeThemeColors.read(from: &buf), 
+                fonts: FfiConverterTypeThemeFonts.read(from: &buf), 
+                scale: FfiConverterTypeThemeScale.read(from: &buf), 
+                layout: FfiConverterTypeThemeLayout.read(from: &buf), 
+                effects: FfiConverterTypeThemeEffects.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ThemeSpec, into buf: inout [UInt8]) {
+        FfiConverterUInt32.write(value.v, into: &buf)
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterString.write(value.author, into: &buf)
+        FfiConverterString.write(value.scheme, into: &buf)
+        FfiConverterTypeThemeColors.write(value.colors, into: &buf)
+        FfiConverterTypeThemeFonts.write(value.fonts, into: &buf)
+        FfiConverterTypeThemeScale.write(value.scale, into: &buf)
+        FfiConverterTypeThemeLayout.write(value.layout, into: &buf)
+        FfiConverterTypeThemeEffects.write(value.effects, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeThemeSpec_lift(_ buf: RustBuffer) throws -> ThemeSpec {
+    return try FfiConverterTypeThemeSpec.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeThemeSpec_lower(_ value: ThemeSpec) -> RustBuffer {
+    return FfiConverterTypeThemeSpec.lower(value)
 }
 
 
@@ -15513,6 +16061,30 @@ fileprivate struct FfiConverterOptionTypeStreamProbe: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionTypeThemeSpec: FfiConverterRustBuffer {
+    typealias SwiftType = ThemeSpec?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeThemeSpec.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeThemeSpec.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterOptionTypeTrack: FfiConverterRustBuffer {
     typealias SwiftType = Track?
 
@@ -16704,6 +17276,31 @@ fileprivate struct FfiConverterSequenceTypeThemeOption: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeThemeSpec: FfiConverterRustBuffer {
+    typealias SwiftType = [ThemeSpec]
+
+    public static func write(_ value: [ThemeSpec], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeThemeSpec.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [ThemeSpec] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [ThemeSpec]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeThemeSpec.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeTrack: FfiConverterRustBuffer {
     typealias SwiftType = [Track]
 
@@ -17271,6 +17868,68 @@ public func isUrl(s: String?) -> Bool  {
     )
 })
 }
+public func themeDecode(input: String) -> ThemeSpec?  {
+    return try!  FfiConverterOptionTypeThemeSpec.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_theme_decode(
+        FfiConverterString.lower(input),uniffiCallStatus
+    )
+})
+}
+public func themeDefault() -> ThemeSpec  {
+    return try!  FfiConverterTypeThemeSpec_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_theme_default(uniffiCallStatus
+    )
+})
+}
+public func themeEncode(spec: ThemeSpec) -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_theme_encode(
+        FfiConverterTypeThemeSpec_lower(spec),uniffiCallStatus
+    )
+})
+}
+public func themeLink(spec: ThemeSpec) -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_theme_link(
+        FfiConverterTypeThemeSpec_lower(spec),uniffiCallStatus
+    )
+})
+}
+public func themePresets() -> [ThemeSpec]  {
+    return try!  FfiConverterSequenceTypeThemeSpec.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_theme_presets(uniffiCallStatus
+    )
+})
+}
+public func themeSpecPalette(spec: ThemeSpec) -> ThemePalette  {
+    return try!  FfiConverterTypeThemePalette_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_theme_spec_palette(
+        FfiConverterTypeThemeSpec_lower(spec),uniffiCallStatus
+    )
+})
+}
+public func themeToJson(spec: ThemeSpec) -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_theme_to_json(
+        FfiConverterTypeThemeSpec_lower(spec),uniffiCallStatus
+    )
+})
+}
+public func themeValidate(spec: ThemeSpec) -> ThemeSpec  {
+    return try!  FfiConverterTypeThemeSpec_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_theme_validate(
+        FfiConverterTypeThemeSpec_lower(spec),uniffiCallStatus
+    )
+})
+}
 
 private enum InitializationResult {
     case ok
@@ -17422,6 +18081,30 @@ private let initializationResult: InitializationResult = {
     if (uniffi_mono_core_checksum_func_is_url() != 44656) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_mono_core_checksum_func_theme_decode() != 60815) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_theme_default() != 22860) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_theme_encode() != 10179) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_theme_link() != 3235) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_theme_presets() != 19541) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_theme_spec_palette() != 31110) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_theme_to_json() != 16214) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_theme_validate() != 19921) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_mono_core_checksum_method_monocore_account() != 54209) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -17477,6 +18160,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_monocore_sync() != 17648) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_monocore_theme_fonts() != 19542) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_monocore_blocking() != 18590) {
@@ -18164,6 +18850,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_cloudsync_sync_now() != 49982) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_themefontsloader_font_file() != 17732) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_constructor_monocore_new() != 43088) {

@@ -319,7 +319,7 @@ private fun Group(title: String) {
 
 @Composable
 private fun Divider() {
-    HorizontalDivider(color = Mono.Line, modifier = Modifier.padding(top = 12.dp))
+    HorizontalDivider(color = Mono.Divider, modifier = Modifier.padding(top = 12.dp))
 }
 
 @Composable

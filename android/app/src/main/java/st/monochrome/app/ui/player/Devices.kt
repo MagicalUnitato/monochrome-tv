@@ -79,7 +79,7 @@ fun DevicesSheet(onDismiss: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet, containerColor = Mono.Raised, dragHandle = null) {
         Column(Modifier.navigationBarsPadding().padding(bottom = 8.dp)) {
             Text(stringResource(R.string.devices_play_on_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(20.dp))
-            HorizontalDivider(color = Mono.Line)
+            HorizontalDivider(color = Mono.Divider)
             val devices = status.devices.sortedWith(compareByDescending<st.monochrome.core.ConnectDevice> { it.active }.thenByDescending { it.isSelf })
             devices.forEach { d ->
                 Row(

@@ -27,6 +27,7 @@ mod pages;
 mod playlist_io;
 mod playlists;
 mod podcasts;
+mod theme_spec;
 mod radio;
 mod profile;
 mod recommendations;
@@ -58,6 +59,7 @@ pub use pins::{PinnedItem, Pins};
 pub use playlist_io::*;
 pub use playlists::*;
 pub use podcasts::*;
+pub use theme_spec::*;
 pub use profile::*;
 pub use recommendations::*;
 pub use scrobble::*;
@@ -112,6 +114,7 @@ pub struct MonoCore {
     listener: Arc<dyn CoreListener>,
     catalog: Arc<Catalog>,
     podcasts: Arc<Podcasts>,
+    theme_fonts: Arc<ThemeFontsLoader>,
     session: Arc<Session>,
     streams: Arc<Streams>,
     lyrics: Arc<LyricsApi>,
@@ -137,6 +140,7 @@ impl MonoCore {
         blocking::init(&ctx);
         let catalog = Arc::new(Catalog::new(ctx.clone()));
         let podcasts = Arc::new(Podcasts::new(ctx.clone()));
+        let theme_fonts = Arc::new(ThemeFontsLoader::new(ctx.clone()));
         let session = Arc::new(Session::new(ctx.clone(), challenge));
         let index = Arc::new(DownloadIndex::new(&ctx.data_dir));
         let streams = Arc::new(Streams::new(ctx.clone(), session.clone(), index.clone()));
@@ -149,7 +153,7 @@ impl MonoCore {
         let home = Arc::new(Home::new(recommendations.clone(), library.clone(), playlists.clone(), listener.clone()));
         let downloads = Downloads::new(ctx.clone(), session.clone(), streams.clone(), library.clone(), index, listener.clone());
         let connect = connect::Connect::new(account.clone());
-        Arc::new(MonoCore { ctx, settings, listener, catalog, podcasts, session, streams, lyrics, library, playlists, recommendations, account, sync, home, downloads, connect })
+        Arc::new(MonoCore { ctx, settings, listener, catalog, podcasts, theme_fonts, session, streams, lyrics, library, playlists, recommendations, account, sync, home, downloads, connect })
     }
 
     pub fn catalog(&self) -> Arc<Catalog> {
@@ -158,6 +162,10 @@ impl MonoCore {
 
     pub fn podcasts(&self) -> Arc<Podcasts> {
         self.podcasts.clone()
+    }
+
+    pub fn theme_fonts(&self) -> Arc<ThemeFontsLoader> {
+        self.theme_fonts.clone()
     }
 
     pub fn session(&self) -> Arc<Session> {

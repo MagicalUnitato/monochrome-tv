@@ -81,10 +81,30 @@ fun AppearanceScreen(contentPadding: PaddingValues) {
                 }
             }
         }
+        Spacer(Modifier.height(12.dp))
+        CustomThemeGallery()
+        Line()
+        Heading(stringResource(R.string.appearance_group_my_themes))
+        MyThemes()
+        val custom = Appearance.spec != null
+        if (custom) {
+            Line()
+            Heading(stringResource(R.string.appearance_group_editor))
+            ThemeEditor()
+        }
         Line()
         Heading(stringResource(R.string.appearance_group_colors))
-        Toggle(stringResource(R.string.appearance_dynamic_colors_title), stringResource(R.string.appearance_dynamic_colors_detail), Appearance.dynamicColors, Appearance::updateDynamicColors)
-        AccentPicker()
+        if (custom) {
+            Text(
+                stringResource(R.string.theme_colors_managed),
+                style = MaterialTheme.typography.bodyMedium,
+                color = Mono.Muted,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp),
+            )
+        } else {
+            Toggle(stringResource(R.string.appearance_dynamic_colors_title), stringResource(R.string.appearance_dynamic_colors_detail), Appearance.dynamicColors, Appearance::updateDynamicColors)
+            AccentPicker()
+        }
         Line()
         Heading(stringResource(R.string.appearance_group_text))
         val percent = (Appearance.fontScale * 100).roundToInt()
@@ -103,9 +123,11 @@ fun AppearanceScreen(contentPadding: PaddingValues) {
             colors = SliderDefaults.colors(thumbColor = Mono.Text, activeTrackColor = Mono.Text, inactiveTrackColor = Mono.Line, activeTickColor = Color.Transparent, inactiveTickColor = Color.Transparent),
             modifier = Modifier.padding(horizontal = 20.dp),
         )
-        Line()
-        Heading(stringResource(R.string.appearance_group_player))
-        Toggle(stringResource(R.string.appearance_square_cover_title), stringResource(R.string.appearance_square_cover_detail), Appearance.squareCover, Appearance::updateSquareCover)
+        if (!custom) {
+            Line()
+            Heading(stringResource(R.string.appearance_group_player))
+            Toggle(stringResource(R.string.appearance_square_cover_title), stringResource(R.string.appearance_square_cover_detail), Appearance.squareCover, Appearance::updateSquareCover)
+        }
         Spacer(Modifier.height(24.dp))
     }
 }
@@ -275,5 +297,5 @@ private fun accentName(id: String, fallback: String): String = when (id) {
 
 @Composable
 private fun Line() {
-    HorizontalDivider(color = Mono.Line, modifier = Modifier.padding(top = 12.dp))
+    HorizontalDivider(color = Mono.Divider, modifier = Modifier.padding(top = 12.dp))
 }

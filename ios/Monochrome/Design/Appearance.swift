@@ -98,7 +98,7 @@ final class Appearance: @unchecked Sendable {
         squareCover = d.bool(forKey: "appearance.squareCover")
         let dark = UITraitCollection.current.userInterfaceStyle != .light
         systemDark = dark
-        colors = MonoColors(themePalette(id: t, systemDark: dark, accent: ac))
+        colors = MonoColors(Self.palette(id: t, systemDark: dark, accent: ac))
     }
 
     var themeAccent: Color {
@@ -115,7 +115,7 @@ final class Appearance: @unchecked Sendable {
     }
 
     private func resolve() {
-        colors = MonoColors(themePalette(id: theme, systemDark: systemDark, accent: accent))
+        colors = MonoColors(Self.palette(id: theme, systemDark: systemDark, accent: accent))
     }
 }
 

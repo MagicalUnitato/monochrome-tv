@@ -206,7 +206,7 @@ private struct AlbumHeader: View {
                 let side = g.size.width * 0.68
                 Artwork(url: album.artwork, radius: 8, pixels: 900)
                     .frame(width: side, height: side)
-                    .shadow(color: accent.opacity(0.45), radius: 24, y: 8)
+                    .themedShadow(color: accent.opacity(0.45), radius: 24, y: 8)
                     .pullGrow(rest: top + 64)
                     .frame(maxWidth: .infinity)
             }
@@ -571,7 +571,7 @@ private struct PlaylistContent: View {
         VStack(alignment: .leading, spacing: 0) {
             PlaylistCover(playlist: playlist, radius: 6)
                 .frame(width: 200, height: 200)
-                .shadow(color: .black.opacity(0.4), radius: 16, y: 6)
+                .themedShadow(color: .black.opacity(0.4), radius: 16, y: 6)
                 .frame(maxWidth: .infinity)
                 .padding(.bottom, 20)
             Text(playlist.name).mono(.headlineLarge).foregroundStyle(Mono.text)

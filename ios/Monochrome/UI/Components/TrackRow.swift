@@ -69,7 +69,7 @@ struct TrackRow: View {
         }
         .padding(.leading, 20)
         .padding(.trailing, 4)
-        .padding(.vertical, 7)
+        .padding(.vertical, ThemeLook.space(7))
         .contentShape(Rectangle())
         .opacity(playable || selecting ? 1 : 0.4)
         .onTapGesture { if selecting { TrackSelection.shared.toggle(track) } else if playable { onTap() } }

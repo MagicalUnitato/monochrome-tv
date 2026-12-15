@@ -20,11 +20,14 @@ struct AppearanceScreen: View {
                     }
                 }
                 .padding(.horizontal, 20)
+                customThemes(appearance)
                 divider()
-                title("Colors")
-                row("Dynamic colors", "Tint the player and pages with colors from the artwork", isOn: Binding(get: { appearance.dynamicColors }, set: { appearance.dynamicColors = $0; refreshAccent() }))
-                accentPicker(appearance)
-                divider()
+                if appearance.theme != "custom" {
+                    title("Colors")
+                    row("Dynamic colors", "Tint the player and pages with colors from the artwork", isOn: Binding(get: { appearance.dynamicColors }, set: { appearance.dynamicColors = $0; refreshAccent() }))
+                    accentPicker(appearance)
+                    divider()
+                }
                 title("Text size")
                 VStack(alignment: .leading, spacing: 12) {
                     HStack {
@@ -48,13 +51,41 @@ struct AppearanceScreen: View {
                 }
                 .padding(.horizontal, 20)
                 divider()
-                title("Player")
-                row("Square album cover", "Show the cover without rounded corners in the full player", isOn: $appearance.squareCover)
+                if appearance.theme != "custom" {
+                    title("Player")
+                    row("Square album cover", "Show the cover without rounded corners in the full player", isOn: $appearance.squareCover)
+                }
                 Color.clear.frame(height: 24)
             }
         }
         .background(Mono.black)
         .nativeNav("Appearance")
+    }
+
+    private func customThemes(_ appearance: Appearance) -> some View {
+        let store = CustomThemeStore.shared
+        let active = appearance.theme == "custom"
+        return NavigationLink {
+            ThemeStudioScreen()
+        } label: {
+            HStack(spacing: 12) {
+                HStack(spacing: 0) { ForEach(0..<4, id: \.self) { store.active.swatch[$0] } }
+                    .frame(width: 44, height: 28)
+                    .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(active ? Mono.text : Mono.line, lineWidth: active ? 2 : 1))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Custom themes").mono(.titleMedium).foregroundStyle(Mono.text)
+                    Text(active ? "Using \(store.active.name)" : "Create, import and share themes")
+                        .mono(.bodyMedium).foregroundStyle(Mono.muted).lineLimit(1)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(Mono.faint)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressStyle(scale: 0.98))
+        .padding(.horizontal, 20)
+        .padding(.top, 20)
     }
 
     private func accentPicker(_ appearance: Appearance) -> some View {

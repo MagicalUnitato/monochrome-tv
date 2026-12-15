@@ -148,7 +148,7 @@ struct Artwork: View {
                 }
             }
         }
-        .clipShape(circle ? AnyShape(Circle()) : AnyShape(RoundedRectangle(cornerRadius: radius, style: .continuous)))
+        .clipShape(ThemeLook.coverShape(circle: circle, radius: radius))
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
             if image == nil, url != nil { wake += 1 }
         }

@@ -1,5 +1,7 @@
 package st.monochrome.app.ui.podcast
 
+import st.monochrome.app.ui.theme.monoShadow
+import st.monochrome.app.ui.theme.MonoStyle
 import android.os.Build
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -171,7 +173,7 @@ private fun ShowContent(page: PodcastShowPage, loadingMore: Boolean, oldest: Boo
             LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = contentPadding) {
                 item(key = "header") {
                     Box(Modifier.fillMaxWidth()) {
-                        if (Build.VERSION.SDK_INT >= 31) AsyncImage(
+                        if (MonoStyle.blur && Build.VERSION.SDK_INT >= 31) AsyncImage(
                             model = show.image,
                             contentDescription = null,
                             contentScale = ContentScale.Crop,
@@ -188,7 +190,7 @@ private fun ShowContent(page: PodcastShowPage, loadingMore: Boolean, oldest: Boo
                         ) {
                             Artwork(
                                 show.image,
-                                Modifier.fillMaxWidth(0.6f).aspectRatio(1f).shadow(24.dp, spotColor = accent, ambientColor = accent, shape = RoundedCornerShape(8.dp)),
+                                Modifier.fillMaxWidth(0.6f).aspectRatio(1f).monoShadow(24.dp, MonoStyle.artShape(8.dp), accent),
                                 radius = 8.dp,
                             )
                             Spacer(Modifier.height(24.dp))

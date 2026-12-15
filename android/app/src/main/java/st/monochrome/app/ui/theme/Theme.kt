@@ -1,17 +1,24 @@
 package st.monochrome.app.ui.theme
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
 import androidx.compose.ui.unit.sp
 
 object Mono {
@@ -26,6 +33,7 @@ object Mono {
     val DefaultAccent get() = Appearance.colors.accent
     val OnText get() = Appearance.colors.onText
     val Error get() = Appearance.colors.error
+    val Divider get() = if (MonoStyle.borders) Appearance.colors.line else Color.Transparent
 }
 
 val LocalAccent = staticCompositionLocalOf { Mono.DefaultAccent }
@@ -47,7 +55,7 @@ private fun scheme(c: MonoColors) = (if (c.light) lightColorScheme() else darkCo
     surfaceContainerHigh = c.elevated,
     surfaceContainerHighest = c.line,
     outline = c.line,
-    outlineVariant = c.line,
+    outlineVariant = if (MonoStyle.borders) c.line else Color.Transparent,
     secondaryContainer = c.elevated,
     onSecondaryContainer = c.text,
     error = c.error,
@@ -77,16 +85,62 @@ private val type = Typography(
     labelSmall = style(10, FontWeight.Bold, 0.8, 14),
 )
 
+private fun TextStyle.themed(family: FontFamily?, weight: Float): TextStyle {
+    val w = fontWeight?.weight ?: 400
+    return copy(
+        fontFamily = family ?: fontFamily,
+        fontWeight = if (weight == 1f) fontWeight else FontWeight((w * weight).roundToInt().coerceIn(100, 900)),
+    )
+}
+
+private fun typography(body: FontFamily?, display: FontFamily?, weight: Float): Typography {
+    if (body == null && display == null && weight == 1f) return type
+    val head = display ?: body
+    return Typography(
+        displayLarge = type.displayLarge.themed(head, weight),
+        displayMedium = type.displayMedium.themed(head, weight),
+        displaySmall = type.displaySmall.themed(head, weight),
+        headlineLarge = type.headlineLarge.themed(head, weight),
+        headlineMedium = type.headlineMedium.themed(head, weight),
+        headlineSmall = type.headlineSmall.themed(head, weight),
+        titleLarge = type.titleLarge.themed(head, weight),
+        titleMedium = type.titleMedium.themed(body, weight),
+        titleSmall = type.titleSmall.themed(body, weight),
+        bodyLarge = type.bodyLarge.themed(body, weight),
+        bodyMedium = type.bodyMedium.themed(body, weight),
+        bodySmall = type.bodySmall.themed(body, weight),
+        labelLarge = type.labelLarge.themed(body, weight),
+        labelMedium = type.labelMedium.themed(body, weight),
+        labelSmall = type.labelSmall.themed(body, weight),
+    )
+}
+
+private fun shapes(radius: Float): Shapes = if (radius == 1f) Shapes() else Shapes(
+        extraSmall = RoundedCornerShape(4.dp * radius),
+        small = RoundedCornerShape(8.dp * radius),
+        medium = RoundedCornerShape(12.dp * radius),
+        large = RoundedCornerShape(16.dp * radius),
+        extraLarge = RoundedCornerShape(28.dp * radius),
+    )
+
 @Composable
 fun MonoTheme(content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()
     SideEffect { Appearance.updateSystemDark(dark) }
     val colors = Appearance.colors
     val density = LocalDensity.current
-    MaterialTheme(colorScheme = scheme(colors), typography = type) {
+    val body = Appearance.bodyFont
+    val display = Appearance.displayFont
+    val weight = MonoStyle.weight
+    val radius = MonoStyle.radius
+    val borders = MonoStyle.borders
+    val typography = remember(body, display, weight) { typography(body, display, weight) }
+    val shapes = remember(radius) { shapes(radius) }
+    val colorScheme = remember(colors, borders) { scheme(colors) }
+    MaterialTheme(colorScheme = colorScheme, typography = typography, shapes = shapes) {
         androidx.compose.runtime.CompositionLocalProvider(
             androidx.compose.material3.LocalContentColor provides colors.text,
-            LocalDensity provides Density(density.density, density.fontScale * Appearance.fontScale),
+            LocalDensity provides Density(density.density, density.fontScale * Appearance.fontScale * MonoStyle.textScale),
             content = content,
         )
     }

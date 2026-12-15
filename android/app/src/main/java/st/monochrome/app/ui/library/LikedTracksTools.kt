@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.library
 
+import st.monochrome.app.ui.theme.MonoStyle
 import androidx.compose.ui.res.pluralStringResource
 import st.monochrome.app.R
 import androidx.compose.ui.res.stringResource
@@ -93,7 +94,7 @@ fun LikedTracksList(tracks: List<Track>, contentPadding: PaddingValues) {
 
     if (cards) {
         LazyVerticalGrid(
-            GridCells.Adaptive(150.dp),
+            GridCells.Adaptive(MonoStyle.card(150.dp)),
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = contentPadding.calculateBottomPadding() + 16.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp),

@@ -41,7 +41,7 @@ struct SeekBar: View {
                 Capsule().fill(.white.opacity(0.28)).frame(width: w * buffered, height: h)
                 Capsule().fill(.white).frame(width: max(h, w * fraction), height: h)
                 Circle().fill(.white).frame(width: thumb, height: thumb)
-                    .shadow(color: .black.opacity(0.25), radius: 3)
+                    .themedShadow(color: .black.opacity(0.25), radius: 3)
                     .offset(x: w * fraction - thumb / 2)
             }
             .frame(maxHeight: .infinity)
@@ -146,7 +146,7 @@ private struct Popover: View {
         .padding(.vertical, 10)
         .frame(width: 230)
         .background(Color(hex: 0x1A1A1A, alpha: 0.94), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .shadow(color: .black.opacity(0.4), radius: 16, y: 6)
+        .themedShadow(color: .black.opacity(0.4), radius: 16, y: 6)
         .onAppear { shown = true }
     }
 }

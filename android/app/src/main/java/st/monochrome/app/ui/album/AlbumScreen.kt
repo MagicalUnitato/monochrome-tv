@@ -1,5 +1,7 @@
 package st.monochrome.app.ui.album
 
+import st.monochrome.app.ui.theme.monoShadow
+import st.monochrome.app.ui.theme.MonoStyle
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -144,7 +146,7 @@ private fun AlbumContent(page: AlbumPage, contentPadding: PaddingValues) {
             LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = contentPadding) {
                 item {
                     Box(Modifier.fillMaxWidth()) {
-                        if (Build.VERSION.SDK_INT >= 31) AsyncImage(
+                        if (MonoStyle.blur && Build.VERSION.SDK_INT >= 31) AsyncImage(
                             model = album.artwork,
                             contentDescription = null,
                             contentScale = ContentScale.Crop,
@@ -161,7 +163,7 @@ private fun AlbumContent(page: AlbumPage, contentPadding: PaddingValues) {
                         ) {
                             Artwork(
                                 album.artwork,
-                                Modifier.fillMaxWidth(0.68f).aspectRatio(1f).shadow(24.dp, spotColor = accent, ambientColor = accent, shape = RoundedCornerShape(8.dp)),
+                                Modifier.fillMaxWidth(0.68f).aspectRatio(1f).monoShadow(24.dp, MonoStyle.artShape(8.dp), accent),
                                 radius = 8.dp,
                             )
                             Spacer(Modifier.height(24.dp))

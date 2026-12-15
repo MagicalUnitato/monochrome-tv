@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -53,6 +52,10 @@ import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.Artwork
 import st.monochrome.app.ui.theme.LocalAccent
 import st.monochrome.app.ui.theme.Mono
+import st.monochrome.app.ui.theme.MonoStyle
+import st.monochrome.app.ui.theme.PlayerStyle
+import st.monochrome.app.ui.theme.monoGlow
+import androidx.compose.ui.graphics.RectangleShape
 import st.monochrome.app.ui.theme.darken
 
 @Composable
@@ -66,9 +69,13 @@ fun MiniPlayer(onExpand: () -> Unit, modifier: Modifier = Modifier) {
     var dx by remember { mutableFloatStateOf(0f) }
     var dy by remember { mutableFloatStateOf(0f) }
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val style = MonoStyle.player
+    val minimal = style == PlayerStyle.Minimal
+    val shape = if (style == PlayerStyle.Docked) RectangleShape else MonoStyle.shape(10.dp)
 
     Box(
-        modifier.padding(horizontal = 8.dp).fillMaxWidth().height(60.dp).clip(RoundedCornerShape(10.dp))
+        modifier.padding(horizontal = if (style == PlayerStyle.Docked) 0.dp else 8.dp).fillMaxWidth().height(if (minimal) 48.dp else 60.dp)
+            .monoGlow(shape, accent).clip(shape)
             .background(accent.darken(0.78f))
             .pointerInput(rtl) {
                 detectDragGestures(
@@ -89,8 +96,8 @@ fun MiniPlayer(onExpand: () -> Unit, modifier: Modifier = Modifier) {
             .clickable(onClick = onExpand),
     ) {
         Row(Modifier.fillMaxSize().padding(start = 8.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Artwork(track.artwork, Modifier.size(44.dp), radius = 5.dp)
-            Spacer(Modifier.width(12.dp))
+            Artwork(track.artwork, Modifier.size(if (minimal) 34.dp else 44.dp), radius = 5.dp)
+            Spacer(Modifier.width(if (minimal) 10.dp else 12.dp))
             AnimatedContent(
                 track,
                 transitionSpec = { (slideInHorizontally { it / 4 } + fadeIn()) togetherWith (slideOutHorizontally { -it / 4 } + fadeOut()) },
@@ -101,8 +108,9 @@ fun MiniPlayer(onExpand: () -> Unit, modifier: Modifier = Modifier) {
                 Column {
                     Text(t.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     val on = connect.remote?.let { connect.activeName?.let { n -> stringResource(R.string.connect_playing_on_device, n) } ?: stringResource(R.string.connect_playing_on_other_device) }
-                    Text(
-                        state.error?.let { stringResource(it) } ?: on ?: t.artistLine,
+                    val sub = state.error?.let { stringResource(it) } ?: on ?: t.artistLine.takeIf { !minimal }
+                    if (sub != null) Text(
+                        sub,
                         style = MaterialTheme.typography.bodySmall,
                         color = if (state.error != null) MaterialTheme.colorScheme.error else Color.White.copy(alpha = if (on != null) 0.9f else 0.7f),
                         maxLines = 1,

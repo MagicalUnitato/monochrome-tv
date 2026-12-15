@@ -1,5 +1,7 @@
 package st.monochrome.app.ui.track
 
+import st.monochrome.app.ui.theme.monoShadow
+import st.monochrome.app.ui.theme.MonoStyle
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -141,7 +143,7 @@ private fun TrackContent(track: Track, album: AlbumPage?, contentPadding: Paddin
             LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = contentPadding) {
                 item {
                     Box(Modifier.fillMaxWidth()) {
-                        if (Build.VERSION.SDK_INT >= 31) AsyncImage(
+                        if (MonoStyle.blur && Build.VERSION.SDK_INT >= 31) AsyncImage(
                             model = track.artwork,
                             contentDescription = null,
                             contentScale = ContentScale.Crop,
@@ -158,7 +160,7 @@ private fun TrackContent(track: Track, album: AlbumPage?, contentPadding: Paddin
                         ) {
                             Artwork(
                                 track.artwork,
-                                Modifier.fillMaxWidth(0.68f).aspectRatio(1f).shadow(24.dp, spotColor = accent, ambientColor = accent, shape = RoundedCornerShape(8.dp)),
+                                Modifier.fillMaxWidth(0.68f).aspectRatio(1f).monoShadow(24.dp, MonoStyle.artShape(8.dp), accent),
                                 radius = 8.dp,
                             )
                             Spacer(Modifier.height(24.dp))

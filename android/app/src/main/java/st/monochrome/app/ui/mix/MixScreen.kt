@@ -1,5 +1,7 @@
 package st.monochrome.app.ui.mix
 
+import st.monochrome.app.ui.theme.monoShadow
+import st.monochrome.app.ui.theme.MonoStyle
 import st.monochrome.app.i18n.mixTitle
 import st.monochrome.app.i18n.mixSubtitle
 import androidx.compose.ui.platform.LocalResources
@@ -190,7 +192,7 @@ private fun MixContent(id: String, page: MixPage, contentPadding: PaddingValues)
             LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = contentPadding) {
                 item {
                     Box(Modifier.fillMaxWidth()) {
-                        if (Build.VERSION.SDK_INT >= 31) AsyncImage(
+                        if (MonoStyle.blur && Build.VERSION.SDK_INT >= 31) AsyncImage(
                             model = mix.cover,
                             contentDescription = null,
                             contentScale = ContentScale.Crop,
@@ -205,10 +207,10 @@ private fun MixContent(id: String, page: MixPage, contentPadding: PaddingValues)
                             Modifier.fillMaxWidth().statusBarsPadding().padding(top = 64.dp, start = 24.dp, end = 24.dp, bottom = 8.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
-                            val shape = if (mix.kind == "artist") CircleShape else RoundedCornerShape(8.dp)
+                            val shape = if (mix.kind == "artist") CircleShape else MonoStyle.artShape(8.dp)
                             Artwork(
                                 mix.cover,
-                                Modifier.fillMaxWidth(0.68f).aspectRatio(1f).shadow(24.dp, spotColor = accent, ambientColor = accent, shape = shape).clip(shape),
+                                Modifier.fillMaxWidth(0.68f).aspectRatio(1f).monoShadow(24.dp, shape, accent).clip(shape),
                                 radius = 8.dp,
                             )
                             Spacer(Modifier.height(24.dp))

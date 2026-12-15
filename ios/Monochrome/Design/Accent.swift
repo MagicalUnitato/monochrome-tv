@@ -5,12 +5,12 @@ enum AccentExtractor {
     @MainActor private static var cache: [String: Color] = [:]
 
     @MainActor static func cached(_ url: String?) -> Color? {
-        guard Appearance.shared.dynamicColors else { return nil }
+        guard Appearance.shared.artColors else { return nil }
         return url.flatMap { cache[$0] }
     }
 
     @MainActor static func accent(for url: String?) async -> Color {
-        guard let url, Appearance.shared.dynamicColors else { return Mono.defaultAccent }
+        guard let url, Appearance.shared.artColors else { return Mono.defaultAccent }
         if let hit = cache[url] { return hit }
         guard let img = await ImagePipeline.shared.image(url, pixels: 64) else { return Mono.defaultAccent }
         let color = await Task.detached { extract(img) }.value

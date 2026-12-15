@@ -1,5 +1,8 @@
 package st.monochrome.app.ui.components
 
+import st.monochrome.app.ui.theme.monoGlow
+import st.monochrome.app.ui.theme.headingCase
+import st.monochrome.app.ui.theme.MonoStyle
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -83,10 +86,10 @@ fun Album.typeName(): String = stringResource(typeLabelRes)
 @Composable
 fun SectionHeader(title: String, modifier: Modifier = Modifier, action: String? = null, onAction: (() -> Unit)? = null) {
     Row(
-        modifier.fillMaxWidth().padding(start = 20.dp, end = 12.dp, top = 28.dp, bottom = 12.dp),
+        modifier.fillMaxWidth().padding(start = 20.dp, end = 12.dp, top = MonoStyle.space(28.dp), bottom = MonoStyle.space(12.dp)),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+        Text(headingCase(title), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
         if (action != null && onAction != null) {
             TextButton(onClick = onAction) {
                 Text(action, style = MaterialTheme.typography.labelLarge, color = Mono.Muted)
@@ -173,10 +176,10 @@ fun PillButton(
     val bg = if (filled) Mono.Text else Color.Transparent
     val fg = if (filled) Mono.Black else Mono.Text
     Row(
-        modifier.clip(CircleShape)
+        modifier.then(if (filled) Modifier.monoGlow(MonoStyle.pill, bg) else Modifier).clip(MonoStyle.pill)
             .then(if (filled) Modifier.background(bg) else Modifier.background(Mono.Elevated))
             .clickable(onClick = onClick)
-            .padding(horizontal = 18.dp, vertical = 9.dp),
+            .padding(horizontal = 18.dp, vertical = MonoStyle.space(9.dp)),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) {

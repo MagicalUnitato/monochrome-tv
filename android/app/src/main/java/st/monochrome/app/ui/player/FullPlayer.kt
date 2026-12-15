@@ -1,5 +1,7 @@
 package st.monochrome.app.ui.player
 
+import st.monochrome.app.ui.theme.monoShadow
+import st.monochrome.app.ui.theme.MonoStyle
 import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -137,7 +139,6 @@ import st.monochrome.app.R
 import st.monochrome.core.StreamProbe
 import st.monochrome.app.ui.mix.RadioLoadingLabel
 import st.monochrome.app.ui.components.Artwork
-import st.monochrome.app.ui.theme.Appearance
 import st.monochrome.app.ui.theme.LocalAccent
 import st.monochrome.app.ui.theme.darken
 
@@ -372,7 +373,7 @@ private fun ArtPanel(track: Track, state: PlayerState, s: Shared, modifier: Modi
                     .graphicsLayer { translationX = offset.value }
                     .scaledSquare(scale)
                     .shared(s, "art", artRadius)
-                    .shadow(28.dp, RoundedCornerShape(artRadius)),
+                    .monoShadow(28.dp, artShape),
             ) {
                 AnimatedContent(
                     shown,
@@ -383,14 +384,15 @@ private fun ArtPanel(track: Track, state: PlayerState, s: Shared, modifier: Modi
                     },
                     label = "art",
                 ) { t ->
-                    Artwork(t.artwork, Modifier.fillMaxSize(), radius = artRadius)
+                    Artwork(t.artwork, Modifier.fillMaxSize(), shape = artShape)
                 }
             }
         }
     }
 }
 
-private val artRadius get() = if (Appearance.squareCover) 0.dp else 10.dp
+private val artRadius get() = MonoStyle.playerArtRadius(10.dp)
+private val artShape get() = RoundedCornerShape(artRadius)
 
 private fun Modifier.scaledSquare(scale: State<Float>): Modifier = layout { measurable, constraints ->
     val full = minOf(constraints.maxWidth, constraints.maxHeight)
@@ -408,9 +410,9 @@ private fun Neighbor(track: Track, scale: State<Float>, visible: () -> Boolean, 
                 alpha = if (visible()) 1f else 0f
             }
             .scaledSquare(scale)
-            .shadow(20.dp, RoundedCornerShape(artRadius)),
+            .monoShadow(20.dp, artShape),
     ) {
-        Artwork(track.artwork, Modifier.fillMaxSize(), radius = artRadius)
+        Artwork(track.artwork, Modifier.fillMaxSize(), shape = artShape)
     }
 }
 

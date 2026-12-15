@@ -1,5 +1,7 @@
 package st.monochrome.app.ui.home
 
+import st.monochrome.app.ui.theme.headingCase
+import st.monochrome.app.ui.theme.MonoStyle
 import st.monochrome.app.i18n.savedMixTitle
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.foundation.background
@@ -176,7 +178,7 @@ fun HomeScreen(contentPadding: PaddingValues) {
                 Modifier.statusBarsPadding().fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 16.dp, bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(greeting(), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.weight(1f))
+                Text(headingCase(greeting()), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.weight(1f))
                 IconButton(onClick = { mono.openCollection("history") }) { Icon(Icons.Rounded.History, stringResource(R.string.home_history), tint = Mono.Text) }
                 IconButton(onClick = mono.openSettings) { Icon(Icons.Rounded.Settings, stringResource(R.string.home_settings), tint = Mono.Text) }
             }
@@ -289,10 +291,10 @@ internal fun ShelfHeader(
     onAction: () -> Unit = {},
 ) {
     Row(
-        Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 24.dp, bottom = 8.dp).height(40.dp),
+        Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = MonoStyle.space(24.dp), bottom = MonoStyle.space(8.dp)).height(40.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+        Text(headingCase(title), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
         if (icon != null) IconButton(onClick = onAction, enabled = enabled) {
             Icon(icon, description, tint = if (enabled) Mono.Muted else Mono.Faint)
         }
