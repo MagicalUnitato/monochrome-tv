@@ -52,6 +52,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.monoSwitchColors
 import st.monochrome.app.ui.theme.Appearance
@@ -84,8 +85,17 @@ fun AppearanceScreen(contentPadding: PaddingValues) {
         Spacer(Modifier.height(12.dp))
         CustomThemeGallery()
         Line()
+        Heading(stringResource(R.string.appearance_group_community))
+        CommunityThemes()
+        Line()
         Heading(stringResource(R.string.appearance_group_my_themes))
         MyThemes()
+        val user by mono.container.account.user.collectAsStateWithLifecycle()
+        if (user != null) {
+            Line()
+            Heading(stringResource(R.string.appearance_group_published))
+            PublishedThemes()
+        }
         val custom = Appearance.spec != null
         if (custom) {
             Line()

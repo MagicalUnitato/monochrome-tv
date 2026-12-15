@@ -658,34 +658,53 @@
     <string name="appearance_group_my_themes">My themes</string>
     <!-- Appearance settings section header (shown uppercased): editor for the active custom theme. Short. -->
     <string name="appearance_group_editor">Edit theme</string>
-    <!-- Title above the gallery of custom theme presets that can be applied and edited. -->
+    <!-- Title above the list of built-in custom theme presets that can be applied and edited. -->
     <string name="theme_gallery_title">Custom themes</string>
     <!-- Shown when the user has no saved custom themes. -->
-    <string name="theme_my_empty">Themes you save or import show up here</string>
+    <string name="theme_my_empty">Themes you save show up here</string>
+    <!-- Appearance settings section header (shown uppercased): themes shared by other users. Short. -->
+    <string name="appearance_group_community">Community themes</string>
+    <!-- Appearance settings section header (shown uppercased): themes the signed-in user has published. Short. -->
+    <string name="appearance_group_published">Published by you</string>
+    <!-- Label of the search field for community themes. -->
+    <string name="theme_community_search">Search community themes</string>
+    <!-- Sort option for community themes: most installed first. Short. -->
+    <string name="theme_community_popular">Popular</string>
+    <!-- Sort option for community themes: most recently published first. Short. -->
+    <string name="theme_community_newest">Newest</string>
+    <!-- Shown when no community themes match the search, or none exist yet. -->
+    <string name="theme_community_empty">No themes found</string>
+    <!-- Shown when community themes couldn't be loaded. -->
+    <string name="theme_community_error">Couldn\'t load community themes</string>
+    <!-- Button that loads the next page of community themes. Short. -->
+    <string name="theme_community_more">Load more</string>
+    <!-- Button in the theme editor that publishes the theme to community themes. Short. -->
+    <string name="theme_publish">Publish</string>
+    <!-- Button shown instead of Publish when signed out; opens the sign-in screen. Short. -->
+    <string name="theme_publish_sign_in">Sign in to publish</string>
+    <!-- Title of the dialog confirming publishing a theme. %1$s is the theme name. -->
+    <string name="theme_publish_title">Publish “%1$s”?</string>
+    <!-- Body of the dialog confirming publishing a theme. -->
+    <string name="theme_publish_body">Anyone will be able to find and apply it in Community themes. You can unpublish it later.</string>
+    <!-- Toast after a theme is published. %1$s is the theme name. -->
+    <string name="theme_published">Published “%1$s”</string>
+    <!-- Shown when the signed-in user hasn't published any themes. -->
+    <string name="theme_published_empty">Themes you publish show up here</string>
+    <!-- Button and dialog action that removes a published theme from community themes. Short. -->
+    <string name="theme_unpublish">Unpublish</string>
+    <!-- Title of the dialog confirming unpublishing a theme. %1$s is the theme name. -->
+    <string name="theme_unpublish_title">Unpublish “%1$s”?</string>
+    <!-- Body of the dialog confirming unpublishing a theme. -->
+    <string name="theme_unpublish_body">It will be removed from Community themes. People who already applied it keep their copy.</string>
+    <!-- Toast after a theme is unpublished. %1$s is the theme name. -->
+    <string name="theme_unpublished">Unpublished “%1$s”</string>
+    <!-- Install count under a community theme. %1$s is the formatted number. -->
+    <plurals name="theme_installs">
+        <item quantity="one">%1$s install</item>
+        <item quantity="other">%1$s installs</item>
+    </plurals>
     <!-- Author line under a custom theme name. %1$s is the author's name. -->
     <string name="theme_by_author">by %1$s</string>
-    <!-- Button that opens a dialog to import a theme from a code, link or JSON. Short. -->
-    <string name="theme_import">Import</string>
-    <!-- Title of the theme import dialog. -->
-    <string name="theme_import_title">Import theme</string>
-    <!-- Label of the text field where the user pastes a shared theme. -->
-    <string name="theme_import_hint">Theme code, link or JSON</string>
-    <!-- Error shown when the pasted text doesn't contain a valid theme. -->
-    <string name="theme_import_invalid">That isn\'t a valid theme</string>
-    <!-- Button that opens the system share sheet with a link to the current theme. Short. -->
-    <string name="theme_share_link">Share link</string>
-    <!-- Button that copies the current theme's share code (MT1...) to the clipboard. Short. -->
-    <string name="theme_copy_code">Copy code</string>
-    <!-- Button that copies the current theme as JSON to the clipboard. Short. -->
-    <string name="theme_copy_json">Copy JSON</string>
-    <!-- Toast shown after copying a theme code or JSON. -->
-    <string name="theme_copied">Copied to clipboard</string>
-    <!-- Title of the dialog shown when opening a shared theme link. %1$s is the theme name. -->
-    <string name="theme_apply_title">Apply theme “%1$s”?</string>
-    <!-- Body of the dialog shown when opening a shared theme link. -->
-    <string name="theme_apply_body">It will be saved to My themes. You can switch back any time in Appearance.</string>
-    <!-- Button that applies a theme. Short. -->
-    <string name="theme_apply">Apply</string>
     <!-- Toast after applying a theme. %1$s is the theme name. -->
     <string name="theme_applied">Applied “%1$s”</string>
     <!-- Button that saves the theme being edited to the user's list of themes. -->

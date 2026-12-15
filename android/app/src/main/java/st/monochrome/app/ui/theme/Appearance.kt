@@ -81,8 +81,6 @@ object Appearance {
         private set
     var saved by mutableStateOf<List<ThemeSpec>>(emptyList())
         private set
-    var pending by mutableStateOf<ThemeSpec?>(null)
-        private set
     var bodyFont by mutableStateOf<FontFamily?>(null)
         private set
     var displayFont by mutableStateOf<FontFamily?>(null)
@@ -139,21 +137,6 @@ object Appearance {
     fun deleteTheme(input: ThemeSpec) {
         saved = saved.filter { it.name != input.name }
         persistSaved()
-    }
-
-    fun offer(text: String): Boolean {
-        if (!text.contains("MT1.")) return false
-        val decoded = runCatching { themeDecode(text) }.getOrNull() ?: return false
-        pending = decoded
-        return true
-    }
-
-    fun resolvePending(accept: Boolean) {
-        val p = pending ?: return
-        pending = null
-        if (!accept) return
-        saveTheme(p)
-        applyCustom(p)
     }
 
     private fun persistSaved() {

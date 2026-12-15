@@ -17,7 +17,6 @@ import kotlinx.coroutines.launch
 import st.monochrome.app.data.ScrobbleHook
 import st.monochrome.app.playback.PlayerConnection
 import st.monochrome.app.ui.MonoRoot
-import st.monochrome.app.ui.theme.Appearance
 import st.monochrome.app.ui.theme.MonoTheme
 
 class MainViewModel(app: Application) : AndroidViewModel(app) {
@@ -64,7 +63,6 @@ class MainActivity : AppCompatActivity() {
         intent.data = null
         if (vm.container.account.handleCallback(uri)) return
         if (ScrobbleHook.handleCallback(uri)) return
-        if (Appearance.offer(uri.toString())) return
         vm.container.menu.open(uri.toString())
     }
 

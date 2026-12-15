@@ -703,6 +703,14 @@ public protocol AccountProtocol: AnyObject, Sendable {
     
     func updateProfile(fields: [String: String]) async throws 
     
+    func communityThemes(query: String, sort: CommunitySort, page: UInt32, mine: Bool) async throws  -> CommunityThemePage
+    
+    func countThemeInstall(id: String) async 
+    
+    func publishTheme(spec: ThemeSpec, description: String) async throws 
+    
+    func unpublishTheme(id: String) async throws 
+    
     func publicProfile(username: String) async throws  -> PublicProfile?
     
     func saveProfile(profile: Profile) async throws 
@@ -918,6 +926,71 @@ open func updateProfile(fields: [String: String])async throws   {
             rustFutureFunc: {
                 uniffi_mono_core_fn_method_account_update_profile(
                         self.uniffiCloneHandle(),FfiConverterDictionaryStringString.lower(fields)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_void,
+            completeFunc: ffi_mono_core_rust_future_complete_void,
+            freeFunc: ffi_mono_core_rust_future_free_void,
+            liftFunc: { $0 },
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+open func communityThemes(query: String, sort: CommunitySort, page: UInt32, mine: Bool)async throws  -> CommunityThemePage  {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_account_community_themes(
+                        self.uniffiCloneHandle(),FfiConverterString.lower(query),FfiConverterTypeCommunitySort_lower(sort),FfiConverterUInt32.lower(page),FfiConverterBool.lower(mine)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_rust_buffer,
+            completeFunc: ffi_mono_core_rust_future_complete_rust_buffer,
+            freeFunc: ffi_mono_core_rust_future_free_rust_buffer,
+            liftFunc: FfiConverterTypeCommunityThemePage_lift,
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+open func countThemeInstall(id: String)async   {
+    return
+        try!  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_account_count_theme_install(
+                        self.uniffiCloneHandle(),FfiConverterString.lower(id)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_void,
+            completeFunc: ffi_mono_core_rust_future_complete_void,
+            freeFunc: ffi_mono_core_rust_future_free_void,
+            liftFunc: { $0 },
+            errorHandler: nil
+            
+        )
+}
+    
+open func publishTheme(spec: ThemeSpec, description: String)async throws   {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_account_publish_theme(
+                        self.uniffiCloneHandle(),FfiConverterTypeThemeSpec_lower(spec),FfiConverterString.lower(description)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_void,
+            completeFunc: ffi_mono_core_rust_future_complete_void,
+            freeFunc: ffi_mono_core_rust_future_free_void,
+            liftFunc: { $0 },
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+open func unpublishTheme(id: String)async throws   {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_account_unpublish_theme(
+                        self.uniffiCloneHandle(),FfiConverterString.lower(id)
                 )
             },
             pollFunc: ffi_mono_core_rust_future_poll_void,
@@ -8688,6 +8761,134 @@ public func FfiConverterTypeCatalogPlaylist_lift(_ buf: RustBuffer) throws -> Ca
 }
 
 
+public struct CommunityTheme: Equatable, Hashable {
+    public var id: String
+    public var name: String
+    public var author: String
+    public var description: String
+    public var installs: UInt64
+    public var spec: ThemeSpec
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, name: String, author: String, description: String, installs: UInt64, spec: ThemeSpec) {
+        self.id = id
+        self.name = name
+        self.author = author
+        self.description = description
+        self.installs = installs
+        self.spec = spec
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension CommunityTheme: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeCommunityTheme: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> CommunityTheme {
+        return
+            try CommunityTheme(
+                id: FfiConverterString.read(from: &buf), 
+                name: FfiConverterString.read(from: &buf), 
+                author: FfiConverterString.read(from: &buf), 
+                description: FfiConverterString.read(from: &buf), 
+                installs: FfiConverterUInt64.read(from: &buf), 
+                spec: FfiConverterTypeThemeSpec.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: CommunityTheme, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterString.write(value.author, into: &buf)
+        FfiConverterString.write(value.description, into: &buf)
+        FfiConverterUInt64.write(value.installs, into: &buf)
+        FfiConverterTypeThemeSpec.write(value.spec, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeCommunityTheme_lift(_ buf: RustBuffer) throws -> CommunityTheme {
+    return try FfiConverterTypeCommunityTheme.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeCommunityTheme_lower(_ value: CommunityTheme) -> RustBuffer {
+    return FfiConverterTypeCommunityTheme.lower(value)
+}
+
+
+public struct CommunityThemePage: Equatable, Hashable {
+    public var items: [CommunityTheme]
+    public var page: UInt32
+    public var more: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(items: [CommunityTheme], page: UInt32, more: Bool) {
+        self.items = items
+        self.page = page
+        self.more = more
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension CommunityThemePage: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeCommunityThemePage: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> CommunityThemePage {
+        return
+            try CommunityThemePage(
+                items: FfiConverterSequenceTypeCommunityTheme.read(from: &buf), 
+                page: FfiConverterUInt32.read(from: &buf), 
+                more: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: CommunityThemePage, into buf: inout [UInt8]) {
+        FfiConverterSequenceTypeCommunityTheme.write(value.items, into: &buf)
+        FfiConverterUInt32.write(value.page, into: &buf)
+        FfiConverterBool.write(value.more, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeCommunityThemePage_lift(_ buf: RustBuffer) throws -> CommunityThemePage {
+    return try FfiConverterTypeCommunityThemePage.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeCommunityThemePage_lower(_ value: CommunityThemePage) -> RustBuffer {
+    return FfiConverterTypeCommunityThemePage.lower(value)
+}
+
+
 public struct ConnectDevice: Equatable, Hashable {
     public var id: String
     public var name: String
@@ -14054,6 +14255,72 @@ public func FfiConverterTypeChallengeState_lift(_ buf: RustBuffer) throws -> Cha
 
 
 
+
+public enum CommunitySort: Equatable, Hashable {
+    
+    case popular
+    case newest
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension CommunitySort: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeCommunitySort: FfiConverterRustBuffer {
+    typealias SwiftType = CommunitySort
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> CommunitySort {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+        
+        case 1: return .popular
+        
+        case 2: return .newest
+        
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: CommunitySort, into buf: inout [UInt8]) {
+        switch value {
+        
+        
+        case .popular:
+            writeInt(&buf, Int32(1))
+        
+        
+        case .newest:
+            writeInt(&buf, Int32(2))
+        
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeCommunitySort_lift(_ buf: RustBuffer) throws -> CommunitySort {
+    return try FfiConverterTypeCommunitySort.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeCommunitySort_lower(_ value: CommunitySort) -> RustBuffer {
+    return FfiConverterTypeCommunitySort.lower(value)
+}
+
+
+
 public 
 enum CoreError: Swift.Error, Equatable, Hashable, Foundation.LocalizedError {
 
@@ -16576,6 +16843,31 @@ fileprivate struct FfiConverterSequenceTypeCatalogPlaylist: FfiConverterRustBuff
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeCommunityTheme: FfiConverterRustBuffer {
+    typealias SwiftType = [CommunityTheme]
+
+    public static func write(_ value: [CommunityTheme], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeCommunityTheme.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [CommunityTheme] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [CommunityTheme]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeCommunityTheme.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeConnectDevice: FfiConverterRustBuffer {
     typealias SwiftType = [ConnectDevice]
 
@@ -17891,14 +18183,6 @@ public func themeEncode(spec: ThemeSpec) -> String  {
     )
 })
 }
-public func themeLink(spec: ThemeSpec) -> String  {
-    return try!  FfiConverterString.lift(try! rustCall() {
-        uniffiCallStatus in
-    uniffi_mono_core_fn_func_theme_link(
-        FfiConverterTypeThemeSpec_lower(spec),uniffiCallStatus
-    )
-})
-}
 public func themePresets() -> [ThemeSpec]  {
     return try!  FfiConverterSequenceTypeThemeSpec.lift(try! rustCall() {
         uniffiCallStatus in
@@ -17910,14 +18194,6 @@ public func themeSpecPalette(spec: ThemeSpec) -> ThemePalette  {
     return try!  FfiConverterTypeThemePalette_lift(try! rustCall() {
         uniffiCallStatus in
     uniffi_mono_core_fn_func_theme_spec_palette(
-        FfiConverterTypeThemeSpec_lower(spec),uniffiCallStatus
-    )
-})
-}
-public func themeToJson(spec: ThemeSpec) -> String  {
-    return try!  FfiConverterString.lift(try! rustCall() {
-        uniffiCallStatus in
-    uniffi_mono_core_fn_func_theme_to_json(
         FfiConverterTypeThemeSpec_lower(spec),uniffiCallStatus
     )
 })
@@ -18090,16 +18366,10 @@ private let initializationResult: InitializationResult = {
     if (uniffi_mono_core_checksum_func_theme_encode() != 10179) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_mono_core_checksum_func_theme_link() != 3235) {
-        return InitializationResult.apiChecksumMismatch
-    }
     if (uniffi_mono_core_checksum_func_theme_presets() != 19541) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_func_theme_spec_palette() != 31110) {
-        return InitializationResult.apiChecksumMismatch
-    }
-    if (uniffi_mono_core_checksum_func_theme_to_json() != 16214) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_func_theme_validate() != 19921) {
@@ -18310,6 +18580,18 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_account_update_profile() != 48183) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_account_community_themes() != 58076) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_account_count_theme_install() != 5613) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_account_publish_theme() != 43760) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_account_unpublish_theme() != 9604) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_account_public_profile() != 55942) {

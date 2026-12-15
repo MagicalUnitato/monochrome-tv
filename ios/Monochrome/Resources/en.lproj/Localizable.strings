@@ -2588,56 +2588,74 @@
 /* Button that loads more episodes of a podcast. Used in PodcastScreens. */
 "Load more episodes" = "Load more episodes";
 
-/* Settings row and screen title for creating, importing and sharing custom themes. Used in AppearanceScreen, ThemeStudio. */
+/* Settings row and screen title for creating custom themes and browsing community themes. Used in AppearanceScreen, ThemeStudio. */
 "Custom themes" = "Custom themes";
 
 /* Subtitle of the Custom themes row in Appearance settings. Used in AppearanceScreen. */
-"Create, import and share themes" = "Create, import and share themes";
+"Create themes or find community ones" = "Create themes or find community ones";
 
 /* Subtitle of the Custom themes row; %@ is the active custom theme's name. Used in AppearanceScreen. */
 "Using %@" = "Using %@";
 
-/* Menu button with copy options. Short. Used in ThemeStudio. */
-"Copy" = "Copy";
-
-/* Menu item that copies the theme's MT1 share code. Used in ThemeStudio. */
-"Copy theme code" = "Copy theme code";
-
-/* Menu item that copies a monochrome.st link to the theme. Used in ThemeStudio. */
-"Copy theme link" = "Copy theme link";
-
-/* Menu item that copies the theme as JSON. Keep 'JSON'. Used in ThemeStudio. */
-"Copy JSON" = "Copy JSON";
-
-/* Toast after copying a theme code. Used in ThemeStudio. */
-"Theme code copied" = "Theme code copied";
-
-/* Toast after copying a theme link. Used in ThemeStudio. */
-"Theme link copied" = "Theme link copied";
-
-/* Toast after copying theme JSON. Used in ThemeStudio. */
-"Theme JSON copied" = "Theme JSON copied";
-
-/* Title and button for importing a theme from a code, link or JSON. Used in ThemeStudio. */
-"Import theme" = "Import theme";
-
-/* Toast after a theme was imported. Used in ThemeStudio. */
-"Theme imported" = "Theme imported";
-
-/* Hint in the theme import sheet. Keep 'MT1.…' unchanged. Used in ThemeStudio. */
-"Paste a theme code (MT1.…), a theme link or theme JSON." = "Paste a theme code (MT1.…), a theme link or theme JSON.";
-
-/* Error when the pasted text is not a theme. Used in ThemeStudio. */
-"That isn't a valid theme." = "That isn't a valid theme.";
-
 /* Section title: built-in example themes. Short. Used in ThemeStudio. */
 "Gallery" = "Gallery";
 
-/* Section title: themes the user saved or imported. Short. Used in ThemeStudio. */
+/* Section title: themes the user saved. Short. Used in ThemeStudio. */
 "My themes" = "My themes";
 
 /* Empty state of the My themes section. Used in ThemeStudio. */
-"Themes you save or import appear here." = "Themes you save or import appear here.";
+"Themes you save appear here." = "Themes you save appear here.";
+
+/* Section title: themes shared by other users. Short. Used in ThemeStudio. */
+"Community themes" = "Community themes";
+
+/* Placeholder of the community themes search field. Used in ThemeStudio. */
+"Search community themes" = "Search community themes";
+
+/* Sort option for community themes: most recently published first. Short. Used in ThemeStudio. */
+"Newest" = "Newest";
+
+/* Shown when no community themes match the search, or none exist yet. Used in ThemeStudio. */
+"No themes found" = "No themes found";
+
+/* Shown when community themes couldn't be loaded. Used in ThemeStudio. */
+"Couldn't load community themes" = "Couldn't load community themes";
+
+/* Toast after applying a community theme; %@ is the theme name. Used in ThemeStudio. */
+"Applied “%@”" = "Applied “%@”";
+
+/* Section title: themes the signed-in user has published. Short. Used in ThemeStudio. */
+"Published by you" = "Published by you";
+
+/* Empty state of the Published by you section. Used in ThemeStudio. */
+"Themes you publish appear here." = "Themes you publish appear here.";
+
+/* Button and alert action that publishes the edited theme to Community themes. Short. Used in ThemeStudio. */
+"Publish" = "Publish";
+
+/* Button shown instead of Publish when signed out; opens sign in. Used in ThemeStudio. */
+"Sign in to publish" = "Sign in to publish";
+
+/* Alert title confirming publishing a theme; %@ is the theme name. Used in ThemeStudio. */
+"Publish “%@”?" = "Publish “%@”?";
+
+/* Alert message confirming publishing a theme. Used in ThemeStudio. */
+"Anyone will be able to find and apply it in Community themes. You can unpublish it later." = "Anyone will be able to find and apply it in Community themes. You can unpublish it later.";
+
+/* Toast after publishing a theme; %@ is the theme name. Used in ThemeStudio. */
+"Published “%@”" = "Published “%@”";
+
+/* Button, alert action and VoiceOver label that removes a published theme from Community themes. Short. Used in ThemeStudio. */
+"Unpublish" = "Unpublish";
+
+/* Alert title confirming unpublishing a theme; %@ is the theme name. Used in ThemeStudio. */
+"Unpublish “%@”?" = "Unpublish “%@”?";
+
+/* Alert message confirming unpublishing a theme. Used in ThemeStudio. */
+"It will be removed from Community themes. People who already applied it keep their copy." = "It will be removed from Community themes. People who already applied it keep their copy.";
+
+/* Toast after unpublishing a theme; %@ is the theme name. Used in ThemeStudio. */
+"Unpublished “%@”" = "Unpublished “%@”";
 
 /* VoiceOver label for the button that deletes a saved theme. Used in ThemeStudio. */
 "Delete theme" = "Delete theme";
@@ -2795,14 +2813,3 @@
 /* Button and toast: save the edited theme to the user's list. Used in ThemeStudio. */
 "Save to My themes" = "Save to My themes";
 
-/* Alert title when opening a theme link; %@ is the theme name. Used in ThemeStudio. */
-"Apply theme “%@”?" = "Apply theme “%@”?";
-
-/* Alert button that applies a theme. Short. Used in ThemeStudio. */
-"Apply" = "Apply";
-
-/* Alert message when opening a theme link. Used in ThemeStudio. */
-"It will be saved to My themes." = "It will be saved to My themes.";
-
-/* Alert message when opening a theme link; %@ is the theme author. Used in ThemeStudio. */
-"By %@. It will be saved to My themes." = "By %@. It will be saved to My themes.";

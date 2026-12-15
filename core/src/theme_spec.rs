@@ -226,7 +226,7 @@ pub fn validate(input: &Value) -> ThemeSpec {
     }
 }
 
-fn revalidate(spec: &ThemeSpec) -> ThemeSpec {
+pub(crate) fn revalidate(spec: &ThemeSpec) -> ThemeSpec {
     validate(&serde_json::to_value(spec).unwrap_or(Value::Null))
 }
 
@@ -293,16 +293,6 @@ pub fn theme_validate(spec: ThemeSpec) -> ThemeSpec {
 #[uniffi::export]
 pub fn theme_default() -> ThemeSpec {
     validate(&Value::Null)
-}
-
-#[uniffi::export]
-pub fn theme_to_json(spec: ThemeSpec) -> String {
-    serde_json::to_string_pretty(&revalidate(&spec)).unwrap_or_default()
-}
-
-#[uniffi::export]
-pub fn theme_link(spec: ThemeSpec) -> String {
-    format!("https://monochrome.st/settings#theme={}", theme_encode(spec))
 }
 
 #[uniffi::export]

@@ -75,7 +75,7 @@ struct AppearanceScreen: View {
                     .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(active ? Mono.text : Mono.line, lineWidth: active ? 2 : 1))
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Custom themes").mono(.titleMedium).foregroundStyle(Mono.text)
-                    Text(active ? "Using \(store.active.name)" : "Create, import and share themes")
+                    Text(active ? "Using \(store.active.name)" : "Create themes or find community ones")
                         .mono(.bodyMedium).foregroundStyle(Mono.muted).lineLimit(1)
                 }
                 Spacer(minLength: 0)

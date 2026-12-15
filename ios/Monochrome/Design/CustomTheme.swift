@@ -19,7 +19,6 @@ final class CustomThemeStore: @unchecked Sendable {
     private(set) var active: ThemeSpec
     private(set) var saved: [ThemeSpec]
     private(set) var fontNames: [String: String] = [:]
-    var pending: ThemeSpec?
 
     private init() {
         let d = UserDefaults.standard
@@ -34,10 +33,6 @@ final class CustomThemeStore: @unchecked Sendable {
         if !active.effects.borders { p.line = p.background }
         return p
     }
-
-    var code: String { themeEncode(spec: active) }
-    var link: String { themeLink(spec: active) }
-    var json: String { themeToJson(spec: active) }
 
     func apply(_ spec: ThemeSpec) {
         active = themeValidate(spec: spec)
@@ -67,22 +62,6 @@ final class CustomThemeStore: @unchecked Sendable {
     func delete(_ spec: ThemeSpec) {
         saved.removeAll { $0 == spec }
         persistSaved()
-    }
-
-    func decode(_ text: String) -> ThemeSpec? {
-        themeDecode(input: text)
-    }
-
-    func install(_ spec: ThemeSpec) {
-        save(spec)
-        apply(spec)
-    }
-
-    @discardableResult
-    func offer(_ text: String) -> Bool {
-        guard text.contains("theme=MT1."), let spec = themeDecode(input: text) else { return false }
-        pending = spec
-        return true
     }
 
     private func persistSaved() {

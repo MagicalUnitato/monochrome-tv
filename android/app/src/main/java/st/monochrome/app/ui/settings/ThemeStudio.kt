@@ -1,6 +1,5 @@
 package st.monochrome.app.ui.settings
 
-import android.content.ClipboardManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -10,8 +9,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -43,10 +40,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -58,19 +53,27 @@ import st.monochrome.app.R
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.MonoTextField
 import st.monochrome.app.ui.components.PillButton
-import st.monochrome.app.ui.components.copyLink
 import st.monochrome.app.ui.components.monoSwitchColors
-import st.monochrome.app.ui.components.shareLink
 import st.monochrome.app.ui.theme.Appearance
 import st.monochrome.app.ui.theme.Mono
 import st.monochrome.core.ThemeColors
 import st.monochrome.core.ThemeSpec
-import st.monochrome.core.themeDecode
 import st.monochrome.core.themeDefault
-import st.monochrome.core.themeEncode
-import st.monochrome.core.themeLink
 import st.monochrome.core.themePresets
-import st.monochrome.core.themeToJson
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.semantics.selected
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
+import st.monochrome.app.ui.components.ConfirmDialog
+import st.monochrome.core.CommunityTheme
+import java.text.NumberFormat
 import kotlin.math.roundToInt
 
 private val presets: List<ThemeSpec> by lazy { themePresets() }
@@ -90,155 +93,302 @@ private fun step(v: Float, by: Float) = (v / by).roundToInt() * by
 @Composable
 fun CustomThemeGallery() {
     val active = Appearance.spec
-    val tiles = presets + listOf(Appearance.custom?.takeIf { c -> presets.none { it == c } } ?: themeDefault())
-    Column(Modifier.padding(horizontal = 20.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(stringResource(R.string.theme_gallery_title), style = MaterialTheme.typography.titleMedium)
-        tiles.chunked(3).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                row.forEach { t ->
-                    SpecTile(t, active != null && active == t, Modifier.weight(1f)) { Appearance.applyCustom(t) }
-                }
-                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
-            }
+    val items = presets + listOf(Appearance.custom?.takeIf { c -> presets.none { it == c } } ?: themeDefault())
+    Column(Modifier.padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(stringResource(R.string.theme_gallery_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 20.dp))
+        Row(
+            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            items.forEach { t -> SpecChip(t, active != null && active == t) { Appearance.applyCustom(t) } }
         }
     }
 }
 
 @Composable
-private fun SpecTile(spec: ThemeSpec, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val bg = hexColor(spec.colors.background)
-    val fg = hexColor(spec.colors.text)
-    val accent = hexColor(spec.colors.accent)
-    val surface = hexColor(spec.colors.surface2)
-    val shape = RoundedCornerShape(12.dp)
-    Column(modifier.clip(shape).clickable(onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(
-            Modifier.fillMaxWidth().aspectRatio(1.3f).clip(shape)
-                .border(if (selected) 2.dp else 1.dp, if (selected) Mono.Text else Mono.Line, shape),
-        ) {
-            Column(Modifier.fillMaxSize().background(bg).padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Box(Modifier.size(14.dp).clip(CircleShape).background(accent))
-                    Box(Modifier.size(14.dp).clip(CircleShape).background(surface))
-                }
-                Box(Modifier.fillMaxWidth(0.8f).height(5.dp).clip(CircleShape).background(fg))
-                Box(Modifier.fillMaxWidth(0.5f).height(5.dp).clip(CircleShape).background(fg.copy(alpha = 0.5f)))
-            }
-        }
+private fun SpecChip(spec: ThemeSpec, selected: Boolean, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(14.dp)
+    Column(
+        Modifier.clip(shape).background(if (selected) Mono.Text else Mono.Elevated).clickable(onClick = onClick)
+            .semantics { this.selected = selected }
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+    ) {
         Text(
             spec.name,
-            style = MaterialTheme.typography.labelMedium,
-            color = if (selected) Mono.Text else Mono.Muted,
+            style = MaterialTheme.typography.labelLarge,
+            color = if (selected) Mono.Black else Mono.Text,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(vertical = 6.dp),
+        )
+        if (spec.author.isNotBlank()) Text(
+            stringResource(R.string.theme_by_author, spec.author),
+            style = MaterialTheme.typography.labelSmall,
+            color = if (selected) Mono.Black.copy(alpha = 0.7f) else Mono.Muted,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }
 
 @Composable
 fun MyThemes() {
-    val mono = LocalMono.current
-    val context = LocalContext.current
-    var importing by remember { mutableStateOf(false) }
     val active = Appearance.spec
     Column(Modifier.fillMaxWidth()) {
-        if (Appearance.saved.isEmpty()) Text(
-            stringResource(R.string.theme_my_empty),
-            style = MaterialTheme.typography.bodyMedium,
-            color = Mono.Muted,
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp),
-        )
+        if (Appearance.saved.isEmpty()) EmptyLine(stringResource(R.string.theme_my_empty))
         Appearance.saved.forEach { t ->
-            Row(
-                Modifier.fillMaxWidth().clickable { Appearance.applyCustom(t) }.padding(start = 20.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(
-                    Modifier.size(36.dp).clip(CircleShape).background(
-                        Brush.linearGradient(listOf(hexColor(t.colors.background), hexColor(t.colors.background), hexColor(t.colors.accent), hexColor(t.colors.accent))),
-                    ).border(1.dp, Mono.Line, CircleShape),
-                )
-                Spacer(Modifier.width(14.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(t.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    if (t.author.isNotBlank()) Text(
-                        stringResource(R.string.theme_by_author, t.author),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Mono.Muted,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                if (active == t) Icon(Icons.Rounded.Check, null, tint = Mono.Text, modifier = Modifier.size(20.dp))
+            ThemeRow(t.name, t.author.takeIf { it.isNotBlank() }?.let { stringResource(R.string.theme_by_author, it) }, active == t, { Appearance.applyCustom(t) }) {
                 IconButton(onClick = { Appearance.deleteTheme(t) }) {
                     Icon(Icons.Rounded.Delete, stringResource(R.string.action_delete), tint = Mono.Muted)
                 }
             }
         }
-        Row(
-            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 10.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            PillButton(stringResource(R.string.theme_import)) { importing = true }
-            if (active != null) {
-                PillButton(stringResource(R.string.theme_share_link)) { shareLink(context, themeLink(active)) }
-                PillButton(stringResource(R.string.theme_copy_code)) {
-                    copyLink(context, themeEncode(active))
-                    mono.toast(mono.str(R.string.theme_copied))
+    }
+}
+
+@Composable
+private fun ThemeRow(title: String, subtitle: String?, selected: Boolean, onClick: () -> Unit, trailing: @Composable () -> Unit = {}) {
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = onClick).semantics { this.selected = selected }
+            .padding(start = 20.dp, end = 8.dp, top = 4.dp, bottom = 4.dp).heightIn(min = 48.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = Mono.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        if (selected) Icon(Icons.Rounded.Check, null, tint = Mono.Text, modifier = Modifier.padding(horizontal = 8.dp).size(20.dp))
+        trailing()
+    }
+}
+
+@Composable
+private fun EmptyLine(text: String) {
+    Text(text, style = MaterialTheme.typography.bodyMedium, color = Mono.Muted, modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp))
+}
+
+object Community {
+    var revision by mutableIntStateOf(0)
+        private set
+    private val counted = mutableSetOf<String>()
+
+    fun changed() {
+        revision++
+    }
+
+    fun countOnce(id: String): Boolean = counted.add(id)
+}
+
+private suspend fun <T> attempt(block: suspend () -> T): Result<T> = try {
+    Result.success(block())
+} catch (e: CancellationException) {
+    throw e
+} catch (e: Exception) {
+    Result.failure(e)
+}
+
+@Composable
+private fun communitySubtitle(t: CommunityTheme): String {
+    val count = NumberFormat.getIntegerInstance(LocalConfiguration.current.locales[0]).format(t.installs.toLong())
+    val installs = pluralStringResource(R.plurals.theme_installs, t.installs.coerceAtMost(Int.MAX_VALUE.toULong()).toInt(), count)
+    return if (t.author.isBlank()) installs else stringResource(R.string.theme_by_author, t.author) + " · " + installs
+}
+
+@Composable
+fun CommunityThemes() {
+    val mono = LocalMono.current
+    val scope = rememberCoroutineScope()
+    val account = mono.container.account
+    var query by rememberSaveable { mutableStateOf("") }
+    var popular by rememberSaveable { mutableStateOf(true) }
+    var items by remember { mutableStateOf<List<CommunityTheme>>(emptyList()) }
+    var page by remember { mutableIntStateOf(1) }
+    var more by remember { mutableStateOf(false) }
+    var loading by remember { mutableStateOf(true) }
+    var loadingMore by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+    var retry by remember { mutableIntStateOf(0) }
+    val active = Appearance.spec
+    LaunchedEffect(query, popular, retry, Community.revision) {
+        if (query.isNotBlank()) delay(350)
+        loading = true
+        error = null
+        attempt { account.communityThemes(query, popular, 1) }
+            .onSuccess { r ->
+                items = r.items
+                page = r.page.toInt()
+                more = r.more
+            }
+            .onFailure { e ->
+                items = emptyList()
+                more = false
+                error = e.message?.let(mono::core) ?: mono.str(R.string.theme_community_error)
+            }
+        loading = false
+    }
+    Column(Modifier.fillMaxWidth()) {
+        MonoTextField(
+            value = query,
+            onValueChange = { query = it.take(60) },
+            label = stringResource(R.string.theme_community_search),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+        )
+        Row(Modifier.padding(horizontal = 20.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SortChip(stringResource(R.string.theme_community_popular), popular) { popular = true }
+            SortChip(stringResource(R.string.theme_community_newest), !popular) { popular = false }
+        }
+        when {
+            loading && items.isEmpty() -> Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator(color = Mono.Muted, strokeWidth = 2.dp, modifier = Modifier.size(24.dp))
+            }
+            error != null -> Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.theme_community_error), style = MaterialTheme.typography.bodyMedium)
+                    Text(error.orEmpty(), style = MaterialTheme.typography.bodySmall, color = Mono.Muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
-                PillButton(stringResource(R.string.theme_copy_json)) {
-                    copyLink(context, themeToJson(active))
-                    mono.toast(mono.str(R.string.theme_copied))
+                TextButton(onClick = { retry++ }) { Text(stringResource(R.string.action_retry), color = Mono.Text) }
+            }
+            items.isEmpty() -> EmptyLine(stringResource(R.string.theme_community_empty))
+        }
+        items.forEach { t ->
+            ThemeRow(t.name, communitySubtitle(t), active != null && active == t.spec, {
+                Appearance.applyCustom(t.spec)
+                mono.toast(mono.str(R.string.theme_applied, t.name))
+                if (Community.countOnce(t.id)) scope.launch { attempt { account.countThemeInstall(t.id) } }
+            })
+        }
+        if (more && error == null) {
+            Box(Modifier.fillMaxWidth().padding(top = 6.dp), contentAlignment = Alignment.Center) {
+                if (loadingMore) {
+                    CircularProgressIndicator(color = Mono.Muted, strokeWidth = 2.dp, modifier = Modifier.size(24.dp))
+                } else {
+                    PillButton(stringResource(R.string.theme_community_more)) {
+                        loadingMore = true
+                        scope.launch {
+                            attempt { account.communityThemes(query, popular, page + 1) }
+                                .onSuccess { r ->
+                                    val seen = items.map { it.id }.toSet()
+                                    items = items + r.items.filter { it.id !in seen }
+                                    page = r.page.toInt()
+                                    more = r.more
+                                }
+                                .onFailure { e -> mono.toast(e.message?.let(mono::core) ?: mono.str(R.string.theme_community_error)) }
+                            loadingMore = false
+                        }
+                    }
                 }
             }
         }
     }
-    if (importing) ImportDialog { importing = false }
 }
 
 @Composable
-private fun ImportDialog(onDismiss: () -> Unit) {
+private fun SortChip(label: String, on: Boolean, onClick: () -> Unit) {
+    Text(
+        label,
+        style = MaterialTheme.typography.labelLarge,
+        color = if (on) Mono.Black else Mono.Text,
+        modifier = Modifier.clip(CircleShape).background(if (on) Mono.Text else Mono.Elevated)
+            .clickable(onClick = onClick).semantics { selected = on }.padding(horizontal = 16.dp, vertical = 8.dp),
+    )
+}
+
+@Composable
+fun PublishedThemes() {
     val mono = LocalMono.current
-    val context = LocalContext.current
-    var text by remember {
-        val clip = runCatching {
-            context.getSystemService(ClipboardManager::class.java)?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(context)?.toString()
-        }.getOrNull()
-        mutableStateOf(clip?.takeIf { it.contains("MT1.") }?.trim().orEmpty())
+    val scope = rememberCoroutineScope()
+    val account = mono.container.account
+    var items by remember { mutableStateOf<List<CommunityTheme>?>(null) }
+    var error by remember { mutableStateOf<String?>(null) }
+    var retry by remember { mutableIntStateOf(0) }
+    var removing by remember { mutableStateOf<CommunityTheme?>(null) }
+    val active = Appearance.spec
+    LaunchedEffect(retry, Community.revision) {
+        error = null
+        val all = mutableListOf<CommunityTheme>()
+        var page = 1
+        attempt {
+            while (true) {
+                val r = account.communityThemes("", false, page, mine = true)
+                all += r.items
+                if (!r.more || page >= 10) break
+                page++
+            }
+        }.onSuccess { items = all }
+            .onFailure { e -> error = e.message?.let(mono::core) ?: mono.str(R.string.theme_community_error) }
     }
-    var invalid by remember { mutableStateOf(false) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = Mono.Raised,
-        titleContentColor = Mono.Text,
-        textContentColor = Mono.Muted,
-        title = { Text(stringResource(R.string.theme_import_title)) },
-        text = {
-            MonoTextField(
-                value = text,
-                onValueChange = { text = it; invalid = false },
-                label = stringResource(R.string.theme_import_hint),
-                singleLine = false,
-                isError = invalid,
-                supportingText = if (invalid) stringResource(R.string.theme_import_invalid) else null,
-                modifier = Modifier.fillMaxWidth().height(160.dp),
-            )
-        },
-        confirmButton = {
-            TextButton(onClick = {
-                val spec = runCatching { themeDecode(text) }.getOrNull()
-                if (spec == null) {
-                    invalid = true
-                } else {
-                    Appearance.saveTheme(spec)
-                    Appearance.applyCustom(spec)
-                    mono.toast(mono.str(R.string.theme_applied, spec.name))
-                    onDismiss()
+    Column(Modifier.fillMaxWidth()) {
+        val list = items
+        when {
+            error != null -> Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(error.orEmpty(), style = MaterialTheme.typography.bodyMedium, color = Mono.Muted, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                TextButton(onClick = { retry++ }) { Text(stringResource(R.string.action_retry), color = Mono.Text) }
+            }
+            list == null -> Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator(color = Mono.Muted, strokeWidth = 2.dp, modifier = Modifier.size(24.dp))
+            }
+            list.isEmpty() -> EmptyLine(stringResource(R.string.theme_published_empty))
+            else -> list.forEach { t ->
+                ThemeRow(t.name, communitySubtitle(t), active != null && active == t.spec, { Appearance.applyCustom(t.spec) }) {
+                    IconButton(onClick = { removing = t }) {
+                        Icon(Icons.Rounded.Delete, stringResource(R.string.theme_unpublish), tint = Mono.Muted)
+                    }
                 }
-            }) { Text(stringResource(R.string.theme_apply), color = Mono.Text) }
+            }
+        }
+    }
+    removing?.let { t ->
+        ConfirmDialog(
+            title = stringResource(R.string.theme_unpublish_title, t.name),
+            body = stringResource(R.string.theme_unpublish_body),
+            confirm = stringResource(R.string.theme_unpublish),
+            destructive = true,
+            onConfirm = {
+                removing = null
+                scope.launch {
+                    attempt { account.unpublishTheme(t.id) }
+                        .onSuccess {
+                            mono.toast(mono.str(R.string.theme_unpublished, t.name))
+                            Community.changed()
+                        }
+                        .onFailure { e -> mono.toast(e.message?.let(mono::core) ?: mono.str(R.string.error_generic)) }
+                }
+            },
+            onDismiss = { removing = null },
+        )
+    }
+}
+
+@Composable
+private fun PublishButton() {
+    val mono = LocalMono.current
+    val scope = rememberCoroutineScope()
+    val user by mono.container.account.user.collectAsStateWithLifecycle()
+    var confirming by remember { mutableStateOf(false) }
+    var busy by remember { mutableStateOf(false) }
+    if (user == null) {
+        PillButton(stringResource(R.string.theme_publish_sign_in)) { mono.openLogin() }
+        return
+    }
+    PillButton(stringResource(R.string.theme_publish)) { if (!busy) confirming = true }
+    val spec = Appearance.custom
+    if (confirming && spec != null) ConfirmDialog(
+        title = stringResource(R.string.theme_publish_title, spec.name),
+        body = stringResource(R.string.theme_publish_body),
+        confirm = stringResource(R.string.theme_publish),
+        onConfirm = {
+            confirming = false
+            busy = true
+            scope.launch {
+                attempt { mono.container.account.publishTheme(spec) }
+                    .onSuccess {
+                        mono.toast(mono.str(R.string.theme_published, spec.name))
+                        Community.changed()
+                    }
+                    .onFailure { e -> mono.toast(e.message?.let(mono::core) ?: mono.str(R.string.error_generic)) }
+                busy = false
+            }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel), color = Mono.Muted) } },
+        onDismiss = { confirming = false },
     )
 }
 
@@ -343,6 +493,9 @@ private fun EditorBody() {
                 }
             }
             PillButton(stringResource(R.string.action_reset)) { Appearance.applyCustom(themeDefault()) }
+        }
+        Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PublishButton()
         }
     }
 }

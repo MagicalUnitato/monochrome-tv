@@ -3,6 +3,8 @@ package st.monochrome.app.data
 import android.net.Uri
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import st.monochrome.core.CommunitySort
+import st.monochrome.core.ThemeSpec
 import st.monochrome.core.Account as CoreAccount
 
 class Account internal constructor(
@@ -33,4 +35,13 @@ class Account internal constructor(
     suspend fun updateProfile(fields: Map<String, String>) = core.updateProfile(fields)
 
     suspend fun isUsernameTaken(username: String): Boolean = core.isUsernameTaken(username)
+
+    suspend fun communityThemes(query: String, popular: Boolean, page: Int, mine: Boolean = false) =
+        core.communityThemes(query, if (popular) CommunitySort.POPULAR else CommunitySort.NEWEST, page.toUInt(), mine)
+
+    suspend fun publishTheme(spec: ThemeSpec) = core.publishTheme(spec, "")
+
+    suspend fun unpublishTheme(id: String) = core.unpublishTheme(id)
+
+    suspend fun countThemeInstall(id: String) = core.countThemeInstall(id)
 }
