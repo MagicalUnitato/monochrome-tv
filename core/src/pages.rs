@@ -367,23 +367,6 @@ pub fn original_year(album: &Album, pool: &[Album]) -> Option<String> {
         .min()
 }
 
-fn seed(artist: &ArtistRef) -> Track {
-    Track {
-        id: String::new(),
-        title: String::new(),
-        artists: vec![artist.clone()],
-        album_id: None,
-        album_title: None,
-        artwork: None,
-        duration_ms: 0,
-        explicit: false,
-        track_number: None,
-        disc_number: None,
-        playable: true,
-        isrc: None,
-    }
-}
-
 fn by_artist(t: &Track, id: &str, name: &str) -> bool {
     let n = norm(name);
     t.artists.iter().any(|a| (!id.is_empty() && a.id == id) || (!n.is_empty() && norm(&a.name) == n))
@@ -577,7 +560,7 @@ impl MonoCore {
     pub async fn similar_artists_for(self: Arc<Self>, artist: ArtistRef, limit: u32) -> Vec<Artist> {
         run_ok(async move {
             let exclude = HashSet::from([artist.id.clone()]);
-            self.recommendations.similar_artists(&seed(&artist), &exclude, limit as usize, &|_| {}).await
+            self.recommendations.similar_artists(&artist, &exclude, limit as usize, &|_| {}).await
         })
         .await
     }
@@ -585,7 +568,7 @@ impl MonoCore {
     pub async fn similar_albums_for(self: Arc<Self>, artist: ArtistRef, exclude_album: Option<String>, limit: u32) -> Vec<Album> {
         run_ok(async move {
             let exclude: HashSet<String> = exclude_album.into_iter().collect();
-            self.recommendations.albums_for(&[seed(&artist)], &exclude, limit as usize, &|_| {}).await
+            self.recommendations.similar_albums(&artist, &exclude, limit as usize, &|_| {}).await
         })
         .await
     }

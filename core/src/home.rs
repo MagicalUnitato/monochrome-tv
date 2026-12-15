@@ -11,6 +11,7 @@ use std::sync::{Arc, Mutex};
 use tokio::task::JoinHandle;
 
 const TTL: i64 = 30 * 60_000;
+const RETRY_MS: i64 = 2 * 60_000;
 
 pub trait ShelfOf: Clone + Send + 'static {
     type Item: Clone + Send + Sync + 'static;
@@ -105,7 +106,6 @@ fn stale(at: i64) -> bool {
 }
 
 type Sel<S> = fn(&mut HomeState) -> &mut S;
-type ESel<S> = fn(&mut ExploreFeed) -> &mut S;
 
 impl Home {
     pub fn new(recs: Arc<Recommendations>, library: Arc<Library>, playlists: Arc<Playlists>, listener: Arc<dyn CoreListener>) -> Self {
@@ -211,22 +211,6 @@ impl Home {
         self.update(|s| f(s.explore.entry(genre).or_default()))
     }
 
-    async fn section<S, F, Fut>(self: &Arc<Self>, genre: i32, sel: ESel<S>, load: F)
-    where
-        S: ShelfOf,
-        F: FnOnce(Arc<dyn Fn(S::Item) + Send + Sync>) -> Fut,
-        Fut: Future<Output = Vec<S::Item>>,
-    {
-        self.put(genre, |e| *sel(e) = S::make(vec![], true, false, 0));
-        let me = self.clone();
-        let found: Arc<dyn Fn(S::Item) + Send + Sync> = Arc::new(move |v: S::Item| me.put(genre, |e| sel(e).items_mut().push(v)));
-        load(found).await;
-        self.put(genre, |e| {
-            let sh = sel(e);
-            *sh = S::make(sh.items().clone(), false, false, now_ms());
-        });
-    }
-
     fn refresh_songs_inner(self: &Arc<Self>, fresh: bool) {
         let me = self.clone();
         self.launch("songs".into(), true, async move {
@@ -273,7 +257,8 @@ impl Home {
                 for seed in seeds {
                     let mut skip = followed.clone();
                     skip.extend(acc.iter().map(|a| a.id.clone()));
-                    let found = recs.similar_artists(&seed, &skip, 12usize.saturating_sub(acc.len()), &one).await;
+                    let Some(artist) = seed.artists.first() else { continue };
+                    let found = recs.similar_artists(artist, &skip, 12usize.saturating_sub(acc.len()), &one).await;
                     acc.extend(found);
                     if acc.len() >= 6 {
                         break;
@@ -342,42 +327,25 @@ impl Home {
         self.put(genre, |_| {});
         let me = self.clone();
         self.launch(key, true, async move {
-            let cached = me.recs.explore_cached(genre).await;
-            if let Some(c) = cached.as_ref().filter(|c| c.new_albums.len() + c.tracks.len() + c.albums.len() >= 12) {
-                let t = now_ms();
-                let feed = ExploreFeed {
-                    new_albums: AlbumShelf::make(c.new_albums.clone(), false, false, t),
-                    tracks: TrackShelf::make(c.tracks.clone(), false, false, t),
-                    albums: AlbumShelf::make(c.albums.clone(), false, false, t),
-                };
-                me.put(genre, |e| *e = feed);
-                return;
+            let found = me.recs.explore(genre).await;
+            let t = now_ms();
+            if found.as_ref().is_none_or(|e| !e.complete) {
+                me.explore_at.lock().unwrap().insert(genre, t - TTL + RETRY_MS);
             }
-            let seeded = cached.map(|c| c.new_albums).unwrap_or_default();
-            let recs = me.recs.clone();
-            let new_albums = me.section(genre, |e| &mut e.new_albums, {
-                let recs = recs.clone();
-                move |found| async move {
-                    for a in &seeded {
-                        found(a.clone());
-                    }
-                    let known: HashSet<String> = seeded.iter().map(|a| a.id.clone()).collect();
-                    let cb = move |a: Album| {
-                        if !known.contains(&a.id) {
-                            found(a)
-                        }
-                    };
-                    let mut out = seeded.clone();
-                    out.extend(recs.explore_new(genre, 12, &cb).await);
-                    out
-                }
-            });
-            let tracks = me.section(genre, |e| &mut e.tracks, {
-                let recs = recs.clone();
-                move |found| async move { recs.explore_tracks(genre, 20, &*found).await }
-            });
-            let albums = me.section(genre, |e| &mut e.albums, move |found| async move { recs.explore_albums(genre, 12, &*found).await });
-            tokio::join!(new_albums, tracks, albums);
+            let Some(e) = found else {
+                me.put(genre, |x| {
+                    x.new_albums.set_flags(false, x.new_albums.items.is_empty());
+                    x.tracks.set_flags(false, x.tracks.items.is_empty());
+                    x.albums.set_flags(false, x.albums.items.is_empty());
+                });
+                return;
+            };
+            let feed = ExploreFeed {
+                new_albums: AlbumShelf::make(e.new_albums, false, false, t),
+                tracks: TrackShelf::make(e.tracks, false, false, t),
+                albums: AlbumShelf::make(e.albums, false, false, t),
+            };
+            me.put(genre, |x| *x = feed);
         });
     }
 }

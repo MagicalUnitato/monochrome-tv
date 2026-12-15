@@ -149,7 +149,7 @@ impl MonoCore {
         let lyrics = LyricsApi::new(ctx.clone(), index.clone());
         let library = Arc::new(Library::new(ctx.file("library.json"), listener.clone()));
         let playlists = Arc::new(Playlists::new(ctx.file("playlists.json"), listener.clone()));
-        let recommendations = Arc::new(Recommendations::new(ctx.clone(), catalog.clone()));
+        let recommendations = Arc::new(Recommendations::new(ctx.clone()));
         let account = Account::new(ctx.clone(), storage, listener.clone());
         let sync = CloudSync::new(&ctx, account.clone(), library.clone(), playlists.clone(), listener.clone());
         let home = Arc::new(Home::new(recommendations.clone(), library.clone(), playlists.clone(), listener.clone()));
@@ -223,6 +223,7 @@ impl MonoCore {
     }
 
     pub fn set_api_root(&self, root: Option<String>) {
+        let root = root.map(crate::http::canonical_root).filter(|r| r != DEFAULT_API_ROOT);
         let value = root.clone().unwrap_or_else(|| DEFAULT_API_ROOT.into());
         if value == self.ctx.root() {
             return;

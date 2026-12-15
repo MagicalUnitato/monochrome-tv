@@ -3,7 +3,15 @@ use std::path::PathBuf;
 use std::sync::RwLock;
 use std::time::Duration;
 
-pub const DEFAULT_API_ROOT: &str = "https://apiv2.monochrome.st";
+pub const DEFAULT_API_ROOT: &str = "https://conductor.monochrome.st";
+const RETIRED_ROOTS: [&str; 3] = ["apiv2.monochrome.st", "apiv2n2.monochrome.st", "apiv2n3.monochrome.st"];
+
+pub fn canonical_root(root: String) -> String {
+    match host_of(&root) {
+        Some(h) if RETIRED_ROOTS.contains(&h.as_str()) => DEFAULT_API_ROOT.into(),
+        _ => root,
+    }
+}
 
 pub struct Ctx {
     pub http: reqwest::Client,
@@ -20,7 +28,7 @@ impl Ctx {
             .read_timeout(Duration::from_secs(30))
             .build()
             .expect("http client");
-        Ctx { http, data_dir, lyrics_ua, root: RwLock::new(root) }
+        Ctx { http, data_dir, lyrics_ua, root: RwLock::new(canonical_root(root)) }
     }
 
     pub fn root(&self) -> String {
@@ -28,7 +36,7 @@ impl Ctx {
     }
 
     pub fn set_root(&self, root: String) {
-        *self.root.write().unwrap() = root;
+        *self.root.write().unwrap() = canonical_root(root);
     }
 
     pub fn is_default_root(&self) -> bool {
@@ -48,18 +56,6 @@ pub fn enc_component(s: &str) -> String {
     let mut out = String::new();
     for b in s.bytes() {
         if b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.' | b'~') {
-            out.push(b as char);
-        } else {
-            out.push_str(&format!("%{b:02X}"));
-        }
-    }
-    out
-}
-
-pub fn android_uri_encode(s: &str) -> String {
-    let mut out = String::new();
-    for b in s.bytes() {
-        if b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-' | b'!' | b'.' | b'~' | b'\'' | b'(' | b')' | b'*') {
             out.push(b as char);
         } else {
             out.push_str(&format!("%{b:02X}"));
@@ -114,8 +110,13 @@ mod tests {
     }
 
     #[test]
+    fn retires_old_roots() {
+        assert_eq!(canonical_root("https://apiv2n2.monochrome.st".into()), DEFAULT_API_ROOT);
+        assert_eq!(canonical_root("https://my.host/api".into()), "https://my.host/api");
+    }
+
+    #[test]
     fn encodes_like_java() {
         assert_eq!(enc("a b&c/é*~"), "a+b%26c%2F%C3%A9*%7E");
-        assert_eq!(android_uri_encode("a b+c"), "a%20b%2Bc");
     }
 }

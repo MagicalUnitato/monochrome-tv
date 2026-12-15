@@ -1,16 +1,23 @@
 use crate::downloads::DownloadIndex;
 use crate::error::{CoreError, Result};
 use crate::messages::CoreMessage;
-use crate::http::{android_uri_encode, enc, enc_component, host_of, read_prefix, Ctx};
+use crate::http::{enc, enc_component, read_prefix, Ctx};
+use crate::json::{bool_opt, long_of, str_of, Obj};
 use crate::podcasts::is_episode_id;
-use crate::rt::{now_ms, run, run_ok};
+use crate::rt::{now_ms, run, run_ok, spawn};
 use crate::session::Session;
 use crate::store::JsonFile;
+use serde_json::Value;
 use std::collections::{BTreeMap, HashMap};
 use std::sync::{Arc, Mutex};
+use std::time::Duration;
 
 const TTL_MS: i64 = 20 * 60 * 1000;
-const PROTECTED_HOSTS: [&str; 3] = ["apiv2.monochrome.st", "apiv2n2.monochrome.st", "senl.monochrome.st"];
+const EXPIRY_MARGIN_S: i64 = 10 * 60;
+const UNAVAILABLE_MS: i64 = 10 * 60 * 1000;
+const RATE_RETRIES: u32 = 2;
+const MAX_WAIT_S: u64 = 60;
+const MAX_FAILURES: u32 = 3;
 
 #[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
 pub struct StreamProbe {
@@ -182,36 +189,139 @@ pub fn parse_head(b: &[u8]) -> Option<StreamProbe> {
     None
 }
 
-pub fn protect_url(absolute: &str, s: &str, root_host: Option<&str>) -> String {
+fn with_session(url: String, s: &str) -> String {
     if s.is_empty() {
-        return absolute.to_string();
+        return url;
     }
-    let Ok(u) = url::Url::parse(absolute) else { return absolute.to_string() };
-    let host = u.host_str().unwrap_or("");
-    if !PROTECTED_HOSTS.contains(&host) && Some(host) != root_host {
-        return absolute.to_string();
+    let sep = if url.contains('?') { '&' } else { '?' };
+    format!("{url}{sep}s={}", enc_component(s))
+}
+
+pub(crate) fn play_url(root: &str, track_id: &str, quality: &str, failed: Option<&str>, s: &str) -> String {
+    let mut url = format!("{root}/v2/play/{}?q={}", enc_component(track_id), enc(quality));
+    if let Some(f) = failed.filter(|f| !f.is_empty()) {
+        url.push_str(&format!("&failed={}", enc(f)));
     }
-    let mut order: Vec<String> = Vec::new();
-    let mut values: HashMap<String, Vec<String>> = HashMap::new();
-    for (k, v) in u.query_pairs() {
-        if k == "s" {
-            continue;
+    with_session(url, s)
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct Grant {
+    url: String,
+    rid: String,
+    exp: i64,
+    lossless: bool,
+    format: String,
+    bitrate: Option<i32>,
+    source: String,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) enum PlayReply {
+    Grant(Grant),
+    Unavailable,
+    RateLimited(u64),
+    SessionRequired,
+    Failed(u16),
+}
+
+fn format_of(raw: &str) -> &'static str {
+    let f = raw.to_ascii_lowercase();
+    if f.contains("flac") {
+        "flac"
+    } else if f.contains("mp4") || f.contains("aac") || f.contains("m4a") {
+        "aac"
+    } else if f.contains("mpeg") || f.contains("mp3") {
+        "mp3"
+    } else if f.contains("ogg") || f.contains("opus") {
+        "opus"
+    } else {
+        "audio"
+    }
+}
+
+fn grant_of(o: &Obj, requested: &str) -> Option<Grant> {
+    let url = str_of(o, "url").filter(|u| u.starts_with("http"))?;
+    let rid = str_of(o, "rid")?;
+    let quality = str_of(o, "quality").unwrap_or_else(|| requested.to_string());
+    let raw = str_of(o, "format").unwrap_or_default();
+    let lossless = bool_opt(o, "lossless").unwrap_or_else(|| format_of(&raw) == "flac" || (raw.is_empty() && quality.eq_ignore_ascii_case("lossless")));
+    let format = if raw.is_empty() && lossless { "flac" } else { format_of(&raw) };
+    let bitrate = long_of(o, "bitrate").filter(|b| *b > 0).map(|b| if b >= 10_000 { b / 1000 } else { b } as i32);
+    Some(Grant { url, rid, exp: long_of(o, "exp").unwrap_or(0), lossless, format: format.into(), bitrate, source: str_of(o, "source").unwrap_or_default() })
+}
+
+pub(crate) fn parse_play(status: u16, retry_after: Option<&str>, body: &str, requested: &str) -> PlayReply {
+    let o = match serde_json::from_str::<Value>(body) {
+        Ok(Value::Object(o)) => o,
+        _ => Obj::new(),
+    };
+    if (200..300).contains(&status) {
+        return grant_of(&o, requested).map(PlayReply::Grant).unwrap_or(PlayReply::Failed(status));
+    }
+    match (status, str_of(&o, "error").unwrap_or_default().as_str()) {
+        (401, _) | (_, "SESSION_REQUIRED") => PlayReply::SessionRequired,
+        (404, _) | (_, "NOT_AVAILABLE") => PlayReply::Unavailable,
+        (429, _) | (_, "RATE_LIMITED") => {
+            let wait = retry_after.and_then(|h| h.trim().parse::<u64>().ok()).or_else(|| long_of(&o, "retryAfter").map(|v| v.max(0) as u64));
+            PlayReply::RateLimited(wait.unwrap_or(5).clamp(1, MAX_WAIT_S))
         }
-        if !values.contains_key(k.as_ref()) {
-            order.push(k.to_string());
-        }
-        values.entry(k.to_string()).or_default().push(v.to_string());
+        _ => PlayReply::Failed(status),
     }
-    let mut parts: Vec<String> = Vec::new();
-    for k in &order {
-        for v in &values[k] {
-            parts.push(format!("{}={}", android_uri_encode(k), android_uri_encode(v)));
-        }
+}
+
+fn no_stream(code: u16) -> CoreError {
+    CoreError::api(code, CoreMessage::NoStream { code })
+}
+
+#[derive(Debug, Clone, Default)]
+struct Play {
+    rid: String,
+    exp: i64,
+    lossless: bool,
+    started: i64,
+    reported: bool,
+    failed: Option<String>,
+    failures: u32,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+struct Note {
+    rid: String,
+    ok: bool,
+    ms: i64,
+    lossless: bool,
+}
+
+impl Play {
+    fn expired(&self, now: i64) -> bool {
+        self.exp > 0 && now / 1000 >= self.exp - 60
     }
-    parts.push(format!("s={}", android_uri_encode(s)));
-    let mut out = u.clone();
-    out.set_query(Some(&parts.join("&")));
-    out.to_string()
+
+    fn settle(&mut self, ok: bool, live: bool, now: i64) -> Option<Note> {
+        if !ok {
+            if !live || self.expired(now) {
+                return None;
+            }
+            self.failures = (self.failures + 1).min(MAX_FAILURES);
+            if !self.rid.is_empty() {
+                self.failed = Some(self.rid.clone());
+            }
+        }
+        if self.rid.is_empty() || self.reported {
+            return None;
+        }
+        self.reported = true;
+        Some(Note { rid: self.rid.clone(), ok, ms: (now - self.started).max(0), lossless: self.lossless })
+    }
+}
+
+fn fresh(info: &StreamInfo, exp: i64) -> bool {
+    if exp > 0 {
+        now_ms() / 1000 < exp - EXPIRY_MARGIN_S
+    } else {
+        now_ms() - info.resolved_at < TTL_MS
+    }
 }
 
 #[derive(uniffi::Object)]
@@ -219,8 +329,9 @@ pub struct Streams {
     ctx: Arc<Ctx>,
     session: Arc<Session>,
     downloads: Arc<DownloadIndex>,
-    cache: Mutex<HashMap<String, StreamInfo>>,
-    attempts: Mutex<HashMap<String, u32>>,
+    cache: Mutex<HashMap<String, (StreamInfo, i64)>>,
+    plays: Mutex<HashMap<String, Play>>,
+    unavailable: Mutex<HashMap<String, i64>>,
     probes: Mutex<HashMap<String, StreamProbe>>,
     saved: JsonFile<BTreeMap<String, String>>,
 }
@@ -233,7 +344,8 @@ impl Streams {
             session,
             downloads,
             cache: Mutex::default(),
-            attempts: Mutex::default(),
+            plays: Mutex::default(),
+            unavailable: Mutex::default(),
             probes: Mutex::default(),
             saved,
         }
@@ -250,11 +362,19 @@ impl Streams {
 
     pub fn clear(&self) {
         self.cache.lock().unwrap().clear();
-        self.attempts.lock().unwrap().clear();
+        self.plays.lock().unwrap().clear();
+        self.unavailable.lock().unwrap().clear();
     }
 
-    fn attempt(&self, track_id: &str) -> u32 {
-        self.attempts.lock().unwrap().get(track_id).copied().unwrap_or(0)
+    fn failures(&self, track_id: &str) -> u32 {
+        self.plays.lock().unwrap().get(track_id).map(|p| p.failures).unwrap_or(0)
+    }
+
+    fn touch(&self, track_id: &str) {
+        let now = now_ms();
+        if let Some(p) = self.plays.lock().unwrap().get_mut(track_id).filter(|p| !p.reported && now - p.started > 30_000) {
+            p.started = now;
+        }
     }
 
     pub async fn resolve_inner(&self, track_id: &str, quality: &str) -> Result<StreamInfo> {
@@ -266,21 +386,80 @@ impl Streams {
 
     pub async fn resolve_remote(&self, track_id: &str, quality: &str) -> Result<StreamInfo> {
         let key = format!("{track_id}|{quality}");
-        if let Some(i) = self.cache.lock().unwrap().get(&key) {
-            if now_ms() - i.resolved_at < TTL_MS {
-                return Ok(i.clone());
-            }
+        let hit = self.cache.lock().unwrap().get(&key).cloned();
+        if let Some((info, _)) = hit.filter(|(i, e)| fresh(i, *e)) {
+            self.touch(track_id);
+            return Ok(info);
         }
-        let s = self.session.ensure_inner(false).await;
-        let info = self.request(track_id, quality, &s).await?;
-        self.cache.lock().unwrap().insert(key, info.clone());
+        if self.unavailable.lock().unwrap().get(&key).is_some_and(|t| *t > now_ms()) {
+            return Err(no_stream(404));
+        }
+        let (info, exp) = if is_episode_id(track_id) || !self.ctx.is_default_root() {
+            let s = self.session.ensure_inner(false).await;
+            (self.direct(track_id, quality, &s).await?, 0)
+        } else {
+            self.play(track_id, quality, &key).await?
+        };
+        self.cache.lock().unwrap().insert(key, (info.clone(), exp));
         Ok(info)
     }
 
-    async fn request(&self, track_id: &str, quality: &str, s: &str) -> Result<StreamInfo> {
+    async fn play(&self, track_id: &str, quality: &str, key: &str) -> Result<(StreamInfo, i64)> {
+        let root = self.ctx.root();
+        let mut renewed = false;
+        let mut waits = 0;
+        loop {
+            let s = self.session.ensure_inner(false).await;
+            let failed = self.plays.lock().unwrap().get(track_id).and_then(|p| p.failed.clone());
+            let res = self.ctx.http.get(play_url(&root, track_id, quality, failed.as_deref(), &s)).send().await?;
+            let status = res.status().as_u16();
+            let retry_after = res.headers().get("retry-after").and_then(|h| h.to_str().ok()).map(str::to_string);
+            let body = res.text().await.unwrap_or_default();
+            match parse_play(status, retry_after.as_deref(), &body, quality) {
+                PlayReply::Grant(g) => return Ok(self.granted(track_id, quality, g)),
+                PlayReply::Unavailable => {
+                    self.unavailable.lock().unwrap().insert(key.to_string(), now_ms() + UNAVAILABLE_MS);
+                    return Err(no_stream(404));
+                }
+                PlayReply::RateLimited(wait) if waits < RATE_RETRIES => {
+                    waits += 1;
+                    tokio::time::sleep(Duration::from_secs(wait)).await;
+                }
+                PlayReply::RateLimited(_) => return Err(no_stream(429)),
+                PlayReply::SessionRequired => {
+                    self.session.invalidate();
+                    if renewed {
+                        return Err(CoreError::SessionRequired);
+                    }
+                    renewed = true;
+                }
+                PlayReply::Failed(code) => return Err(no_stream(code)),
+            }
+        }
+    }
+
+    fn granted(&self, track_id: &str, quality: &str, g: Grant) -> (StreamInfo, i64) {
+        let now = now_ms();
+        let mut plays = self.plays.lock().unwrap();
+        let p = plays.entry(track_id.to_string()).or_default();
+        *p = Play { rid: g.rid, exp: g.exp, lossless: g.lossless, started: now, reported: false, failed: None, failures: p.failures };
+        let info = StreamInfo {
+            url: g.url,
+            format: g.format,
+            source: g.source,
+            lossless: g.lossless,
+            bitrate: g.bitrate,
+            quality: quality.into(),
+            excluded: p.failures as i32,
+            resolved_at: now,
+        };
+        (info, g.exp)
+    }
+
+    async fn direct(&self, track_id: &str, quality: &str, s: &str) -> Result<StreamInfo> {
         let root = self.ctx.root();
         let podcast = is_episode_id(track_id);
-        let n = if podcast { 0 } else { self.attempt(track_id) };
+        let n = if podcast { 0 } else { self.failures(track_id) };
         let mut url = if podcast {
             format!("{root}/podcasts/listen/{}", enc_component(track_id))
         } else {
@@ -289,7 +468,7 @@ impl Streams {
         if n > 0 {
             url.push_str(&format!("&n={n}"));
         }
-        let stream_url = protect_url(&url, s, host_of(&root).as_deref());
+        let stream_url = with_session(url, s);
         let res = self.ctx.http.get(&stream_url).header("Range", "bytes=0-0").send().await?;
         let code = res.status().as_u16();
         if code == 401 {
@@ -297,27 +476,17 @@ impl Streams {
             return Err(CoreError::SessionRequired);
         }
         if !res.status().is_success() {
-            return Err(CoreError::api(code, CoreMessage::NoStream { code }));
+            return Err(no_stream(code));
         }
         let header = |k: &str| res.headers().get(k).and_then(|h| h.to_str().ok()).map(str::to_string);
         let source = header("x-source").unwrap_or_default();
         let bitrate = header("x-bitrate").and_then(|b| b.parse::<i32>().ok()).filter(|b| *b > 0);
         let ctype = header("content-type").unwrap_or_default().to_ascii_lowercase();
         let lossless = ctype.contains("flac") || (!podcast && ctype.is_empty() && quality.eq_ignore_ascii_case("lossless"));
-        let format = if ctype.contains("flac") {
-            "flac"
-        } else if ctype.contains("mp4") || ctype.contains("aac") || ctype.contains("m4a") {
-            "aac"
-        } else if ctype.contains("mpeg") {
-            "mp3"
-        } else if ctype.contains("ogg") || ctype.contains("opus") {
-            "opus"
-        } else {
-            "audio"
-        };
+        self.plays.lock().unwrap().entry(track_id.to_string()).or_default();
         Ok(StreamInfo {
             url: stream_url,
-            format: format.into(),
+            format: format_of(&ctype).into(),
             source,
             lossless,
             bitrate,
@@ -327,9 +496,18 @@ impl Streams {
         })
     }
 
+    fn send_report(&self, note: Note) {
+        let url = format!("{}/v2/report/{}", self.ctx.root(), enc_component(&note.rid));
+        let body = serde_json::json!({ "ok": note.ok, "ms": note.ms, "lossless": note.lossless }).to_string();
+        let http = self.ctx.http.clone();
+        spawn(async move {
+            let _ = http.post(url).header("Content-Type", "text/plain").body(body).send().await;
+        });
+    }
+
     pub fn info_any(&self, track_id: &str) -> Option<StreamInfo> {
         let prefix = format!("{track_id}|");
-        self.cache.lock().unwrap().iter().find(|(k, _)| k.starts_with(&prefix)).map(|(_, v)| v.clone())
+        self.cache.lock().unwrap().iter().find(|(k, _)| k.starts_with(&prefix)).map(|(_, v)| v.0.clone())
     }
 
     pub fn forget_inner(&self, track_id: &str) {
@@ -375,7 +553,7 @@ impl Streams {
     }
 
     pub fn info_for(&self, track_id: String, quality: String) -> Option<StreamInfo> {
-        self.cache.lock().unwrap().get(&format!("{track_id}|{quality}")).cloned()
+        self.cache.lock().unwrap().get(&format!("{track_id}|{quality}")).map(|v| v.0.clone())
     }
 
     pub fn forget(&self, track_id: String) {
@@ -383,14 +561,14 @@ impl Streams {
     }
 
     pub fn report(&self, track_id: String, ok: bool) {
-        if ok || self.info_any(&track_id).is_none() {
-            return;
+        let live = self.info_any(&track_id).is_some();
+        let note = self.plays.lock().unwrap().get_mut(&track_id).and_then(|p| p.settle(ok, live, now_ms()));
+        if !ok && live {
+            self.forget_inner(&track_id);
         }
-        let mut a = self.attempts.lock().unwrap();
-        let n = a.entry(track_id.clone()).or_insert(0);
-        *n = (*n + 1).min(3);
-        drop(a);
-        self.forget_inner(&track_id);
+        if let Some(n) = note {
+            self.send_report(n);
+        }
     }
 
     pub fn probed(&self, info: StreamInfo) -> Option<StreamProbe> {
@@ -493,14 +671,48 @@ mod tests {
     }
 
     #[test]
-    fn protects_stream_urls() {
-        let u = protect_url("https://senl.monochrome.st/a/b?x=1&s=old&y=a+b&x=2", "tok en", None);
-        assert_eq!(u, "https://senl.monochrome.st/a/b?x=1&x=2&y=a%20b&s=tok%20en");
-        let u = protect_url("https://cdn.example.com/a?s=1", "t", Some("apiv2.monochrome.st"));
-        assert_eq!(u, "https://cdn.example.com/a?s=1");
-        let u = protect_url("https://my.host/a", "t", Some("my.host"));
-        assert_eq!(u, "https://my.host/a?s=t");
-        assert_eq!(protect_url("https://senl.monochrome.st/a?s=1", "", None), "https://senl.monochrome.st/a?s=1");
+    fn builds_play_urls() {
+        let r = "https://conductor.monochrome.st";
+        assert_eq!(play_url(r, "x:a/b", "lossless", None, ""), "https://conductor.monochrome.st/v2/play/x%3Aa%2Fb?q=lossless");
+        assert_eq!(play_url(r, "123", "high", Some("r1"), "t k"), "https://conductor.monochrome.st/v2/play/123?q=high&failed=r1&s=t%20k");
+        assert_eq!(with_session("https://h/a".into(), "s"), "https://h/a?s=s");
+    }
+
+    #[test]
+    fn parses_play_replies() {
+        let body = r#"{"url":"https://vega.monochrome.st/a/tk","rid":"r9","exp":1900000000,"quality":"lossless","lossless":true,"format":"flac","source":"x"}"#;
+        let PlayReply::Grant(g) = parse_play(200, None, body, "lossless") else { panic!() };
+        assert_eq!((g.url.as_str(), g.rid.as_str(), g.exp, g.lossless, g.format.as_str(), g.source.as_str()), ("https://vega.monochrome.st/a/tk", "r9", 1900000000, true, "flac", "x"));
+        let PlayReply::Grant(g) = parse_play(200, None, r#"{"url":"https://r2/x","rid":"a","format":"aac","bitrate":256000}"#, "high") else { panic!() };
+        assert_eq!((g.lossless, g.format.as_str(), g.bitrate, g.exp), (false, "aac", Some(256), 0));
+        assert_eq!(parse_play(200, None, r#"{"rid":"a"}"#, "high"), PlayReply::Failed(200));
+        assert_eq!(parse_play(404, None, r#"{"error":"NOT_AVAILABLE"}"#, "high"), PlayReply::Unavailable);
+        assert_eq!(parse_play(401, None, r#"{"error":"SESSION_REQUIRED"}"#, "high"), PlayReply::SessionRequired);
+        assert_eq!(parse_play(429, Some("7"), r#"{"error":"RATE_LIMITED","retryAfter":3}"#, "high"), PlayReply::RateLimited(7));
+        assert_eq!(parse_play(429, None, r#"{"error":"RATE_LIMITED","retryAfter":300}"#, "high"), PlayReply::RateLimited(60));
+        assert_eq!(parse_play(429, None, "", "high"), PlayReply::RateLimited(5));
+        assert_eq!(parse_play(502, None, "<html>", "high"), PlayReply::Failed(502));
+    }
+
+    #[test]
+    fn settles_attempts() {
+        let now = 1_000_000_000;
+        let mut p = Play { rid: "r1".into(), exp: now / 1000 + 3600, lossless: true, started: now - 800, ..Play::default() };
+        assert_eq!(p.settle(false, false, now), None);
+        assert_eq!(p.failures, 0);
+        assert_eq!(p.settle(false, true, now), Some(Note { rid: "r1".into(), ok: false, ms: 800, lossless: true }));
+        assert_eq!((p.failed.as_deref(), p.failures), (Some("r1"), 1));
+        assert_eq!(p.settle(false, true, now), None);
+        assert_eq!(p.failures, 2);
+        let mut p = Play { rid: "r2".into(), exp: now / 1000 + 3600, started: now - 50, ..Play::default() };
+        assert_eq!(p.settle(true, true, now).map(|n| (n.ok, n.ms)), Some((true, 50)));
+        assert_eq!(p.settle(true, true, now), None);
+        let mut p = Play { rid: "r3".into(), exp: now / 1000 - 10, ..Play::default() };
+        assert_eq!(p.settle(false, true, now), None);
+        assert_eq!((p.failed, p.failures), (None, 0));
+        let mut p = Play::default();
+        assert_eq!(p.settle(false, true, now), None);
+        assert_eq!(p.failures, 1);
     }
 
     #[test]
