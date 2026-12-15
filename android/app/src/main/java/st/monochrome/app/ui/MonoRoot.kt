@@ -81,6 +81,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import st.monochrome.app.AppContainer
 import st.monochrome.app.R
 import st.monochrome.app.data.Track
+import st.monochrome.app.data.isPodcastShowId
 import st.monochrome.app.playback.PlayerConnection
 import st.monochrome.app.ui.account.AccountScreen
 import st.monochrome.app.ui.account.ProfileScreen
@@ -99,6 +100,8 @@ import st.monochrome.app.ui.player.FullPlayer
 import st.monochrome.app.ui.player.MiniPlayer
 import st.monochrome.app.ui.playlist.AddToPlaylistSheet
 import st.monochrome.app.ui.playlist.PlaylistScreen
+import st.monochrome.app.ui.podcast.PodcastShowScreen
+import st.monochrome.app.ui.podcast.PodcastsScreen
 import st.monochrome.app.ui.search.SearchScreen
 import st.monochrome.app.ui.settings.PlaybackSettingsScreen
 import st.monochrome.app.ui.settings.BlockedContentScreen
@@ -185,7 +188,7 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
             resources = resources,
             container = container,
             player = player,
-            openAlbum = { expanded = false; nav.navigate(AlbumRoute(it)) },
+            openAlbum = { expanded = false; nav.navigate(if (isPodcastShowId(it)) PodcastShowRoute(it) else AlbumRoute(it)) },
             openArtist = { expanded = false; nav.navigate(ArtistRoute(it)) },
             openCollection = { nav.navigate(CollectionRoute(it)) },
             openSearch = { q -> if (q == null) selectTab(Tab.Search) else nav.navigate(SearchRoute(q)) },
@@ -298,6 +301,8 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
                 page<HomeSettingsRoute> { HomePageSettingsScreen(contentPadding) }
                 page<ProfileRoute> { ProfileScreen(it.toRoute<ProfileRoute>().username, contentPadding) }
                 page<AppearanceRoute> { AppearanceScreen(contentPadding) }
+                page<PodcastsRoute> { PodcastsScreen(contentPadding) }
+                page<PodcastShowRoute> { PodcastShowScreen(it.toRoute<PodcastShowRoute>().id, contentPadding) }
             }
 
             Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) {

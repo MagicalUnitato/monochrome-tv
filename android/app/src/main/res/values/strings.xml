@@ -2125,4 +2125,44 @@
     <string name="album_untitled_offline">Album</string>
     <!-- First line of the copied list of songs that could not be imported. %1$s is the playlist name. -->
     <string name="playlist_import_missing_text_header">Missing songs from %1$s import:</string>
+
+    <!-- Title of the podcasts screen and its entry points (noun). Short. -->
+    <string name="podcasts_title">Podcasts</string>
+    <!-- Subtitle of the card that opens the podcasts screen. -->
+    <string name="podcasts_entry_subtitle">Top shows, genres and episodes</string>
+    <!-- Placeholder in the podcast search field. -->
+    <string name="podcasts_search_placeholder">Search podcasts and episodes</string>
+    <!-- Section title: most popular podcast shows. -->
+    <string name="podcasts_top_shows">Top shows</string>
+    <!-- Section title in podcast search results: matching shows. -->
+    <string name="podcasts_shows">Shows</string>
+    <!-- Section title in podcast search results: matching episodes. -->
+    <string name="podcasts_episodes">Episodes</string>
+    <!-- Shown when the list of top podcast shows could not be loaded. -->
+    <string name="podcasts_load_failed">Couldn\'t load podcasts</string>
+    <!-- Shown when podcast search failed. -->
+    <string name="podcasts_search_failed">Podcast search is unavailable</string>
+    <!-- Shown when a podcast search returned nothing. %1$s is the search text. -->
+    <string name="podcasts_no_results">No podcasts found for “%1$s”</string>
+    <!-- Shown when a podcast genre has no shows. -->
+    <string name="podcasts_empty">No shows here yet</string>
+    <!-- Label for an item that is a podcast show (noun). Short. -->
+    <string name="podcast_kind">Podcast</string>
+    <!-- Shown when a podcast show page could not be loaded. -->
+    <string name="podcast_load_failed">Couldn\'t load this podcast</string>
+    <!-- Button that plays the newest episode of a podcast. Short. -->
+    <string name="podcast_play_latest">Play latest</string>
+    <!-- Button that plays the oldest episode of a podcast. Short. -->
+    <string name="podcast_play_first">Play first</string>
+    <!-- Podcast episode sort order: newest episodes first. Short. -->
+    <string name="podcast_sort_newest">Newest first</string>
+    <!-- Podcast episode sort order: oldest episodes first. Short. -->
+    <string name="podcast_sort_oldest">Oldest first</string>
+    <!-- Button that loads more episodes of a podcast. -->
+    <string name="podcast_load_more">Load more episodes</string>
+    <!-- Number of episodes in a podcast show. -->
+    <plurals name="podcast_episode_count">
+        <item quantity="one">%1$d episode</item>
+        <item quantity="other">%1$d episodes</item>
+    </plurals>
 </resources>

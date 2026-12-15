@@ -7,6 +7,7 @@ import androidx.media3.common.MediaMetadata
 import st.monochrome.app.data.StreamQuality
 import st.monochrome.app.data.Track
 import st.monochrome.app.data.artistLine
+import st.monochrome.app.data.isPodcast
 import st.monochrome.app.data.param
 import st.monochrome.core.decodeTrack
 import st.monochrome.core.encodeTrack
@@ -36,7 +37,7 @@ fun Track.toMediaItem(quality: StreamQuality, source: QueueSource = QueueSource.
         .setTrackNumber(trackNumber)
         .setIsPlayable(true)
         .setIsBrowsable(false)
-        .setMediaType(MediaMetadata.MEDIA_TYPE_MUSIC)
+        .setMediaType(if (isPodcast) MediaMetadata.MEDIA_TYPE_PODCAST_EPISODE else MediaMetadata.MEDIA_TYPE_MUSIC)
         .setExtras(extras)
         .build()
     return MediaItem.Builder()

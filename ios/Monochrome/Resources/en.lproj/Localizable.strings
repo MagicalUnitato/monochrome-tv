@@ -2536,3 +2536,54 @@
 /* Crossfeed strength option. Short. */
 "crossfeed.high" = "High";
 
+
+/* Title of the podcasts screen and its entry points (noun). Short. Used in HomeScreen, SearchScreen, PodcastScreens. */
+"Podcasts" = "Podcasts";
+
+/* Subtitle of the card that opens the podcasts screen. Used in PodcastScreens. */
+"Top shows, genres and episodes" = "Top shows, genres and episodes";
+
+/* Placeholder in the podcast search field. Used in PodcastScreens. */
+"Search podcasts and episodes" = "Search podcasts and episodes";
+
+/* Section title: most popular podcast shows. Used in PodcastScreens. */
+"Top shows" = "Top shows";
+
+/* Section title in podcast search results: matching shows. Used in PodcastScreens. */
+"Shows" = "Shows";
+
+/* Section title in podcast search results: matching episodes. Used in PodcastScreens. */
+"Episodes" = "Episodes";
+
+/* Shown when the list of top podcast shows could not be loaded. Used in PodcastScreens. */
+"Couldn't load podcasts" = "Couldn't load podcasts";
+
+/* Shown when podcast search failed. Used in PodcastScreens. */
+"Podcast search is unavailable" = "Podcast search is unavailable";
+
+/* Shown when a podcast search returned nothing; %@ is the search text. Used in PodcastScreens. */
+"No podcasts found for “%@”" = "No podcasts found for “%@”";
+
+/* Shown when a podcast genre has no shows. Used in PodcastScreens. */
+"No shows here yet" = "No shows here yet";
+
+/* Label for an item that is a podcast show (noun). Short. Used in PodcastScreens. */
+"Podcast" = "Podcast";
+
+/* Shown when a podcast show page could not be loaded. Used in PodcastScreens. */
+"Couldn't load this podcast" = "Couldn't load this podcast";
+
+/* Button that plays the newest episode of a podcast. Short. Used in PodcastScreens. */
+"Play latest" = "Play latest";
+
+/* Button that plays the oldest episode of a podcast. Short. Used in PodcastScreens. */
+"Play first" = "Play first";
+
+/* Podcast episode sort order: newest episodes first. Short. Used in PodcastScreens. */
+"Newest first" = "Newest first";
+
+/* Podcast episode sort order: oldest episodes first. Short. Used in PodcastScreens. */
+"Oldest first" = "Oldest first";
+
+/* Button that loads more episodes of a podcast. Used in PodcastScreens. */
+"Load more episodes" = "Load more episodes";

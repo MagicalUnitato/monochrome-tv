@@ -26,6 +26,7 @@ mod pins;
 mod pages;
 mod playlist_io;
 mod playlists;
+mod podcasts;
 mod radio;
 mod profile;
 mod recommendations;
@@ -56,6 +57,7 @@ pub use models::*;
 pub use pins::{PinnedItem, Pins};
 pub use playlist_io::*;
 pub use playlists::*;
+pub use podcasts::*;
 pub use profile::*;
 pub use recommendations::*;
 pub use scrobble::*;
@@ -109,6 +111,7 @@ pub struct MonoCore {
     settings: JsonFile<Settings>,
     listener: Arc<dyn CoreListener>,
     catalog: Arc<Catalog>,
+    podcasts: Arc<Podcasts>,
     session: Arc<Session>,
     streams: Arc<Streams>,
     lyrics: Arc<LyricsApi>,
@@ -133,6 +136,7 @@ impl MonoCore {
         let ctx = Arc::new(Ctx::new(dir, &config.user_agent, config.lyrics_user_agent.unwrap_or_else(|| LYRICS_UA.into()), root));
         blocking::init(&ctx);
         let catalog = Arc::new(Catalog::new(ctx.clone()));
+        let podcasts = Arc::new(Podcasts::new(ctx.clone()));
         let session = Arc::new(Session::new(ctx.clone(), challenge));
         let index = Arc::new(DownloadIndex::new(&ctx.data_dir));
         let streams = Arc::new(Streams::new(ctx.clone(), session.clone(), index.clone()));
@@ -145,11 +149,15 @@ impl MonoCore {
         let home = Arc::new(Home::new(recommendations.clone(), library.clone(), playlists.clone(), listener.clone()));
         let downloads = Downloads::new(ctx.clone(), session.clone(), streams.clone(), library.clone(), index, listener.clone());
         let connect = connect::Connect::new(account.clone());
-        Arc::new(MonoCore { ctx, settings, listener, catalog, session, streams, lyrics, library, playlists, recommendations, account, sync, home, downloads, connect })
+        Arc::new(MonoCore { ctx, settings, listener, catalog, podcasts, session, streams, lyrics, library, playlists, recommendations, account, sync, home, downloads, connect })
     }
 
     pub fn catalog(&self) -> Arc<Catalog> {
         self.catalog.clone()
+    }
+
+    pub fn podcasts(&self) -> Arc<Podcasts> {
+        self.podcasts.clone()
     }
 
     pub fn session(&self) -> Arc<Session> {

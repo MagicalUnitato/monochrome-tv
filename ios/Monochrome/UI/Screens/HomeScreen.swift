@@ -23,12 +23,16 @@ struct HomeScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 header
-                HStack(spacing: 8) {
-                    Chip(text: String(localized: "Home"), selected: tab == 0) { tab = 0 }
-                    Chip(text: String(localized: "Explore"), selected: tab == 1) { tab = 1 }
-                    if showPicks { Chip(text: String(localized: "Editor's picks"), selected: tab == 2) { tab = 2 } }
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        Chip(text: String(localized: "Home"), selected: tab == 0) { tab = 0 }
+                        Chip(text: String(localized: "Explore"), selected: tab == 1) { tab = 1 }
+                        if showPicks { Chip(text: String(localized: "Editor's picks"), selected: tab == 2) { tab = 2 } }
+                        Chip(text: String(localized: "Podcasts"), selected: false) { router.open(.podcasts) }
+                    }
+                    .padding(.horizontal, 16)
                 }
-                .padding(.horizontal, 16)
+                .scrollClipDisabled()
                 .padding(.top, 4)
                 .padding(.bottom, 8)
                 if tab == 0 { homeContent } else if tab == 1 { exploreContent } else { EditorsPicks() }

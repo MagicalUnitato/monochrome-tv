@@ -194,6 +194,8 @@ struct TabStack: View {
         case .mix(let id): MixScreen(id: id)
         case .profile(let username): ProfileScreen(username: username)
         case .appearance: AppearanceScreen()
+        case .podcasts: PodcastsScreen()
+        case .podcast(let id): PodcastShowScreen(id: id)
         }
     }
 }

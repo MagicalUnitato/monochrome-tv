@@ -644,6 +644,9 @@ impl LyricsApi {
     }
 
     async fn get_inner(&self, track: Track) -> Lyrics {
+        if crate::podcasts::is_episode_id(&track.id) {
+            return Lyrics::default();
+        }
         if let Some(l) = self.peek(track.clone()) {
             return l;
         }

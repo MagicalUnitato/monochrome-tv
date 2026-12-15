@@ -148,7 +148,10 @@ struct SearchScreen: View {
     @ViewBuilder private var content: some View {
         switch state {
         case .idle:
-            RecentSearches(pick: { query = $0 })
+            VStack(spacing: 0) {
+                PodcastsEntry().padding(.horizontal, 16).padding(.top, 16)
+                RecentSearches(pick: { query = $0 })
+            }
         case .loading:
             LoadingState().frame(maxHeight: .infinity, alignment: .top).padding(.top, 40)
         case let .failed(message):

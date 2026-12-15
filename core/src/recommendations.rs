@@ -4,6 +4,7 @@ use crate::http::{enc_component, Ctx};
 use crate::json::{arr_of, content_of, long_of, objects, obj_of, Obj};
 use crate::lyrics::norm;
 use crate::models::*;
+use crate::podcasts::is_episode_id;
 use crate::rt::{now_ms, run_ok};
 use futures::future::join_all;
 use indexmap::IndexMap;
@@ -230,7 +231,7 @@ impl Recommendations {
     }
 
     async fn seed_ids(&self, seeds: &[Track], n: usize) -> Vec<i64> {
-        let seed_artists: Vec<&Track> = distinct_by(seeds.iter(), |t| first_artist_lower(t)).into_iter().take(n).collect();
+        let seed_artists: Vec<&Track> = distinct_by(seeds.iter().filter(|t| !is_episode_id(&t.id)), |t| first_artist_lower(t)).into_iter().take(n).collect();
         let ids = join_all(seed_artists.iter().map(|t| self.artist_id(t))).await;
         distinct_by(ids.into_iter().filter_map(|r| r.ok().flatten()), |i| *i)
     }
@@ -503,6 +504,9 @@ impl Recommendations {
 impl Recommendations {
     pub async fn similar_to(self: Arc<Self>, seeds: Vec<Track>, exclude: Vec<String>, limit: u32, listener: Option<Arc<dyn TrackBatchListener>>) -> Vec<Track> {
         run_ok(async move {
+            if seeds.first().is_some_and(|t| is_episode_id(&t.id)) {
+                return vec![];
+            }
             let exclude: HashSet<String> = exclude.into_iter().collect();
             let cb = move |b: Vec<Track>| {
                 if let Some(l) = &listener {

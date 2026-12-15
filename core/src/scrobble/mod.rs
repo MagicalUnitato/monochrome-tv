@@ -737,7 +737,7 @@ impl Scrobbler {
     }
 
     pub fn playback(self: Arc<Self>, track: Option<Track>, session: String, playing: bool) {
-        let Some(track) = track else {
+        let Some(track) = track.filter(|t| !crate::podcasts::is_episode_id(&t.id)) else {
             self.play_gen.fetch_add(1, Ordering::SeqCst);
             if let Some(p) = self.play.lock().unwrap().as_mut() {
                 p.listened = p.total();

@@ -66,6 +66,7 @@ import st.monochrome.app.data.byId
 import st.monochrome.app.data.images
 import st.monochrome.app.ui.GenreRoute
 import st.monochrome.app.ui.LocalMono
+import st.monochrome.app.ui.PodcastsRoute
 import st.monochrome.app.ui.components.AlbumCard
 import st.monochrome.app.ui.components.ArtistCard
 import st.monochrome.app.ui.components.Artwork
@@ -185,6 +186,7 @@ fun HomeScreen(contentPadding: PaddingValues) {
                 Chip(stringResource(R.string.home_tab_home), tab == 0) { tab = 0 }
                 Chip(stringResource(R.string.home_tab_explore), tab == 1) { tab = 1 }
                 if (showPicks) Chip(stringResource(R.string.home_tab_editors_picks), tab == 2) { tab = 2 }
+                Chip(stringResource(R.string.podcasts_title), false) { mono.navigate(PodcastsRoute) }
             }
         }
 

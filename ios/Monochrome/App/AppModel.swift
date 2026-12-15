@@ -50,6 +50,8 @@ enum Route: Hashable {
     case mix(String)
     case profile(String)
     case appearance
+    case podcasts
+    case podcast(String)
 }
 
 enum PlayerPanel: Hashable { case art, lyrics, queue }
@@ -74,6 +76,10 @@ final class Router {
 
     func open(_ route: Route) {
         playerExpanded = false
+        if case .album(let id) = route, isPodcastShowId(id) {
+            paths[tab, default: []].append(.podcast(id))
+            return
+        }
         paths[tab, default: []].append(route)
     }
 

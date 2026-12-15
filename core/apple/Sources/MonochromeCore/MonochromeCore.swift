@@ -4438,6 +4438,8 @@ public protocol MonoCoreProtocol: AnyObject, Sendable {
     
     func playlists()  -> Playlists
     
+    func podcasts()  -> Podcasts
+    
     func recommendations()  -> Recommendations
     
     func session()  -> Session
@@ -4707,6 +4709,15 @@ open func playlists() -> Playlists  {
     return try!  FfiConverterTypePlaylists_lift(try! rustCall() {
         uniffiCallStatus in
     uniffi_mono_core_fn_method_monocore_playlists(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func podcasts() -> Podcasts  {
+    return try!  FfiConverterTypePodcasts_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_monocore_podcasts(
             self.uniffiCloneHandle(),uniffiCallStatus
     )
 })
@@ -5767,6 +5778,184 @@ public func FfiConverterTypePlaylists_lift(_ handle: UInt64) throws -> Playlists
 #endif
 @Sendable public func FfiConverterTypePlaylists_lower(_ value: Playlists) -> UInt64 {
     return FfiConverterTypePlaylists.lower(value)
+}
+
+
+
+
+
+
+public protocol PodcastsProtocol: AnyObject, Sendable {
+    
+    func genres() async throws  -> [PodcastGenre]
+    
+    func search(query: String, country: String?, limit: UInt32) async throws  -> PodcastSearch
+    
+    func show(id: String, offset: UInt32, limit: UInt32, oldest: Bool) async throws  -> PodcastShowPage
+    
+    func top(genre: Int32?, country: String?, limit: UInt32) async throws  -> [PodcastShow]
+    
+}
+open class Podcasts: PodcastsProtocol, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_mono_core_fn_clone_podcasts(self.handle, $0) }
+    }
+    // No primary constructor declared for this class.
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_mono_core_fn_free_podcasts(handle, $0) }
+    }
+
+    
+
+    
+open func genres()async throws  -> [PodcastGenre]  {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_podcasts_genres(
+                        self.uniffiCloneHandle()
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_rust_buffer,
+            completeFunc: ffi_mono_core_rust_future_complete_rust_buffer,
+            freeFunc: ffi_mono_core_rust_future_free_rust_buffer,
+            liftFunc: FfiConverterSequenceTypePodcastGenre.lift,
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+open func search(query: String, country: String?, limit: UInt32)async throws  -> PodcastSearch  {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_podcasts_search(
+                        self.uniffiCloneHandle(),FfiConverterString.lower(query),FfiConverterOptionString.lower(country),FfiConverterUInt32.lower(limit)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_rust_buffer,
+            completeFunc: ffi_mono_core_rust_future_complete_rust_buffer,
+            freeFunc: ffi_mono_core_rust_future_free_rust_buffer,
+            liftFunc: FfiConverterTypePodcastSearch_lift,
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+open func show(id: String, offset: UInt32, limit: UInt32, oldest: Bool)async throws  -> PodcastShowPage  {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_podcasts_show(
+                        self.uniffiCloneHandle(),FfiConverterString.lower(id),FfiConverterUInt32.lower(offset),FfiConverterUInt32.lower(limit),FfiConverterBool.lower(oldest)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_rust_buffer,
+            completeFunc: ffi_mono_core_rust_future_complete_rust_buffer,
+            freeFunc: ffi_mono_core_rust_future_free_rust_buffer,
+            liftFunc: FfiConverterTypePodcastShowPage_lift,
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+open func top(genre: Int32?, country: String?, limit: UInt32)async throws  -> [PodcastShow]  {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_podcasts_top(
+                        self.uniffiCloneHandle(),FfiConverterOptionInt32.lower(genre),FfiConverterOptionString.lower(country),FfiConverterUInt32.lower(limit)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_rust_buffer,
+            completeFunc: ffi_mono_core_rust_future_complete_rust_buffer,
+            freeFunc: ffi_mono_core_rust_future_free_rust_buffer,
+            liftFunc: FfiConverterSequenceTypePodcastShow.lift,
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+
+    
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePodcasts: FfiConverter {
+    typealias FfiType = UInt64
+    typealias SwiftType = Podcasts
+
+    public static func lift(_ handle: UInt64) throws -> Podcasts {
+        return Podcasts(unsafeFromHandle: handle)
+    }
+
+    public static func lower(_ value: Podcasts) -> UInt64 {
+        return value.uniffiCloneHandle()
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> Podcasts {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: Podcasts, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePodcasts_lift(_ handle: UInt64) throws -> Podcasts {
+    return try FfiConverterTypePodcasts.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePodcasts_lower(_ value: Podcasts) -> UInt64 {
+    return FfiConverterTypePodcasts.lower(value)
 }
 
 
@@ -11147,6 +11336,372 @@ public func FfiConverterTypePlaylistsState_lift(_ buf: RustBuffer) throws -> Pla
 }
 
 
+public struct PodcastEpisode: Equatable, Hashable {
+    public var id: String
+    public var title: String
+    public var description: String?
+    public var publishedMs: Int64?
+    public var durationS: Int64
+    public var image: String?
+    public var season: Int32?
+    public var episode: Int32?
+    public var explicit: Bool
+    public var video: Bool
+    public var showId: String?
+    public var showTitle: String?
+    public var track: Track
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, title: String, description: String?, publishedMs: Int64?, durationS: Int64, image: String?, season: Int32?, episode: Int32?, explicit: Bool, video: Bool, showId: String?, showTitle: String?, track: Track) {
+        self.id = id
+        self.title = title
+        self.description = description
+        self.publishedMs = publishedMs
+        self.durationS = durationS
+        self.image = image
+        self.season = season
+        self.episode = episode
+        self.explicit = explicit
+        self.video = video
+        self.showId = showId
+        self.showTitle = showTitle
+        self.track = track
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension PodcastEpisode: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePodcastEpisode: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> PodcastEpisode {
+        return
+            try PodcastEpisode(
+                id: FfiConverterString.read(from: &buf), 
+                title: FfiConverterString.read(from: &buf), 
+                description: FfiConverterOptionString.read(from: &buf), 
+                publishedMs: FfiConverterOptionInt64.read(from: &buf), 
+                durationS: FfiConverterInt64.read(from: &buf), 
+                image: FfiConverterOptionString.read(from: &buf), 
+                season: FfiConverterOptionInt32.read(from: &buf), 
+                episode: FfiConverterOptionInt32.read(from: &buf), 
+                explicit: FfiConverterBool.read(from: &buf), 
+                video: FfiConverterBool.read(from: &buf), 
+                showId: FfiConverterOptionString.read(from: &buf), 
+                showTitle: FfiConverterOptionString.read(from: &buf), 
+                track: FfiConverterTypeTrack.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: PodcastEpisode, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterString.write(value.title, into: &buf)
+        FfiConverterOptionString.write(value.description, into: &buf)
+        FfiConverterOptionInt64.write(value.publishedMs, into: &buf)
+        FfiConverterInt64.write(value.durationS, into: &buf)
+        FfiConverterOptionString.write(value.image, into: &buf)
+        FfiConverterOptionInt32.write(value.season, into: &buf)
+        FfiConverterOptionInt32.write(value.episode, into: &buf)
+        FfiConverterBool.write(value.explicit, into: &buf)
+        FfiConverterBool.write(value.video, into: &buf)
+        FfiConverterOptionString.write(value.showId, into: &buf)
+        FfiConverterOptionString.write(value.showTitle, into: &buf)
+        FfiConverterTypeTrack.write(value.track, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePodcastEpisode_lift(_ buf: RustBuffer) throws -> PodcastEpisode {
+    return try FfiConverterTypePodcastEpisode.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePodcastEpisode_lower(_ value: PodcastEpisode) -> RustBuffer {
+    return FfiConverterTypePodcastEpisode.lower(value)
+}
+
+
+public struct PodcastGenre: Equatable, Hashable {
+    public var id: Int32
+    public var name: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: Int32, name: String) {
+        self.id = id
+        self.name = name
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension PodcastGenre: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePodcastGenre: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> PodcastGenre {
+        return
+            try PodcastGenre(
+                id: FfiConverterInt32.read(from: &buf), 
+                name: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: PodcastGenre, into buf: inout [UInt8]) {
+        FfiConverterInt32.write(value.id, into: &buf)
+        FfiConverterString.write(value.name, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePodcastGenre_lift(_ buf: RustBuffer) throws -> PodcastGenre {
+    return try FfiConverterTypePodcastGenre.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePodcastGenre_lower(_ value: PodcastGenre) -> RustBuffer {
+    return FfiConverterTypePodcastGenre.lower(value)
+}
+
+
+public struct PodcastSearch: Equatable, Hashable {
+    public var shows: [PodcastShow]
+    public var episodes: [PodcastEpisode]
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(shows: [PodcastShow], episodes: [PodcastEpisode]) {
+        self.shows = shows
+        self.episodes = episodes
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension PodcastSearch: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePodcastSearch: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> PodcastSearch {
+        return
+            try PodcastSearch(
+                shows: FfiConverterSequenceTypePodcastShow.read(from: &buf), 
+                episodes: FfiConverterSequenceTypePodcastEpisode.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: PodcastSearch, into buf: inout [UInt8]) {
+        FfiConverterSequenceTypePodcastShow.write(value.shows, into: &buf)
+        FfiConverterSequenceTypePodcastEpisode.write(value.episodes, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePodcastSearch_lift(_ buf: RustBuffer) throws -> PodcastSearch {
+    return try FfiConverterTypePodcastSearch.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePodcastSearch_lower(_ value: PodcastSearch) -> RustBuffer {
+    return FfiConverterTypePodcastSearch.lower(value)
+}
+
+
+public struct PodcastShow: Equatable, Hashable {
+    public var id: String
+    public var title: String
+    public var author: String?
+    public var image: String?
+    public var description: String?
+    public var link: String?
+    public var language: String?
+    public var explicit: Bool
+    public var categories: [String]
+    public var episodeCount: Int64
+    public var latestMs: Int64?
+    public var complete: Bool
+    public var serial: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, title: String, author: String?, image: String?, description: String?, link: String?, language: String?, explicit: Bool, categories: [String], episodeCount: Int64, latestMs: Int64?, complete: Bool, serial: Bool) {
+        self.id = id
+        self.title = title
+        self.author = author
+        self.image = image
+        self.description = description
+        self.link = link
+        self.language = language
+        self.explicit = explicit
+        self.categories = categories
+        self.episodeCount = episodeCount
+        self.latestMs = latestMs
+        self.complete = complete
+        self.serial = serial
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension PodcastShow: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePodcastShow: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> PodcastShow {
+        return
+            try PodcastShow(
+                id: FfiConverterString.read(from: &buf), 
+                title: FfiConverterString.read(from: &buf), 
+                author: FfiConverterOptionString.read(from: &buf), 
+                image: FfiConverterOptionString.read(from: &buf), 
+                description: FfiConverterOptionString.read(from: &buf), 
+                link: FfiConverterOptionString.read(from: &buf), 
+                language: FfiConverterOptionString.read(from: &buf), 
+                explicit: FfiConverterBool.read(from: &buf), 
+                categories: FfiConverterSequenceString.read(from: &buf), 
+                episodeCount: FfiConverterInt64.read(from: &buf), 
+                latestMs: FfiConverterOptionInt64.read(from: &buf), 
+                complete: FfiConverterBool.read(from: &buf), 
+                serial: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: PodcastShow, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterString.write(value.title, into: &buf)
+        FfiConverterOptionString.write(value.author, into: &buf)
+        FfiConverterOptionString.write(value.image, into: &buf)
+        FfiConverterOptionString.write(value.description, into: &buf)
+        FfiConverterOptionString.write(value.link, into: &buf)
+        FfiConverterOptionString.write(value.language, into: &buf)
+        FfiConverterBool.write(value.explicit, into: &buf)
+        FfiConverterSequenceString.write(value.categories, into: &buf)
+        FfiConverterInt64.write(value.episodeCount, into: &buf)
+        FfiConverterOptionInt64.write(value.latestMs, into: &buf)
+        FfiConverterBool.write(value.complete, into: &buf)
+        FfiConverterBool.write(value.serial, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePodcastShow_lift(_ buf: RustBuffer) throws -> PodcastShow {
+    return try FfiConverterTypePodcastShow.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePodcastShow_lower(_ value: PodcastShow) -> RustBuffer {
+    return FfiConverterTypePodcastShow.lower(value)
+}
+
+
+public struct PodcastShowPage: Equatable, Hashable {
+    public var show: PodcastShow
+    public var episodes: [PodcastEpisode]
+    public var total: Int64
+    public var offset: Int64
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(show: PodcastShow, episodes: [PodcastEpisode], total: Int64, offset: Int64) {
+        self.show = show
+        self.episodes = episodes
+        self.total = total
+        self.offset = offset
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension PodcastShowPage: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePodcastShowPage: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> PodcastShowPage {
+        return
+            try PodcastShowPage(
+                show: FfiConverterTypePodcastShow.read(from: &buf), 
+                episodes: FfiConverterSequenceTypePodcastEpisode.read(from: &buf), 
+                total: FfiConverterInt64.read(from: &buf), 
+                offset: FfiConverterInt64.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: PodcastShowPage, into buf: inout [UInt8]) {
+        FfiConverterTypePodcastShow.write(value.show, into: &buf)
+        FfiConverterSequenceTypePodcastEpisode.write(value.episodes, into: &buf)
+        FfiConverterInt64.write(value.total, into: &buf)
+        FfiConverterInt64.write(value.offset, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePodcastShowPage_lift(_ buf: RustBuffer) throws -> PodcastShowPage {
+    return try FfiConverterTypePodcastShowPage.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePodcastShowPage_lower(_ value: PodcastShowPage) -> RustBuffer {
+    return FfiConverterTypePodcastShowPage.lower(value)
+}
+
+
 public struct ProbeDetail: Equatable, Hashable {
     public var name: String
     public var value: String
@@ -15874,6 +16429,81 @@ fileprivate struct FfiConverterSequenceTypePinnedItem: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypePodcastEpisode: FfiConverterRustBuffer {
+    typealias SwiftType = [PodcastEpisode]
+
+    public static func write(_ value: [PodcastEpisode], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypePodcastEpisode.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [PodcastEpisode] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [PodcastEpisode]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypePodcastEpisode.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypePodcastGenre: FfiConverterRustBuffer {
+    typealias SwiftType = [PodcastGenre]
+
+    public static func write(_ value: [PodcastGenre], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypePodcastGenre.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [PodcastGenre] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [PodcastGenre]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypePodcastGenre.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypePodcastShow: FfiConverterRustBuffer {
+    typealias SwiftType = [PodcastShow]
+
+    public static func write(_ value: [PodcastShow], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypePodcastShow.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [PodcastShow] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [PodcastShow]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypePodcastShow.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeProbeDetail: FfiConverterRustBuffer {
     typealias SwiftType = [ProbeDetail]
 
@@ -16544,6 +17174,22 @@ public func playlistShareUrl(id: String) -> String  {
     )
 })
 }
+public func isPodcastShow(id: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_is_podcast_show(
+        FfiConverterString.lower(id),uniffiCallStatus
+    )
+})
+}
+public func isPodcastTrack(id: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_is_podcast_track(
+        FfiConverterString.lower(id),uniffiCallStatus
+    )
+})
+}
 public func albumStatus(album: Album) -> String  {
     return try!  FfiConverterString.lift(try! rustCall() {
         uniffiCallStatus in
@@ -16740,6 +17386,12 @@ private let initializationResult: InitializationResult = {
     if (uniffi_mono_core_checksum_func_playlist_share_url() != 32954) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_mono_core_checksum_func_is_podcast_show() != 40972) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_is_podcast_track() != 57016) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_mono_core_checksum_func_album_status() != 22330) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -16807,6 +17459,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_monocore_playlists() != 48367) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_monocore_podcasts() != 51853) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_monocore_recommendations() != 46924) {
@@ -17359,6 +18014,18 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_playlists_update_playlist() != 62741) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_podcasts_genres() != 14792) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_podcasts_search() != 37148) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_podcasts_show() != 11690) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_podcasts_top() != 8264) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_recommendations_genres() != 5303) {

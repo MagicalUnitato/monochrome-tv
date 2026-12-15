@@ -27,10 +27,12 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.ArrowOutward
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Podcasts
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material3.CircularProgressIndicator
@@ -86,6 +88,7 @@ import st.monochrome.app.data.artistLine
 import st.monochrome.app.data.isEmpty
 import st.monochrome.app.data.year
 import st.monochrome.app.ui.LocalMono
+import st.monochrome.app.ui.PodcastsRoute
 import st.monochrome.app.ui.components.AlbumCard
 import st.monochrome.app.ui.components.ArtistRow
 import st.monochrome.app.ui.components.Artwork
@@ -281,7 +284,12 @@ fun SearchScreen(initialQuery: String?, contentPadding: PaddingValues) {
 
         Box(Modifier.weight(1f)) {
             when (val r = results) {
-                null -> RecentSearches(lib.searches, contentPadding, onPick = { vm.query.value = it }, onRemove = mono.library::removeSearch, onClear = mono.library::clearSearches)
+                null -> Column(Modifier.fillMaxSize()) {
+                    PodcastsEntry { focusManager.clearFocus(); mono.navigate(PodcastsRoute) }
+                    Box(Modifier.weight(1f)) {
+                        RecentSearches(lib.searches, contentPadding, onPick = { vm.query.value = it }, onRemove = mono.library::removeSearch, onClear = mono.library::clearSearches)
+                    }
+                }
                 Loadable.Loading -> LoadingState()
                 is Loadable.Failed -> MessageState(stringResource(R.string.search_unavailable), stringResource(R.string.error_check_connection), action = stringResource(R.string.action_retry), onAction = vm::retry)
                 is Loadable.Ready -> if (r.value.isEmpty && playlists.isEmpty()) MessageState(
@@ -291,6 +299,24 @@ fun SearchScreen(initialQuery: String?, contentPadding: PaddingValues) {
                 ) else Results(r.value, playlists, filter, contentPadding, commit, filter !in exhausted, loadingMore) { vm.loadMore(filter) }
             }
         }
+    }
+}
+
+@Composable
+private fun PodcastsEntry(onClick: () -> Unit) {
+    Row(
+        Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp).fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Mono.Raised).clickable(onClick = onClick).padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(44.dp).clip(RoundedCornerShape(10.dp)).background(Mono.Elevated), contentAlignment = Alignment.Center) {
+            Icon(Icons.Rounded.Podcasts, null, tint = Mono.Text)
+        }
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.podcasts_title), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.podcasts_entry_subtitle), style = MaterialTheme.typography.bodyMedium, color = Mono.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Mono.Muted)
     }
 }
 

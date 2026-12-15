@@ -32,6 +32,8 @@ import st.monochrome.app.playback.PlayerConnection
 @Serializable object HomeSettingsRoute
 @Serializable data class ProfileRoute(val username: String)
 @Serializable object AppearanceRoute
+@Serializable object PodcastsRoute
+@Serializable data class PodcastShowRoute(val id: String)
 
 class MonoActions(
     val resources: Resources,

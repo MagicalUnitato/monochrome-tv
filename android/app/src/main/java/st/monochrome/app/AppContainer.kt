@@ -33,6 +33,7 @@ import st.monochrome.app.data.Offline
 import st.monochrome.app.data.PlaybackSession
 import st.monochrome.app.data.PlaylistIO
 import st.monochrome.app.data.Playlists
+import st.monochrome.app.data.PodcastsApi
 import st.monochrome.app.data.Radio
 import st.monochrome.app.data.Profiles
 import st.monochrome.app.data.Recommendations
@@ -57,6 +58,7 @@ class AppContainer(private val context: Context) {
 
     val apiRoot: StateFlow<String> = bridge.apiRoot
     val catalog = CatalogApi(core.catalog())
+    val podcasts = PodcastsApi(core.podcasts())
     val session = PlaybackSession(core.session(), bridge.challenge)
     val resolver = StreamResolver(core.streams())
     val lyrics = LyricsApi(core.lyrics())

@@ -1,7 +1,8 @@
 use crate::downloads::DownloadIndex;
 use crate::error::{CoreError, Result};
 use crate::messages::CoreMessage;
-use crate::http::{android_uri_encode, enc, host_of, read_prefix, Ctx};
+use crate::http::{android_uri_encode, enc, enc_component, host_of, read_prefix, Ctx};
+use crate::podcasts::is_episode_id;
 use crate::rt::{now_ms, run, run_ok};
 use crate::session::Session;
 use crate::store::JsonFile;
@@ -278,8 +279,13 @@ impl Streams {
 
     async fn request(&self, track_id: &str, quality: &str, s: &str) -> Result<StreamInfo> {
         let root = self.ctx.root();
-        let n = self.attempt(track_id);
-        let mut url = format!("{root}/listen/{}?q={quality}", enc(track_id));
+        let podcast = is_episode_id(track_id);
+        let n = if podcast { 0 } else { self.attempt(track_id) };
+        let mut url = if podcast {
+            format!("{root}/podcasts/listen/{}", enc_component(track_id))
+        } else {
+            format!("{root}/listen/{}?q={quality}", enc(track_id))
+        };
         if n > 0 {
             url.push_str(&format!("&n={n}"));
         }
@@ -297,7 +303,7 @@ impl Streams {
         let source = header("x-source").unwrap_or_default();
         let bitrate = header("x-bitrate").and_then(|b| b.parse::<i32>().ok()).filter(|b| *b > 0);
         let ctype = header("content-type").unwrap_or_default().to_ascii_lowercase();
-        let lossless = ctype.contains("flac") || (ctype.is_empty() && quality.eq_ignore_ascii_case("lossless"));
+        let lossless = ctype.contains("flac") || (!podcast && ctype.is_empty() && quality.eq_ignore_ascii_case("lossless"));
         let format = if ctype.contains("flac") {
             "flac"
         } else if ctype.contains("mp4") || ctype.contains("aac") || ctype.contains("m4a") {
