@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- shortcut: icon-only TV home banner, replace with a 320x180dp image with the app name when there is artwork -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="320dp" android:height="180dp">
+        <color android:color="@android:color/black" />
+    </item>
+    <item android:width="180dp" android:height="180dp" android:gravity="center" android:drawable="@drawable/ic_launcher_foreground" />
+</layer-list>

@@ -21,7 +21,7 @@ android {
         targetSdk = 37
         versionCode = 2017
         versionName = "0.2.17"
-        ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
 
     val signingDir = File(System.getProperty("user.home"), ".monochrome-signing")

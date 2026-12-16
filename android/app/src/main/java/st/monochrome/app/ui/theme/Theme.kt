@@ -123,6 +123,7 @@ private fun shapes(radius: Float): Shapes = if (radius == 1f) Shapes() else Shap
         extraLarge = RoundedCornerShape(28.dp * radius),
     )
 
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun MonoTheme(content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()
@@ -140,6 +141,10 @@ fun MonoTheme(content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = colorScheme, typography = typography, shapes = shapes) {
         androidx.compose.runtime.CompositionLocalProvider(
             androidx.compose.material3.LocalContentColor provides colors.text,
+            // Material's default focus tint (0.1) is invisible from a couch; a TV remote navigates by focus alone.
+            androidx.compose.material3.LocalRippleConfiguration provides androidx.compose.material3.RippleConfiguration(
+                rippleAlpha = androidx.compose.material.ripple.RippleAlpha(draggedAlpha = 0.16f, focusedAlpha = 0.3f, hoveredAlpha = 0.08f, pressedAlpha = 0.1f),
+            ),
             LocalDensity provides Density(density.density, density.fontScale * Appearance.fontScale * MonoStyle.textScale),
             content = content,
         )
