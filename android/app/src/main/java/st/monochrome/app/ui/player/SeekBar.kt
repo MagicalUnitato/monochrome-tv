@@ -2,6 +2,7 @@ package st.monochrome.app.ui.player
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Column
@@ -18,6 +19,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -34,16 +41,32 @@ import st.monochrome.app.ui.theme.Mono
 fun SeekBar(position: Long, buffered: Long, duration: Long, onSeek: (Long) -> Unit, modifier: Modifier = Modifier, center: @Composable () -> Unit = {}) {
     var dragging by remember { mutableStateOf(false) }
     var dragFraction by remember { mutableFloatStateOf(0f) }
+    var focused by remember { mutableStateOf(false) }
     val fraction = if (dragging) dragFraction else if (duration > 0) (position.toFloat() / duration).coerceIn(0f, 1f) else 0f
     val bufferedFraction = if (duration > 0) (buffered.toFloat() / duration).coerceIn(0f, 1f) else 0f
-    val trackHeight by animateDpAsState(if (dragging) 7.dp else 4.dp, label = "track")
-    val thumb by animateDpAsState(if (dragging) 9.dp else 6.dp, label = "thumb")
+    val trackHeight by animateDpAsState(if (dragging || focused) 7.dp else 4.dp, label = "track")
+    val thumb by animateDpAsState(if (dragging || focused) 9.dp else 6.dp, label = "thumb")
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     fun at(x: Float, width: Int): Float = (x / width).coerceIn(0f, 1f).let { if (rtl) 1f - it else it }
 
     Column(modifier) {
         Canvas(
             Modifier.fillMaxWidth().height(28.dp)
+                .onFocusChanged { focused = it.isFocused }
+                // TV remote: left/right seek 10s while focused; up/down still move focus away.
+                .onKeyEvent { e ->
+                    val step = when (e.key) {
+                        Key.DirectionLeft -> if (rtl) 10_000L else -10_000L
+                        Key.DirectionRight -> if (rtl) -10_000L else 10_000L
+                        else -> 0L
+                    }
+                    if (step == 0L || duration <= 0) false
+                    else {
+                        if (e.type == KeyEventType.KeyDown) onSeek((position + step).coerceIn(0L, duration))
+                        true
+                    }
+                }
+                .focusable()
                 .pointerInput(duration, rtl) {
                     detectTapGestures { o ->
                         if (duration > 0) onSeek((at(o.x, size.width) * duration).toLong())
