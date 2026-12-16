@@ -616,6 +616,14 @@ pub fn stream_info_label(info: StreamInfo) -> String {
     info.label()
 }
 
+#[uniffi::export]
+pub fn probe_file(path: String) -> Option<StreamProbe> {
+    use std::io::Read;
+    let mut b = Vec::with_capacity(64);
+    std::fs::File::open(path).ok()?.take(64).read_to_end(&mut b).ok()?;
+    parse_head(&b)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

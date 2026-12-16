@@ -485,6 +485,10 @@ private fun Progress() {
         state.current?.let { t ->
             val downloads by mono.downloads.state.collectAsStateWithLifecycle()
             val d = downloads.byId[t.id]?.takeIf { it.done }
+            val local by produceState<StreamProbe?>(null, d?.path) {
+                val path = d?.path ?: return@produceState
+                value = withContext(Dispatchers.IO) { runCatching { st.monochrome.core.probeFile(path) }.getOrNull() }
+            }
             if (d == null) QualityBadge(t.id, state.isPlaying)
             else Row(
                 Modifier.clip(RoundedCornerShape(4.dp)).background(Color.White.copy(alpha = 0.12f)).padding(horizontal = 7.dp, vertical = 3.dp),
@@ -493,7 +497,7 @@ private fun Progress() {
                 Icon(Icons.Rounded.DownloadForOffline, stringResource(R.string.player_downloaded), tint = Color.White.copy(alpha = 0.8f), modifier = Modifier.size(12.dp))
                 Spacer(Modifier.width(4.dp))
                 Text(
-                    if (d.lossless) "FLAC" else listOfNotNull(d.format.uppercase().ifEmpty { null }, d.bitrate?.toString()).joinToString(" ").ifEmpty { stringResource(R.string.player_offline_badge) },
+                    local?.takeIf { d.lossless && it.lossless }?.let { badgeLabel(it, LocalResources.current) } ?: if (d.lossless) "FLAC" else listOfNotNull(d.format.uppercase().ifEmpty { null }, d.bitrate?.toString()).joinToString(" ").ifEmpty { stringResource(R.string.player_offline_badge) },
                     style = MaterialTheme.typography.labelSmall,
                     color = Color.White.copy(alpha = 0.8f),
                 )
