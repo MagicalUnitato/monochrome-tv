@@ -363,7 +363,7 @@ class Updater(private val context: Context, http: OkHttpClient) {
 
     companion object {
         const val ACTION_STATUS = "st.monochrome.app.UPDATE_STATUS"
-        private const val LATEST_URL = "https://api.github.com/repos/monochrome-music/mobile/releases/latest"
+        private const val LATEST_URL = "https://api.github.com/repos/MagicalUnitato/monochrome-tv/releases/latest"
         private const val KEY_AUTO = "auto-check"
         private const val KEY_LAST_CHECK = "last-check"
         private const val KEY_SKIPPED = "skipped-version"
