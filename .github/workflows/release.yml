@@ -113,59 +113,8 @@ jobs:
           path: dist/*.apk
           if-no-files-found: error
 
-  ios:
-    needs: version
-    runs-on: macos-26
-    env:
-      VERSION_NAME: ${{ needs.version.outputs.name }}
-      VERSION_CODE: ${{ needs.version.outputs.code }}
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: dtolnay/rust-toolchain@master
-        with:
-          toolchain: 1.100.1
-          targets: aarch64-apple-ios,aarch64-apple-ios-sim,x86_64-apple-ios
-
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: core
-
-      - name: Install XcodeGen
-        run: brew install xcodegen
-
-      - name: Build core
-        run: core/build-ios.sh
-
-      - name: Archive
-        working-directory: ios
-        run: |
-          xcodegen generate
-          xcodebuild archive \
-            -project Monochrome.xcodeproj \
-            -scheme Monochrome \
-            -configuration Release \
-            -destination 'generic/platform=iOS' \
-            -archivePath "$RUNNER_TEMP/Monochrome.xcarchive" \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            MARKETING_VERSION="$VERSION_NAME" \
-            CURRENT_PROJECT_VERSION="$VERSION_CODE"
-
-      - name: Package IPA
-        run: |
-          mkdir -p "$RUNNER_TEMP/ipa/Payload" dist
-          cp -R "$RUNNER_TEMP/Monochrome.xcarchive/Products/Applications/Monochrome.app" "$RUNNER_TEMP/ipa/Payload/"
-          (cd "$RUNNER_TEMP/ipa" && zip -qry "$GITHUB_WORKSPACE/dist/Monochrome-$VERSION_NAME-unsigned.ipa" Payload)
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ios
-          path: dist/*.ipa
-          if-no-files-found: error
-
   release:
-    needs: [version, android, ios]
+    needs: [version, android]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -177,52 +126,6 @@ jobs:
         with:
           path: dist
           merge-multiple: true
-
-      - name: Sideload source
-        env:
-          VERSION_CODE: ${{ needs.version.outputs.code }}
-        run: |
-          ipa="Monochrome-$VERSION_NAME-unsigned.ipa"
-          base="https://github.com/$GITHUB_REPOSITORY"
-          raw="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA"
-          jq -n \
-            --arg version "$VERSION_NAME" \
-            --arg build "$VERSION_CODE" \
-            --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-            --arg url "$base/releases/download/v$VERSION_NAME/$ipa" \
-            --argjson size "$(stat -c %s "dist/$ipa")" \
-            --arg icon "$raw/ios/Monochrome/Resources/Assets.xcassets/AppIcon.appiconset/icon.png" \
-            --arg site "$base" \
-            '{
-              name: "Monochrome",
-              identifier: "st.monochrome.source",
-              subtitle: "Native Monochrome app for iOS",
-              iconURL: $icon,
-              website: $site,
-              apps: [{
-                name: "Monochrome",
-                bundleIdentifier: "st.monochrome.ios",
-                developerName: "Monochrome",
-                subtitle: "Music player for Monochrome",
-                localizedDescription: "The native Monochrome app for iOS.",
-                iconURL: $icon,
-                tintColor: "000000",
-                category: "entertainment",
-                screenshots: [],
-                versions: [{
-                  version: $version,
-                  buildVersion: $build,
-                  date: $date,
-                  localizedDescription: "See \($site)/releases/tag/v\($version)",
-                  downloadURL: $url,
-                  size: $size,
-                  minOSVersion: "17.0"
-                }],
-                appPermissions: { entitlements: [], privacy: {} }
-              }],
-              news: []
-            }' > dist/source.json
-          jq -e '.apps[0].versions[0].size > 0' dist/source.json > /dev/null
 
       - name: Publish
         run: |
