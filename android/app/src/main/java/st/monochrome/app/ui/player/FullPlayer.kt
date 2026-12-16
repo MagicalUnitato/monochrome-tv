@@ -45,6 +45,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -132,6 +133,7 @@ import st.monochrome.app.data.param
 import st.monochrome.app.playback.PlayerState
 import st.monochrome.app.playback.QueueSource
 import st.monochrome.app.ui.LocalMono
+import st.monochrome.app.ui.LocalTv
 import android.content.res.Resources
 import androidx.compose.ui.platform.LocalResources
 import java.text.NumberFormat
@@ -185,6 +187,7 @@ fun FullPlayer(onCollapse: () -> Unit) {
     val scope = rememberCoroutineScope()
     val drag = remember { Animatable(0f) }
     val dismissPx = with(LocalDensity.current) { 160.dp.toPx() }
+    val tv = LocalTv.current
 
     BackHandler { if (panel != Panel.Art) panel = Panel.Art else onCollapse() }
     LaunchedEffect(track.id) { runCatching { mono.container.lyrics.get(track) } }
@@ -204,54 +207,60 @@ fun FullPlayer(onCollapse: () -> Unit) {
             .background(Color.Black),
     ) {
         AnimatedBackdrop(track.artwork, accent, state.isPlaying)
-        Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
-            TopBar(track, state, onCollapse)
-            SharedTransitionLayout(Modifier.weight(1f).fillMaxWidth()) {
-                AnimatedContent(
-                    panel,
-                    transitionSpec = {
-                        val toArt = targetState == Panel.Art
-                        val enter = fadeIn(tween(260, delayMillis = 70)) +
-                            if (toArt) scaleIn(tween(320), initialScale = 0.97f) else slideInVertically(spring(dampingRatio = 0.9f, stiffness = 300f)) { it / 14 }
-                        val exit = fadeOut(tween(110)) +
-                            if (toArt) slideOutVertically(tween(180)) { it / 20 } else scaleOut(tween(180), targetScale = 0.98f)
-                        (enter togetherWith exit).using(SizeTransform(clip = false))
-                    },
-                    label = "panel",
-                ) { p ->
-                    val s = Shared(this@SharedTransitionLayout, this)
-                    when (p) {
-                        Panel.Art -> Column(Modifier.fillMaxSize()) {
-                            ArtPanel(track, state, s, Modifier.weight(1f))
-                            TitleRow(track, s)
-                        }
-                        Panel.Lyrics -> Column(Modifier.fillMaxSize()) {
-                            CompactHeader(track, s)
-                            LyricsPanel(track, Modifier.weight(1f))
-                        }
-                        Panel.Queue -> Column(Modifier.fillMaxSize()) {
-                            CompactHeader(track, s)
-                            QueuePanel(Modifier.weight(1f))
+        Row(Modifier.fillMaxSize()) {
+            // TV: artwork keeps the start half, everything else stacks in the end half.
+            if (tv) Box(Modifier.weight(1f).fillMaxHeight().padding(40.dp), contentAlignment = Alignment.Center) {
+                Artwork(track.artwork, Modifier.fillMaxWidth().aspectRatio(1f), shape = artShape)
+            }
+            Column(Modifier.weight(1f).fillMaxHeight().statusBarsPadding().navigationBarsPadding()) {
+                TopBar(track, state, onCollapse)
+                SharedTransitionLayout(Modifier.weight(1f).fillMaxWidth()) {
+                    AnimatedContent(
+                        panel,
+                        transitionSpec = {
+                            val toArt = targetState == Panel.Art
+                            val enter = fadeIn(tween(260, delayMillis = 70)) +
+                                if (toArt) scaleIn(tween(320), initialScale = 0.97f) else slideInVertically(spring(dampingRatio = 0.9f, stiffness = 300f)) { it / 14 }
+                            val exit = fadeOut(tween(110)) +
+                                if (toArt) slideOutVertically(tween(180)) { it / 20 } else scaleOut(tween(180), targetScale = 0.98f)
+                            (enter togetherWith exit).using(SizeTransform(clip = false))
+                        },
+                        label = "panel",
+                    ) { p ->
+                        val s = Shared(this@SharedTransitionLayout, this)
+                        when (p) {
+                            Panel.Art -> Column(Modifier.fillMaxSize()) {
+                                if (tv) Spacer(Modifier.weight(1f)) else ArtPanel(track, state, s, Modifier.weight(1f))
+                                TitleRow(track, s)
+                            }
+                            Panel.Lyrics -> Column(Modifier.fillMaxSize()) {
+                                CompactHeader(track, s)
+                                LyricsPanel(track, Modifier.weight(1f))
+                            }
+                            Panel.Queue -> Column(Modifier.fillMaxSize()) {
+                                CompactHeader(track, s)
+                                QueuePanel(Modifier.weight(1f))
+                            }
                         }
                     }
                 }
-            }
-            RemoteBanner()
-            Progress()
-            Controls()
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                ToggleIcon(Icons.Rounded.Lyrics, stringResource(R.string.player_lyrics), panel == Panel.Lyrics) {
-                    panel = if (panel == Panel.Lyrics) Panel.Art else Panel.Lyrics
-                }
-                Spacer(Modifier.weight(1f))
-                PlaybackQuickControls()
-                Spacer(Modifier.weight(1f))
-                DevicesButton()
-                ToggleIcon(Icons.AutoMirrored.Rounded.QueueMusic, stringResource(R.string.player_queue), panel == Panel.Queue) {
-                    panel = if (panel == Panel.Queue) Panel.Art else Panel.Queue
+                RemoteBanner()
+                Progress()
+                Controls()
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    ToggleIcon(Icons.Rounded.Lyrics, stringResource(R.string.player_lyrics), panel == Panel.Lyrics) {
+                        panel = if (panel == Panel.Lyrics) Panel.Art else Panel.Lyrics
+                    }
+                    Spacer(Modifier.weight(1f))
+                    PlaybackQuickControls()
+                    Spacer(Modifier.weight(1f))
+                    DevicesButton()
+                    ToggleIcon(Icons.AutoMirrored.Rounded.QueueMusic, stringResource(R.string.player_queue), panel == Panel.Queue) {
+                        panel = if (panel == Panel.Queue) Panel.Art else Panel.Queue
+                    }
                 }
             }
         }

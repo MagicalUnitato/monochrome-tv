@@ -23,6 +23,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -266,15 +268,18 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
     }
 
     val navInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-    val bottomPad = navInset + 64.dp + if (playerState.active) 76.dp else 24.dp
+    val tv = remember { context.packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) }
+    val rail = if (tv) 88.dp else 0.dp
+    val bottomPad = navInset + (if (tv) 0.dp else 64.dp) + if (playerState.active) 76.dp else 24.dp
     val contentPadding = PaddingValues(bottom = bottomPad)
 
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    CompositionLocalProvider(LocalMono provides actions, LocalAccent provides accent) {
+    CompositionLocalProvider(LocalMono provides actions, LocalAccent provides accent, LocalTv provides tv) {
         Box(Modifier.fillMaxSize().background(Mono.Black)) {
             NavHost(
                 nav,
                 startDestination = HomeRoute,
+                modifier = Modifier.padding(start = rail),
                 enterTransition = { fadeIn(tween(220)) },
                 exitTransition = { fadeOut(tween(180)) },
                 popEnterTransition = { fadeIn(tween(220)) },
@@ -305,7 +310,9 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
                 page<PodcastShowRoute> { PodcastShowScreen(it.toRoute<PodcastShowRoute>().id, contentPadding) }
             }
 
-            Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) {
+            if (tv) SideRail(tab, ::selectTab, Modifier.align(Alignment.CenterStart).width(rail))
+
+            Column(Modifier.align(Alignment.BottomCenter).padding(start = rail).fillMaxWidth()) {
                 SelectionBar()
                 UpdateHost(Modifier.padding(bottom = 10.dp))
                 ExportHost(Modifier.align(Alignment.CenterHorizontally).padding(bottom = 10.dp))
@@ -328,7 +335,7 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
                         if (playerState.active) CompositionLocalProvider(LocalContentColor provides Color.White) { MiniPlayer(onExpand = { expanded = true }, modifier = Modifier.padding(top = 8.dp)) }
                         else Spacer(Modifier.fillMaxWidth().height(24.dp))
                     }
-                    Box(Modifier.fillMaxWidth().background(Mono.Black).navigationBarsPadding()) {
+                    if (!tv) Box(Modifier.fillMaxWidth().background(Mono.Black).navigationBarsPadding()) {
                         BottomBar(tab, ::selectTab)
                     }
                 }
@@ -359,30 +366,48 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
 private fun BottomBar(current: Tab, onSelect: (Tab) -> Unit) {
     Row(Modifier.fillMaxWidth().height(64.dp), verticalAlignment = Alignment.CenterVertically) {
         Tab.entries.forEach { t ->
-            val selected = t == current
-            Column(
+            TabItem(
+                t,
+                t == current,
                 Modifier.weight(1f).fillMaxSize().clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
                 ) { onSelect(t) },
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
-            ) {
-                val label = stringResource(t.label)
-                Icon(
-                    if (selected) t.selectedIcon else t.icon,
-                    label,
-                    tint = if (selected) Mono.Text else Mono.Muted,
-                    modifier = Modifier.size(26.dp),
-                )
-                Text(
-                    label,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = if (selected) Mono.Text else Mono.Muted,
-                    modifier = Modifier.padding(top = 3.dp),
-                )
-            }
+            )
         }
+    }
+}
+
+// TV: tabs down the start edge; default indication so the remote's focus is visible.
+@Composable
+private fun SideRail(current: Tab, onSelect: (Tab) -> Unit, modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxHeight().background(Mono.Black), verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center) {
+        Tab.entries.forEach { t ->
+            TabItem(t, t == current, Modifier.fillMaxWidth().height(72.dp).clickable { onSelect(t) })
+        }
+    }
+}
+
+@Composable
+private fun TabItem(t: Tab, selected: Boolean, modifier: Modifier) {
+    Column(
+        modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
+    ) {
+        val label = stringResource(t.label)
+        Icon(
+            if (selected) t.selectedIcon else t.icon,
+            label,
+            tint = if (selected) Mono.Text else Mono.Muted,
+            modifier = Modifier.size(26.dp),
+        )
+        Text(
+            label,
+            style = MaterialTheme.typography.labelMedium,
+            color = if (selected) Mono.Text else Mono.Muted,
+            modifier = Modifier.padding(top = 3.dp),
+        )
     }
 }
 
