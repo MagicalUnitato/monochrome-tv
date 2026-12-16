@@ -16,7 +16,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "st.monochrome.app"
+        applicationId = "st.monochrome.tv"
         minSdk = 26
         targetSdk = 37
         versionCode = 2017
