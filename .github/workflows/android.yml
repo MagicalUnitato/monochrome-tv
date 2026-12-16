@@ -53,3 +53,14 @@ jobs:
       - name: Build APK
         working-directory: android
         run: ./gradlew assembleRelease --no-daemon --stacktrace
+
+      # Release has no signing key here, so it cannot be installed; the debug build can.
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
