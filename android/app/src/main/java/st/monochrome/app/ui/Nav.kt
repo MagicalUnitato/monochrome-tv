@@ -82,4 +82,7 @@ class MonoActions(
     }
 }
 
+// True on Android TV: screens swap touch-first layout for a remote-friendly one.
+val LocalTv = staticCompositionLocalOf { false }
+
 val LocalMono = staticCompositionLocalOf<MonoActions> { error("MonoActions not provided") }
