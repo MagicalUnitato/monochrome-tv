@@ -2,6 +2,11 @@ package st.monochrome.app.ui
 
 import android.annotation.SuppressLint
 import android.graphics.Color as AColor
+import android.os.SystemClock
+import android.view.InputDevice
+import android.view.KeyEvent
+import android.view.MotionEvent
+import android.view.View
 import android.webkit.WebView
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -9,6 +14,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,6 +26,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.VerifiedUser
@@ -29,10 +36,16 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -40,6 +53,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
+import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 import st.monochrome.app.R
 import st.monochrome.app.data.PlaybackSession
@@ -85,6 +99,34 @@ private val HOOK = """
 })();
 """.trimIndent()
 
+// TV: a remote cannot tap the check, so the D-pad moves a pointer and OK taps where the person put it.
+private class RemotePointer(private val max: Offset, private val step: Float) {
+    var at by mutableStateOf(Offset(max.x / 2, max.y / 2))
+
+    fun handle(view: View, e: KeyEvent): Boolean {
+        val move = when (e.keyCode) {
+            KeyEvent.KEYCODE_DPAD_LEFT -> Offset(-step, 0f)
+            KeyEvent.KEYCODE_DPAD_RIGHT -> Offset(step, 0f)
+            KeyEvent.KEYCODE_DPAD_UP -> Offset(0f, -step)
+            KeyEvent.KEYCODE_DPAD_DOWN -> Offset(0f, step)
+            KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> null
+            else -> return false
+        }
+        if (move != null) {
+            if (e.action == KeyEvent.ACTION_DOWN) at = Offset((at.x + move.x).coerceIn(0f, max.x), (at.y + move.y).coerceIn(0f, max.y))
+        } else if (e.action == KeyEvent.ACTION_UP) {
+            val t = SystemClock.uptimeMillis()
+            for ((action, time) in listOf(MotionEvent.ACTION_DOWN to t, MotionEvent.ACTION_UP to t + 50)) {
+                val m = MotionEvent.obtain(t, time, action, at.x, at.y, 0)
+                m.source = InputDevice.SOURCE_TOUCHSCREEN
+                view.dispatchTouchEvent(m)
+                m.recycle()
+            }
+        }
+        return true
+    }
+}
+
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun ChallengeHost(session: PlaybackSession, onRetried: () -> Unit, modifier: Modifier = Modifier) {
@@ -93,6 +135,10 @@ fun ChallengeHost(session: PlaybackSession, onRetried: () -> Unit, modifier: Mod
     val running = state == Challenge.Running || state == Challenge.Interactive
     val visible = state == Challenge.Interactive || state == Challenge.Failed
     val tv = LocalTv.current
+    val density = LocalDensity.current
+    val pointer = remember(tv, density) {
+        if (tv) with(density) { RemotePointer(Offset(300.dp.toPx(), 65.dp.toPx()), 10.dp.toPx()) } else null
+    }
 
     Box(modifier) {
         AnimatedVisibility(
@@ -138,7 +184,10 @@ fun ChallengeHost(session: PlaybackSession, onRetried: () -> Unit, modifier: Mod
         if (running) {
             AndroidView(
                 factory = { ctx ->
-                    WebView(ctx).apply {
+                    object : WebView(ctx) {
+                        override fun dispatchKeyEvent(event: KeyEvent): Boolean =
+                            pointer?.handle(this, event) == true || super.dispatchKeyEvent(event)
+                    }.apply {
                         setBackgroundColor(AColor.TRANSPARENT)
                         settings.javaScriptEnabled = true
                         settings.domStorageEnabled = true
@@ -165,6 +214,17 @@ fun ChallengeHost(session: PlaybackSession, onRetried: () -> Unit, modifier: Mod
                     .offset { if (state == Challenge.Interactive) IntOffset.Zero else IntOffset(0, 100_000) }
                     .size(300.dp, 65.dp),
             )
+            if (pointer != null && state == Challenge.Interactive) Box(
+                Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp).size(300.dp, 65.dp),
+            ) {
+                Box(
+                    Modifier
+                        .offset { IntOffset((pointer.at.x - 7.dp.toPx()).roundToInt(), (pointer.at.y - 7.dp.toPx()).roundToInt()) }
+                        .size(14.dp)
+                        .background(Color.White, CircleShape)
+                        .border(2.dp, Color.Black, CircleShape),
+                )
+            }
         }
     }
 }
