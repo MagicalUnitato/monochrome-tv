@@ -92,6 +92,7 @@ fun ChallengeHost(session: PlaybackSession, onRetried: () -> Unit, modifier: Mod
     val scope = rememberCoroutineScope()
     val running = state == Challenge.Running || state == Challenge.Interactive
     val visible = state == Challenge.Interactive || state == Challenge.Failed
+    val tv = LocalTv.current
 
     Box(modifier) {
         AnimatedVisibility(
@@ -155,6 +156,8 @@ fun ChallengeHost(session: PlaybackSession, onRetried: () -> Unit, modifier: Mod
                         loadUrl(PlaybackSession.CHALLENGE_URL)
                     }
                 },
+                // TV: nobody can tap the check, so hand it focus and let the remote reach it.
+                update = { if (tv && state == Challenge.Interactive) it.requestFocus() },
                 onRelease = { it.destroy() },
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
