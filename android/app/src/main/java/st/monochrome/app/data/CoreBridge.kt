@@ -127,7 +127,8 @@ private class VaultStorage(context: Context) : SecureStorage {
 }
 
 internal fun createCore(context: Context, userAgent: String, bridge: CoreBridge): MonoCore {
-    val core = MonoCore(CoreConfig(context.filesDir.absolutePath, userAgent), VaultStorage(context), bridge, bridge)
+    val config = CoreConfig(context.filesDir.absolutePath, userAgent, lyricsUserAgent = "$userAgent (https://monochrome.st)")
+    val core = MonoCore(config, VaultStorage(context), bridge, bridge)
     if (core.needsLegacyImport()) {
         val api = context.getSharedPreferences("api", Context.MODE_PRIVATE)
         val session = context.getSharedPreferences("session", Context.MODE_PRIVATE)

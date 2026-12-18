@@ -1,4 +1,4 @@
-name: Release
+name: Release Android TV
 
 on:
   push:
@@ -6,52 +6,50 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version, e.g. 1.0.0"
-        required: true
+        description: "Optional version check against android/tv-version.txt"
+        required: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-android-tv
   cancel-in-progress: false
 
 jobs:
-  version:
+  android:
     runs-on: ubuntu-latest
     outputs:
-      name: ${{ steps.v.outputs.name }}
-      code: ${{ steps.v.outputs.code }}
-    steps:
-      - id: v
-        env:
-          RAW: ${{ inputs.version || github.ref_name }}
-        run: |
-          v="${RAW#v}"
-          if ! [[ "$v" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
-            echo "::error::Version must be MAJOR.MINOR.PATCH, got '$RAW'"
-            exit 1
-          fi
-          code=$(( BASH_REMATCH[1] * 1000000 + BASH_REMATCH[2] * 1000 + BASH_REMATCH[3] ))
-          echo "name=$v" >> "$GITHUB_OUTPUT"
-          echo "code=$code" >> "$GITHUB_OUTPUT"
-
-  android:
-    needs: version
-    runs-on: ubuntu-latest
+      version: ${{ steps.version.outputs.name }}
     env:
-      VERSION_NAME: ${{ needs.version.outputs.name }}
-      VERSION_CODE: ${{ needs.version.outputs.code }}
       NDK_VERSION: 30.0.16248370
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-java@v4
+      - name: Check TV version
+        id: version
+        env:
+          REQUESTED: ${{ inputs.version }}
+        run: |
+          version=$(cat android/tv-version.txt)
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Expected MAJOR.MINOR.PATCH in android/tv-version.txt"
+            exit 1
+          fi
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$version" ]] ||
+             [[ -n "$REQUESTED" && "${REQUESTED#v}" != "$version" ]]; then
+            echo "::error::The release must match android/tv-version.txt (v$version)"
+            exit 1
+          fi
+          echo "name=$version" >> "$GITHUB_OUTPUT"
+          echo "VERSION_NAME=$version" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
 
       - name: Install NDK
         run: |
@@ -85,44 +83,42 @@ jobs:
           printf '%s' "$KEYSTORE_PASSWORD" > "$HOME/.monochrome-signing/release.pass"
           chmod 600 "$HOME/.monochrome-signing/"*
 
-      - name: Check version in source
-        run: |
-          grep -q "versionCode = $VERSION_CODE$" android/app/build.gradle.kts || { echo "::error::Set versionCode = $VERSION_CODE in android/app/build.gradle.kts"; exit 1; }
-          grep -q "versionName = \"$VERSION_NAME\"$" android/app/build.gradle.kts || { echo "::error::Set versionName = \"$VERSION_NAME\" in android/app/build.gradle.kts"; exit 1; }
-
       - name: Build APK
         working-directory: android
         run: ./gradlew assembleRelease --no-daemon --stacktrace
 
       - name: Verify signature
         run: |
-          apk=android/app/build/outputs/apk/release/app-release.apk
+          apk="android/app/build/outputs/apk/release/Monochrome-TV-$VERSION_NAME.apk"
           apksigner=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)/apksigner
           "$apksigner" verify --print-certs "$apk" | tee certs.txt
           grep -q "CN=Monochrome" certs.txt
+          "$(dirname "$apksigner")/aapt2" dump badging "$apk" > badging.txt
+          grep -F "package: name='st.monochrome.tv'" badging.txt | grep -F "versionName='$VERSION_NAME'"
+          grep -q '^leanback-launchable-activity:' badging.txt
           mkdir -p dist
-          cp "$apk" "dist/Monochrome-$VERSION_NAME.apk"
+          cp "$apk" dist/
 
       - name: Remove signing key
         if: always()
         run: rm -f "$HOME/.monochrome-signing/release.jks" "$HOME/.monochrome-signing/release.pass"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
-          name: android
+          name: Monochrome-TV-release
           path: dist/*.apk
           if-no-files-found: error
 
   release:
-    needs: [version, android]
+    needs: android
     runs-on: ubuntu-latest
     permissions:
       contents: write
     env:
-      VERSION_NAME: ${{ needs.version.outputs.name }}
+      VERSION_NAME: ${{ needs.android.outputs.version }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           path: dist
           merge-multiple: true
@@ -130,12 +126,8 @@ jobs:
       - name: Publish
         run: |
           tag="v$VERSION_NAME"
-          if gh release view "$tag" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release upload "$tag" dist/* --clobber -R "$GITHUB_REPOSITORY"
-          else
-            gh release create "$tag" dist/* \
-              -R "$GITHUB_REPOSITORY" \
-              --target "$GITHUB_SHA" \
-              --title "Monochrome $VERSION_NAME" \
-              --generate-notes
-          fi
+          gh release create "$tag" "dist/Monochrome-TV-$VERSION_NAME.apk" \
+            -R "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Monochrome TV $VERSION_NAME" \
+            --generate-notes

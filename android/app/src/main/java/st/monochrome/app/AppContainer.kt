@@ -98,7 +98,7 @@ class AppContainer(private val context: Context) {
     }
 
     companion object {
-        const val USER_AGENT = "Monochrome-Android/${BuildConfig.VERSION_NAME}"
+        const val USER_AGENT = "Monochrome-TV/${BuildConfig.VERSION_NAME}"
     }
 
     fun setApiRoot(root: String?) = core.setApiRoot(root)

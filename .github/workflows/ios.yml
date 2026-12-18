@@ -1,11 +1,7 @@
-name: iOS
+name: iOS (upstream, manual)
 
 on:
-  push:
-    branches: [main]
-    paths: ["ios/**", "core/**", ".github/workflows/ios.yml"]
-  pull_request:
-    paths: ["ios/**", "core/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
 
 permissions:
   contents: read

@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Monochrome"
+rootProject.name = "Monochrome TV"
 include(":app")

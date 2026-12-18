@@ -7,6 +7,14 @@ plugins {
 val monoCoreDir = rootProject.file("../core")
 val monoCoreOut = layout.buildDirectory.dir("generated/monocore")
 
+// Keep the same numeric ordering as the original TV builds (0.2.20 = 2020).
+val tvVersion = providers.fileContents(rootProject.layout.projectDirectory.file("tv-version.txt")).asText.get().trim()
+require(Regex("""(0|[1-9][0-9]{0,2})(\.(0|[1-9][0-9]{0,2})){2}""").matches(tvVersion)) {
+    "tv-version.txt must contain MAJOR.MINOR.PATCH with each part in 0..999 and no leading zeros"
+}
+val tvVersionCode = tvVersion.split('.').fold(0) { code, part -> code * 1000 + part.toInt() }
+require(tvVersionCode > 2020) { "The TV version must upgrade installations of 0.2.20" }
+
 android {
     namespace = "st.monochrome.app"
     compileSdk {
@@ -20,8 +28,8 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2020
-        versionName = "0.2.20"
+        versionCode = tvVersionCode
+        versionName = tvVersion
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
 
@@ -75,6 +83,12 @@ android {
 }
 
 androidComponents.onVariants { variant ->
+    val suffix = when {
+        variant.buildType != "release" -> "-${variant.name}"
+        android.buildTypes.getByName("release").signingConfig == null -> "-unsigned"
+        else -> ""
+    }
+    variant.outputs.forEach { it.outputFileName.set("Monochrome-TV-$tvVersion$suffix.apk") }
     variant.sources.java?.addStaticSourceDirectory(monoCoreOut.get().dir("kotlin").asFile.path)
     variant.sources.jniLibs?.addStaticSourceDirectory(monoCoreOut.get().dir("jniLibs").asFile.path)
 }

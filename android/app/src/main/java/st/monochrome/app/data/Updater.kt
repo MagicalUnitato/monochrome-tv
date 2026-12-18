@@ -148,7 +148,7 @@ class Updater(private val context: Context, http: OkHttpClient) {
         if (job?.isActive == true) return
         _prompt.value = true
         job = scope.launch {
-            val file = File(dir, "Monochrome-${release.version}.apk")
+            val file = File(dir, "Monochrome-TV-${release.version}.apk")
             if (!(file.exists() && release.apkSize > 0 && file.length() == release.apkSize)) {
                 _state.value = UpdateState.Downloading(release, null)
                 val ok = runCatching { withContext(Dispatchers.IO) { download(release, file) } }.isSuccess
@@ -277,8 +277,8 @@ class Updater(private val context: Context, http: OkHttpClient) {
         val version = json.optString("tag_name").removePrefix("v").ifEmpty { return null }
         val assets = json.optJSONArray("assets") ?: return null
         val list = (0 until assets.length()).map { assets.getJSONObject(it) }
-        val asset = list.firstOrNull { it.optString("name") == "Monochrome-$version.apk" }
-            ?: list.firstOrNull { it.optString("name").endsWith(".apk") }
+        val asset = list.firstOrNull { it.optString("name") == "Monochrome-TV-$version.apk" }
+            ?: list.firstOrNull { it.optString("name") == "Monochrome-$version.apk" }
             ?: return null
         return AppRelease(
             version = version,

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">Monochrome</string>
+    <string name="app_name" translatable="false">Monochrome TV</string>
 
     <!-- Content description for the back/up navigation button. -->
     <string name="action_back">Back</string>

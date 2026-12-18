@@ -1,16 +1,12 @@
-Monochrome is a free, open-source music player for streaming in lossless and hi-res quality.
+Monochrome TV is an independent Android TV fork of Monochrome. Search for music, explore albums and follow synced lyrics from your couch.
 
 <b>Features</b>
 <ul>
-<li>Lossless and hi-res streaming, with no account required</li>
-<li>Search albums, artists, tracks and playlists</li>
-<li>Synced lyrics</li>
-<li>Your library: liked tracks, albums, artists and your own playlists</li>
-<li>Optional sign-in to sync your library, plus playback sync and handoff between your devices</li>
-<li>Offline downloads</li>
-<li>Equalizer with AutoEq headphone presets</li>
-<li>Sleep timer, Android Auto and media notification controls</li>
-<li>Last.fm scrobbling</li>
+<li>Remote navigation with visible focus and remembered positions</li>
+<li>Album and playlist artwork beside a scrollable track list</li>
+<li>Lossless and hi-res streaming with no account required</li>
+<li>Synced lyrics, queue editing and offline downloads</li>
+<li>Optional sign-in for library sync and playback handoff</li>
 </ul>
 
-Monochrome is also available on the web at monochrome.st.
+Find TV builds at https://github.com/MagicalUnitato/monochrome-tv/releases.
