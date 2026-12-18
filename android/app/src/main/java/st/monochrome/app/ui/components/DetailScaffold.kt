@@ -1,5 +1,11 @@
 package st.monochrome.app.ui.components
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.focusGroup
 import st.monochrome.app.ui.theme.headingCase
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
@@ -35,6 +41,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import st.monochrome.app.R
+import st.monochrome.app.ui.LocalTv
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.theme.Appearance
 import st.monochrome.app.ui.theme.Mono
@@ -46,8 +53,10 @@ fun DetailScaffold(
     listState: LazyListState,
     tint: Color,
     threshold: Int = 600,
+    menu: EntityTarget? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
+    val tv = LocalTv.current
     val mono = LocalMono.current
     val progress by remember {
         derivedStateOf {
@@ -55,9 +64,12 @@ fun DetailScaffold(
             else (listState.firstVisibleItemScrollOffset / threshold.toFloat()).coerceIn(0f, 1f)
         }
     }
-    val barAlpha by animateFloatAsState(if (progress >= 0.85f) 1f else 0f, label = "bar")
+    val barAlpha by animateFloatAsState(if (tv || progress >= 0.85f) 1f else 0f, label = "bar")
     Box(Modifier.fillMaxSize()) {
-        content()
+        // Keep the toolbar outside the TV scroll viewport so focus cannot slide under it.
+        if (tv) Box(Modifier.fillMaxSize().statusBarsPadding().padding(top = 56.dp), content = content)
+        else content()
+        if (menu != null) EntityMenuButton(menu)
         Box(
             Modifier.fillMaxWidth().background((if (Appearance.colors.light) Mono.Raised else tint.darken(0.72f)).copy(alpha = barAlpha)).statusBarsPadding().height(56.dp),
         ) {
@@ -76,9 +88,39 @@ fun DetailScaffold(
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f).alpha(barAlpha),
+                    modifier = Modifier.weight(1f).padding(end = if (menu != null) 52.dp else 0.dp).alpha(barAlpha),
                 )
             }
         }
+    }
+}
+
+
+// Keep artwork and metadata independent of track navigation on a wide screen.
+@Composable
+fun TrackListLayout(
+    listState: LazyListState,
+    contentPadding: PaddingValues,
+    header: @Composable () -> Unit,
+    content: LazyListScope.() -> Unit,
+) {
+    if (!LocalTv.current) {
+        LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = contentPadding) {
+            item(key = "header") { header() }
+            content()
+        }
+        return
+    }
+    Row(Modifier.fillMaxSize()) {
+        Box(
+            Modifier.fillMaxWidth(0.37f).verticalScroll(rememberScrollState())
+                .padding(contentPadding).focusGroup(),
+        ) { header() }
+        LazyColumn(
+            modifier = Modifier.weight(1f).focusGroup(),
+            state = listState,
+            contentPadding = contentPadding,
+            content = content,
+        )
     }
 }

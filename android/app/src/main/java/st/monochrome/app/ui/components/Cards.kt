@@ -1,5 +1,7 @@
 package st.monochrome.app.ui.components
 
+import st.monochrome.app.ui.tvShelf
+import st.monochrome.app.ui.tvAnchor
 import st.monochrome.app.ui.theme.MonoStyle
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -41,7 +43,7 @@ fun MediaCard(
     circle: Boolean = false,
 ) {
     Column(
-        modifier.width(MonoStyle.card(width)).clip(MonoStyle.shape(8.dp)).clickable(onClick = onClick).padding(bottom = 4.dp),
+        modifier.width(MonoStyle.card(width)).tvAnchor().clip(MonoStyle.shape(8.dp)).clickable(onClick = onClick).padding(bottom = 4.dp),
         horizontalAlignment = if (circle) Alignment.CenterHorizontally else Alignment.Start,
     ) {
         Artwork(artwork, Modifier.fillMaxWidth().aspectRatio(1f), radius = 6.dp, circle = circle)
@@ -82,14 +84,14 @@ fun ArtistCard(artist: Artist, onClick: () -> Unit, modifier: Modifier = Modifie
 
 @Composable
 fun AlbumRow(albums: List<Album>, onClick: (Album) -> Unit, showArtist: Boolean = true) {
-    LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(MonoStyle.space(14.dp))) {
+    LazyRow(modifier = Modifier.tvShelf(), contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(MonoStyle.space(14.dp))) {
         items(albums, key = { it.id }) { AlbumCard(it, { onClick(it) }, showArtist = showArtist) }
     }
 }
 
 @Composable
 fun ArtistRow(artists: List<Artist>, onClick: (Artist) -> Unit) {
-    LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(MonoStyle.space(14.dp))) {
+    LazyRow(modifier = Modifier.tvShelf(), contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(MonoStyle.space(14.dp))) {
         items(artists, key = { it.id }) { ArtistCard(it, { onClick(it) }) }
     }
 }

@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import st.monochrome.app.data.artistLine
 import st.monochrome.app.ui.components.typeName
+import st.monochrome.app.ui.LocalTv
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.DetailScaffold
 import st.monochrome.app.ui.components.MessageState
@@ -75,7 +76,7 @@ fun CollectionScreen(kind: String, contentPadding: PaddingValues) {
                     Modifier.fillMaxWidth()
                         .background(Brush.verticalGradient(listOf(tint.copy(alpha = 0.45f), Mono.Black)))
                         .statusBarsPadding()
-                        .padding(start = 20.dp, end = 16.dp, top = 72.dp, bottom = 8.dp),
+                        .padding(start = 20.dp, end = 16.dp, top = if (LocalTv.current) 8.dp else 72.dp, bottom = 8.dp),
                 ) {
                     Text(title, style = MaterialTheme.typography.displayMedium)
                     Spacer(Modifier.height(6.dp))

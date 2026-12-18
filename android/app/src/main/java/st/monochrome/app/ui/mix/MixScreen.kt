@@ -70,6 +70,7 @@ import st.monochrome.app.data.MixPage
 import st.monochrome.app.data.Radio as RadioApi
 import st.monochrome.app.data.Track
 import st.monochrome.app.data.isSaved
+import st.monochrome.app.ui.LocalTv
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.MonoActions
 import st.monochrome.app.ui.components.Artwork
@@ -204,13 +205,13 @@ private fun MixContent(id: String, page: MixPage, contentPadding: PaddingValues)
                             ),
                         )
                         Column(
-                            Modifier.fillMaxWidth().statusBarsPadding().padding(top = 64.dp, start = 24.dp, end = 24.dp, bottom = 8.dp),
+                            Modifier.fillMaxWidth().statusBarsPadding().padding(top = if (LocalTv.current) 8.dp else 64.dp, start = 24.dp, end = 24.dp, bottom = 8.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             val shape = if (mix.kind == "artist") CircleShape else MonoStyle.artShape(8.dp)
                             Artwork(
                                 mix.cover,
-                                Modifier.fillMaxWidth(0.68f).aspectRatio(1f).monoShadow(24.dp, shape, accent).clip(shape),
+                                (if (LocalTv.current) Modifier.size(120.dp) else Modifier.fillMaxWidth(0.68f).aspectRatio(1f)).monoShadow(24.dp, shape, accent).clip(shape),
                                 radius = 8.dp,
                             )
                             Spacer(Modifier.height(24.dp))

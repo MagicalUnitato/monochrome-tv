@@ -2,6 +2,7 @@ package st.monochrome.app.ui.player
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Canvas
+import st.monochrome.app.ui.tvFocusOutline
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -66,7 +67,7 @@ fun SeekBar(position: Long, buffered: Long, duration: Long, onSeek: (Long) -> Un
                         true
                     }
                 }
-                .focusable()
+                .tvFocusOutline().focusable()
                 .pointerInput(duration, rtl) {
                     detectTapGestures { o ->
                         if (duration > 0) onSeek((at(o.x, size.width) * duration).toLong())

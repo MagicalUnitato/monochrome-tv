@@ -2388,4 +2388,8 @@
     <string name="update_error_install">The update couldn\'t be installed.</string>
     <!-- Error when Android refused to install the update. %1$s is the system's technical reason (not translated). -->
     <string name="update_error_install_detail">The update couldn\'t be installed: %1$s</string>
+    <string name="action_move_up">Move up</string>
+    <string name="action_move_down">Move down</string>
+    <string name="connect_queue_read_only">Playing on another device. Switch playback to this device to edit the queue.</string>
+    <string name="lyrics_follow">Follow playback</string>
 </resources>

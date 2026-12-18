@@ -1,5 +1,7 @@
 package st.monochrome.app.ui.home
 
+import st.monochrome.app.ui.tvShelf
+import st.monochrome.app.ui.tvAnchor
 import st.monochrome.app.ui.theme.headingCase
 import st.monochrome.app.ui.theme.MonoStyle
 import st.monochrome.app.i18n.savedMixTitle
@@ -179,8 +181,8 @@ fun HomeScreen(contentPadding: PaddingValues) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(headingCase(greeting()), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.weight(1f))
-                IconButton(onClick = { mono.openCollection("history") }) { Icon(Icons.Rounded.History, stringResource(R.string.home_history), tint = Mono.Text) }
-                IconButton(onClick = mono.openSettings) { Icon(Icons.Rounded.Settings, stringResource(R.string.home_settings), tint = Mono.Text) }
+                IconButton(onClick = { mono.openCollection("history") }, modifier = Modifier.tvAnchor()) { Icon(Icons.Rounded.History, stringResource(R.string.home_history), tint = Mono.Text) }
+                IconButton(onClick = mono.openSettings, modifier = Modifier.tvAnchor()) { Icon(Icons.Rounded.Settings, stringResource(R.string.home_settings), tint = Mono.Text) }
             }
         }
         item(key = "tabs") {
@@ -213,7 +215,7 @@ fun HomeScreen(contentPadding: PaddingValues) {
                         }
                     }
                     item(key = "jump") {
-                        LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                        LazyRow(modifier = Modifier.tvShelf(), contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                             items(jump, key = { it.key }) { j ->
                                 MediaCard(j.title, j.subtitle, j.artwork, j.onClick, width = 140.dp, circle = j.circle)
                             }
@@ -347,7 +349,7 @@ internal fun AlbumsShelf(shelf: Shelf<Album>, empty: String, failed: String) {
     when {
         shelf.pending() -> CardSkeletons(150.dp, false)
         shelf.items.isEmpty() -> Placeholder(if (shelf.failed) failed else empty)
-        else -> LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        else -> LazyRow(modifier = Modifier.tvShelf(), contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             items(shelf.items, key = { it.id }) { a -> AlbumCard(a, onClick = { mono.open(a) }) }
         }
     }
@@ -359,7 +361,7 @@ private fun ArtistsShelf(shelf: Shelf<Artist>, empty: String, failed: String) {
     when {
         shelf.pending() -> CardSkeletons(130.dp, true)
         shelf.items.isEmpty() -> Placeholder(if (shelf.failed) failed else empty)
-        else -> LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        else -> LazyRow(modifier = Modifier.tvShelf(), contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             items(shelf.items, key = { it.id }) { a -> ArtistCard(a, onClick = { mono.open(a) }) }
         }
     }
@@ -394,7 +396,7 @@ private fun Chip(text: String, selected: Boolean, onClick: () -> Unit) {
     Box(
         Modifier.clip(CircleShape)
             .background(if (selected) Mono.Text else Mono.Elevated)
-            .clickable(onClick = onClick)
+            .tvAnchor().clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
         Text(text, style = MaterialTheme.typography.labelLarge, color = if (selected) Mono.Black else Mono.Text, maxLines = 1)
@@ -418,7 +420,7 @@ private fun Welcome() {
         )
         Spacer(Modifier.height(18.dp))
         Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Mono.Text).clickable { mono.openSearch(null) }
+            Modifier.fillMaxWidth().tvAnchor().clip(RoundedCornerShape(12.dp)).background(Mono.Text).clickable { mono.openSearch(null) }
                 .padding(horizontal = 16.dp, vertical = 13.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -432,7 +434,7 @@ private fun Welcome() {
 @Composable
 private fun ShortcutTile(s: Shortcut, modifier: Modifier) {
     Row(
-        modifier.height(56.dp).clip(RoundedCornerShape(6.dp)).background(Mono.Raised).clickable(onClick = s.onClick),
+        modifier.height(56.dp).tvAnchor().clip(RoundedCornerShape(6.dp)).background(Mono.Raised).clickable(onClick = s.onClick),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (s.brush != null && s.icon != null) {

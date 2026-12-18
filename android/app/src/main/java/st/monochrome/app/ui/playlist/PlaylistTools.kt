@@ -1,5 +1,8 @@
 package st.monochrome.app.ui.playlist
 
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.saveable.rememberSaveable
+import st.monochrome.app.ui.tvFocusOutline
 import st.monochrome.app.R
 import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -73,8 +76,12 @@ import st.monochrome.app.data.PlaylistSlot
 import st.monochrome.app.ui.theme.Mono
 
 @Stable
-class PlaylistTools internal constructor(private val tracks: State<List<SavedTrack>>, sort: PlaylistSort) {
-    var query by mutableStateOf("")
+class PlaylistTools internal constructor(
+    private val tracks: State<List<SavedTrack>>,
+    sort: PlaylistSort,
+    queryState: MutableState<String>,
+) {
+    var query by queryState
     var sort by mutableStateOf(sort)
     var suggestions by mutableStateOf<List<Track>>(emptyList())
     var loading by mutableStateOf(false)
@@ -92,7 +99,8 @@ fun rememberPlaylistTools(playlist: UserPlaylist, editable: Boolean): PlaylistTo
     val mono = LocalMono.current
     val io = mono.container.playlistIO
     val tracks = rememberUpdatedState(playlist.tracks)
-    val tools = remember(playlist.id) { PlaylistTools(tracks, io.sort(playlist.id)) }
+    val query = rememberSaveable(playlist.id) { mutableStateOf("") }
+    val tools = remember(playlist.id) { PlaylistTools(tracks, io.sort(playlist.id), query) }
     val empty = playlist.tracks.isEmpty()
     LaunchedEffect(playlist.id, editable, empty, tools.refresh) {
         if (!editable || empty) {
@@ -127,7 +135,7 @@ fun InlineSearchField(value: String, onChange: (String) -> Unit, placeholder: St
                 textStyle = MaterialTheme.typography.bodyMedium.copy(color = Mono.Text),
                 cursorBrush = SolidColor(Mono.Text),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().tvFocusOutline(),
             )
         }
         if (value.isNotEmpty()) IconButton(onClick = { onChange("") }, modifier = Modifier.size(32.dp)) {
@@ -180,7 +188,7 @@ fun LazyListScope.playlistTrackItems(tools: PlaylistTools, playlist: UserPlaylis
         val i = visible[pos]
         Row(verticalAlignment = Alignment.CenterVertically) {
             PlaylistSlotProvider(if (editable) PlaylistSlot(playlist.id, i) else null) {
-                TrackRow(saved[i].track, onClick = { mono.player.play(list, pos, from = playlist.name) }, modifier = Modifier.weight(1f))
+                TrackRow(saved[i].track, onClick = { mono.player.play(list, pos, from = playlist.name) }, modifier = Modifier.weight(1f), initialFocus = pos == 0 && tools.query.isEmpty())
             }
             if (editable) IconButton(onClick = {
                 mono.playlists.removeAt(playlist.id, i)

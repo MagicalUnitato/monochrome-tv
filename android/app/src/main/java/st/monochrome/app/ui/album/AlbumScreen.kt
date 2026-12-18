@@ -26,7 +26,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
+import st.monochrome.app.ui.components.TrackListLayout
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
@@ -74,11 +74,11 @@ import st.monochrome.app.data.offlineAlbum
 import st.monochrome.app.data.totalDurationMs
 import st.monochrome.app.data.year
 import st.monochrome.app.i18n.UiText
+import st.monochrome.app.ui.LocalTv
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.Artwork
 import st.monochrome.app.ui.components.DetailScaffold
 import st.monochrome.app.ui.components.DownloadButton
-import st.monochrome.app.ui.components.EntityMenuButton
 import st.monochrome.app.ui.components.EntityTarget
 import st.monochrome.app.ui.components.Leading
 import st.monochrome.app.ui.components.Loadable
@@ -118,82 +118,84 @@ fun AlbumScreen(id: String, contentPadding: PaddingValues) {
         is Loadable.Failed -> Box(Modifier.fillMaxSize().statusBarsPadding(), contentAlignment = Alignment.Center) {
             MessageState(s.message, stringResource(R.string.error_check_connection), action = stringResource(R.string.action_retry), onAction = vm::load)
         }
-        is Loadable.Ready -> AlbumContent(s.value, contentPadding)
+        is Loadable.Ready -> {
+            val album = s.value.album
+            val untitled = stringResource(R.string.album_untitled_offline)
+            LaunchedEffect(album.id) {
+                mono.library.recordRecent("album", album.id, album.title.ifBlank { untitled }, album.artistLine, album.artwork)
+            }
+            AlbumContent(s.value, contentPadding)
+        }
     }
 }
 
 @Composable
-private fun AlbumContent(page: AlbumPage, contentPadding: PaddingValues) {
+internal fun AlbumContent(page: AlbumPage, contentPadding: PaddingValues) {
     val mono = LocalMono.current
     val untitled = stringResource(R.string.album_untitled_offline)
     val album = page.album.let { if (it.title.isBlank()) it.copy(title = untitled) else it }
     val accent by rememberAccent(album.artwork)
     val lib by mono.library.state.collectAsStateWithLifecycle()
     val player by mono.player.state.collectAsStateWithLifecycle()
+    val tv = LocalTv.current
     val saved = album.id in lib.albumIds
     val listState = rememberLazyListState()
     val playingHere = player.current?.albumId == album.id && page.tracks.any { it.id == player.current?.id }
     val multiDisc = page.tracks.mapNotNull { it.discNumber }.distinct().size > 1
     val more = rememberAlbumMore(album)
 
-    LaunchedEffect(album.id) {
-        mono.library.recordRecent("album", album.id, album.title, album.artistLine, album.artwork)
-    }
-
     CompositionLocalProvider(LocalAccent provides accent) {
-        DetailScaffold(album.title, listState, accent, threshold = 700) {
-            EntityMenuButton(EntityTarget.OfAlbum(album))
-            LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = contentPadding) {
-                item {
-                    Box(Modifier.fillMaxWidth()) {
-                        if (MonoStyle.blur && Build.VERSION.SDK_INT >= 31) AsyncImage(
-                            model = album.artwork,
-                            contentDescription = null,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.matchParentSize().blur(60.dp),
+        DetailScaffold(album.title, listState, accent, threshold = 700, menu = EntityTarget.OfAlbum(album)) {
+            TrackListLayout(listState, contentPadding, header = {
+                Box(Modifier.fillMaxWidth()) {
+                    if (MonoStyle.blur && Build.VERSION.SDK_INT >= 31) AsyncImage(
+                        model = album.artwork,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.matchParentSize().blur(60.dp),
+                    )
+                    Box(
+                        Modifier.matchParentSize().background(
+                            Brush.verticalGradient(listOf(accent.copy(alpha = 0.55f), Mono.Black.copy(alpha = 0.7f), Mono.Black)),
+                        ),
+                    )
+                    Column(
+                        Modifier.fillMaxWidth().statusBarsPadding().padding(top = if (tv) 16.dp else 64.dp, start = 24.dp, end = 24.dp, bottom = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Artwork(
+                            album.artwork,
+                            Modifier.fillMaxWidth(if (tv) 0.72f else 0.68f).aspectRatio(1f).monoShadow(24.dp, MonoStyle.artShape(8.dp), accent),
+                            radius = 8.dp,
                         )
-                        Box(
-                            Modifier.matchParentSize().background(
-                                Brush.verticalGradient(listOf(accent.copy(alpha = 0.55f), Mono.Black.copy(alpha = 0.7f), Mono.Black)),
-                            ),
-                        )
-                        Column(
-                            Modifier.fillMaxWidth().statusBarsPadding().padding(top = 64.dp, start = 24.dp, end = 24.dp, bottom = 8.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                        ) {
-                            Artwork(
-                                album.artwork,
-                                Modifier.fillMaxWidth(0.68f).aspectRatio(1f).monoShadow(24.dp, MonoStyle.artShape(8.dp), accent),
-                                radius = 8.dp,
-                            )
-                            Spacer(Modifier.height(24.dp))
-                            Text(album.title, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
-                            Spacer(Modifier.height(6.dp))
-                            Row(horizontalArrangement = Arrangement.Center) {
-                                album.artists.forEachIndexed { i, a ->
-                                    Text(
-                                        a.name + if (i < album.artists.lastIndex) stringResource(R.string.common_list_separator) else "",
-                                        style = MaterialTheme.typography.titleMedium,
-                                        color = accent,
-                                        modifier = Modifier.clickable(enabled = a.id.isNotEmpty()) { mono.openArtist(a.id) },
-                                    )
-                                }
+                        Spacer(Modifier.height(24.dp))
+                        Text(album.title, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, maxLines = if (tv) 2 else 3, overflow = TextOverflow.Ellipsis)
+                        Spacer(Modifier.height(6.dp))
+                        Row(horizontalArrangement = Arrangement.Center) {
+                            album.artists.forEachIndexed { i, a ->
+                                Text(
+                                    a.name + if (i < album.artists.lastIndex) stringResource(R.string.common_list_separator) else "",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = accent,
+                                    modifier = Modifier.clickable(enabled = a.id.isNotEmpty()) { mono.openArtist(a.id) },
+                                )
                             }
-                            Spacer(Modifier.height(4.dp))
-                            Text(
-                                listOfNotNull(
-                                    album.typeName(),
-                                    album.year,
-                                    pluralStringResource(R.plurals.common_song_count, page.tracks.size, page.tracks.size),
-                                    formatLongDuration(page.totalDurationMs).takeIf { page.totalDurationMs > 0 },
-                                ).joinToString(" · "),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = Mono.Muted,
-                            )
                         }
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            listOfNotNull(
+                                album.typeName(),
+                                album.year,
+                                pluralStringResource(R.plurals.common_song_count, page.tracks.size, page.tracks.size),
+                                formatLongDuration(page.totalDurationMs).takeIf { page.totalDurationMs > 0 },
+                            ).joinToString(" · "),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = Mono.Muted,
+                        )
                     }
                 }
-                item {
+            }) {
+                item(key = "actions") {
                     Row(
                         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -253,6 +255,7 @@ private fun AlbumContent(page: AlbumPage, contentPadding: PaddingValues) {
                     TrackRow(
                         t,
                         onClick = { mono.player.play(page.tracks, i, from = page.album.title) },
+                        initialFocus = i == 0,
                         leading = Leading.Number,
                         index = i,
                         showArtist = !sameArtist,

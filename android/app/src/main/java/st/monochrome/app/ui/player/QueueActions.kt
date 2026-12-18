@@ -37,7 +37,7 @@ import st.monochrome.app.data.likedIds
 import st.monochrome.app.ui.LocalMono
 
 @Composable
-fun QueueActions() {
+fun QueueActions(editable: Boolean) {
     val mono = LocalMono.current
     val state by mono.player.state.collectAsStateWithLifecycle()
     val lib by mono.library.state.collectAsStateWithLifecycle()
@@ -59,7 +59,7 @@ fun QueueActions() {
             val missing = tracks.filter { downloads.byId[it.id]?.done != true }
             if (missing.isEmpty()) mono.toast(mono.str(R.string.queue_already_downloaded)) else mono.download(missing)
         }
-        Chip(Icons.Rounded.ClearAll, stringResource(R.string.action_clear)) {
+        if (editable) Chip(Icons.Rounded.ClearAll, stringResource(R.string.action_clear)) {
             mono.player.clearAll()
             mono.toast(mono.str(R.string.queue_cleared))
         }

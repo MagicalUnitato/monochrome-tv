@@ -70,6 +70,7 @@ import st.monochrome.app.data.Track
 import st.monochrome.app.data.likedIds
 import st.monochrome.app.data.year
 import st.monochrome.app.i18n.UiText
+import st.monochrome.app.ui.LocalTv
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.Artwork
 import st.monochrome.app.ui.components.DetailScaffold
@@ -155,12 +156,12 @@ private fun TrackContent(track: Track, album: AlbumPage?, contentPadding: Paddin
                             ),
                         )
                         Column(
-                            Modifier.fillMaxWidth().statusBarsPadding().padding(top = 64.dp, start = 24.dp, end = 24.dp, bottom = 8.dp),
+                            Modifier.fillMaxWidth().statusBarsPadding().padding(top = if (LocalTv.current) 8.dp else 64.dp, start = 24.dp, end = 24.dp, bottom = 8.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             Artwork(
                                 track.artwork,
-                                Modifier.fillMaxWidth(0.68f).aspectRatio(1f).monoShadow(24.dp, MonoStyle.artShape(8.dp), accent),
+                                (if (LocalTv.current) Modifier.size(120.dp) else Modifier.fillMaxWidth(0.68f).aspectRatio(1f)).monoShadow(24.dp, MonoStyle.artShape(8.dp), accent),
                                 radius = 8.dp,
                             )
                             Spacer(Modifier.height(24.dp))

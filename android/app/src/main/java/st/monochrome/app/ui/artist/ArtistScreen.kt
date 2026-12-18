@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.artist
 
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -58,10 +59,10 @@ import st.monochrome.app.data.ArtistPage
 import st.monochrome.app.data.CatalogApi
 import st.monochrome.app.data.artistIds
 import st.monochrome.app.i18n.UiText
+import st.monochrome.app.ui.LocalTv
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.AlbumRow
 import st.monochrome.app.ui.components.DetailScaffold
-import st.monochrome.app.ui.components.EntityMenuButton
 import st.monochrome.app.ui.components.EntityTarget
 import st.monochrome.app.ui.components.Leading
 import st.monochrome.app.ui.components.Loadable
@@ -113,6 +114,7 @@ private fun ArtistContent(page: ArtistPage, contentPadding: PaddingValues) {
     val player by mono.player.state.collectAsStateWithLifecycle()
     val following = artist.id in lib.artistIds
     val listState = rememberLazyListState()
+    val tv = LocalTv.current
     val playingHere = page.topTracks.any { it.id == player.current?.id }
     val extras = rememberArtistExtras(artist)
     val popular = rememberPopular(page)
@@ -126,11 +128,10 @@ private fun ArtistContent(page: ArtistPage, contentPadding: PaddingValues) {
     }
 
     CompositionLocalProvider(LocalAccent provides accent) {
-        DetailScaffold(artist.name, listState, accent, threshold = 520) {
-            EntityMenuButton(EntityTarget.OfArtist(artist))
+        DetailScaffold(artist.name, listState, accent, threshold = 520, menu = EntityTarget.OfArtist(artist)) {
             LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = contentPadding) {
                 item {
-                    Box(Modifier.fillMaxWidth().height(380.dp).clipToBounds()) {
+                    Box(Modifier.fillMaxWidth().height(if (tv) 156.dp else 380.dp).clipToBounds()) {
                         AsyncImage(
                             model = hero,
                             contentDescription = null,
@@ -183,13 +184,17 @@ private fun ArtistContent(page: ArtistPage, contentPadding: PaddingValues) {
                         }
                     }
                 }
+                fun LazyListScope.albumShelf() {
+                    if (page.albums.isNotEmpty()) {
+                        item { SectionHeader(stringResource(R.string.artist_albums)) }
+                        item { AlbumRow(page.albums, { mono.open(it) }, showArtist = false) }
+                    }
+                }
+                if (tv) albumShelf()
                 artistAbout(extras) { showBio = true }
                 popularTracks(popular, page.artist.name, mono)
                 inLibrary(artist, lib, libraryOpen, { libraryOpen = !libraryOpen }, mono)
-                if (page.albums.isNotEmpty()) {
-                    item { SectionHeader(stringResource(R.string.artist_albums)) }
-                    item { AlbumRow(page.albums, { mono.open(it) }, showArtist = false) }
-                }
+                if (!tv) albumShelf()
                 if (page.singles.isNotEmpty()) {
                     item { SectionHeader(stringResource(R.string.artist_singles_eps)) }
                     item { AlbumRow(page.singles, { mono.open(it) }, showArtist = false) }

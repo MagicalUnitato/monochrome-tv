@@ -1,5 +1,14 @@
 package st.monochrome.app.ui.podcast
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.key
+import st.monochrome.app.ui.LocalTv
+import st.monochrome.app.ui.rememberSearchSubmit
+import st.monochrome.app.ui.tvFocusOutline
+import androidx.compose.foundation.focusGroup
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.runtime.remember
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -82,6 +91,7 @@ class PodcastsViewModel(private val api: PodcastsApi) : ViewModel() {
     val top = _top.asStateFlow()
     private val _results = MutableStateFlow<Loadable<PodcastSearch>?>(null)
     val results = _results.asStateFlow()
+    val completedQuery = MutableStateFlow<String?>(null)
     private var topJob: Job? = null
 
     init {
@@ -90,9 +100,11 @@ class PodcastsViewModel(private val api: PodcastsApi) : ViewModel() {
         viewModelScope.launch {
             query.map { it.trim() }.distinctUntilChanged().debounce(320).collectLatest { q ->
                 if (q.isEmpty()) {
+                    completedQuery.value = null
                     _results.value = null
                     return@collectLatest
                 }
+                completedQuery.value = null
                 if (_results.value !is Loadable.Ready) _results.value = Loadable.Loading
                 _results.value = try {
                     Loadable.Ready(api.search(q))
@@ -100,6 +112,7 @@ class PodcastsViewModel(private val api: PodcastsApi) : ViewModel() {
                     if (e is CancellationException) throw e
                     Loadable.Failed("")
                 }
+                completedQuery.value = q
             }
         }
     }
@@ -142,49 +155,61 @@ fun PodcastsScreen(contentPadding: PaddingValues) {
     val top by vm.top.collectAsStateWithLifecycle()
     val results by vm.results.collectAsStateWithLifecycle()
     val focusManager = LocalFocusManager.current
+    val completed by vm.completedQuery.collectAsStateWithLifecycle()
+    val resultFocus = remember { FocusRequester() }
+    val submit = rememberSearchSubmit(query, completed, resultFocus)
     val open = { s: PodcastShow -> focusManager.clearFocus(); mono.navigate(PodcastShowRoute(s.id)) }
 
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = contentPadding) {
-        item(key = "bar") {
-            Row(Modifier.statusBarsPadding().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text) }
-                Text(stringResource(R.string.podcasts_title), style = MaterialTheme.typography.titleLarge)
+    val header: @Composable () -> Unit = {
+        Row(Modifier.statusBarsPadding().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text) }
+            Text(stringResource(R.string.podcasts_title), style = MaterialTheme.typography.titleLarge)
+        }
+
+        Row(
+            Modifier.padding(horizontal = 16.dp, vertical = 4.dp).fillMaxWidth().height(50.dp).clip(RoundedCornerShape(12.dp)).background(Mono.Elevated).padding(start = 14.dp, end = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Icons.Rounded.Search, null, tint = Mono.Muted)
+            Spacer(Modifier.width(10.dp))
+            Box(Modifier.weight(1f)) {
+                if (query.isEmpty()) Text(stringResource(R.string.podcasts_search_placeholder), color = Mono.Faint, style = MaterialTheme.typography.bodyLarge)
+                BasicTextField(
+                    value = query,
+                    onValueChange = { vm.query.value = it },
+                    singleLine = true,
+                    textStyle = MaterialTheme.typography.bodyLarge.copy(color = Mono.Text),
+                    cursorBrush = SolidColor(Mono.Text),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                    keyboardActions = KeyboardActions(onSearch = { submit() }),
+                    modifier = Modifier.fillMaxWidth().tvFocusOutline(),
+                )
+            }
+            if (query.isNotEmpty()) IconButton(onClick = { vm.query.value = "" }) {
+                Icon(Icons.Rounded.Close, stringResource(R.string.action_clear), tint = Mono.Muted)
             }
         }
-        item(key = "search") {
-            Row(
-                Modifier.padding(horizontal = 16.dp, vertical = 4.dp).fillMaxWidth().height(50.dp).clip(RoundedCornerShape(12.dp)).background(Mono.Elevated).padding(start = 14.dp, end = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
+    }
+    val tv = LocalTv.current
+    Column(Modifier.fillMaxSize()) {
+        if (tv) header()
+        key(completed) {
+            LazyColumn(
+                Modifier.weight(1f).focusRequester(resultFocus).focusGroup(),
+                contentPadding = contentPadding,
             ) {
-                Icon(Icons.Rounded.Search, null, tint = Mono.Muted)
-                Spacer(Modifier.width(10.dp))
-                Box(Modifier.weight(1f)) {
-                    if (query.isEmpty()) Text(stringResource(R.string.podcasts_search_placeholder), color = Mono.Faint, style = MaterialTheme.typography.bodyLarge)
-                    BasicTextField(
-                        value = query,
-                        onValueChange = { vm.query.value = it },
-                        singleLine = true,
-                        textStyle = MaterialTheme.typography.bodyLarge.copy(color = Mono.Text),
-                        cursorBrush = SolidColor(Mono.Text),
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                        keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
+                if (!tv) item(key = "header") { Column { header() } }
+                when (val r = results) {
+                    null -> browse(genres, genre, top, vm::select, vm::loadTop, open)
+                    Loadable.Loading -> item(key = "loading") { LoadingState(Modifier.padding(top = 48.dp)) }
+                    is Loadable.Failed -> item(key = "failed") {
+                        MessageState(stringResource(R.string.podcasts_search_failed), stringResource(R.string.error_check_connection), action = stringResource(R.string.action_retry), onAction = vm::retrySearch)
+                    }
+                    is Loadable.Ready -> searchResults(r.value, query.trim(), open)
                 }
-                if (query.isNotEmpty()) IconButton(onClick = { vm.query.value = "" }) {
-                    Icon(Icons.Rounded.Close, stringResource(R.string.action_clear), tint = Mono.Muted)
-                }
+                item(key = "end") { Spacer(Modifier.height(24.dp)) }
             }
         }
-        when (val r = results) {
-            null -> browse(genres, genre, top, vm::select, vm::loadTop, open)
-            Loadable.Loading -> item(key = "loading") { LoadingState(Modifier.padding(top = 48.dp)) }
-            is Loadable.Failed -> item(key = "failed") {
-                MessageState(stringResource(R.string.podcasts_search_failed), stringResource(R.string.error_check_connection), action = stringResource(R.string.action_retry), onAction = vm::retrySearch)
-            }
-            is Loadable.Ready -> searchResults(r.value, query.trim(), open)
-        }
-        item(key = "end") { Spacer(Modifier.height(24.dp)) }
     }
 }
 

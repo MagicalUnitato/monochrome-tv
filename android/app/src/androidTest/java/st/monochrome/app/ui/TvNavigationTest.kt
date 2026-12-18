@@ -1,0 +1,220 @@
+package st.monochrome.app.ui
+
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.LocalRippleConfiguration
+import androidx.compose.material3.LocalRippleThemeConfiguration
+import androidx.compose.material3.RippleDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.unit.dp
+import org.junit.Rule
+import org.junit.Test
+import st.monochrome.app.MonoApp
+import st.monochrome.app.data.*
+import st.monochrome.app.playback.PlayerConnection
+import st.monochrome.app.ui.album.AlbumContent
+import st.monochrome.app.ui.components.AlbumRow
+import st.monochrome.app.ui.components.TrackSelectable
+import st.monochrome.app.ui.components.TrackSelection
+import st.monochrome.app.ui.player.SyncedLyrics
+import st.monochrome.app.ui.player.TvQueueRow
+import st.monochrome.app.ui.playlist.PlaylistContent
+import st.monochrome.app.ui.search.Filter
+import st.monochrome.app.ui.search.Results
+import st.monochrome.app.ui.settings.SettingsScreen
+import st.monochrome.app.ui.theme.MonoTheme
+
+@OptIn(ExperimentalFoundationApi::class)
+class TvNavigationTest {
+    @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
+
+    private val tracks = List(100) { Track("test-$it", "Test track $it", emptyList()) }
+
+    private fun screen(content: @Composable () -> Unit) {
+        val app = rule.activity.application as MonoApp
+        rule.setContent {
+            val actions = remember {
+                MonoActions(
+                    app.resources, app.container, PlayerConnection(app, app.container.library),
+                    openAlbum = {}, openArtist = {}, openCollection = {}, openSearch = {},
+                    openSettings = {}, back = {}, showTrackMenu = {}, toast = {},
+                )
+            }
+            DisposableEffect(actions) { onDispose { actions.player.release() } }
+            MonoTheme {
+                CompositionLocalProvider(
+                    LocalTv provides true,
+                    LocalMono provides actions,
+                    LocalRippleThemeConfiguration provides RippleDefaults.InsetFocusRingThemeConfiguration,
+                    LocalRippleConfiguration provides TvRipple,
+                    LocalBringIntoViewSpec provides TvScrollSpec,
+                ) { content() }
+            }
+        }
+        settle()
+    }
+
+    private fun settle() {
+        // Advance the Compose test clock through the focus request and scroll animation.
+        rule.mainClock.advanceTimeBy(600)
+        rule.waitForIdle()
+    }
+
+    private fun press(key: Key) {
+        rule.onRoot().performKeyInput { pressKey(key) }
+        settle()
+    }
+
+    @Test fun albumKeepsCoverAndRestoresTrackAfterReturning() {
+        val album = AlbumPage(Album("test", "Local album", emptyList()), tracks, null)
+        var visible by mutableStateOf(true)
+        screen {
+            val holder = rememberSaveableStateHolder()
+            if (visible) holder.SaveableStateProvider("album") {
+                TvPage { AlbumContent(album, PaddingValues(0.dp)) }
+            }
+        }
+        rule.onNodeWithText("Test track 0").assertIsFocused()
+        repeat(18) { press(Key.DirectionDown) }
+        rule.onNodeWithText("Test track 18").assertIsFocused().assertIsDisplayed()
+        rule.onAllNodesWithText("Local album", ignoreCase = true).assertCountEquals(2)
+        rule.runOnIdle { visible = false }
+        rule.waitForIdle()
+        rule.runOnIdle { visible = true }
+        settle()
+        rule.onNodeWithText("Test track 18").assertIsFocused().assertIsDisplayed()
+    }
+
+    @Test fun playlistShowsOneCopyAndBackExitsSelection() {
+        val playlist = UserPlaylist("test", "Long playlist", tracks.take(2).map { SavedTrack(it, 0L) },
+            description = "A very long description. ".repeat(60))
+        screen {
+            TvPage {
+                TrackSelectable("test") { PlaylistContent(playlist, false, false, PaddingValues(0.dp)) }
+            }
+        }
+        rule.onAllNodesWithText("Test track 0").assertCountEquals(1)
+        rule.onNodeWithText("Test track 0").assertIsFocused()
+        rule.onNodeWithText("Test track 1").assertIsDisplayed()
+        rule.runOnIdle { TrackSelection.begin("test", tracks.first()) }
+        rule.waitForIdle()
+        rule.runOnIdle { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        settle()
+        rule.runOnIdle { check(TrackSelection.scope == null) }
+        rule.onNodeWithText("Test track 0").assertIsDisplayed()
+    }
+
+    @Test fun searchWaitsForMatchingQuery() {
+        var completed by mutableStateOf("old")
+        screen {
+            val results = remember { FocusRequester() }
+            val submit = rememberSearchSubmit("new", completed, results)
+            Column {
+                Text("Submit", Modifier.clickable(onClick = submit))
+                Column(Modifier.focusRequester(results).focusGroup()) {
+                    Text(completed, Modifier.clickable {})
+                }
+            }
+        }
+        rule.onNodeWithText("Submit").performClick()
+        rule.onNodeWithText("old").assertIsNotFocused()
+        rule.runOnIdle { completed = "new" }
+        settle()
+        rule.onNodeWithText("new").assertIsFocused()
+    }
+
+    @Test fun lyricsBackReturnsToFollowControl() {
+        val lines = List(32) { LyricLine(it * 1000L, "Line $it", (it + 1) * 1000L, emptyList(), emptyList(), false) }
+        screen { SyncedLyrics("test", lines, "test", 0L, false, false) }
+        rule.onNodeWithText("Line 0").requestFocus()
+        repeat(8) { press(Key.DirectionDown) }
+        rule.onNodeWithText("Line 8").assertIsFocused().assertIsDisplayed()
+        rule.runOnIdle { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        settle()
+        rule.onNodeWithText(rule.activity.getString(st.monochrome.app.R.string.lyrics_follow)).assertIsFocused()
+    }
+
+    @Test fun settingsOpensCategoryWithRemote() {
+        screen { TvPage { SettingsScreen(PaddingValues(0.dp)) } }
+        press(Key.DirectionDown)
+        press(Key.DirectionCenter)
+        rule.onNodeWithText(rule.activity.getString(st.monochrome.app.R.string.settings_group_display).uppercase()).assertIsDisplayed()
+    }
+
+    @Test fun readOnlyQueueStillAllowsBrowsingWithoutEditing() {
+        var editable by mutableStateOf(false)
+        var moved = 0
+        screen {
+            Column {
+                tracks.take(2).forEach { track ->
+                    TvQueueRow(track, editable, shuffle = false, canMove = { true },
+                        onMove = { moved = it }, onClick = { error("Unexpected playback") },
+                        onRemove = { error("Unexpected removal") })
+                }
+            }
+        }
+        rule.onNodeWithText("Test track 0").requestFocus()
+        press(Key.DirectionDown)
+        rule.onNodeWithText("Test track 1").assertIsFocused().assertHasNoClickAction()
+        val up = rule.activity.getString(st.monochrome.app.R.string.action_move_up)
+        val remove = rule.activity.getString(st.monochrome.app.R.string.action_remove)
+        rule.onNodeWithContentDescription(up).assertDoesNotExist()
+        rule.onNodeWithContentDescription(remove).assertDoesNotExist()
+        rule.runOnIdle { editable = true }
+        settle()
+        rule.onNodeWithText("Test track 1").requestFocus()
+        press(Key.DirectionRight)
+        press(Key.DirectionCenter)
+        rule.runOnIdle { check(moved == -1) }
+    }
+
+    @Test fun albumShelfRemembersHorizontalPosition() {
+        val albums = List(20) { Album("album-$it", "Record $it", emptyList()) }
+        screen {
+            TvPage {
+                Column {
+                    AlbumRow(albums, {})
+                    Spacer(Modifier.height(20.dp))
+                    Text("Next section", Modifier.fillMaxWidth().clickable {})
+                }
+            }
+        }
+        rule.onNodeWithText("Record 0").requestFocus()
+        repeat(8) { press(Key.DirectionRight) }
+        rule.onNodeWithText("Record 8").assertIsFocused()
+        press(Key.DirectionDown)
+        rule.onNodeWithText("Next section").assertIsFocused()
+        press(Key.DirectionUp)
+        rule.onNodeWithText("Record 8").assertIsFocused()
+    }
+
+    @Test fun searchGridMovesAcrossAndDown() {
+        val albums = List(16) { Album("album-$it", "Record $it", emptyList()) }
+        screen {
+            TvPage {
+                Results(SearchResults(null, emptyList(), albums, emptyList()), emptyList(),
+                    Filter.Albums, PaddingValues(0.dp), {}, false, false, {})
+            }
+        }
+        rule.onNodeWithText("Record 0").requestFocus()
+        press(Key.DirectionRight)
+        press(Key.DirectionDown)
+        rule.onNodeWithText("Record 5").assertIsFocused().assertIsDisplayed()
+    }
+}

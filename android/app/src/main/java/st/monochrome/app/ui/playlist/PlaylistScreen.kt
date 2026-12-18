@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.playlist
 
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.ui.res.pluralStringResource
 import st.monochrome.app.R
 import androidx.compose.ui.res.stringResource
@@ -19,7 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
+import st.monochrome.app.ui.components.TrackListLayout
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -71,7 +72,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import st.monochrome.app.data.PlaylistSlot
 import st.monochrome.app.data.SavedTrack
 import st.monochrome.app.data.UserPlaylist
 import st.monochrome.app.data.artistLine
@@ -81,8 +81,10 @@ import st.monochrome.app.data.images
 import st.monochrome.app.data.isSaved
 import st.monochrome.app.data.shareUrl
 import st.monochrome.app.data.trackList
+import st.monochrome.app.ui.LocalTv
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.Artwork
+import st.monochrome.app.ui.components.MoveButtons
 import st.monochrome.app.ui.components.ConfirmDialog
 import st.monochrome.app.ui.components.DetailScaffold
 import st.monochrome.app.ui.components.DownloadButton
@@ -91,8 +93,6 @@ import st.monochrome.app.ui.mix.RadioMixButtons
 import st.monochrome.app.ui.mix.startRadio
 import st.monochrome.app.ui.components.LoadingState
 import st.monochrome.app.ui.components.MessageState
-import st.monochrome.app.ui.components.PlaylistSlotProvider
-import st.monochrome.app.ui.components.TrackRow
 import st.monochrome.app.ui.components.formatLongDuration
 import st.monochrome.app.ui.theme.LocalAccent
 import st.monochrome.app.ui.theme.Mono
@@ -115,6 +115,12 @@ fun PlaylistScreen(id: String, contentPadding: PaddingValues) {
             .fold({ Loadable.Ready(it) }, { Loadable.Failed(it.message?.let(mono::core) ?: mono.str(R.string.playlist_load_failed)) })
     }
 
+    val loaded = own ?: (remote as? Loadable.Ready)?.value
+    LaunchedEffect(loaded?.id, loaded?.name) {
+        loaded?.let {
+            mono.library.recordRecent("playlist", it.id, it.name, "", it.cover ?: it.images.firstOrNull())
+        }
+    }
     if (own != null) {
         PlaylistContent(own, editable = true, pinned = id in state.pinned, contentPadding = contentPadding)
         return
@@ -150,7 +156,7 @@ private fun keyed(tracks: List<SavedTrack>): List<Row2> {
 }
 
 @Composable
-private fun PlaylistContent(playlist: UserPlaylist, editable: Boolean, pinned: Boolean, contentPadding: PaddingValues) {
+internal fun PlaylistContent(playlist: UserPlaylist, editable: Boolean, pinned: Boolean, contentPadding: PaddingValues) {
     val mono = LocalMono.current
     val context = LocalContext.current
     val account by mono.container.account.user.collectAsStateWithLifecycle()
@@ -166,12 +172,9 @@ private fun PlaylistContent(playlist: UserPlaylist, editable: Boolean, pinned: B
     val order = remember { mutableStateListOf<Row2>() }
     var dragging by remember { mutableStateOf<String?>(null) }
     var dragOffset by remember { mutableFloatStateOf(0f) }
+    val tv = LocalTv.current
     val tools = rememberPlaylistTools(playlist, editable)
     val export = rememberPlaylistExport(playlist)
-
-    LaunchedEffect(playlist.id, playlist.name) {
-        mono.library.recordRecent("playlist", playlist.id, playlist.name, "", playlist.cover ?: playlist.images.firstOrNull())
-    }
 
     LaunchedEffect(playlist.tracks) {
         if (dragging == null) {
@@ -191,121 +194,137 @@ private fun PlaylistContent(playlist: UserPlaylist, editable: Boolean, pinned: B
     }
 
     DetailScaffold(playlist.name, listState, tint, threshold = 520) {
-        LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = contentPadding) {
-            item(key = "header") {
-                Column(
-                    Modifier.fillMaxWidth()
-                        .background(Brush.verticalGradient(listOf(tint.copy(alpha = 0.45f), Mono.Black)))
-                        .statusBarsPadding()
-                        .padding(start = 20.dp, end = 16.dp, top = 64.dp, bottom = 8.dp),
-                ) {
-                    PlaylistCover(playlist, Modifier.size(200.dp).align(Alignment.CenterHorizontally), radius = 6.dp)
-                    Spacer(Modifier.height(20.dp))
-                    Text(playlist.name, style = MaterialTheme.typography.headlineLarge)
-                    if (playlist.description.isNotBlank()) Text(
+        TrackListLayout(listState, contentPadding, header = {
+            Column(
+                Modifier.fillMaxWidth()
+                    .background(Brush.verticalGradient(listOf(tint.copy(alpha = 0.45f), Mono.Black)))
+                    .statusBarsPadding()
+                    .padding(start = 20.dp, end = 16.dp, top = if (LocalTv.current) 8.dp else 64.dp, bottom = 8.dp),
+            ) {
+                PlaylistCover(playlist, (if (tv) Modifier.fillMaxWidth(0.72f).aspectRatio(1f) else Modifier.size(200.dp)).align(Alignment.CenterHorizontally), radius = 6.dp)
+                Spacer(Modifier.height(20.dp))
+                Text(
+                    playlist.name,
+                    style = if (tv) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.headlineLarge,
+                    maxLines = if (tv) 2 else Int.MAX_VALUE,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (playlist.description.isNotBlank()) {
+                    var expanded by rememberSaveable(playlist.id) { mutableStateOf(false) }
+                    var clipped by remember(playlist.description) { mutableStateOf(false) }
+                    Text(
                         playlist.description,
                         style = MaterialTheme.typography.bodyMedium,
                         color = Mono.Muted,
                         modifier = Modifier.padding(top = 6.dp),
+                        maxLines = if (tv && !expanded) 3 else Int.MAX_VALUE,
+                        overflow = TextOverflow.Ellipsis,
+                        onTextLayout = { if (tv && !expanded) clipped = it.hasVisualOverflow },
                     )
-                    Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        if (editable) {
-                            Icon(
-                                if (playlist.isPublic) Icons.Rounded.Public else Icons.Rounded.Lock,
-                                null,
-                                tint = Mono.Muted,
-                                modifier = Modifier.size(14.dp),
-                            )
-                            Spacer(Modifier.width(5.dp))
-                        }
-                        Text(
-                            buildList {
-                                if (editable) add(if (playlist.isPublic) stringResource(R.string.playlist_public) else stringResource(R.string.playlist_private))
-                                add(pluralStringResource(R.plurals.common_song_count, tracks.size, tracks.size))
-                                if (playlist.durationMs > 0) add(formatLongDuration(playlist.durationMs))
-                            }.joinToString(" · "),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = Mono.Muted,
+                    if (tv && (clipped || expanded)) TextButton(onClick = { expanded = !expanded }) {
+                        Text(stringResource(if (expanded) R.string.artist_show_less else R.string.artist_show_more))
+                    }
+                }
+                Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (editable) {
+                        Icon(
+                            if (playlist.isPublic) Icons.Rounded.Public else Icons.Rounded.Lock,
+                            null,
+                            tint = Mono.Muted,
+                            modifier = Modifier.size(14.dp),
                         )
+                        Spacer(Modifier.width(5.dp))
                     }
-                    Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        if (editable) {
-                            IconButton(onClick = { mono.playlists.togglePin(playlist.id) }) {
-                                Icon(
-                                    if (pinned) Icons.Rounded.PushPin else Icons.Outlined.PushPin,
-                                    if (pinned) stringResource(R.string.folders_unpin) else stringResource(R.string.playlist_pin),
-                                    tint = if (pinned) Mono.Text else Mono.Muted,
+                    Text(
+                        buildList {
+                            if (editable) add(if (playlist.isPublic) stringResource(R.string.playlist_public) else stringResource(R.string.playlist_private))
+                            add(pluralStringResource(R.plurals.common_song_count, tracks.size, tracks.size))
+                            if (playlist.durationMs > 0) add(formatLongDuration(playlist.durationMs))
+                        }.joinToString(" · "),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Mono.Muted,
+                    )
+                }
+            }
+        }) {
+            item(key = "actions") {
+                Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 16.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (editable) {
+                        IconButton(onClick = { mono.playlists.togglePin(playlist.id) }) {
+                            Icon(
+                                if (pinned) Icons.Rounded.PushPin else Icons.Outlined.PushPin,
+                                if (pinned) stringResource(R.string.folders_unpin) else stringResource(R.string.playlist_pin),
+                                tint = if (pinned) Mono.Text else Mono.Muted,
+                            )
+                        }
+                        DownloadButton(tracks, playlist.name)
+                        IconButton(onClick = {
+                            ask = when {
+                                account == null -> Ask.Login
+                                !playlist.isPublic -> Ask.Share
+                                else -> Ask.None.also { share() }
+                            }
+                        }) { Icon(Icons.Rounded.Share, stringResource(R.string.action_share), tint = Mono.Muted) }
+                        if (!reorder) Box {
+                            var more by remember { mutableStateOf(false) }
+                            IconButton(onClick = { more = true }) { Icon(Icons.Rounded.MoreVert, stringResource(R.string.action_more), tint = Mono.Muted) }
+                            DropdownMenu(more, onDismissRequest = { more = false }, containerColor = Mono.Raised) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.playlist_edit_details)) },
+                                    leadingIcon = { Icon(Icons.Rounded.Edit, null, tint = Mono.Muted) },
+                                    onClick = { more = false; ask = Ask.Edit },
+                                )
+                                if (tracks.isNotEmpty()) DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.action_start_radio)) },
+                                    leadingIcon = { Icon(Icons.Rounded.Radio, null, tint = Mono.Muted) },
+                                    onClick = { more = false; mono.startRadio(tracks, playlist.name, "playlist") },
+                                )
+                                if (tracks.size > 1) DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.playlist_reorder)) },
+                                    leadingIcon = { Icon(Icons.Rounded.SwapVert, null, tint = Mono.Muted) },
+                                    onClick = { more = false; reorder = true },
+                                )
+                                if (tracks.isNotEmpty()) PlaylistExportItems { more = false; export(it) }
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.playlist_delete)) },
+                                    leadingIcon = { Icon(Icons.Rounded.Delete, null, tint = Mono.Muted) },
+                                    onClick = { more = false; ask = Ask.Delete },
                                 )
                             }
-                            DownloadButton(tracks, playlist.name)
-                            IconButton(onClick = {
-                                ask = when {
-                                    account == null -> Ask.Login
-                                    !playlist.isPublic -> Ask.Share
-                                    else -> Ask.None.also { share() }
-                                }
-                            }) { Icon(Icons.Rounded.Share, stringResource(R.string.action_share), tint = Mono.Muted) }
-                            if (!reorder) Box {
-                                var more by remember { mutableStateOf(false) }
-                                IconButton(onClick = { more = true }) { Icon(Icons.Rounded.MoreVert, stringResource(R.string.action_more), tint = Mono.Muted) }
-                                DropdownMenu(more, onDismissRequest = { more = false }, containerColor = Mono.Raised) {
-                                    DropdownMenuItem(
-                                        text = { Text(stringResource(R.string.playlist_edit_details)) },
-                                        leadingIcon = { Icon(Icons.Rounded.Edit, null, tint = Mono.Muted) },
-                                        onClick = { more = false; ask = Ask.Edit },
-                                    )
-                                    if (tracks.isNotEmpty()) DropdownMenuItem(
-                                        text = { Text(stringResource(R.string.action_start_radio)) },
-                                        leadingIcon = { Icon(Icons.Rounded.Radio, null, tint = Mono.Muted) },
-                                        onClick = { more = false; mono.startRadio(tracks, playlist.name, "playlist") },
-                                    )
-                                    if (tracks.size > 1) DropdownMenuItem(
-                                        text = { Text(stringResource(R.string.playlist_reorder)) },
-                                        leadingIcon = { Icon(Icons.Rounded.SwapVert, null, tint = Mono.Muted) },
-                                        onClick = { more = false; reorder = true },
-                                    )
-                                    if (tracks.isNotEmpty()) PlaylistExportItems { more = false; export(it) }
-                                    DropdownMenuItem(
-                                        text = { Text(stringResource(R.string.playlist_delete)) },
-                                        leadingIcon = { Icon(Icons.Rounded.Delete, null, tint = Mono.Muted) },
-                                        onClick = { more = false; ask = Ask.Delete },
-                                    )
-                                }
-                            }
-                        } else {
-                            IconButton(onClick = {
-                                val now = mono.library.toggleSaved(playlist, null)
-                                mono.toast(mono.str(if (now) R.string.toast_saved_to_library else R.string.toast_removed_from_library))
-                            }) {
-                                Icon(
-                                    if (saved) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
-                                    if (saved) stringResource(R.string.action_remove_from_library) else stringResource(R.string.action_save_to_library),
-                                    tint = if (saved) accent else Mono.Muted,
-                                )
-                            }
-                            IconButton(onClick = {
-                                val copy = mono.playlists.create(playlist.name, tracks, playlist.description, playlist.cover)
-                                mono.toast(mono.str(R.string.playlist_copy_saved))
-                                mono.openPlaylist(copy.id)
-                            }) { Icon(Icons.Rounded.LibraryAdd, stringResource(R.string.playlist_save_copy), tint = Mono.Muted) }
-                            IconButton(onClick = ::share) { Icon(Icons.Rounded.Share, stringResource(R.string.action_share), tint = Mono.Muted) }
-                            DownloadButton(tracks, playlist.name)
-                            if (tracks.isNotEmpty()) RadioMixButtons("playlist", playlist.name, tracks = tracks)
                         }
-                        Spacer(Modifier.weight(1f))
-                        if (tracks.isNotEmpty() && !reorder) {
-                            IconButton(onClick = { mono.player.play(tracks, shuffle = true, from = playlist.name) }) {
-                                Icon(Icons.Rounded.Shuffle, stringResource(R.string.action_shuffle), tint = Mono.Muted, modifier = Modifier.size(26.dp))
-                            }
-                            Spacer(Modifier.width(8.dp))
-                            Box(
-                                Modifier.size(56.dp).clip(CircleShape).background(Mono.Text)
-                                    .clickable { mono.player.play(tracks, from = playlist.name) },
-                                contentAlignment = Alignment.Center,
-                            ) { Icon(Icons.Rounded.PlayArrow, stringResource(R.string.action_play), tint = Mono.OnText, modifier = Modifier.size(30.dp)) }
+                    } else {
+                        IconButton(onClick = {
+                            val now = mono.library.toggleSaved(playlist, null)
+                            mono.toast(mono.str(if (now) R.string.toast_saved_to_library else R.string.toast_removed_from_library))
+                        }) {
+                            Icon(
+                                if (saved) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                                if (saved) stringResource(R.string.action_remove_from_library) else stringResource(R.string.action_save_to_library),
+                                tint = if (saved) accent else Mono.Muted,
+                            )
                         }
-                        if (reorder) TextButton(onClick = { reorder = false }) { Text(stringResource(R.string.playlist_reorder_done), color = Mono.Text) }
+                        IconButton(onClick = {
+                            val copy = mono.playlists.create(playlist.name, tracks, playlist.description, playlist.cover)
+                            mono.toast(mono.str(R.string.playlist_copy_saved))
+                            mono.openPlaylist(copy.id)
+                        }) { Icon(Icons.Rounded.LibraryAdd, stringResource(R.string.playlist_save_copy), tint = Mono.Muted) }
+                        IconButton(onClick = ::share) { Icon(Icons.Rounded.Share, stringResource(R.string.action_share), tint = Mono.Muted) }
+                        DownloadButton(tracks, playlist.name)
+                        if (tracks.isNotEmpty()) RadioMixButtons("playlist", playlist.name, tracks = tracks)
                     }
+                    Spacer(Modifier.weight(1f))
+                    if (tracks.isNotEmpty() && !reorder) {
+                        IconButton(onClick = { mono.player.play(tracks, shuffle = true, from = playlist.name) }) {
+                            Icon(Icons.Rounded.Shuffle, stringResource(R.string.action_shuffle), tint = Mono.Muted, modifier = Modifier.size(26.dp))
+                        }
+                        Spacer(Modifier.width(8.dp))
+                        Box(
+                            Modifier.size(56.dp).clip(CircleShape).background(Mono.Text)
+                                .clickable { mono.player.play(tracks, from = playlist.name) },
+                            contentAlignment = Alignment.Center,
+                        ) { Icon(Icons.Rounded.PlayArrow, stringResource(R.string.action_play), tint = Mono.OnText, modifier = Modifier.size(30.dp)) }
+                    }
+                    if (reorder) TextButton(onClick = { reorder = false }) { Text(stringResource(R.string.playlist_reorder_done), color = Mono.Text) }
                 }
             }
             if (tracks.isEmpty()) item(key = "empty") {
@@ -316,12 +335,22 @@ private fun PlaylistContent(playlist: UserPlaylist, editable: Boolean, pinned: B
                 )
             }
             if (reorder && editable) {
-                itemsIndexed(order, key = { _, r -> r.key }) { _, r ->
+                itemsIndexed(order, key = { _, r -> r.key }) { index, r ->
                     val isDragging = dragging == r.key
                     EditRow(
                         r.item,
                         modifier = if (isDragging) Modifier.zIndex(1f).graphicsLayer { translationY = dragOffset }.background(Mono.Elevated)
                         else Modifier.animateItem(),
+                        canMoveUp = index > 0,
+                        canMoveDown = index < order.lastIndex,
+                        onMove = { direction ->
+                            val from = order.indexOfFirst { it.key == r.key }
+                            val to = from + direction
+                            if (from >= 0 && to in order.indices) {
+                                order.add(to, order.removeAt(from))
+                                commit()
+                            }
+                        },
                         handle = Modifier.pointerInput(r.key) {
                             detectDragGestures(
                                 onDragStart = { dragging = r.key; dragOffset = 0f },
@@ -341,11 +370,6 @@ private fun PlaylistContent(playlist: UserPlaylist, editable: Boolean, pinned: B
                     )
                 }
             } else {
-                itemsIndexed(rows, key = { _, r -> r.key }) { i, r ->
-                    PlaylistSlotProvider(if (editable) PlaylistSlot(playlist.id, i) else null) {
-                        TrackRow(r.item.track, onClick = { mono.player.play(tracks, i, from = playlist.name) })
-                    }
-                }
                 playlistTrackItems(tools, playlist, editable, mono)
             }
             item(key = "end") { Spacer(Modifier.height(16.dp)) }
@@ -424,7 +448,15 @@ private fun dragStep(listState: LazyListState, order: MutableList<Row2>, key: St
 }
 
 @Composable
-private fun EditRow(item: SavedTrack, modifier: Modifier, handle: Modifier, onRemove: () -> Unit) {
+private fun EditRow(
+    item: SavedTrack,
+    modifier: Modifier,
+    handle: Modifier,
+    canMoveUp: Boolean,
+    canMoveDown: Boolean,
+    onMove: (Int) -> Unit,
+    onRemove: () -> Unit,
+) {
     val t = item.track
     Row(
         modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 3.dp, bottom = 3.dp),
@@ -437,7 +469,8 @@ private fun EditRow(item: SavedTrack, modifier: Modifier, handle: Modifier, onRe
             Text(t.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(t.artistLine, style = MaterialTheme.typography.bodyMedium, color = Mono.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        Box(handle.size(48.dp), contentAlignment = Alignment.Center) {
+        if (LocalTv.current) MoveButtons(canMoveUp, canMoveDown, onMove)
+        else Box(handle.size(48.dp), contentAlignment = Alignment.Center) {
             Icon(Icons.Rounded.DragHandle, stringResource(R.string.playlist_drag_reorder), tint = Mono.Muted)
         }
     }

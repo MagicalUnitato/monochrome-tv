@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.components
 
+import st.monochrome.app.ui.tvShelf
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -263,7 +264,7 @@ fun EntityMenuSheet(target: EntityTarget, onDismiss: () -> Unit) {
         containerColor = Mono.Raised,
         dragHandle = null,
     ) {
-        Column(Modifier.navigationBarsPadding().padding(bottom = 8.dp)) {
+        Column(Modifier.navigationBarsPadding().verticalScroll(rememberScrollState()).padding(bottom = 8.dp)) {
             Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
                 Artwork(target.cover, Modifier.size(52.dp), radius = 4.dp, circle = target.kind == "artist")
                 Spacer(Modifier.width(14.dp))
@@ -319,7 +320,7 @@ fun PinnedRow() {
     if (pins.isEmpty()) return
     Column(Modifier.padding(bottom = 8.dp)) {
         Text(stringResource(R.string.menu_pinned), style = MaterialTheme.typography.labelMedium, color = Mono.Muted, modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
-        LazyRow(contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 20.dp)) {
+        LazyRow(modifier = Modifier.tvShelf(), contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 20.dp)) {
             items(pins, key = { it.kind + it.id }) { pin -> PinChip(pin) }
         }
     }
