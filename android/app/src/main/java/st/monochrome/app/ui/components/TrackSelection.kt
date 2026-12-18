@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.components
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -91,6 +92,7 @@ val LocalPlaylistSlot = compositionLocalOf<PlaylistSlot?> { null }
 
 @Composable
 fun TrackSelectable(scope: String, content: @Composable () -> Unit) {
+    BackHandler(enabled = TrackSelection.scope == scope) { TrackSelection.clear() }
     DisposableEffect(scope) { onDispose { TrackSelection.end(scope) } }
     CompositionLocalProvider(LocalSelectionScope provides scope, content = content)
 }

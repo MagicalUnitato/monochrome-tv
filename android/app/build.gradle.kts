@@ -17,6 +17,7 @@ android {
 
     defaultConfig {
         applicationId = "st.monochrome.tv"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = 26
         targetSdk = 37
         versionCode = 2019
@@ -78,15 +79,25 @@ androidComponents.onVariants { variant ->
     variant.sources.jniLibs?.addStaticSourceDirectory(monoCoreOut.get().dir("jniLibs").asFile.path)
 }
 
-val buildMonoCore by tasks.registering(Exec::class) {
+val buildMonoCore = tasks.register<Exec>("buildMonoCore") {
     workingDir = monoCoreDir
-    commandLine("bash", File(monoCoreDir, "build-android.sh").path, monoCoreOut.get().asFile.path)
+    val out = monoCoreOut.get().asFile
+    if (File.separatorChar == '\\') {
+        environment("ANDROID_HOME", androidComponents.sdkComponents.sdkDirectory.get().asFile.path)
+        commandLine("cmd.exe", "/d", "/c", "build-android.cmd", out.path)
+    } else {
+        commandLine("bash", File(monoCoreDir, "build-android.sh").path, out.path)
+    }
     inputs.dir(File(monoCoreDir, "src"))
     inputs.files(
         File(monoCoreDir, "Cargo.toml"),
         File(monoCoreDir, "Cargo.lock"),
         File(monoCoreDir, "uniffi.toml"),
         File(monoCoreDir, "build-android.sh"),
+        File(monoCoreDir, "build-android.cmd"),
+        File(monoCoreDir, "rust-toolchain.toml"),
+        File(monoCoreDir, "uniffi-bindgen/src"),
+        File(monoCoreDir, "uniffi-bindgen/Cargo.toml"),
     )
     outputs.dir(monoCoreOut)
 }
@@ -107,6 +118,10 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.compose.icons)
     debugImplementation(libs.compose.tooling)
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
+    androidTestImplementation(platform(libs.compose.bom))
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    androidTestImplementation("androidx.test:runner:1.7.0")
     implementation(libs.media3.exoplayer)
     implementation(libs.media3.session)
     implementation(libs.media3.okhttp)

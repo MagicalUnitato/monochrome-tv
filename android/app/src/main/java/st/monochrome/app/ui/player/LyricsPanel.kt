@@ -1,5 +1,13 @@
 package st.monochrome.app.ui.player
 
+import st.monochrome.app.ui.LocalTv
+import st.monochrome.app.ui.tvFocusOutline
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.foundation.focusGroup
+import androidx.activity.compose.BackHandler
+import androidx.compose.material3.TextButton
 import android.content.Context
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -314,7 +322,7 @@ private fun rememberSmoothPosition(offset: Long): MutableLongState {
 }
 
 @Composable
-private fun SyncedLyrics(key: String, lines: List<LyricLine>, source: String, offset: Long, romanize: Boolean, translate: Boolean) {
+internal fun SyncedLyrics(key: String, lines: List<LyricLine>, source: String, offset: Long, romanize: Boolean, translate: Boolean) {
     val mono = LocalMono.current
     val entries = remember(lines) { buildEntries(lines) }
     val smooth = rememberSmoothPosition(offset)
@@ -332,16 +340,27 @@ private fun SyncedLyrics(key: String, lines: List<LyricLine>, source: String, of
             a
         }
     }
+    val tv = LocalTv.current
     val listState = rememberLazyListState()
+    var browsing by remember(key) { mutableStateOf(false) }
+    val follow = remember { FocusRequester() }
+    if (tv) {
+        BackHandler(enabled = browsing) { follow.requestFocus() }
+        TextButton(
+            onClick = { follow.requestFocus() },
+            modifier = Modifier.padding(start = 12.dp, top = 44.dp).focusRequester(follow),
+        ) {
+            Text(stringResource(R.string.lyrics_follow), color = Color.White)
+        }
+    }
     val dragged by listState.interactionSource.collectIsDraggedAsState()
     var lastDrag by remember { mutableLongStateOf(0L) }
     var settled by remember(key) { mutableStateOf(false) }
-    val density = LocalDensity.current
     val wordSynced = remember(lines) { lines.any { it.words.isNotEmpty() } }
 
     LaunchedEffect(dragged) { if (dragged) lastDrag = System.currentTimeMillis() }
-    LaunchedEffect(active, dragged) {
-        if (active < 0 || dragged || System.currentTimeMillis() - lastDrag < 3000) return@LaunchedEffect
+    LaunchedEffect(active, dragged, browsing) {
+        if (browsing || active < 0 || dragged || System.currentTimeMillis() - lastDrag < 3000) return@LaunchedEffect
         val anchor = (listState.layoutInfo.viewportSize.height * 0.24f).toInt()
         val item = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == active }
         when {
@@ -357,11 +376,14 @@ private fun SyncedLyrics(key: String, lines: List<LyricLine>, source: String, of
         }
     }
 
-    val userScrolling = dragged || System.currentTimeMillis() - lastDrag < 3000
+    val userScrolling = browsing || dragged || System.currentTimeMillis() - lastDrag < 3000
     LazyColumn(
         state = listState,
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 56.dp, bottom = with(density) { 360.dp }),
+        modifier = Modifier.fillMaxSize().then(
+            if (tv) Modifier.padding(top = 92.dp).onFocusChanged { browsing = it.hasFocus }.focusGroup()
+            else Modifier,
+        ),
+        contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = if (tv) 4.dp else 56.dp, bottom = 360.dp),
     ) {
         itemsIndexed(entries, key = { i, e -> "$i-${e.start}" }) { i, entry ->
             val distance = if (active < 0) i + 1 else abs(i - active)
@@ -420,15 +442,16 @@ private fun LineItem(
                 transformOrigin = TransformOrigin(if (line.alignEnd) 1f else 0f, 0.5f)
             }
             .clip(RoundedCornerShape(14.dp))
-            .clickable(remember { MutableInteractionSource() }, null, onClick = onClick)
+            .tvFocusOutline().clickable(remember { MutableInteractionSource() }, null, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         horizontalAlignment = align,
     ) {
+        val style = if (LocalTv.current) LineStyle.copy(fontSize = 34.sp, lineHeight = 42.sp) else LineStyle
         if (line.words.isNotEmpty()) {
-            Words(line.words, LineStyle, line.alignEnd, showLit, { lit.value }, smooth)
+            Words(line.words, style, line.alignEnd, showLit, { lit.value }, smooth)
         } else if (line.text.isNotBlank()) {
             val color by animateColorAsState(if (isActive) Color.White else if (wordSynced) Dim else Color.White.copy(alpha = 0.4f), tween(400), label = "c")
-            Text(line.text, style = LineStyle, color = color)
+            Text(line.text, style = style, color = color)
         }
         if (line.background.isNotEmpty()) {
             Box(Modifier.padding(top = 6.dp)) { Words(line.background, BgStyle, line.alignEnd, showLit, { lit.value * 0.85f }, smooth) }

@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.components
 
+import st.monochrome.app.ui.tvAnchor
 import st.monochrome.app.ui.theme.MonoStyle
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
@@ -54,6 +55,7 @@ fun TrackRow(
     index: Int = 0,
     showArtist: Boolean = true,
     showDuration: Boolean = false,
+    initialFocus: Boolean = false,
 ) {
     val mono = LocalMono.current
     val playerState by mono.player.state.collectAsStateWithLifecycle()
@@ -74,7 +76,7 @@ fun TrackRow(
     }
 
     Row(
-        modifier.fillMaxWidth()
+        modifier.fillMaxWidth().tvAnchor(initialFocus)
             .combinedClickable(
                 onClick = { if (selecting) TrackSelection.toggle(track) else if (!hidden) onClick() },
                 onLongClick = { if (scope != null && !selecting) TrackSelection.begin(scope, track) else if (!selecting) openMenu() },

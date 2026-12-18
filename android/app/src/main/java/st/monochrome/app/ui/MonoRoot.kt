@@ -1,5 +1,8 @@
 package st.monochrome.app.ui
 
+import androidx.compose.material3.LocalRippleThemeConfiguration
+import androidx.compose.material3.RippleDefaults
+import androidx.compose.material3.LocalRippleConfiguration
 import android.Manifest
 import android.app.Activity
 import android.content.pm.PackageManager
@@ -50,6 +53,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -125,6 +132,7 @@ private enum class Tab(@StringRes val label: Int, val icon: ImageVector, val sel
     Library(R.string.tab_library, Icons.Outlined.LibraryMusic, Icons.Rounded.LibraryMusic),
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: MutableStateFlow<Boolean>) {
     val nav = rememberNavController()
@@ -271,15 +279,24 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
     val tv = remember { context.packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) }
     val rail = if (tv) 88.dp else 0.dp
     val bottomPad = navInset + (if (tv) 0.dp else 64.dp) + if (playerState.active) 76.dp else 24.dp
-    val contentPadding = PaddingValues(bottom = bottomPad)
+    val contentPadding = PaddingValues(bottom = if (tv) 12.dp else bottomPad)
+    var dockHeight by remember { mutableStateOf(0) }
+    val dockPadding = with(LocalDensity.current) { dockHeight.toDp() }
 
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    CompositionLocalProvider(LocalMono provides actions, LocalAccent provides accent, LocalTv provides tv) {
+    CompositionLocalProvider(
+        LocalMono provides actions,
+        LocalAccent provides accent,
+        LocalTv provides tv,
+        LocalRippleThemeConfiguration provides if (tv) RippleDefaults.InsetFocusRingThemeConfiguration else LocalRippleThemeConfiguration.current,
+        LocalRippleConfiguration provides if (tv) TvRipple else LocalRippleConfiguration.current,
+        LocalBringIntoViewSpec provides if (tv) TvScrollSpec else LocalBringIntoViewSpec.current,
+    ) {
         Box(Modifier.fillMaxSize().background(Mono.Black)) {
             NavHost(
                 nav,
                 startDestination = HomeRoute,
-                modifier = Modifier.padding(start = rail),
+                modifier = Modifier.padding(start = rail, bottom = if (tv) dockPadding else 0.dp),
                 enterTransition = { fadeIn(tween(220)) },
                 exitTransition = { fadeOut(tween(180)) },
                 popEnterTransition = { fadeIn(tween(220)) },
@@ -312,20 +329,14 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
 
             if (tv) SideRail(tab, ::selectTab, Modifier.align(Alignment.CenterStart).width(rail))
 
-            Column(Modifier.align(Alignment.BottomCenter).padding(start = rail).fillMaxWidth()) {
+            Column(
+                Modifier.align(Alignment.BottomCenter).padding(start = rail).fillMaxWidth()
+                    .then(if (tv) Modifier.onSizeChanged { dockHeight = it.height } else Modifier),
+            ) {
                 SelectionBar()
                 UpdateHost(Modifier.padding(bottom = 10.dp))
                 ExportHost(Modifier.align(Alignment.CenterHorizontally).padding(bottom = 10.dp))
                 OfflineBanner(Modifier.align(Alignment.CenterHorizontally).padding(bottom = 10.dp))
-                toast?.let { (msg, _) ->
-                    Text(
-                        msg,
-                        style = MaterialTheme.typography.labelLarge,
-                        color = Mono.Black,
-                        modifier = Modifier.align(Alignment.CenterHorizontally).padding(bottom = 10.dp)
-                            .clip(RoundedCornerShape(10.dp)).background(Mono.Text).padding(horizontal = 16.dp, vertical = 10.dp),
-                    )
-                }
                 Column(Modifier.fillMaxWidth()) {
                     Box(
                         Modifier.fillMaxWidth().background(
@@ -333,11 +344,24 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
                         ),
                     ) {
                         if (playerState.active) CompositionLocalProvider(LocalContentColor provides Color.White) { MiniPlayer(onExpand = { expanded = true }, modifier = Modifier.padding(top = 8.dp)) }
-                        else Spacer(Modifier.fillMaxWidth().height(24.dp))
+                        else if (!tv) Spacer(Modifier.fillMaxWidth().height(24.dp))
                     }
                     if (!tv) Box(Modifier.fillMaxWidth().background(Mono.Black).navigationBarsPadding()) {
                         BottomBar(tab, ::selectTab)
                     }
+                }
+            }
+
+            // Temporary messages float above the dock without resizing the list.
+            Box(Modifier.align(Alignment.BottomCenter).padding(start = rail, bottom = if (tv) dockPadding else bottomPad)) {
+                toast?.let { (msg, _) ->
+                    Text(
+                        msg,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = Mono.Black,
+                        modifier = Modifier.align(Alignment.Center).padding(bottom = 10.dp)
+                            .clip(RoundedCornerShape(10.dp)).background(Mono.Text).padding(horizontal = 16.dp, vertical = 10.dp),
+                    )
                 }
             }
 
@@ -381,7 +405,7 @@ private fun BottomBar(current: Tab, onSelect: (Tab) -> Unit) {
 // TV: tabs down the start edge; default indication so the remote's focus is visible.
 @Composable
 private fun SideRail(current: Tab, onSelect: (Tab) -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier.fillMaxHeight().background(Mono.Black), verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center) {
+    Column(modifier.fillMaxHeight().background(Mono.Black).tvFocusGroup(), verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center) {
         Tab.entries.forEach { t ->
             TabItem(t, t == current, Modifier.fillMaxWidth().height(72.dp).clickable { onSelect(t) })
         }
@@ -416,6 +440,6 @@ private inline fun <reified T : Any> NavGraphBuilder.page(
 ) {
     composable<T> { entry ->
         val scope = this
-        Box(Modifier.fillMaxSize().background(Mono.Black)) { scope.content(entry) }
+        TvPage { Box(Modifier.fillMaxSize().background(Mono.Black)) { scope.content(entry) } }
     }
 }

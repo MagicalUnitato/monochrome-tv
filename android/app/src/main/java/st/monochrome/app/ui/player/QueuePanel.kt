@@ -1,5 +1,9 @@
 package st.monochrome.app.ui.player
 
+import androidx.compose.ui.semantics.semantics
+import st.monochrome.app.ui.tvFocusOutline
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -22,6 +26,7 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.DragHandle
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
@@ -58,6 +63,8 @@ import st.monochrome.app.data.Track
 import st.monochrome.app.data.artistLine
 import st.monochrome.app.playback.QueueEntry
 import st.monochrome.app.playback.QueueSource
+import st.monochrome.app.ui.LocalTv
+import st.monochrome.app.ui.components.MoveButtons
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.Artwork
 import st.monochrome.app.ui.components.monoSwitchColors
@@ -105,31 +112,46 @@ fun QueuePanel(modifier: Modifier = Modifier) {
     val radio by mono.container.radio.state.collectAsStateWithLifecycle()
     val radioLoading by mono.container.radio.loading.collectAsStateWithLifecycle()
     val res = LocalResources.current
-    val items = remember(res, state.upcoming, lib.autoplay, state.shuffle, radio, radioLoading) { buildItems(res, state.upcoming, lib.autoplay, state.shuffle, radio?.name, radioLoading) }
+    val editable = !state.isRemote
+    val items = remember(res, state.upcoming, lib.autoplay, state.shuffle, radio, radioLoading, editable) {
+        if (editable) buildItems(res, state.upcoming, lib.autoplay, state.shuffle, radio?.name, radioLoading)
+        else state.upcoming.map { QueueItem.Song(it) }
+    }
 
     var draggingKey by remember { mutableStateOf<String?>(null) }
     var dragOffset by remember { mutableFloatStateOf(0f) }
     var rowHeight by remember { mutableFloatStateOf(1f) }
     var pending by remember { mutableStateOf(false) }
-    LaunchedEffect(state.upcoming) { pending = false }
+    LaunchedEffect(state.upcoming, editable) { pending = false }
     val latest by rememberUpdatedState(state.upcoming)
 
+    fun canMove(key: String, dir: Int): Boolean {
+        val index = latest.indexOfFirst { it.uid == key }
+        if (index < 0 || index + dir !in latest.indices) return false
+        return latest[index].source == QueueSource.Auto || latest[index + dir].source != QueueSource.Auto
+    }
+
     fun step(key: String, dir: Int) {
-        if (pending) return
+        if (!editable || pending || !canMove(key, dir)) return
         val list = latest
         val i = list.indexOfFirst { it.uid == key }
         val j = i + dir
-        if (i < 0 || j !in list.indices) return
         val a = list[i]
         val b = list[j]
-        if (b.source == QueueSource.Auto && a.source != QueueSource.Auto) return
         pending = true
-        dragOffset -= dir * rowHeight
+        if (draggingKey == key) dragOffset -= dir * rowHeight
         mono.player.move(a.index, b.index)
     }
 
     LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
-        item(key = "queue-actions") { QueueActions() }
+        item(key = "queue-actions") {
+            if (!editable) Text(
+                stringResource(R.string.connect_queue_read_only),
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(16.dp),
+            )
+            QueueActions(editable)
+        }
         items(items, key = { it.key }) { item ->
             when (item) {
                 is QueueItem.Header -> SectionHeader(
@@ -164,10 +186,19 @@ fun QueuePanel(modifier: Modifier = Modifier) {
                             }
                             .onSizeChanged { rowHeight = it.height.toFloat() },
                     ) {
-                        SwipeRow(
+                        if (LocalTv.current) TvQueueRow(
+                            track = e.track,
+                            editable = editable,
+                            shuffle = state.shuffle,
+                            canMove = { canMove(e.uid, it) },
+                            onMove = { step(e.uid, it) },
+                            onClick = { mono.player.skipTo(e.index) },
+                            onRemove = { mono.player.remove(e.index) },
+                        ) else SwipeRow(
                             e.track,
                             lifted = lift,
-                            canDrag = !state.shuffle,
+                            editable = editable,
+                            canDrag = editable && !state.shuffle,
                             onClick = { mono.player.skipTo(e.index) },
                             onRemove = { mono.player.remove(e.index) },
                             dragModifier = Modifier.pointerInput(e.uid) {
@@ -231,6 +262,7 @@ private fun SectionHeader(
 private fun SwipeRow(
     track: Track,
     lifted: Float,
+    editable: Boolean,
     canDrag: Boolean,
     onClick: () -> Unit,
     onRemove: () -> Unit,
@@ -238,11 +270,12 @@ private fun SwipeRow(
 ) {
     val dismiss = rememberSwipeToDismissBoxState()
     LaunchedEffect(dismiss.currentValue) {
-        if (dismiss.currentValue != SwipeToDismissBoxValue.Settled) onRemove()
+        if (editable && dismiss.currentValue != SwipeToDismissBoxValue.Settled) onRemove()
     }
     SwipeToDismissBox(
         state = dismiss,
         enableDismissFromStartToEnd = false,
+        enableDismissFromEndToStart = editable,
         backgroundContent = {
             if (dismiss.dismissDirection == SwipeToDismissBoxValue.EndToStart) Box(
                 Modifier.fillMaxSize().background(Color(0xFF8E2A2A)).padding(horizontal = 24.dp),
@@ -253,7 +286,7 @@ private fun SwipeRow(
         Row(
             Modifier.fillMaxWidth()
                 .background(Color(0xFF121212).copy(alpha = 0.0f + 0.95f * lifted))
-                .clickable(onClick = onClick)
+                .clickable(enabled = editable, onClick = onClick)
                 .padding(start = 24.dp, end = 4.dp, top = 6.dp, bottom = 6.dp)
                 .alpha(if (LocalMono.current.container.menu.blocked.collectAsStateWithLifecycle().value.hides(track)) 0.4f else 1f),
             verticalAlignment = Alignment.CenterVertically,
@@ -268,6 +301,44 @@ private fun SwipeRow(
                 Modifier.size(48.dp).clip(RoundedCornerShape(8.dp)).then(dragModifier),
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Rounded.DragHandle, stringResource(R.string.queue_reorder), tint = Color.White.copy(alpha = 0.5f)) }
+        }
+    }
+}
+
+
+@Composable
+internal fun TvQueueRow(
+    track: Track,
+    editable: Boolean,
+    shuffle: Boolean,
+    canMove: (Int) -> Boolean,
+    onMove: (Int) -> Unit,
+    onClick: () -> Unit,
+    onRemove: () -> Unit,
+) {
+    val blocked by LocalMono.current.container.menu.blocked.collectAsStateWithLifecycle()
+    Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        // Keep editing actions outside the playback target. Read-only rows still scroll by D-pad.
+        Row(
+            Modifier.weight(1f).heightIn(min = 72.dp).clip(RoundedCornerShape(10.dp))
+                .then(if (editable) Modifier.clickable(onClick = onClick) else Modifier.semantics(mergeDescendants = true) {}.tvFocusOutline().focusable())
+                .padding(horizontal = 10.dp, vertical = 8.dp)
+                .alpha(if (blocked.hides(track)) 0.4f else 1f),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Artwork(track.artwork, Modifier.size(52.dp), radius = 6.dp)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(track.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(track.artistLine, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.7f),
+                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+        if (editable) {
+            if (!shuffle) MoveButtons(canMove(-1), canMove(1), onMove)
+            IconButton(onClick = onRemove) {
+                Icon(Icons.Rounded.Delete, stringResource(R.string.action_remove))
+            }
         }
     }
 }

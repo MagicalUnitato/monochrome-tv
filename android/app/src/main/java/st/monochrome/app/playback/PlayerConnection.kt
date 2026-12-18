@@ -43,6 +43,7 @@ data class PlayerState(
     val durationMs: Long = 0,
     val hasNext: Boolean = false,
     val upcoming: List<QueueEntry> = emptyList(),
+    val isRemote: Boolean = false,
     @StringRes val error: Int? = null,
     val currentFrom: String? = null,
     val currentSource: QueueSource = QueueSource.Context,
@@ -86,6 +87,7 @@ class PlayerConnection(context: Context, private val library: Library) {
         val queue = p.queue.ifEmpty { listOfNotNull(p.track) }
         return PlayerState(
             current = p.track,
+            isRemote = true,
             isPlaying = p.playing,
             playWhenReady = p.playing,
             shuffle = p.shuffle,

@@ -33,6 +33,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.focusGroup
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
@@ -134,6 +138,7 @@ import st.monochrome.app.playback.PlayerState
 import st.monochrome.app.playback.QueueSource
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.LocalTv
+import st.monochrome.app.ui.tvFocusOutline
 import android.content.res.Resources
 import androidx.compose.ui.platform.LocalResources
 import java.text.NumberFormat
@@ -189,11 +194,18 @@ fun FullPlayer(onCollapse: () -> Unit) {
     val dismissPx = with(LocalDensity.current) { 160.dp.toPx() }
     val tv = LocalTv.current
 
+    val playButton = remember { FocusRequester() }
+    val panelFocus = remember { FocusRequester() }
+    if (tv) LaunchedEffect(panel) {
+        if (panel == Panel.Art) playButton.requestFocus() else panelFocus.requestFocus()
+    }
+
     BackHandler { if (panel != Panel.Art) panel = Panel.Art else onCollapse() }
     LaunchedEffect(track.id) { runCatching { mono.container.lyrics.get(track) } }
 
     Box(
         Modifier.fillMaxSize()
+            .then(if (tv) Modifier.focusProperties { onExit = { cancelFocusChange() } }.focusGroup() else Modifier)
             .offset { IntOffset(0, drag.value.roundToInt()) }
             .draggable(
                 orientation = Orientation.Vertical,
@@ -208,15 +220,21 @@ fun FullPlayer(onCollapse: () -> Unit) {
     ) {
         AnimatedBackdrop(track.artwork, accent, state.isPlaying)
         Row(Modifier.fillMaxSize()) {
-            // TV: artwork keeps the start half, everything else stacks in the end half.
-            if (tv) Box(Modifier.weight(1f).fillMaxHeight().padding(40.dp), contentAlignment = Alignment.Center) {
-                Artwork(track.artwork, Modifier.fillMaxWidth().aspectRatio(1f), shape = artShape)
+            if (tv) Box(
+                Modifier.weight(1f).fillMaxHeight().padding(16.dp).focusRequester(panelFocus).focusGroup(),
+                contentAlignment = Alignment.Center,
+            ) {
+                when (panel) {
+                    Panel.Art -> Artwork(track.artwork, Modifier.padding(24.dp).aspectRatio(1f), shape = artShape)
+                    Panel.Lyrics -> LyricsPanel(track)
+                    Panel.Queue -> QueuePanel()
+                }
             }
             Column(Modifier.weight(1f).fillMaxHeight().statusBarsPadding().navigationBarsPadding()) {
                 TopBar(track, state, onCollapse)
                 SharedTransitionLayout(Modifier.weight(1f).fillMaxWidth()) {
                     AnimatedContent(
-                        panel,
+                        if (tv) Panel.Art else panel,
                         transitionSpec = {
                             val toArt = targetState == Panel.Art
                             val enter = fadeIn(tween(260, delayMillis = 70)) +
@@ -246,7 +264,7 @@ fun FullPlayer(onCollapse: () -> Unit) {
                 }
                 RemoteBanner()
                 Progress()
-                Controls()
+                Controls(playButton)
                 Row(
                     Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -637,15 +655,16 @@ private fun probeRows(p: StreamProbe, excluded: Int, res: Resources): List<Pair<
 }
 
 @Composable
-private fun Controls() {
+private fun Controls(playButton: FocusRequester) {
     val mono = LocalMono.current
     val state by mono.player.state.collectAsStateWithLifecycle()
+    val local = !state.isRemote
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        ToggleIcon(Icons.Rounded.Shuffle, stringResource(R.string.action_shuffle), state.shuffle, onClick = mono.player::toggleShuffle)
+        ToggleIcon(Icons.Rounded.Shuffle, stringResource(R.string.action_shuffle), state.shuffle, enabled = local, onClick = mono.player::toggleShuffle)
         IconButton(onClick = mono.player::previous, modifier = Modifier.size(60.dp)) {
             Icon(Icons.Rounded.SkipPrevious, stringResource(R.string.player_previous), tint = Color.White, modifier = Modifier.size(40.dp))
         }
@@ -654,13 +673,13 @@ private fun Controls() {
         val squish = animateFloatAsState(if (pressed) 0.9f else 1f, spring(dampingRatio = 0.55f, stiffness = 600f), label = "sq")
         val loading = animateFloatAsState(if (state.buffering && state.playWhenReady) 1f else 0f, tween(250), label = "ld")
         Box(
-            Modifier.size(76.dp)
+            Modifier.size(76.dp).focusRequester(playButton)
                 .graphicsLayer {
                     scaleX = squish.value
                     scaleY = squish.value
                 }
                 .clip(CircleShape).background(Color.White)
-                .clickable(press, null, onClick = mono.player::toggle),
+                .tvFocusOutline().clickable(press, null, onClick = mono.player::toggle),
             contentAlignment = Alignment.Center,
         ) {
             if (loading.value > 0f) CircularProgressIndicator(
@@ -677,6 +696,7 @@ private fun Controls() {
             if (state.repeat == androidx.media3.common.Player.REPEAT_MODE_ONE) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
             stringResource(R.string.player_repeat),
             state.repeat != androidx.media3.common.Player.REPEAT_MODE_OFF,
+            enabled = local,
             onClick = mono.player::cycleRepeat,
         )
     }
@@ -692,10 +712,10 @@ private fun Controls() {
 }
 
 @Composable
-private fun ToggleIcon(icon: ImageVector, label: String, active: Boolean, onClick: () -> Unit) {
+private fun ToggleIcon(icon: ImageVector, label: String, active: Boolean, enabled: Boolean = true, onClick: () -> Unit) {
     Box(contentAlignment = Alignment.Center) {
-        IconButton(onClick = onClick) {
-            Icon(icon, label, tint = if (active) Color.White else Color.White.copy(alpha = 0.55f), modifier = Modifier.size(24.dp))
+        IconButton(onClick = onClick, enabled = enabled) {
+            Icon(icon, label, tint = if (!enabled) Color.White.copy(alpha = 0.2f) else if (active) Color.White else Color.White.copy(alpha = 0.55f), modifier = Modifier.size(24.dp))
         }
         if (active) Box(
             Modifier.align(Alignment.BottomCenter).offset(y = (-2).dp).size(4.dp).clip(CircleShape).background(Color.White),

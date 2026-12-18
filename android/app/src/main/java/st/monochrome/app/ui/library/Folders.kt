@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.library
 
+import st.monochrome.app.ui.tvAnchor
 import androidx.compose.ui.res.pluralStringResource
 import st.monochrome.app.R
 import androidx.compose.ui.res.stringResource
@@ -97,7 +98,7 @@ fun FolderCover(folder: UserFolder, modifier: Modifier = Modifier) {
 @Composable
 fun FolderRow(folder: UserFolder, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 8.dp),
+        Modifier.fillMaxWidth().tvAnchor().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         FolderCover(folder, Modifier.size(56.dp))
@@ -113,7 +114,7 @@ fun FolderRow(folder: UserFolder, onClick: () -> Unit) {
 @Composable
 fun PlaylistMenuRow(playlist: UserPlaylist, pinned: Boolean, onClick: () -> Unit, onMenu: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().combinedClickable(onClick = onClick, onLongClick = onMenu).padding(start = 20.dp, top = 8.dp, bottom = 8.dp, end = 4.dp),
+        Modifier.fillMaxWidth().tvAnchor().combinedClickable(onClick = onClick, onLongClick = onMenu).padding(start = 20.dp, top = 8.dp, bottom = 8.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         PlaylistCover(playlist, Modifier.size(56.dp))
