@@ -1,7 +1,7 @@
 package st.monochrome.app.ui.player
 
+import st.monochrome.app.ui.focusSurface
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -24,7 +24,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -69,9 +68,8 @@ fun QueueActions(editable: Boolean) {
 @Composable
 private fun Chip(icon: ImageVector, label: String, onClick: () -> Unit) {
     Row(
-        Modifier.clip(RoundedCornerShape(50))
+        Modifier.focusSurface(RoundedCornerShape(50), onClick = onClick)
             .border(1.dp, Color.White.copy(alpha = 0.18f), RoundedCornerShape(50))
-            .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

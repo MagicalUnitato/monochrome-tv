@@ -1,5 +1,7 @@
 package st.monochrome.app.ui.album
 
+import st.monochrome.app.ui.components.DetailActions
+import st.monochrome.app.ui.components.HeaderBackdrop
 import st.monochrome.app.ui.theme.monoShadow
 import st.monochrome.app.ui.theme.MonoStyle
 import androidx.compose.ui.platform.LocalConfiguration
@@ -9,8 +11,6 @@ import java.text.NumberFormat
 import java.time.format.FormatStyle
 import st.monochrome.app.R
 import st.monochrome.app.data.HomePrefs
-import android.os.Build
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,18 +25,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import st.monochrome.app.ui.components.TrackListLayout
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AddCircleOutline
 import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -47,12 +41,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -60,7 +48,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
-import coil3.compose.AsyncImage
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -90,7 +77,6 @@ import st.monochrome.app.ui.mix.RadioMixButtons
 import st.monochrome.app.ui.components.formatLongDuration
 import st.monochrome.app.ui.theme.LocalAccent
 import st.monochrome.app.ui.theme.Mono
-import st.monochrome.app.ui.theme.contrasting
 import st.monochrome.app.ui.theme.rememberAccent
 
 class AlbumViewModel(private val api: CatalogApi, private val id: String, private val offline: () -> AlbumPage?) : ViewModel() {
@@ -148,24 +134,14 @@ internal fun AlbumContent(page: AlbumPage, contentPadding: PaddingValues) {
         DetailScaffold(album.title, listState, accent, threshold = 700, menu = EntityTarget.OfAlbum(album)) {
             TrackListLayout(listState, contentPadding, header = {
                 Box(Modifier.fillMaxWidth()) {
-                    if (MonoStyle.blur && Build.VERSION.SDK_INT >= 31) AsyncImage(
-                        model = album.artwork,
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.matchParentSize().blur(60.dp),
-                    )
-                    Box(
-                        Modifier.matchParentSize().background(
-                            Brush.verticalGradient(listOf(accent.copy(alpha = 0.55f), Mono.Black.copy(alpha = 0.7f), Mono.Black)),
-                        ),
-                    )
+                    HeaderBackdrop(album.artwork, accent)
                     Column(
                         Modifier.fillMaxWidth().statusBarsPadding().padding(top = if (tv) 16.dp else 64.dp, start = 24.dp, end = 24.dp, bottom = 8.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         Artwork(
                             album.artwork,
-                            Modifier.fillMaxWidth(if (tv) 0.72f else 0.68f).aspectRatio(1f).monoShadow(24.dp, MonoStyle.artShape(8.dp), accent),
+                            Modifier.fillMaxWidth(if (tv) 0.62f else 0.68f).aspectRatio(1f).monoShadow(24.dp, MonoStyle.artShape(8.dp), accent),
                             radius = 8.dp,
                         )
                         Spacer(Modifier.height(24.dp))
@@ -194,54 +170,38 @@ internal fun AlbumContent(page: AlbumPage, contentPadding: PaddingValues) {
                         )
                     }
                 }
-            }) {
-                item(key = "actions") {
-                    Row(
-                        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        IconButton(onClick = {
-                            mono.library.toggleAlbum(album)
-                            val likedCount = if (!saved && mono.container.homePrefs.flow(HomePrefs.LIKE_ALBUM_TRACKS).value) {
-                                mono.library.likeAll(page.tracks)
-                            } else 0
-                            mono.toast(
-                                when {
-                                    saved -> mono.str(R.string.toast_removed_from_library)
-                                    likedCount > 0 -> mono.plural(R.plurals.album_saved_and_liked, likedCount, likedCount)
-                                    else -> mono.str(R.string.toast_saved_to_library)
-                                }
-                            )
-                        }) {
-                            Icon(
-                                if (saved) Icons.Rounded.CheckCircle else Icons.Rounded.AddCircleOutline,
-                                stringResource(if (saved) R.string.action_remove_from_library else R.string.action_save_to_library),
-                                tint = if (saved) accent else Mono.Muted,
-                                modifier = Modifier.size(28.dp),
-                            )
-                        }
-                        DownloadButton(page.tracks, page.album.title)
-                        RadioMixButtons("album", album.title, id = album.id, mixArtist = album.artists.firstOrNull { it.id.isNotEmpty() }?.id)
-                        Spacer(Modifier.weight(1f))
-                        IconButton(onClick = { mono.player.play(page.tracks, shuffle = true, from = page.album.title) }) {
-                            Icon(Icons.Rounded.Shuffle, stringResource(R.string.action_shuffle), tint = Mono.Muted, modifier = Modifier.size(26.dp))
-                        }
-                        Spacer(Modifier.width(8.dp))
-                        Box(
-                            Modifier.size(56.dp).clip(CircleShape).background(accent).clickable {
-                                if (playingHere) mono.player.toggle() else mono.player.play(page.tracks, from = page.album.title)
-                            },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                if (playingHere && player.playWhenReady) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                                stringResource(R.string.action_play),
-                                tint = accent.contrasting(),
-                                modifier = Modifier.size(30.dp),
-                            )
-                        }
+            }, actions = {
+                DetailActions(
+                    onPlay = { if (playingHere) mono.player.toggle() else mono.player.play(page.tracks, from = page.album.title) },
+                    onShuffle = { mono.player.play(page.tracks, shuffle = true, from = page.album.title) },
+                    playing = playingHere && player.playWhenReady,
+                    tint = accent,
+                    menu = EntityTarget.OfAlbum(album),
+                ) {
+                    IconButton(onClick = {
+                        mono.library.toggleAlbum(album)
+                        val likedCount = if (!saved && mono.container.homePrefs.flow(HomePrefs.LIKE_ALBUM_TRACKS).value) {
+                            mono.library.likeAll(page.tracks)
+                        } else 0
+                        mono.toast(
+                            when {
+                                saved -> mono.str(R.string.toast_removed_from_library)
+                                likedCount > 0 -> mono.plural(R.plurals.album_saved_and_liked, likedCount, likedCount)
+                                else -> mono.str(R.string.toast_saved_to_library)
+                            }
+                        )
+                    }) {
+                        Icon(
+                            if (saved) Icons.Rounded.CheckCircle else Icons.Rounded.AddCircleOutline,
+                            stringResource(if (saved) R.string.action_remove_from_library else R.string.action_save_to_library),
+                            tint = if (saved) accent else Mono.Muted,
+                            modifier = Modifier.size(28.dp),
+                        )
                     }
+                    DownloadButton(page.tracks, page.album.title)
+                    RadioMixButtons("album", album.title, id = album.id, mixArtist = album.artists.firstOrNull { it.id.isNotEmpty() }?.id)
                 }
+            }) {
                 itemsIndexed(page.tracks, key = { _, t -> t.id }) { i, t ->
                     if (multiDisc && (i == 0 || page.tracks[i - 1].discNumber != t.discNumber)) {
                         Text(

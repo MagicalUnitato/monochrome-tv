@@ -1,5 +1,7 @@
 package st.monochrome.app.ui.podcast
 
+import st.monochrome.app.ui.components.TitleBar
+import st.monochrome.app.ui.components.FilterChip
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.key
 import st.monochrome.app.ui.LocalTv
@@ -10,7 +12,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -20,20 +21,17 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Podcasts
 import androidx.compose.material.icons.rounded.Search
@@ -161,13 +159,10 @@ fun PodcastsScreen(contentPadding: PaddingValues) {
     val open = { s: PodcastShow -> focusManager.clearFocus(); mono.navigate(PodcastShowRoute(s.id)) }
 
     val header: @Composable () -> Unit = {
-        Row(Modifier.statusBarsPadding().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text) }
-            Text(stringResource(R.string.podcasts_title), style = MaterialTheme.typography.titleLarge)
-        }
+        TitleBar(stringResource(R.string.podcasts_title))
 
         Row(
-            Modifier.padding(horizontal = 16.dp, vertical = 4.dp).fillMaxWidth().height(50.dp).clip(RoundedCornerShape(12.dp)).background(Mono.Elevated).padding(start = 14.dp, end = 4.dp),
+            Modifier.padding(horizontal = 16.dp, vertical = 4.dp).fillMaxWidth().height(50.dp).clip(RoundedCornerShape(12.dp)).background(Mono.Elevated).tvFocusOutline(12.dp).padding(start = 14.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(Icons.Rounded.Search, null, tint = Mono.Muted)
@@ -182,7 +177,7 @@ fun PodcastsScreen(contentPadding: PaddingValues) {
                     cursorBrush = SolidColor(Mono.Text),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                     keyboardActions = KeyboardActions(onSearch = { submit() }),
-                    modifier = Modifier.fillMaxWidth().tvFocusOutline(),
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
             if (query.isNotEmpty()) IconButton(onClick = { vm.query.value = "" }) {
@@ -200,7 +195,7 @@ fun PodcastsScreen(contentPadding: PaddingValues) {
             ) {
                 if (!tv) item(key = "header") { Column { header() } }
                 when (val r = results) {
-                    null -> browse(genres, genre, top, vm::select, vm::loadTop, open)
+                    null -> browse(genres, genre, top, vm::select, vm::loadTop, if (tv) 5 else 2, open)
                     Loadable.Loading -> item(key = "loading") { LoadingState(Modifier.padding(top = 48.dp)) }
                     is Loadable.Failed -> item(key = "failed") {
                         MessageState(stringResource(R.string.podcasts_search_failed), stringResource(R.string.error_check_connection), action = stringResource(R.string.action_retry), onAction = vm::retrySearch)
@@ -219,6 +214,7 @@ private fun LazyListScope.browse(
     top: Loadable<List<PodcastShow>>,
     onSelect: (Int?) -> Unit,
     retry: () -> Unit,
+    columns: Int,
     open: (PodcastShow) -> Unit,
 ) {
     if (genres.isNotEmpty()) item(key = "genres") {
@@ -227,8 +223,8 @@ private fun LazyListScope.browse(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.padding(top = 12.dp),
         ) {
-            item(key = 0) { GenreChip(stringResource(R.string.home_genre_all), selected == null) { onSelect(null) } }
-            items(genres, key = { it.id }) { g -> GenreChip(g.name, selected == g.id) { onSelect(g.id) } }
+            item(key = 0) { FilterChip(stringResource(R.string.home_genre_all), selected == null) { onSelect(null) } }
+            items(genres, key = { it.id }) { g -> FilterChip(g.name, selected == g.id) { onSelect(g.id) } }
         }
     }
     item(key = "topHeader") { SectionHeader(stringResource(R.string.podcasts_top_shows)) }
@@ -239,10 +235,10 @@ private fun LazyListScope.browse(
         }
         is Loadable.Ready -> if (top.value.isEmpty()) item(key = "topEmpty") {
             MessageState(stringResource(R.string.podcasts_empty), icon = Icons.Rounded.Podcasts)
-        } else items(top.value.chunked(2), key = { it.first().id }) { pair ->
-            Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                pair.forEach { s -> MediaCard(s.title, s.author, s.image, { open(s) }, Modifier.weight(1f), width = Dp.Unspecified) }
-                if (pair.size == 1) Spacer(Modifier.weight(1f))
+        } else items(top.value.chunked(columns), key = { it.first().id }) { row ->
+            Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(if (columns > 2) 20.dp else 14.dp)) {
+                row.forEach { s -> MediaCard(s.title, s.author, s.image, { open(s) }, Modifier.weight(1f), width = Dp.Unspecified) }
+                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }
@@ -265,17 +261,5 @@ private fun LazyListScope.searchResults(r: PodcastSearch, query: String, open: (
             val mono = LocalMono.current
             EpisodeRow(e, showShow = true) { mono.player.play(r.episodes.map { it.track }, i, from = e.showTitle) }
         }
-    }
-}
-
-@Composable
-private fun GenreChip(text: String, selected: Boolean, onClick: () -> Unit) {
-    Box(
-        Modifier.clip(CircleShape)
-            .background(if (selected) Mono.Text else Mono.Elevated)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-    ) {
-        Text(text, style = MaterialTheme.typography.labelLarge, color = if (selected) Mono.Black else Mono.Text, maxLines = 1)
     }
 }

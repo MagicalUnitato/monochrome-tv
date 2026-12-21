@@ -1,10 +1,12 @@
 package st.monochrome.app.ui.account
 
+import androidx.compose.foundation.layout.widthIn
+import st.monochrome.app.ui.LocalTv
+import st.monochrome.app.ui.focusSurface
+import st.monochrome.app.ui.components.BackButton
 import android.net.Uri
 import androidx.browser.customtabs.CustomTabColorSchemeParams
 import androidx.browser.customtabs.CustomTabsIntent
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,11 +22,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.CircularProgressIndicator
@@ -43,7 +43,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
@@ -130,13 +129,15 @@ fun LoginScreen(contentPadding: PaddingValues) {
             .launchUrl(context, Uri.parse(url))
     }
 
+    val tv = LocalTv.current
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(contentPadding).imePadding(),
     ) {
-        Row(Modifier.statusBarsPadding().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text) }
+        if (tv) Spacer(Modifier.height(28.dp))
+        else Row(Modifier.statusBarsPadding().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
+            BackButton()
         }
-        Column(Modifier.padding(horizontal = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.then(if (tv) Modifier.widthIn(max = 480.dp) else Modifier).padding(horizontal = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(
                 when (mode) {
                     Mode.SignIn -> stringResource(R.string.action_sign_in)
@@ -192,9 +193,7 @@ fun LoginScreen(contentPadding: PaddingValues) {
             error?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error) }
             notice?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Mono.Text) }
             Box(
-                Modifier.fillMaxWidth().height(50.dp).clip(CircleShape)
-                    .background(if (canSubmit) Mono.Text else Mono.Elevated)
-                    .clickable(enabled = canSubmit) { submit() },
+                Modifier.fillMaxWidth().height(50.dp).focusSurface(CircleShape, if (canSubmit) Mono.Text else Mono.Elevated, enabled = canSubmit) { submit() },
                 contentAlignment = Alignment.Center,
             ) {
                 if (busy) CircularProgressIndicator(color = Mono.Muted, strokeWidth = 2.dp, modifier = Modifier.size(22.dp))
@@ -235,8 +234,7 @@ fun LoginScreen(contentPadding: PaddingValues) {
 @Composable
 private fun ProviderButton(label: String, enabled: Boolean, onClick: () -> Unit) {
     Box(
-        Modifier.fillMaxWidth().height(50.dp).clip(CircleShape).background(Mono.Elevated)
-            .clickable(enabled = enabled, onClick = onClick),
+        Modifier.fillMaxWidth().height(50.dp).focusSurface(CircleShape, Mono.Elevated, enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Text(label, style = MaterialTheme.typography.titleSmall, color = Mono.Text)

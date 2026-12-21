@@ -990,6 +990,7 @@
     <string name="search_recent">最近の検索</string>
     <string name="search_no_playlists">プレイリストが見つかりません。</string>
     <string name="search_load_more">さらに読み込む</string>
+    <string name="search_key_space">スペース</string>
     <string name="search_top_album_subtitle">%1$s · %2$s</string>
     <string name="search_top_result">トップの検索結果</string>
     <plurals name="search_playlist_subtitle">

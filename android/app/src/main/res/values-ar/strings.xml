@@ -1175,6 +1175,7 @@
     <string name="search_recent">عمليات البحث الأخيرة</string>
     <string name="search_no_playlists">لم يتم العثور على قوائم تشغيل.</string>
     <string name="search_load_more">تحميل المزيد</string>
+    <string name="search_key_space">مسافة</string>
     <string name="search_top_album_subtitle">%1$s · %2$s</string>
     <string name="search_top_result">أفضل نتيجة</string>
     <plurals name="search_playlist_subtitle">

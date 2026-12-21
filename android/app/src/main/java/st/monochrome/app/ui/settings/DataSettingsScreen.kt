@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.settings
 
+import st.monochrome.app.ui.components.TitleBar
 import android.content.Context
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -13,11 +14,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.UnfoldMore
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -151,10 +150,7 @@ fun DataSettingsScreen(contentPadding: PaddingValues) {
     }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState(), enabled = !busy).padding(contentPadding)) {
-        Row(Modifier.statusBarsPadding().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text) }
-            Text(stringResource(R.string.data_settings_title), style = MaterialTheme.typography.titleLarge)
-        }
+        TitleBar(stringResource(R.string.data_settings_title))
         DataGroup(stringResource(R.string.data_settings_group_backups))
         DataRow(stringResource(R.string.data_settings_library_backup_title), stringResource(R.string.data_settings_library_backup_detail)) {
             SmallButton(stringResource(R.string.data_settings_export)) { backup(Backup.Library) }

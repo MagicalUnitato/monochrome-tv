@@ -1,5 +1,7 @@
 package st.monochrome.app.ui.library
 
+import st.monochrome.app.ui.components.BackButton
+import st.monochrome.app.ui.components.MonoSheet
 import st.monochrome.app.ui.tvAnchor
 import androidx.compose.ui.res.pluralStringResource
 import st.monochrome.app.R
@@ -27,7 +29,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.DriveFileMove
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.rounded.Add
@@ -40,15 +41,12 @@ import androidx.compose.material.icons.rounded.FolderOff
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.PushPin
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -145,13 +143,11 @@ private fun SheetAction(text: String, icon: ImageVector, onClick: () -> Unit) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PlaylistMenuSheet(playlistId: String, onDismiss: () -> Unit) {
     val mono = LocalMono.current
     val state by mono.playlists.state.collectAsStateWithLifecycle()
     val playlist = state.byId(playlistId)
-    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var picking by remember { mutableStateOf(false) }
     var creating by remember { mutableStateOf(false) }
     LaunchedEffect(playlist == null) { if (playlist == null) onDismiss() }
@@ -159,7 +155,7 @@ fun PlaylistMenuSheet(playlistId: String, onDismiss: () -> Unit) {
     val current = state.folderOf(playlist.id)
     val pinned = playlist.id in state.pinned
 
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet, containerColor = Mono.Raised, dragHandle = null) {
+    MonoSheet(onDismiss) {
         Column(Modifier.navigationBarsPadding().padding(bottom = 8.dp)) {
             Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
                 PlaylistCover(playlist, Modifier.size(48.dp))
@@ -265,18 +261,16 @@ fun FolderDialog(initial: UserFolder?, onDismiss: () -> Unit, onSave: (name: Str
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AddToFolderSheet(folder: UserFolder, onDismiss: () -> Unit) {
     val mono = LocalMono.current
     val state by mono.playlists.state.collectAsStateWithLifecycle()
-    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val candidates = remember(state.playlists, folder.playlists) {
         state.playlists.filterNot { it.id in folder.playlists }.sortedByDescending { it.updatedAt }
     }
     val chosen = remember { mutableStateListOf<String>() }
 
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet, containerColor = Mono.Raised, dragHandle = null) {
+    MonoSheet(onDismiss) {
         Column(Modifier.navigationBarsPadding().padding(bottom = 8.dp)) {
             Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.folders_add_to, folder.name), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
@@ -342,7 +336,7 @@ fun FolderView(folderId: String, contentPadding: PaddingValues, onBack: () -> Un
         item(key = "header") {
             Column(Modifier.statusBarsPadding().fillMaxWidth()) {
                 Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text) }
+                    BackButton(onBack)
                     Spacer(Modifier.weight(1f))
                     IconButton(onClick = { ask = FolderAsk.Edit }) { Icon(Icons.Rounded.Edit, stringResource(R.string.folders_edit), tint = Mono.Muted) }
                     IconButton(onClick = { ask = FolderAsk.Delete }) { Icon(Icons.Rounded.Delete, stringResource(R.string.folders_delete), tint = Mono.Muted) }

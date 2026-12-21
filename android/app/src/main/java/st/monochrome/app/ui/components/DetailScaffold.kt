@@ -1,5 +1,22 @@
 package st.monochrome.app.ui.components
 
+import st.monochrome.app.ui.TvRailWidth
+import androidx.compose.ui.geometry.Size
+import st.monochrome.app.ui.theme.contrasting
+import androidx.compose.material.icons.rounded.Shuffle
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.zIndex
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -56,7 +73,21 @@ fun DetailScaffold(
     menu: EntityTarget? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
-    val tv = LocalTv.current
+    if (LocalTv.current) {
+        val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+        val glow = if (Appearance.colors.light) tint.copy(alpha = 0.35f) else tint.darken(0.45f)
+        val base = Mono.Black
+        Box(
+            Modifier.fillMaxSize().drawBehind {
+                // Reaches under the rail, which sits outside the page.
+                val rail = TvRailWidth.toPx()
+                val from = if (rtl) 0f else -rail
+                drawRect(Brush.radialGradient(listOf(glow, base), Offset(if (rtl) size.width + rail else from, 0f), size.width * 0.9f), Offset(from, 0f), Size(size.width + rail, size.height))
+            },
+            content = content,
+        )
+        return
+    }
     val mono = LocalMono.current
     val progress by remember {
         derivedStateOf {
@@ -64,12 +95,13 @@ fun DetailScaffold(
             else (listState.firstVisibleItemScrollOffset / threshold.toFloat()).coerceIn(0f, 1f)
         }
     }
-    val barAlpha by animateFloatAsState(if (tv || progress >= 0.85f) 1f else 0f, label = "bar")
+    val barAlpha by animateFloatAsState(if (progress >= 0.85f) 1f else 0f, label = "bar")
     Box(Modifier.fillMaxSize()) {
-        // Keep the toolbar outside the TV scroll viewport so focus cannot slide under it.
-        if (tv) Box(Modifier.fillMaxSize().statusBarsPadding().padding(top = 56.dp), content = content)
-        else content()
-        if (menu != null) EntityMenuButton(menu)
+        content()
+        if (menu != null) Box(
+            Modifier.align(Alignment.TopEnd).zIndex(1f).statusBarsPadding().height(56.dp).padding(end = 4.dp),
+            contentAlignment = Alignment.Center,
+        ) { EntityMenuButton(menu, Color.White, Modifier.size(36.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.35f))) }
         Box(
             Modifier.fillMaxWidth().background((if (Appearance.colors.light) Mono.Raised else tint.darken(0.72f)).copy(alpha = barAlpha)).statusBarsPadding().height(56.dp),
         ) {
@@ -96,31 +128,82 @@ fun DetailScaffold(
 }
 
 
-// Keep artwork and metadata independent of track navigation on a wide screen.
+// Keep artwork, metadata and actions independent of track navigation on a wide screen.
 @Composable
 fun TrackListLayout(
     listState: LazyListState,
     contentPadding: PaddingValues,
     header: @Composable () -> Unit,
+    actions: @Composable () -> Unit,
     content: LazyListScope.() -> Unit,
 ) {
     if (!LocalTv.current) {
         LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = contentPadding) {
             item(key = "header") { header() }
+            item(key = "actions") { actions() }
             content()
         }
         return
     }
+    val padding = PaddingValues(top = 20.dp, bottom = contentPadding.calculateBottomPadding())
     Row(Modifier.fillMaxSize()) {
-        Box(
+        Column(
             Modifier.fillMaxWidth(0.37f).verticalScroll(rememberScrollState())
-                .padding(contentPadding).focusGroup(),
-        ) { header() }
+                .padding(padding).focusGroup(),
+        ) {
+            header()
+            actions()
+        }
         LazyColumn(
-            modifier = Modifier.weight(1f).focusGroup(),
+            modifier = Modifier.weight(1f).padding(end = 28.dp).focusGroup(),
             state = listState,
-            contentPadding = contentPadding,
+            contentPadding = padding,
             content = content,
         )
+    }
+}
+
+// Play, shuffle and the page's own icons: one thumb-reach row on a phone, labelled buttons on TV.
+@Composable
+fun DetailActions(
+    onPlay: (() -> Unit)?,
+    onShuffle: (() -> Unit)? = null,
+    playing: Boolean = false,
+    tint: Color = Mono.Text,
+    modifier: Modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+    menu: EntityTarget? = null,
+    playText: String? = null,
+    tvAlign: Alignment.Horizontal = Alignment.CenterHorizontally,
+    extras: @Composable RowScope.() -> Unit = {},
+) {
+    val icon = if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow
+    val label = playText ?: stringResource(if (playing) R.string.player_pause else R.string.action_play)
+    if (LocalTv.current) {
+        Column(Modifier.padding(horizontal = 20.dp, vertical = 10.dp).fillMaxWidth(), horizontalAlignment = tvAlign) {
+            Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                if (onPlay != null) PillButton(label, filled = true, icon = icon, onClick = onPlay)
+                if (onShuffle != null) PillButton(stringResource(R.string.action_shuffle), icon = Icons.Rounded.Shuffle, onClick = onShuffle)
+            }
+            FlowRow(Modifier.padding(top = 8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                extras()
+                if (menu != null) EntityMenuButton(menu, Mono.Muted)
+            }
+        }
+        return
+    }
+    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        extras()
+        Spacer(Modifier.weight(1f))
+        if (onShuffle != null) {
+            IconButton(onClick = onShuffle) {
+                Icon(Icons.Rounded.Shuffle, stringResource(R.string.action_shuffle), tint = Mono.Muted, modifier = Modifier.size(26.dp))
+            }
+            Spacer(Modifier.width(8.dp))
+        }
+        if (playText != null && onPlay != null) Text(playText, style = MaterialTheme.typography.labelLarge, color = Mono.Muted, modifier = Modifier.padding(end = 12.dp))
+        if (onPlay != null) Box(
+            Modifier.size(56.dp).clip(CircleShape).background(tint).clickable(onClick = onPlay),
+            contentAlignment = Alignment.Center,
+        ) { Icon(icon, label, tint = tint.contrasting(), modifier = Modifier.size(30.dp)) }
     }
 }

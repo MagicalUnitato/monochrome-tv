@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.playlist
 
+import st.monochrome.app.ui.focusSurface
 import androidx.compose.ui.res.pluralStringResource
 import st.monochrome.app.R
 import androidx.compose.ui.res.stringResource
@@ -286,8 +287,7 @@ private fun PlaylistImportDialog(onDismiss: () -> Unit) {
                                     f.label,
                                     style = MaterialTheme.typography.labelLarge,
                                     color = if (on) Color.Black else Mono.Text,
-                                    modifier = Modifier.clip(CircleShape).background(if (on) Mono.Text else Mono.Elevated)
-                                        .clickable { format = f }.padding(horizontal = 16.dp, vertical = 8.dp),
+                                    modifier = Modifier.focusSurface(CircleShape, if (on) Mono.Text else Mono.Elevated) { format = f }.padding(horizontal = 16.dp, vertical = 8.dp),
                                 )
                             }
                         }

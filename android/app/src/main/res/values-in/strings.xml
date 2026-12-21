@@ -990,6 +990,7 @@
     <string name="search_recent">Pencarian terbaru</string>
     <string name="search_no_playlists">Playlist tidak ditemukan.</string>
     <string name="search_load_more">Muat lebih banyak</string>
+    <string name="search_key_space">Spasi</string>
     <string name="search_top_album_subtitle">%1$s · %2$s</string>
     <string name="search_top_result">Hasil teratas</string>
     <plurals name="search_playlist_subtitle">

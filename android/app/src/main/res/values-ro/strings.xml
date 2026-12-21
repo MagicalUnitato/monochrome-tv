@@ -1064,6 +1064,7 @@
     <string name="search_recent">Căutări recente</string>
     <string name="search_no_playlists">Nu am găsit playlisturi.</string>
     <string name="search_load_more">Încarcă mai multe</string>
+    <string name="search_key_space">Spațiu</string>
     <string name="search_top_album_subtitle">%1$s · %2$s</string>
     <string name="search_top_result">Rezultatul principal</string>
     <plurals name="search_playlist_subtitle">

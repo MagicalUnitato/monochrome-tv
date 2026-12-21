@@ -1,18 +1,13 @@
 package st.monochrome.app.ui
 
 import androidx.activity.ComponentActivity
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusGroup
-import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.LocalRippleConfiguration
-import androidx.compose.material3.LocalRippleThemeConfiguration
-import androidx.compose.material3.RippleDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
@@ -23,6 +18,8 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.dp
+import org.junit.Before
+import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Rule
 import org.junit.Test
 import st.monochrome.app.MonoApp
@@ -36,13 +33,16 @@ import st.monochrome.app.ui.player.SyncedLyrics
 import st.monochrome.app.ui.player.TvQueueRow
 import st.monochrome.app.ui.playlist.PlaylistContent
 import st.monochrome.app.ui.search.Filter
+import st.monochrome.app.ui.search.LetterKeys
 import st.monochrome.app.ui.search.Results
 import st.monochrome.app.ui.settings.SettingsScreen
 import st.monochrome.app.ui.theme.MonoTheme
 
-@OptIn(ExperimentalFoundationApi::class)
 class TvNavigationTest {
     @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
+
+    // One tap on the emulator leaves it in touch mode, where nothing takes focus.
+    @Before fun useRemote() = InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
 
     private val tracks = List(100) { Track("test-$it", "Test track $it", emptyList()) }
 
@@ -58,13 +58,7 @@ class TvNavigationTest {
             }
             DisposableEffect(actions) { onDispose { actions.player.release() } }
             MonoTheme {
-                CompositionLocalProvider(
-                    LocalTv provides true,
-                    LocalMono provides actions,
-                    LocalRippleThemeConfiguration provides RippleDefaults.InsetFocusRingThemeConfiguration,
-                    LocalRippleConfiguration provides TvRipple,
-                    LocalBringIntoViewSpec provides TvScrollSpec,
-                ) { content() }
+                TvTheme(true) { CompositionLocalProvider(LocalMono provides actions, content = content) }
             }
         }
         settle()
@@ -93,7 +87,7 @@ class TvNavigationTest {
         rule.onNodeWithText("Test track 0").assertIsFocused()
         repeat(18) { press(Key.DirectionDown) }
         rule.onNodeWithText("Test track 18").assertIsFocused().assertIsDisplayed()
-        rule.onAllNodesWithText("Local album", ignoreCase = true).assertCountEquals(2)
+        rule.onAllNodesWithText("Local album", ignoreCase = true).assertCountEquals(1)
         rule.runOnIdle { visible = false }
         rule.waitForIdle()
         rule.runOnIdle { visible = true }
@@ -216,5 +210,51 @@ class TvNavigationTest {
         press(Key.DirectionRight)
         press(Key.DirectionDown)
         rule.onNodeWithText("Record 5").assertIsFocused().assertIsDisplayed()
+    }
+
+    @Test fun letterKeysTypeAndEdit() {
+        var query by mutableStateOf("")
+        screen { TvPage { LetterKeys(query) { query = it } } }
+        rule.onNodeWithText("a").assertIsFocused()
+        press(Key.DirectionCenter)
+        press(Key.DirectionRight)
+        press(Key.DirectionDown)
+        press(Key.DirectionCenter)
+        rule.runOnIdle { check(query == "ah") { query } }
+        rule.onNodeWithContentDescription(rule.activity.getString(st.monochrome.app.R.string.search_key_space)).performClick().performClick()
+        rule.runOnIdle { check(query == "ah ") { query } }
+        rule.onNodeWithContentDescription(rule.activity.getString(st.monochrome.app.R.string.action_delete)).performClick()
+        rule.runOnIdle { check(query == "ah") { query } }
+    }
+
+    @Test fun closingAnOverlayReturnsFocusToThePage() {
+        var closed by mutableIntStateOf(0)
+        val albums = List(6) { Album("album-$it", "Record $it", emptyList()) }
+        val overlay = FocusRequester()
+        screen {
+            Column {
+                CompositionLocalProvider(LocalTvReturn provides closed) { TvPage { AlbumRow(albums, {}) } }
+                Text("Overlay", Modifier.focusRequester(overlay).clickable {})
+            }
+        }
+        rule.onNodeWithText("Record 0").assertIsFocused()
+        repeat(3) { press(Key.DirectionRight) }
+        rule.runOnIdle { overlay.requestFocus() }
+        settle()
+        rule.onNodeWithText("Overlay").assertIsFocused()
+        rule.runOnIdle { closed++ }
+        settle()
+        rule.onNodeWithText("Record 3").assertIsFocused()
+    }
+
+    @Test fun trackMenuIsReachableFromItsRow() {
+        val album = AlbumPage(Album("test", "Local album", emptyList()), tracks.take(3), null)
+        screen { TvPage { AlbumContent(album, PaddingValues(0.dp)) } }
+        val more = rule.activity.getString(st.monochrome.app.R.string.action_more)
+        press(Key.DirectionDown)
+        press(Key.DirectionRight)
+        rule.onAllNodesWithContentDescription(more).filterToOne(isFocused()).assertExists()
+        press(Key.DirectionLeft)
+        rule.onNodeWithText("Test track 1").assertIsFocused()
     }
 }

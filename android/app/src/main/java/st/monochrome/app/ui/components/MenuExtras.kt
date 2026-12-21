@@ -9,7 +9,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -18,13 +17,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -36,14 +33,11 @@ import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.PushPin
 import androidx.compose.material.icons.rounded.RemoveCircleOutline
 import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -60,7 +54,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.text.NumberFormat
 import java.time.LocalDate
@@ -159,7 +152,6 @@ private fun albumOf(track: Track, id: String, unknown: String): Album = Album(
     trackCount = null,
 )
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TrackInfoSheet(track: Track, onDismiss: () -> Unit) {
     val mono = LocalMono.current
@@ -169,11 +161,7 @@ fun TrackInfoSheet(track: Track, onDismiss: () -> Unit) {
     val album = page?.album
     val full = page?.tracks?.firstOrNull { it.id == track.id } ?: track
     val quality = mono.container.resolver.info(track.id)?.label ?: stringResource(mono.library.quality.labelRes)
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = Mono.Raised,
-    ) {
+    MonoSheet(onDismiss, handle = true) {
         SelectionContainer {
             Column(Modifier.navigationBarsPadding().verticalScroll(rememberScrollState()).padding(bottom = 16.dp)) {
                 Text(track.title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
@@ -228,19 +216,16 @@ sealed interface EntityTarget {
 }
 
 @Composable
-fun BoxScope.EntityMenuButton(target: EntityTarget) {
+fun EntityMenuButton(target: EntityTarget, tint: Color, modifier: Modifier = Modifier) {
     var open by remember { mutableStateOf(false) }
-    Box(Modifier.align(Alignment.TopEnd).zIndex(1f).statusBarsPadding().height(56.dp).padding(end = 4.dp), contentAlignment = Alignment.Center) {
-        IconButton(onClick = { open = true }) {
-            Box(Modifier.size(36.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.35f)), contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.MoreHoriz, stringResource(R.string.menu_more_options), tint = Color.White)
-            }
+    IconButton(onClick = { open = true }) {
+        Box(modifier, contentAlignment = Alignment.Center) {
+            Icon(Icons.Rounded.MoreHoriz, stringResource(R.string.menu_more_options), tint = tint)
         }
     }
     if (open) EntityMenuSheet(target) { open = false }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EntityMenuSheet(target: EntityTarget, onDismiss: () -> Unit) {
     val mono = LocalMono.current
@@ -258,12 +243,7 @@ fun EntityMenuSheet(target: EntityTarget, onDismiss: () -> Unit) {
         block()
         onDismiss()
     }
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = Mono.Raised,
-        dragHandle = null,
-    ) {
+    MonoSheet(onDismiss) {
         Column(Modifier.navigationBarsPadding().verticalScroll(rememberScrollState()).padding(bottom = 8.dp)) {
             Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
                 Artwork(target.cover, Modifier.size(52.dp), radius = 4.dp, circle = target.kind == "artist")

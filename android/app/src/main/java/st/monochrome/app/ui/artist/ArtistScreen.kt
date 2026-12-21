@@ -1,30 +1,28 @@
 package st.monochrome.app.ui.artist
 
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.ui.BiasAlignment
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
+import st.monochrome.app.ui.components.DetailActions
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Shuffle
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,7 +35,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -64,7 +61,6 @@ import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.AlbumRow
 import st.monochrome.app.ui.components.DetailScaffold
 import st.monochrome.app.ui.components.EntityTarget
-import st.monochrome.app.ui.components.Leading
 import st.monochrome.app.ui.components.Loadable
 import st.monochrome.app.ui.components.LoadingState
 import st.monochrome.app.ui.components.MessageState
@@ -73,7 +69,6 @@ import st.monochrome.app.ui.mix.RadioMixButtons
 import st.monochrome.app.ui.components.SectionHeader
 import st.monochrome.app.ui.theme.LocalAccent
 import st.monochrome.app.ui.theme.Mono
-import st.monochrome.app.ui.theme.contrasting
 import st.monochrome.app.ui.theme.rememberAccent
 
 class ArtistViewModel(private val api: CatalogApi, private val id: String) : ViewModel() {
@@ -127,62 +122,55 @@ private fun ArtistContent(page: ArtistPage, contentPadding: PaddingValues) {
         mono.library.recordRecent("artist", artist.id, artist.name, "", artist.avatar)
     }
 
+    val actions: @Composable () -> Unit = {
+        val tracks = page.topTracks
+        DetailActions(
+            onPlay = if (tracks.isNotEmpty()) { { if (playingHere) mono.player.toggle() else mono.player.play(tracks, from = artist.name) } } else null,
+            onShuffle = if (tracks.isNotEmpty()) { { mono.player.play(tracks, shuffle = true, from = artist.name) } } else null,
+            playing = playingHere && player.playWhenReady,
+            tint = accent,
+            modifier = Modifier.padding(start = 20.dp, end = 16.dp, top = 4.dp),
+            menu = EntityTarget.OfArtist(artist),
+            tvAlign = Alignment.Start,
+        ) {
+            PillButton(
+                stringResource(if (following) R.string.artist_following else R.string.artist_follow),
+                icon = if (following) Icons.Rounded.Check else null,
+            ) { mono.library.toggleArtist(artist) }
+            RadioMixButtons("artist", artist.name, id = artist.id, mixArtist = artist.id)
+        }
+    }
+
     CompositionLocalProvider(LocalAccent provides accent) {
         DetailScaffold(artist.name, listState, accent, threshold = 520, menu = EntityTarget.OfArtist(artist)) {
             LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = contentPadding) {
-                item {
-                    Box(Modifier.fillMaxWidth().height(if (tv) 156.dp else 380.dp).clipToBounds()) {
-                        AsyncImage(
-                            model = hero,
-                            contentDescription = null,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize().graphicsLayer {
-                                val offset = if (listState.firstVisibleItemIndex == 0) listState.firstVisibleItemScrollOffset else 0
-                                translationY = offset * 0.45f
-                            },
-                        )
-                        Box(
-                            Modifier.fillMaxSize().background(
-                                Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.25f), 0.55f to Color.Transparent, 1f to Mono.Black),
-                            ),
-                        )
-                        Text(
-                            artist.name,
-                            style = MaterialTheme.typography.displayMedium,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.align(Alignment.BottomStart).padding(horizontal = 20.dp, vertical = 12.dp),
-                        )
-                    }
-                }
-                item {
-                    Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 16.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        PillButton(
-                            stringResource(if (following) R.string.artist_following else R.string.artist_follow),
-                            icon = if (following) Icons.Rounded.Check else null,
-                        ) { mono.library.toggleArtist(artist) }
-                        RadioMixButtons("artist", artist.name, id = artist.id, mixArtist = artist.id)
-                        Spacer(Modifier.weight(1f))
-                        if (page.topTracks.isNotEmpty()) {
-                            IconButton(onClick = { mono.player.play(page.topTracks, shuffle = true, from = page.artist.name) }) {
-                                Icon(Icons.Rounded.Shuffle, stringResource(R.string.action_shuffle), tint = Mono.Muted, modifier = Modifier.size(26.dp))
-                            }
-                            Spacer(Modifier.width(8.dp))
-                            Box(
-                                Modifier.size(56.dp).clip(CircleShape).background(accent).clickable {
-                                    if (playingHere) mono.player.toggle() else mono.player.play(page.topTracks, from = page.artist.name)
+                if (tv) item { TvHero(artist.name, hero, actions) } else {
+                    item {
+                        Box(Modifier.fillMaxWidth().height(380.dp).clipToBounds()) {
+                            AsyncImage(
+                                model = hero,
+                                contentDescription = null,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize().graphicsLayer {
+                                    val offset = if (listState.firstVisibleItemIndex == 0) listState.firstVisibleItemScrollOffset else 0
+                                    translationY = offset * 0.45f
                                 },
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Icon(
-                                    if (playingHere && player.playWhenReady) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                                    stringResource(R.string.action_play),
-                                    tint = accent.contrasting(),
-                                    modifier = Modifier.size(30.dp),
-                                )
-                            }
+                            )
+                            Box(
+                                Modifier.fillMaxSize().background(
+                                    Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.25f), 0.55f to Color.Transparent, 1f to Mono.Black),
+                                ),
+                            )
+                            Text(
+                                artist.name,
+                                style = MaterialTheme.typography.displayMedium,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.align(Alignment.BottomStart).padding(horizontal = 20.dp, vertical = 12.dp),
+                            )
                         }
                     }
+                    item { actions() }
                 }
                 fun LazyListScope.albumShelf() {
                     if (page.albums.isNotEmpty()) {
@@ -211,4 +199,35 @@ private fun ArtistContent(page: ArtistPage, contentPadding: PaddingValues) {
     }
     if (showBio) extras?.bio?.let { BioSheet(artist.name, it, extras.bioSource) { showBio = false } }
     if (showDiscography) DiscographySheet(artist) { showDiscography = false }
+}
+
+// The photo fills the far side of the screen; name and actions sit over its dark edge.
+@Composable
+private fun TvHero(name: String, image: String?, actions: @Composable () -> Unit) {
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    Box(Modifier.fillMaxWidth().height(290.dp)) {
+        AsyncImage(
+            image, null,
+            Modifier.align(Alignment.TopEnd).fillMaxWidth(0.6f).fillMaxHeight()
+                .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                .drawWithContent {
+                    drawContent()
+                    val across = listOf(Color.Transparent, Color.Black.copy(alpha = 0.7f), Color.Black)
+                    drawRect(Brush.horizontalGradient(if (rtl) across.reversed() else across), blendMode = BlendMode.DstIn)
+                    drawRect(Brush.verticalGradient(0.4f to Color.Black, 1f to Color.Transparent), blendMode = BlendMode.DstIn)
+                },
+            contentScale = ContentScale.Crop,
+            alignment = BiasAlignment(0f, -0.4f),
+        )
+        Column(Modifier.align(Alignment.BottomStart).fillMaxWidth(0.62f)) {
+            Text(
+                name,
+                style = MaterialTheme.typography.displayLarge,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(start = 20.dp, bottom = 8.dp),
+            )
+            actions()
+        }
+    }
 }

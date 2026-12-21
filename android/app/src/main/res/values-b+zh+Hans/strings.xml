@@ -990,6 +990,7 @@
     <string name="search_recent">最近搜索</string>
     <string name="search_no_playlists">未找到歌单。</string>
     <string name="search_load_more">加载更多</string>
+    <string name="search_key_space">空格</string>
     <string name="search_top_album_subtitle">%1$s · %2$s</string>
     <string name="search_top_result">最佳结果</string>
     <plurals name="search_playlist_subtitle">

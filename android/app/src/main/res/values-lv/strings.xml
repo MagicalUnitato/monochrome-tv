@@ -1064,6 +1064,7 @@
     <string name="search_recent">Nesenie meklējumi</string>
     <string name="search_no_playlists">Atskaņošanas saraksti netika atrasti.</string>
     <string name="search_load_more">Ielādēt vairāk</string>
+    <string name="search_key_space">Atstarpe</string>
     <string name="search_top_album_subtitle">%1$s · %2$s</string>
     <string name="search_top_result">Labākais rezultāts</string>
     <plurals name="search_playlist_subtitle">

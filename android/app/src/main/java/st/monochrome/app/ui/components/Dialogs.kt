@@ -1,5 +1,35 @@
 package st.monochrome.app.ui.components
 
+import st.monochrome.app.ui.LocalTv
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.Alignment
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.BottomSheetDefaults
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.background
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.AnimatedVisibility
 import st.monochrome.app.ui.tvFocusOutline
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.text.KeyboardOptions
@@ -15,6 +45,41 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.VisualTransformation
 import st.monochrome.app.R
 import st.monochrome.app.ui.theme.Mono
+
+// Menus: a bottom sheet under a thumb, a side panel for a remote.
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MonoSheet(onDismiss: () -> Unit, handle: Boolean = false, tvWidth: Dp = 380.dp, content: @Composable ColumnScope.() -> Unit) {
+    if (!LocalTv.current) {
+        ModalBottomSheet(
+            onDismissRequest = onDismiss,
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            containerColor = Mono.Raised,
+            dragHandle = if (handle) { { BottomSheetDefaults.DragHandle() } } else null,
+            content = content,
+        )
+        return
+    }
+    Dialog(onDismiss, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        val shown = remember { MutableTransitionState(false) }.apply { targetState = true }
+        val panel = remember { FocusRequester() }
+        LaunchedEffect(Unit) {
+            withFrameNanos { }
+            panel.requestFocus()
+        }
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.CenterEnd) {
+            AnimatedVisibility(shown, enter = slideInHorizontally(tween(260)) { it / 2 } + fadeIn(tween(200))) {
+                CompositionLocalProvider(LocalContentColor provides Mono.Text) {
+                    Column(
+                        Modifier.width(tvWidth).fillMaxHeight().background(Mono.Raised).padding(horizontal = 12.dp, vertical = 16.dp)
+                            .focusRequester(panel).focusGroup(),
+                        content = content,
+                    )
+                }
+            }
+        }
+    }
+}
 
 @Composable
 fun ConfirmDialog(

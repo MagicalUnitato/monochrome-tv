@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.player
 
+import st.monochrome.app.ui.focusSurface
 import st.monochrome.app.ui.LocalTv
 import st.monochrome.app.ui.tvFocusOutline
 import androidx.compose.ui.focus.FocusRequester
@@ -207,7 +208,7 @@ fun LyricsPanel(track: Track, modifier: Modifier = Modifier) {
                         Box {
                             var menu by remember { mutableStateOf(false) }
                             Box(
-                                Modifier.size(34.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)).clickable { menu = true },
+                                Modifier.size(34.dp).focusSurface(CircleShape, Color.White.copy(alpha = 0.12f)) { menu = true },
                                 contentAlignment = Alignment.Center,
                             ) { Icon(Icons.Rounded.MoreHoriz, stringResource(R.string.lyrics_options), tint = Color.White.copy(alpha = 0.85f)) }
                             DropdownMenu(menu, onDismissRequest = { menu = false }, containerColor = Mono.Raised) {
@@ -268,7 +269,7 @@ private fun display(lines: List<LyricLine>, romaji: Boolean): List<LyricLine> {
 @Composable
 private fun Chip(title: String, on: Boolean, onClick: () -> Unit) {
     Box(
-        Modifier.height(34.dp).clip(CircleShape).background(if (on) Color.White else Color.White.copy(alpha = 0.12f)).clickable(onClick = onClick).padding(horizontal = 12.dp),
+        Modifier.height(34.dp).focusSurface(CircleShape, if (on) Color.White else Color.White.copy(alpha = 0.12f), onClick = onClick).padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(title, style = MaterialTheme.typography.labelLarge, color = if (on) Color.Black else Color.White.copy(alpha = 0.85f))

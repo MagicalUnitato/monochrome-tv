@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.account
 
+import st.monochrome.app.ui.components.BackButton
 import android.content.Intent
 import android.net.Uri
 import android.text.format.DateUtils
@@ -28,13 +29,11 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.PersonOff
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -110,12 +109,9 @@ fun ProfileScreen(username: String, contentPadding: PaddingValues) {
 
 @Composable
 private fun Placeholder(content: @Composable () -> Unit) {
-    val mono = LocalMono.current
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         content()
-        IconButton(onClick = mono.back, modifier = Modifier.align(Alignment.TopStart).statusBarsPadding().padding(4.dp)) {
-            Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text)
-        }
+        Box(Modifier.align(Alignment.TopStart).statusBarsPadding().padding(4.dp)) { BackButton() }
     }
 }
 

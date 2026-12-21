@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.player
 
+import st.monochrome.app.ui.components.MonoSheet
 import android.content.res.Resources
 import android.os.SystemClock
 import androidx.compose.ui.platform.LocalResources
@@ -35,15 +36,12 @@ import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -172,12 +170,10 @@ private fun Indicator(active: Boolean, modifier: Modifier, content: @Composable 
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SleepTimerSheet(onDismiss: () -> Unit) {
     val mono = LocalMono.current
     val (sleep, now) = sleepClock()
-    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val res = LocalResources.current
     var custom by remember { mutableStateOf("") }
     val minutes = custom.trim().toIntOrNull()?.takeIf { it in 1..720 }
@@ -192,7 +188,7 @@ fun SleepTimerSheet(onDismiss: () -> Unit) {
         done(res.getString(R.string.player_sleep_set_for, sleepMinutesLabel(m, res)))
     }
 
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet, containerColor = Mono.Raised, dragHandle = null) {
+    MonoSheet(onDismiss) {
         Column(Modifier.navigationBarsPadding().verticalScroll(rememberScrollState()).padding(bottom = 8.dp)) {
             Column(Modifier.padding(20.dp)) {
                 Text(stringResource(R.string.player_sleep_timer), style = MaterialTheme.typography.titleMedium)

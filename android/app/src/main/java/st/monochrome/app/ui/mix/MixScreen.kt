@@ -1,17 +1,16 @@
 package st.monochrome.app.ui.mix
 
+import st.monochrome.app.ui.components.TrackListLayout
+import st.monochrome.app.ui.components.DetailActions
+import st.monochrome.app.ui.components.HeaderBackdrop
 import st.monochrome.app.ui.theme.monoShadow
 import st.monochrome.app.ui.theme.MonoStyle
 import st.monochrome.app.i18n.mixTitle
 import st.monochrome.app.i18n.mixSubtitle
 import androidx.compose.ui.platform.LocalResources
-import android.os.Build
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,20 +19,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesomeMotion
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Radio
-import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -48,12 +41,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -61,7 +50,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
-import coil3.compose.AsyncImage
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -190,84 +178,56 @@ private fun MixContent(id: String, page: MixPage, contentPadding: PaddingValues)
 
     CompositionLocalProvider(LocalAccent provides accent) {
         DetailScaffold(title, listState, accent, threshold = 700) {
-            LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = contentPadding) {
-                item {
-                    Box(Modifier.fillMaxWidth()) {
-                        if (MonoStyle.blur && Build.VERSION.SDK_INT >= 31) AsyncImage(
-                            model = mix.cover,
-                            contentDescription = null,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.matchParentSize().blur(60.dp),
-                        )
-                        Box(
-                            Modifier.matchParentSize().background(
-                                Brush.verticalGradient(listOf(accent.copy(alpha = 0.55f), Color.Black.copy(alpha = 0.7f), Color.Black)),
-                            ),
-                        )
-                        Column(
-                            Modifier.fillMaxWidth().statusBarsPadding().padding(top = if (LocalTv.current) 8.dp else 64.dp, start = 24.dp, end = 24.dp, bottom = 8.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                        ) {
-                            val shape = if (mix.kind == "artist") CircleShape else MonoStyle.artShape(8.dp)
-                            Artwork(
-                                mix.cover,
-                                (if (LocalTv.current) Modifier.size(120.dp) else Modifier.fillMaxWidth(0.68f).aspectRatio(1f)).monoShadow(24.dp, shape, accent).clip(shape),
-                                radius = 8.dp,
-                            )
-                            Spacer(Modifier.height(24.dp))
-                            Text(stringResource(R.string.mix_label), style = MaterialTheme.typography.labelMedium, color = Mono.Muted)
-                            Spacer(Modifier.height(4.dp))
-                            Text(title, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
-                            Spacer(Modifier.height(6.dp))
-                            Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = Mono.Muted, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                            Spacer(Modifier.height(4.dp))
-                            Text(
-                                pluralStringResource(R.plurals.mix_song_count, page.tracks.size, page.tracks.size),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = Mono.Muted,
-                            )
-                        }
-                    }
-                }
-                item {
-                    Row(
-                        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
+            TrackListLayout(listState, contentPadding, header = {
+                Box(Modifier.fillMaxWidth()) {
+                    HeaderBackdrop(mix.cover, accent, Color.Black)
+                    Column(
+                        Modifier.fillMaxWidth().statusBarsPadding().padding(top = if (LocalTv.current) 8.dp else 64.dp, start = 24.dp, end = 24.dp, bottom = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        IconButton(onClick = {
-                            mono.library.toggleSaved(ref)
-                            mono.toast(mono.str(if (saved) R.string.toast_removed_from_library else R.string.toast_saved_to_library))
-                        }) {
-                            Icon(
-                                if (saved) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
-                                stringResource(if (saved) R.string.action_remove_from_library else R.string.action_save_to_library),
-                                tint = if (saved) accent else Mono.Muted,
-                                modifier = Modifier.size(28.dp),
-                            )
-                        }
-                        DownloadButton(page.tracks, title)
-                        Spacer(Modifier.weight(1f))
-                        IconButton(onClick = { mono.player.play(page.tracks, shuffle = true, from = title) }) {
-                            Icon(Icons.Rounded.Shuffle, stringResource(R.string.action_shuffle), tint = Mono.Muted, modifier = Modifier.size(26.dp))
-                        }
-                        Spacer(Modifier.width(8.dp))
-                        Box(
-                            Modifier.size(56.dp).clip(CircleShape).background(accent).clickable {
-                                if (playingHere) mono.player.toggle() else mono.player.play(page.tracks, from = title)
-                            },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                if (playingHere && player.playWhenReady) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                                stringResource(R.string.action_play),
-                                tint = Color.Black,
-                                modifier = Modifier.size(30.dp),
-                            )
-                        }
+                        val shape = if (mix.kind == "artist") CircleShape else MonoStyle.artShape(8.dp)
+                        Artwork(
+                            mix.cover,
+                            (if (LocalTv.current) Modifier.fillMaxWidth(0.62f) else Modifier.fillMaxWidth(0.68f)).aspectRatio(1f).monoShadow(24.dp, shape, accent).clip(shape),
+                            radius = 8.dp,
+                        )
+                        Spacer(Modifier.height(24.dp))
+                        Text(stringResource(R.string.mix_label), style = MaterialTheme.typography.labelMedium, color = Mono.Muted)
+                        Spacer(Modifier.height(4.dp))
+                        Text(title, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                        Spacer(Modifier.height(6.dp))
+                        Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = Mono.Muted, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            pluralStringResource(R.plurals.mix_song_count, page.tracks.size, page.tracks.size),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = Mono.Muted,
+                        )
                     }
                 }
+            }, actions = {
+                DetailActions(
+                    onPlay = { if (playingHere) mono.player.toggle() else mono.player.play(page.tracks, from = title) },
+                    onShuffle = { mono.player.play(page.tracks, shuffle = true, from = title) },
+                    playing = playingHere && player.playWhenReady,
+                    tint = accent,
+                ) {
+                    IconButton(onClick = {
+                        mono.library.toggleSaved(ref)
+                        mono.toast(mono.str(if (saved) R.string.toast_removed_from_library else R.string.toast_saved_to_library))
+                    }) {
+                        Icon(
+                            if (saved) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                            stringResource(if (saved) R.string.action_remove_from_library else R.string.action_save_to_library),
+                            tint = if (saved) accent else Mono.Muted,
+                            modifier = Modifier.size(28.dp),
+                        )
+                    }
+                    DownloadButton(page.tracks, title)
+                }
+            }) {
                 itemsIndexed(page.tracks) { i, t ->
-                    TrackRow(t, onClick = { mono.player.play(page.tracks, i, from = title) })
+                    TrackRow(t, onClick = { mono.player.play(page.tracks, i, from = title) }, initialFocus = i == 0)
                 }
             }
         }

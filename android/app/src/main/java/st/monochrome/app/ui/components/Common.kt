@@ -1,5 +1,12 @@
 package st.monochrome.app.ui.components
 
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.CircleShape
+import st.monochrome.app.ui.focusSurface
+import st.monochrome.app.ui.LocalTv
+import st.monochrome.app.ui.LocalMono
+import androidx.compose.material3.IconButton
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import st.monochrome.app.ui.theme.monoGlow
 import st.monochrome.app.ui.theme.headingCase
 import st.monochrome.app.ui.theme.MonoStyle
@@ -9,7 +16,6 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,7 +28,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CloudOff
@@ -46,7 +51,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import st.monochrome.app.R
 import st.monochrome.app.data.Album
-import st.monochrome.app.data.type
 import st.monochrome.app.i18n.UiText
 import st.monochrome.app.i18n.asString
 import st.monochrome.app.data.typeLabelRes
@@ -131,6 +135,32 @@ fun EqualizerBars(playing: Boolean, color: Color, modifier: Modifier = Modifier)
     }
 }
 
+// The remote has its own Back key, so TV titles stand alone.
+@Composable
+fun BackButton(onBack: () -> Unit = LocalMono.current.back) {
+    if (LocalTv.current) Spacer(Modifier.width(16.dp))
+    else IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text) }
+}
+
+@Composable
+fun TitleBar(title: String, onBack: () -> Unit = LocalMono.current.back, actions: @Composable () -> Unit = {}) {
+    val tv = LocalTv.current
+    Row(
+        Modifier.statusBarsPadding().fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = if (tv) 28.dp else 4.dp, bottom = if (tv) 12.dp else 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        BackButton(onBack)
+        Text(
+            if (tv) headingCase(title) else title,
+            style = if (tv) MaterialTheme.typography.headlineLarge else MaterialTheme.typography.titleLarge,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        actions()
+    }
+}
+
 @Composable
 fun LoadingState(modifier: Modifier = Modifier) {
     Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -166,6 +196,16 @@ fun MessageState(
 }
 
 @Composable
+fun FilterChip(text: String, selected: Boolean, modifier: Modifier = Modifier, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
+    Box(
+        modifier.focusSurface(CircleShape, if (selected) Mono.Text else Mono.Elevated, onLongClick = onLongClick, onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+    ) {
+        Text(text, style = MaterialTheme.typography.labelLarge, color = if (selected) Mono.Black else Mono.Text, maxLines = 1)
+    }
+}
+
+@Composable
 fun PillButton(
     text: String,
     modifier: Modifier = Modifier,
@@ -176,9 +216,8 @@ fun PillButton(
     val bg = if (filled) Mono.Text else Color.Transparent
     val fg = if (filled) Mono.Black else Mono.Text
     Row(
-        modifier.then(if (filled) Modifier.monoGlow(MonoStyle.pill, bg) else Modifier).clip(MonoStyle.pill)
-            .then(if (filled) Modifier.background(bg) else Modifier.background(Mono.Elevated))
-            .clickable(onClick = onClick)
+        modifier.then(if (filled) Modifier.monoGlow(MonoStyle.pill, bg) else Modifier)
+            .focusSurface(MonoStyle.pill, if (filled) bg else Mono.Elevated, onClick = onClick)
             .padding(horizontal = 18.dp, vertical = MonoStyle.space(9.dp)),
         verticalAlignment = Alignment.CenterVertically,
     ) {
