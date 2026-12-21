@@ -1,6 +1,8 @@
 package st.monochrome.app.ui.artist
 
-import androidx.compose.foundation.background
+import st.monochrome.app.ui.focusSurface
+import st.monochrome.app.ui.tvScroll
+import st.monochrome.app.ui.components.MonoSheet
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,13 +34,10 @@ import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -183,7 +182,7 @@ private fun LinksRow(links: List<SocialLink>) {
             var expanded by remember { mutableStateOf(false) }
             Box {
                 Box(
-                    Modifier.height(34.dp).width(40.dp).clip(CircleShape).background(Mono.Elevated).clickable { expanded = true },
+                    Modifier.height(34.dp).width(40.dp).focusSurface(CircleShape, Mono.Elevated) { expanded = true },
                     contentAlignment = Alignment.Center,
                 ) { Icon(Icons.Rounded.MoreHoriz, stringResource(R.string.artist_more_links), tint = Mono.Text) }
                 DropdownMenu(expanded, onDismissRequest = { expanded = false }, containerColor = Mono.Raised) {
@@ -202,7 +201,7 @@ private fun LinksRow(links: List<SocialLink>) {
 @Composable
 private fun LinkChip(label: String, count: Int, onClick: () -> Unit) {
     Row(
-        Modifier.height(34.dp).clip(CircleShape).background(Mono.Elevated).clickable(onClick = onClick).padding(horizontal = 12.dp),
+        Modifier.height(34.dp).focusSurface(CircleShape, Mono.Elevated, onClick = onClick).padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(Icons.Rounded.Link, null, tint = Mono.Text, modifier = Modifier.size(16.dp))
@@ -284,12 +283,11 @@ internal fun LazyListScope.discographyButton(onClick: () -> Unit) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun BioSheet(name: String, bio: String, source: String?, onDismiss: () -> Unit) {
-    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet, containerColor = Mono.Raised) {
-        Column(Modifier.navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
+    MonoSheet(onDismiss, handle = true) {
+        val scroll = rememberScrollState()
+        Column(Modifier.navigationBarsPadding().tvScroll(scroll).verticalScroll(scroll).padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
             Text(stringResource(R.string.artist_biography), style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(16.dp))
             Text(name, style = MaterialTheme.typography.headlineSmall)
@@ -303,12 +301,10 @@ internal fun BioSheet(name: String, bio: String, source: String?, onDismiss: () 
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun DiscographySheet(artist: Artist, onDismiss: () -> Unit) {
     val mono = LocalMono.current
     val scope = rememberCoroutineScope()
-    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var disco by remember { mutableStateOf<Discography?>(null) }
     var failed by remember { mutableStateOf(false) }
     var albums by remember { mutableStateOf(true) }
@@ -320,7 +316,7 @@ internal fun DiscographySheet(artist: Artist, onDismiss: () -> Unit) {
         runCatching { mono.container.pages.discography(artist.id) }.onSuccess { disco = it }.onFailure { failed = true }
     }
 
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet, containerColor = Mono.Raised) {
+    MonoSheet(onDismiss, handle = true) {
         Column(Modifier.navigationBarsPadding().padding(horizontal = 20.dp).padding(bottom = 16.dp)) {
             Text(stringResource(R.string.artist_discography_title), style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(6.dp))

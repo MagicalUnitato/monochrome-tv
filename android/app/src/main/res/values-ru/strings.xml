@@ -1101,6 +1101,7 @@
     <string name="search_recent">Недавние запросы</string>
     <string name="search_no_playlists">Плейлисты не найдены.</string>
     <string name="search_load_more">Загрузить ещё</string>
+    <string name="search_key_space">Пробел</string>
     <string name="search_top_album_subtitle">%1$s · %2$s</string>
     <string name="search_top_result">Лучший результат</string>
     <plurals name="search_playlist_subtitle">

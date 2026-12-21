@@ -1027,6 +1027,7 @@
     <string name="search_recent">हाल की खोजें</string>
     <string name="search_no_playlists">कोई प्लेलिस्ट नहीं मिली।</string>
     <string name="search_load_more">और लोड करें</string>
+    <string name="search_key_space">स्पेस</string>
     <string name="search_top_album_subtitle">%1$s · %2$s</string>
     <string name="search_top_result">सबसे अच्छा नतीजा</string>
     <plurals name="search_playlist_subtitle">

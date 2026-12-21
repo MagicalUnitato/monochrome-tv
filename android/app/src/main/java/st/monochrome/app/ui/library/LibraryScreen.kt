@@ -1,5 +1,21 @@
 package st.monochrome.app.ui.library
 
+import st.monochrome.app.ui.playlist.playlistSubtitle
+import st.monochrome.app.ui.playlist.PlaylistCover
+import st.monochrome.app.ui.components.MediaCard
+import st.monochrome.app.ui.components.FilterChip
+import st.monochrome.app.ui.tvShelf
+import st.monochrome.app.ui.MonoActions
+import st.monochrome.app.ui.LocalTv
+import st.monochrome.app.ui.TvPage
+import androidx.compose.ui.unit.Dp
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.lazy.grid.LazyGridItemSpanScope
+import androidx.compose.foundation.lazy.grid.LazyGridScope
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import st.monochrome.app.ui.theme.headingCase
 import st.monochrome.app.ui.theme.MonoStyle
 import st.monochrome.app.i18n.savedPlaylistSubtitle
@@ -37,7 +53,6 @@ import androidx.compose.material.icons.rounded.CreateNewFolder
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.DownloadForOffline
 import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Person
@@ -101,56 +116,88 @@ fun LibraryScreen(contentPadding: PaddingValues) {
     val scope = rememberCoroutineScope()
     val accent = LocalAccent.current
 
-    folderId?.let { id ->
-        BackHandler { folderId = null }
-        FolderView(id, contentPadding) { folderId = null }
-        return
+    // Keeps the scroll position and the focused item while a folder is open.
+    rememberSaveableStateHolder().SaveableStateProvider(folderId ?: "") {
+        TvPage {
+            val id = folderId
+            if (id != null) {
+                BackHandler { folderId = null }
+                FolderView(id, contentPadding) { folderId = null }
+            } else if (LocalTv.current) TvLibrary(contentPadding) { folderId = it }
+            else Column(Modifier.fillMaxSize()) {
+                Row(
+                    Modifier.statusBarsPadding().fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 16.dp, bottom = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(headingCase(stringResource(R.string.library_title)), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.weight(1f))
+                    IconButton(onClick = { mono.openCollection("history") }) { Icon(Icons.Rounded.History, stringResource(R.string.collection_history_title), tint = Mono.Text) }
+                    IconButton(onClick = mono.openSettings) { Icon(Icons.Rounded.Settings, stringResource(R.string.library_settings), tint = Mono.Text) }
+                }
+                PinnedRow()
+                SecondaryScrollableTabRow(
+                    selectedTabIndex = pager.currentPage,
+                    containerColor = Color.Transparent,
+                    contentColor = Mono.Text,
+                    edgePadding = 12.dp,
+                    minTabWidth = 0.dp,
+                    indicator = {
+                        TabRowDefaults.SecondaryIndicator(
+                            Modifier.tabIndicatorOffset(pager.currentPage, matchContentSize = true),
+                            color = if (accent == Mono.DefaultAccent) Mono.Text else accent,
+                        )
+                    },
+                    divider = { HorizontalDivider(color = Mono.Divider) },
+                ) {
+                    Tabs.forEachIndexed { i, title ->
+                        Tab(
+                            selected = pager.currentPage == i,
+                            onClick = { scope.launch { pager.animateScrollToPage(i) } },
+                            selectedContentColor = Mono.Text,
+                            unselectedContentColor = Mono.Muted,
+                            text = { Text(stringResource(title), style = MaterialTheme.typography.titleSmall, maxLines = 1) },
+                        )
+                    }
+                }
+                HorizontalPager(pager, Modifier.weight(1f).fillMaxWidth(), key = { it }) { Page(it, contentPadding) { id -> folderId = id } }
+            }
+        }
     }
+}
 
+@Composable
+private fun TvLibrary(contentPadding: PaddingValues, openFolder: (String) -> Unit) {
+    val mono = LocalMono.current
+    var tab by rememberSaveable { mutableIntStateOf(0) }
     Column(Modifier.fillMaxSize()) {
-        Row(
-            Modifier.statusBarsPadding().fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 16.dp, bottom = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(headingCase(stringResource(R.string.library_title)), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.weight(1f))
-            IconButton(onClick = { mono.openCollection("history") }) { Icon(Icons.Rounded.History, stringResource(R.string.collection_history_title), tint = Mono.Text) }
-            IconButton(onClick = mono.openSettings) { Icon(Icons.Rounded.Settings, stringResource(R.string.library_settings), tint = Mono.Text) }
-        }
+        Text(headingCase(stringResource(R.string.library_title)), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.padding(start = 20.dp, top = 28.dp, bottom = 6.dp))
         PinnedRow()
-        SecondaryScrollableTabRow(
-            selectedTabIndex = pager.currentPage,
-            containerColor = Color.Transparent,
-            contentColor = Mono.Text,
-            edgePadding = 12.dp,
-            minTabWidth = 0.dp,
-            indicator = {
-                TabRowDefaults.SecondaryIndicator(
-                    Modifier.tabIndicatorOffset(pager.currentPage, matchContentSize = true),
-                    color = if (accent == Mono.DefaultAccent) Mono.Text else accent,
-                )
-            },
-            divider = { HorizontalDivider(color = Mono.Divider) },
-        ) {
-            Tabs.forEachIndexed { i, title ->
-                Tab(
-                    selected = pager.currentPage == i,
-                    onClick = { scope.launch { pager.animateScrollToPage(i) } },
-                    selectedContentColor = Mono.Text,
-                    unselectedContentColor = Mono.Muted,
-                    text = { Text(stringResource(title), style = MaterialTheme.typography.titleSmall, maxLines = 1) },
-                )
-            }
+        LazyRow(Modifier.tvShelf(), contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            itemsIndexed(Tabs) { i, title -> FilterChip(stringResource(title), tab == i) { tab = i } }
+            item { FilterChip(stringResource(R.string.collection_history_title), false) { mono.openCollection("history") } }
         }
-        HorizontalPager(pager, Modifier.weight(1f).fillMaxWidth(), key = { it }) { page ->
-            when (page) {
-                0 -> LikedTracksPage(contentPadding)
-                1 -> AlbumsPage(contentPadding)
-                2 -> ArtistsPage(contentPadding)
-                3 -> PlaylistsPage(contentPadding) { folderId = it }
-                else -> DownloadsPage(contentPadding)
-            }
-        }
+        Box(Modifier.weight(1f).padding(end = 20.dp)) { Page(tab, contentPadding, openFolder) }
     }
+}
+
+@Composable
+private fun Page(tab: Int, contentPadding: PaddingValues, openFolder: (String) -> Unit) = when (tab) {
+    0 -> LikedTracksPage(contentPadding)
+    1 -> AlbumsPage(contentPadding)
+    2 -> ArtistsPage(contentPadding)
+    3 -> PlaylistsPage(contentPadding, openFolder)
+    else -> DownloadsPage(contentPadding)
+}
+
+@Composable
+private fun CardGrid(card: Dp, contentPadding: PaddingValues, content: LazyGridScope.() -> Unit) {
+    LazyVerticalGrid(
+        GridCells.Adaptive(MonoStyle.card(card)),
+        Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = contentPadding.calculateBottomPadding() + 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(if (LocalTv.current) 22.dp else 14.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+        content = content,
+    )
 }
 
 @Composable
@@ -171,13 +218,7 @@ private fun AlbumsPage(contentPadding: PaddingValues) {
         }
         return
     }
-    LazyVerticalGrid(
-        GridCells.Adaptive(MonoStyle.card(150.dp)),
-        Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = contentPadding.calculateBottomPadding() + 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
+    CardGrid(150.dp, contentPadding) {
         items(lib.albums, key = { it.album.id }) { s ->
             AlbumCard(s.album, onClick = { mono.open(s.album) }, modifier = Modifier.fillMaxWidth())
         }
@@ -194,13 +235,7 @@ private fun ArtistsPage(contentPadding: PaddingValues) {
         }
         return
     }
-    LazyVerticalGrid(
-        GridCells.Adaptive(MonoStyle.card(104.dp)),
-        Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = contentPadding.calculateBottomPadding() + 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
+    CardGrid(104.dp, contentPadding) {
         items(lib.artists, key = { it.artist.id }) { s ->
             ArtistCard(s.artist, onClick = { mono.open(s.artist) }, modifier = Modifier.fillMaxWidth())
         }
@@ -224,17 +259,33 @@ private fun PlaylistsPage(contentPadding: PaddingValues, openFolder: (String) ->
     val saved = lib.saved
     val empty = folders.isEmpty() && state.playlists.isEmpty() && saved.isEmpty()
 
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = contentPadding) {
-        item(key = "actions") {
-            Row(
-                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                PillButton(stringResource(R.string.library_new_playlist), icon = Icons.Rounded.Add) { creating = true }
-                PillButton(stringResource(R.string.library_new_folder), icon = Icons.Rounded.CreateNewFolder) { creatingFolder = true }
-                ImportPlaylistButton()
+    val actions: @Composable (Modifier) -> Unit = { m ->
+        Row(m.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            PillButton(stringResource(R.string.library_new_playlist), icon = Icons.Rounded.Add) { creating = true }
+            PillButton(stringResource(R.string.library_new_folder), icon = Icons.Rounded.CreateNewFolder) { creatingFolder = true }
+            ImportPlaylistButton()
+        }
+    }
+    if (LocalTv.current) CardGrid(150.dp, contentPadding) {
+        val line: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
+        item(key = "actions", span = line) { actions(Modifier) }
+        if (empty) item(key = "empty", span = line) {
+            MessageState(stringResource(R.string.library_playlists_empty_title), stringResource(R.string.library_playlists_empty_body), icon = Icons.AutoMirrored.Rounded.QueueMusic)
+        }
+        items(folders, key = { "f:" + it.id }) { f ->
+            MediaCard(f.name, folderSubtitle(f), f.cover, { openFolder(f.id) }, Modifier.fillMaxWidth()) { FolderCover(f, it) }
+        }
+        items(pinned + others, key = { "p:" + it.id }) { p ->
+            MediaCard(p.name, playlistSubtitle(p), p.cover, { mono.openPlaylist(p.id) }, Modifier.fillMaxWidth(), onLongClick = { menu = p.id }) { PlaylistCover(p, it) }
+        }
+        if (saved.isNotEmpty()) {
+            item(key = "savedHeader", span = line) { Text(stringResource(R.string.library_saved_header), style = MaterialTheme.typography.titleMedium, color = Mono.Muted) }
+            items(saved, key = { "s:" + it.kind + it.id }) { s ->
+                MediaCard(savedTitle(s), savedSubtitle(s), s.artwork, { mono.openSaved(s) }, Modifier.fillMaxWidth())
             }
         }
+    } else LazyColumn(Modifier.fillMaxSize(), contentPadding = contentPadding) {
+        item(key = "actions") { actions(Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 8.dp)) }
         if (empty) item(key = "empty") {
             MessageState(stringResource(R.string.library_playlists_empty_title), stringResource(R.string.library_playlists_empty_body), icon = Icons.AutoMirrored.Rounded.QueueMusic)
         }
@@ -275,26 +326,30 @@ private fun PlaylistsPage(contentPadding: PaddingValues, openFolder: (String) ->
 private fun SavedRow(item: ItemRef) {
     val mono = LocalMono.current
     val accent = LocalAccent.current
-    val res = LocalResources.current
     ListRow(
         item.artwork,
-        if (item.kind == "mix") res.savedMixTitle(item.id, item.title) else item.title,
-        when (item.kind) {
-            "playlist" -> res.savedPlaylistSubtitle(item)
-            "mix" -> res.savedMixSubtitle(item.subtitle)
-            else -> item.subtitle
-        },
+        savedTitle(item),
+        savedSubtitle(item),
         trailing = {
             IconButton(onClick = {
                 mono.library.toggleSaved(item)
                 mono.toast(mono.str(R.string.toast_removed_from_library))
             }) { Icon(Icons.Rounded.Favorite, stringResource(R.string.action_remove_from_library), tint = accent) }
         },
-    ) {
-        if (item.kind == "playlist") mono.openPlaylist(item.id)
-        else mono.openMix(item.id)
-    }
+    ) { mono.openSaved(item) }
 }
+
+@Composable
+private fun savedTitle(item: ItemRef) = if (item.kind == "mix") LocalResources.current.savedMixTitle(item.id, item.title) else item.title
+
+@Composable
+private fun savedSubtitle(item: ItemRef) = when (item.kind) {
+    "playlist" -> LocalResources.current.savedPlaylistSubtitle(item)
+    "mix" -> LocalResources.current.savedMixSubtitle(item.subtitle)
+    else -> item.subtitle
+}
+
+private fun MonoActions.openSaved(item: ItemRef) = if (item.kind == "playlist") openPlaylist(item.id) else openMix(item.id)
 
 @Composable
 private fun DownloadsPage(contentPadding: PaddingValues) {

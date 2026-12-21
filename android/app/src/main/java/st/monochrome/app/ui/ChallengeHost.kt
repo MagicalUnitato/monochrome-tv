@@ -1,5 +1,10 @@
 package st.monochrome.app.ui
 
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.runtime.LaunchedEffect
+import androidx.activity.compose.BackHandler
 import android.annotation.SuppressLint
 import android.graphics.Color as AColor
 import android.os.SystemClock
@@ -140,6 +145,15 @@ fun ChallengeHost(session: PlaybackSession, onRetried: () -> Unit, modifier: Mod
         if (tv) with(density) { RemotePointer(Offset(300.dp.toPx(), 65.dp.toPx()), 10.dp.toPx()) } else null
     }
 
+    val again = remember { FocusRequester() }
+    // Back declines the check instead of leaving the app. Composed only while needed, so it outranks the page's own handler.
+    if (tv && visible) BackHandler { if (state == Challenge.Failed) session.dismissFailure() else session.onChallengeError() }
+    if (tv) LaunchedEffect(state) {
+        if (state != Challenge.Failed) return@LaunchedEffect
+        withFrameNanos { }
+        again.requestFocus()
+    }
+
     Box(modifier) {
         AnimatedVisibility(
             visible = visible,
@@ -168,7 +182,7 @@ fun ChallengeHost(session: PlaybackSession, onRetried: () -> Unit, modifier: Mod
                     )
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                         TextButton(onClick = { session.dismissFailure() }) { Text(stringResource(R.string.challenge_dismiss), color = Mono.Muted) }
-                        TextButton(onClick = {
+                        TextButton(modifier = Modifier.focusRequester(again), onClick = {
                             session.retry()
                             scope.launch {
                                 session.ensure()

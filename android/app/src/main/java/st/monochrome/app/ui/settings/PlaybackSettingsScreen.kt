@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.settings
 
+import st.monochrome.app.ui.components.TitleBar
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,12 +12,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.UnfoldMore
@@ -66,10 +65,7 @@ fun PlaybackSettingsScreen(contentPadding: PaddingValues) {
     val c by settings.state.collectAsStateWithLifecycle()
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(contentPadding)) {
-        Row(Modifier.statusBarsPadding().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text) }
-            Text(stringResource(R.string.settings_group_playback), style = MaterialTheme.typography.titleLarge)
-        }
+        TitleBar(stringResource(R.string.settings_group_playback))
         Title(stringResource(R.string.playback_settings_group_speed))
         Option(stringResource(R.string.playback_settings_speed_title), stringResource(R.string.settings_download_quality_current, PlaybackSettings.speedLabel(c.speed))) {
             if (c.speed != 1f) TextButton(onClick = { settings.update { it.copy(speed = 1f) } }) { Text(stringResource(R.string.action_reset), color = Mono.Text) }

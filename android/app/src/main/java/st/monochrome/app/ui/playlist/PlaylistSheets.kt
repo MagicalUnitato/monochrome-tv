@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.playlist
 
+import st.monochrome.app.ui.components.MonoSheet
 import androidx.compose.ui.res.pluralStringResource
 import st.monochrome.app.R
 import androidx.compose.ui.res.stringResource
@@ -26,16 +27,12 @@ import androidx.compose.material.icons.automirrored.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.PushPin
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -103,12 +100,10 @@ fun PlaylistListRow(playlist: UserPlaylist, pinned: Boolean = false, onClick: ()
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddToPlaylistSheet(tracks: List<Track>, onDismiss: () -> Unit) {
     val mono = LocalMono.current
     val state by mono.playlists.state.collectAsStateWithLifecycle()
-    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var creating by remember { mutableStateOf(false) }
     val ordered = remember(state) {
         val pins = state.pinned.mapNotNull(state::byId)
@@ -127,7 +122,7 @@ fun AddToPlaylistSheet(tracks: List<Track>, onDismiss: () -> Unit) {
         onDismiss()
     }
 
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet, containerColor = Mono.Raised, dragHandle = null) {
+    MonoSheet(onDismiss) {
         Column(Modifier.navigationBarsPadding().padding(bottom = 8.dp)) {
             Text(
                 if (tracks.size == 1) stringResource(R.string.action_add_to_playlist) else pluralStringResource(R.plurals.playlist_add_songs_title, tracks.size, tracks.size),

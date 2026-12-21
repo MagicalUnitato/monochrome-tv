@@ -2156,6 +2156,8 @@
     <string name="search_no_playlists">No playlists found.</string>
     <!-- Button that loads the next page of results. Short. -->
     <string name="search_load_more">Load more</string>
+    <!-- Accessibility label of the space key on the TV search keyboard. -->
+    <string name="search_key_space">Space</string>
     <!-- Subtitle of the top album result. %1$s is the release type (Album, Single, EP…), %2$s the artist names. -->
     <string name="search_top_album_subtitle">%1$s · %2$s</string>
     <!-- Title above the best matching search result. -->

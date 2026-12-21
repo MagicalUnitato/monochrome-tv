@@ -1027,6 +1027,7 @@
     <string name="search_recent">Letzte Suchen</string>
     <string name="search_no_playlists">Keine Playlists gefunden.</string>
     <string name="search_load_more">Mehr laden</string>
+    <string name="search_key_space">Leerzeichen</string>
     <string name="search_top_album_subtitle">%1$s · %2$s</string>
     <string name="search_top_result">Top-Ergebnis</string>
     <plurals name="search_playlist_subtitle">

@@ -121,7 +121,7 @@ fun rememberPlaylistTools(playlist: UserPlaylist, editable: Boolean): PlaylistTo
 @Composable
 fun InlineSearchField(value: String, onChange: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier) {
     Row(
-        modifier.height(40.dp).clip(CircleShape).background(Mono.Elevated).padding(start = 12.dp, end = 4.dp),
+        modifier.height(40.dp).clip(CircleShape).background(Mono.Elevated).tvFocusOutline(20.dp).padding(start = 12.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(Icons.Rounded.Search, null, tint = Mono.Muted, modifier = Modifier.size(18.dp))
@@ -135,7 +135,7 @@ fun InlineSearchField(value: String, onChange: (String) -> Unit, placeholder: St
                 textStyle = MaterialTheme.typography.bodyMedium.copy(color = Mono.Text),
                 cursorBrush = SolidColor(Mono.Text),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                modifier = Modifier.fillMaxWidth().tvFocusOutline(),
+                modifier = Modifier.fillMaxWidth(),
             )
         }
         if (value.isNotEmpty()) IconButton(onClick = { onChange("") }, modifier = Modifier.size(32.dp)) {

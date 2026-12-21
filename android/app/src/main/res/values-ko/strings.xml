@@ -990,6 +990,7 @@
     <string name="search_recent">최근 검색</string>
     <string name="search_no_playlists">플레이리스트를 찾을 수 없어요.</string>
     <string name="search_load_more">더 불러오기</string>
+    <string name="search_key_space">띄어쓰기</string>
     <string name="search_top_album_subtitle">%1$s · %2$s</string>
     <string name="search_top_result">최상위 결과</string>
     <plurals name="search_playlist_subtitle">

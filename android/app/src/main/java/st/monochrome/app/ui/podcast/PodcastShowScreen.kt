@@ -1,11 +1,13 @@
 package st.monochrome.app.ui.podcast
 
+import st.monochrome.app.ui.tvAnchor
+import st.monochrome.app.ui.components.TrackListLayout
+import st.monochrome.app.ui.components.DetailActions
+import st.monochrome.app.ui.components.HeaderBackdrop
 import st.monochrome.app.ui.theme.monoShadow
 import st.monochrome.app.ui.theme.MonoStyle
-import android.os.Build
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,15 +24,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.SwapVert
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -46,11 +43,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -61,7 +53,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
-import coil3.compose.AsyncImage
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -87,7 +78,6 @@ import st.monochrome.app.ui.components.MessageState
 import st.monochrome.app.ui.components.formatLongDuration
 import st.monochrome.app.ui.theme.LocalAccent
 import st.monochrome.app.ui.theme.Mono
-import st.monochrome.app.ui.theme.contrasting
 import st.monochrome.app.ui.theme.rememberAccent
 
 private const val PAGE = 30
@@ -171,80 +161,52 @@ private fun ShowContent(page: PodcastShowPage, loadingMore: Boolean, oldest: Boo
 
     CompositionLocalProvider(LocalAccent provides accent) {
         DetailScaffold(show.title, listState, accent, threshold = 700) {
-            LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = contentPadding) {
-                item(key = "header") {
-                    Box(Modifier.fillMaxWidth()) {
-                        if (MonoStyle.blur && Build.VERSION.SDK_INT >= 31) AsyncImage(
-                            model = show.image,
-                            contentDescription = null,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.matchParentSize().blur(60.dp),
-                        )
-                        Box(
-                            Modifier.matchParentSize().background(
-                                Brush.verticalGradient(listOf(accent.copy(alpha = 0.55f), Mono.Black.copy(alpha = 0.7f), Mono.Black)),
-                            ),
-                        )
-                        Column(
-                            Modifier.fillMaxWidth().statusBarsPadding().padding(top = if (LocalTv.current) 8.dp else 64.dp, start = 24.dp, end = 24.dp, bottom = 8.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                        ) {
-                            Artwork(
-                                show.image,
-                                (if (LocalTv.current) Modifier.size(120.dp) else Modifier.fillMaxWidth(0.6f).aspectRatio(1f)).monoShadow(24.dp, MonoStyle.artShape(8.dp), accent),
-                                radius = 8.dp,
-                            )
-                            Spacer(Modifier.height(24.dp))
-                            Text(show.title, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
-                            show.author?.let {
-                                Spacer(Modifier.height(6.dp))
-                                Text(it, style = MaterialTheme.typography.titleMedium, color = accent, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                            }
-                            Spacer(Modifier.height(4.dp))
-                            Text(
-                                listOfNotNull(
-                                    show.categories.firstOrNull(),
-                                    pluralStringResource(R.plurals.podcast_episode_count, page.total.toInt(), page.total.toInt()).takeIf { page.total > 0 },
-                                ).joinToString(" · "),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = Mono.Muted,
-                                textAlign = TextAlign.Center,
-                            )
-                        }
-                    }
-                }
-                item(key = "actions") {
-                    Row(
-                        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
+            TrackListLayout(listState, contentPadding, header = {
+                Box(Modifier.fillMaxWidth()) {
+                    HeaderBackdrop(show.image, accent)
+                    Column(
+                        Modifier.fillMaxWidth().statusBarsPadding().padding(top = if (LocalTv.current) 8.dp else 64.dp, start = 24.dp, end = 24.dp, bottom = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        if (show.explicit) ExplicitBadge(Modifier.padding(start = 4.dp))
-                        val sortLabel = stringResource(if (oldest) R.string.podcast_sort_oldest else R.string.podcast_sort_newest)
-                        TextButton(onClick = toggleSort) {
-                            Icon(Icons.Rounded.SwapVert, null, tint = Mono.Muted, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(6.dp))
-                            Text(sortLabel, style = MaterialTheme.typography.labelLarge, color = Mono.Muted)
+                        Artwork(
+                            show.image,
+                            (if (LocalTv.current) Modifier.fillMaxWidth(0.62f) else Modifier.fillMaxWidth(0.6f)).aspectRatio(1f).monoShadow(24.dp, MonoStyle.artShape(8.dp), accent),
+                            radius = 8.dp,
+                        )
+                        Spacer(Modifier.height(24.dp))
+                        Text(show.title, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                        show.author?.let {
+                            Spacer(Modifier.height(6.dp))
+                            Text(it, style = MaterialTheme.typography.titleMedium, color = accent, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         }
-                        Spacer(Modifier.weight(1f))
-                        if (latest != null) {
-                            val playLabel = stringResource(if (oldest) R.string.podcast_play_first else R.string.podcast_play_latest)
-                            Text(playLabel, style = MaterialTheme.typography.labelLarge, color = Mono.Muted, modifier = Modifier.padding(end = 12.dp))
-                            Box(
-                                Modifier.size(56.dp).clip(CircleShape).background(accent).clickable {
-                                    if (playingLatest) mono.player.toggle() else mono.player.play(tracks, 0, from = show.title)
-                                },
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Icon(
-                                    if (playingLatest && player.playWhenReady) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                                    playLabel,
-                                    tint = accent.contrasting(),
-                                    modifier = Modifier.size(30.dp),
-                                )
-                            }
-                        }
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            listOfNotNull(
+                                show.categories.firstOrNull(),
+                                pluralStringResource(R.plurals.podcast_episode_count, page.total.toInt(), page.total.toInt()).takeIf { page.total > 0 },
+                            ).joinToString(" · "),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = Mono.Muted,
+                            textAlign = TextAlign.Center,
+                        )
                     }
                 }
+            }, actions = {
+                DetailActions(
+                    onPlay = if (latest != null) { { if (playingLatest) mono.player.toggle() else mono.player.play(tracks, 0, from = show.title) } } else null,
+                    playing = playingLatest && player.playWhenReady,
+                    tint = accent,
+                    playText = stringResource(if (oldest) R.string.podcast_play_first else R.string.podcast_play_latest),
+                ) {
+                    if (show.explicit) ExplicitBadge(Modifier.padding(start = 4.dp))
+                    val sortLabel = stringResource(if (oldest) R.string.podcast_sort_oldest else R.string.podcast_sort_newest)
+                    TextButton(onClick = toggleSort) {
+                        Icon(Icons.Rounded.SwapVert, null, tint = Mono.Muted, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(sortLabel, style = MaterialTheme.typography.labelLarge, color = Mono.Muted)
+                    }
+                }
+            }) {
                 show.description?.let { d ->
                     item(key = "about") {
                         Text(
@@ -258,7 +220,7 @@ private fun ShowContent(page: PodcastShowPage, loadingMore: Boolean, oldest: Boo
                     }
                 }
                 itemsIndexed(page.episodes, key = { _, e -> e.id }) { i, e ->
-                    EpisodeRow(e) { mono.player.play(tracks, i, from = show.title) }
+                    EpisodeRow(e, initialFocus = i == 0) { mono.player.play(tracks, i, from = show.title) }
                 }
                 if (page.episodes.size < page.total) item(key = "more") {
                     Box(Modifier.fillMaxWidth().padding(top = 8.dp), contentAlignment = Alignment.Center) {
@@ -274,7 +236,7 @@ private fun ShowContent(page: PodcastShowPage, loadingMore: Boolean, oldest: Boo
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-internal fun EpisodeRow(episode: PodcastEpisode, showShow: Boolean = false, onClick: () -> Unit) {
+internal fun EpisodeRow(episode: PodcastEpisode, showShow: Boolean = false, initialFocus: Boolean = false, onClick: () -> Unit) {
     val mono = LocalMono.current
     val player by mono.player.state.collectAsStateWithLifecycle()
     val current = player.current?.id == episode.id
@@ -285,7 +247,7 @@ internal fun EpisodeRow(episode: PodcastEpisode, showShow: Boolean = false, onCl
     val duration = formatLongDuration(episode.durationS * 1000).takeIf { episode.durationS > 0 }
     val meta = listOfNotNull(episode.showTitle.takeIf { showShow }, date, duration).joinToString(" · ")
     Row(
-        Modifier.fillMaxWidth()
+        Modifier.fillMaxWidth().tvAnchor(initialFocus)
             .combinedClickable(onClick = onClick, onLongClick = { mono.showTrackMenu(episode.track) })
             .padding(start = 20.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically,

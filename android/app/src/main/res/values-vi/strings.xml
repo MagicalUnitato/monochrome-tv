@@ -990,6 +990,7 @@
     <string name="search_recent">Tìm kiếm gần đây</string>
     <string name="search_no_playlists">Không tìm thấy danh sách phát nào.</string>
     <string name="search_load_more">Tải thêm</string>
+    <string name="search_key_space">Dấu cách</string>
     <string name="search_top_album_subtitle">%1$s · %2$s</string>
     <string name="search_top_result">Kết quả hàng đầu</string>
     <plurals name="search_playlist_subtitle">

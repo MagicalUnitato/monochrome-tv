@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.settings
 
+import st.monochrome.app.ui.components.TitleBar
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -23,7 +24,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Delete
@@ -332,10 +332,7 @@ fun AudioEffectsScreen(onBack: () -> Unit) {
     DisposableEffect(Unit) { onDispose { fx.flush() } }
 
     Column(Modifier.fillMaxSize().background(Mono.Black).verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding()) {
-        Row(Modifier.padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text) }
-            Text(stringResource(R.string.audio_effects_title), style = MaterialTheme.typography.titleLarge)
-        }
+        TitleBar(stringResource(R.string.audio_effects_title), onBack)
         FxGroup(stringResource(R.string.audio_effects_equalizer))
         FxSwitch(stringResource(R.string.audio_effects_equalizer), stringResource(R.string.audio_effects_equalizer_detail), s.eqEnabled) { v -> fx.edit { it.copy(eqEnabled = v) } }
         Box(Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) {

@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.player
 
+import st.monochrome.app.ui.components.MonoSheet
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -20,14 +21,11 @@ import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.Speaker
 import androidx.compose.material.icons.rounded.TabletAndroid
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -70,13 +68,11 @@ fun DevicesButton(tint: Color = Color.White) {
 
 private fun Color.brighten(): Color = Color(red + (1 - red) * 0.4f, green + (1 - green) * 0.4f, blue + (1 - blue) * 0.4f, alpha)
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DevicesSheet(onDismiss: () -> Unit) {
     val mono = LocalMono.current
     val status by mono.player.connect.status.collectAsStateWithLifecycle()
-    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet, containerColor = Mono.Raised, dragHandle = null) {
+    MonoSheet(onDismiss) {
         Column(Modifier.navigationBarsPadding().padding(bottom = 8.dp)) {
             Text(stringResource(R.string.devices_play_on_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(20.dp))
             HorizontalDivider(color = Mono.Divider)

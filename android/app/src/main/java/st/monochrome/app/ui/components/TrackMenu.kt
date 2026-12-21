@@ -29,13 +29,10 @@ import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Radio
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -62,7 +59,6 @@ import st.monochrome.app.ui.mix.startRadio
 import st.monochrome.app.ui.theme.Mono
 import st.monochrome.core.DownloadState
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TrackMenuSheet(track: Track, onDismiss: () -> Unit) {
     val mono = LocalMono.current
@@ -71,7 +67,6 @@ fun TrackMenuSheet(track: Track, onDismiss: () -> Unit) {
     val liked = track.id in library.likedIds
     val downloads by mono.downloads.state.collectAsStateWithLifecycle()
     val download = downloads.byId[track.id]
-    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
     var loadingAlbum by remember { mutableStateOf(false) }
 
@@ -80,12 +75,7 @@ fun TrackMenuSheet(track: Track, onDismiss: () -> Unit) {
         onDismiss()
     }
 
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheet,
-        containerColor = Mono.Raised,
-        dragHandle = null,
-    ) {
+    MonoSheet(onDismiss) {
         Column(Modifier.navigationBarsPadding().verticalScroll(rememberScrollState()).padding(bottom = 8.dp)) {
             Row(Modifier.clickable { act { mono.openTrack(track.id) } }.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
                 Artwork(track.artwork, Modifier.size(52.dp), radius = 4.dp)

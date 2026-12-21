@@ -1,5 +1,6 @@
 package st.monochrome.app.playback
 
+import kotlinx.coroutines.flow.MutableSharedFlow
 import android.content.ComponentName
 import android.content.Context
 import androidx.annotation.StringRes
@@ -65,6 +66,9 @@ class PlayerConnection(context: Context, private val library: Library) {
     val state: StateFlow<PlayerState> = combine(_state, connect.status) { local, s ->
         s.remote?.takeIf { it.track != null }?.let(::remoteState) ?: local
     }.stateIn(scope, SharingStarted.Eagerly, PlayerState())
+
+    // Someone picked something to play here, as opposed to the queue moving on.
+    val started = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
     val remote: Boolean get() = connect.status.value.remote?.track != null
 
@@ -211,6 +215,7 @@ class PlayerConnection(context: Context, private val library: Library) {
         if (queued.isNotEmpty()) c.addMediaItems(startIndex + 1, queued)
         c.prepare()
         c.play()
+        started.tryEmit(Unit)
     }
 
     fun startRadio(seeds: List<Track>, name: String) {

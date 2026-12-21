@@ -1,8 +1,9 @@
 package st.monochrome.app.ui.player
 
+import st.monochrome.app.ui.focusRing
+import androidx.compose.ui.focus.onFocusChanged
 import st.monochrome.app.ui.theme.monoShadow
 import st.monochrome.app.ui.theme.MonoStyle
-import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -33,9 +34,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.draggable
@@ -49,7 +48,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -68,8 +66,6 @@ import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.Lyrics
 import androidx.compose.material.icons.rounded.MoreHoriz
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material.icons.rounded.RepeatOne
 import androidx.compose.material.icons.rounded.Shuffle
@@ -84,7 +80,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -97,11 +92,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
@@ -121,7 +114,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil3.compose.AsyncImage
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -138,7 +130,6 @@ import st.monochrome.app.playback.PlayerState
 import st.monochrome.app.playback.QueueSource
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.LocalTv
-import st.monochrome.app.ui.tvFocusOutline
 import android.content.res.Resources
 import androidx.compose.ui.platform.LocalResources
 import java.text.NumberFormat
@@ -147,9 +138,8 @@ import st.monochrome.core.StreamProbe
 import st.monochrome.app.ui.mix.RadioLoadingLabel
 import st.monochrome.app.ui.components.Artwork
 import st.monochrome.app.ui.theme.LocalAccent
-import st.monochrome.app.ui.theme.darken
 
-private enum class Panel { Art, Lyrics, Queue }
+internal enum class Panel { Art, Lyrics, Queue }
 
 private val SharedSpring = BoundsTransform { _, _ -> spring(dampingRatio = 0.86f, stiffness = 340f) }
 
@@ -192,20 +182,12 @@ fun FullPlayer(onCollapse: () -> Unit) {
     val scope = rememberCoroutineScope()
     val drag = remember { Animatable(0f) }
     val dismissPx = with(LocalDensity.current) { 160.dp.toPx() }
-    val tv = LocalTv.current
-
-    val playButton = remember { FocusRequester() }
-    val panelFocus = remember { FocusRequester() }
-    if (tv) LaunchedEffect(panel) {
-        if (panel == Panel.Art) playButton.requestFocus() else panelFocus.requestFocus()
-    }
 
     BackHandler { if (panel != Panel.Art) panel = Panel.Art else onCollapse() }
     LaunchedEffect(track.id) { runCatching { mono.container.lyrics.get(track) } }
 
     Box(
         Modifier.fillMaxSize()
-            .then(if (tv) Modifier.focusProperties { onExit = { cancelFocusChange() } }.focusGroup() else Modifier)
             .offset { IntOffset(0, drag.value.roundToInt()) }
             .draggable(
                 orientation = Orientation.Vertical,
@@ -219,66 +201,54 @@ fun FullPlayer(onCollapse: () -> Unit) {
             .background(Color.Black),
     ) {
         AnimatedBackdrop(track.artwork, accent, state.isPlaying)
-        Row(Modifier.fillMaxSize()) {
-            if (tv) Box(
-                Modifier.weight(1f).fillMaxHeight().padding(16.dp).focusRequester(panelFocus).focusGroup(),
-                contentAlignment = Alignment.Center,
-            ) {
-                when (panel) {
-                    Panel.Art -> Artwork(track.artwork, Modifier.padding(24.dp).aspectRatio(1f), shape = artShape)
-                    Panel.Lyrics -> LyricsPanel(track)
-                    Panel.Queue -> QueuePanel()
-                }
-            }
-            Column(Modifier.weight(1f).fillMaxHeight().statusBarsPadding().navigationBarsPadding()) {
-                TopBar(track, state, onCollapse)
-                SharedTransitionLayout(Modifier.weight(1f).fillMaxWidth()) {
-                    AnimatedContent(
-                        if (tv) Panel.Art else panel,
-                        transitionSpec = {
-                            val toArt = targetState == Panel.Art
-                            val enter = fadeIn(tween(260, delayMillis = 70)) +
-                                if (toArt) scaleIn(tween(320), initialScale = 0.97f) else slideInVertically(spring(dampingRatio = 0.9f, stiffness = 300f)) { it / 14 }
-                            val exit = fadeOut(tween(110)) +
-                                if (toArt) slideOutVertically(tween(180)) { it / 20 } else scaleOut(tween(180), targetScale = 0.98f)
-                            (enter togetherWith exit).using(SizeTransform(clip = false))
-                        },
-                        label = "panel",
-                    ) { p ->
-                        val s = Shared(this@SharedTransitionLayout, this)
-                        when (p) {
-                            Panel.Art -> Column(Modifier.fillMaxSize()) {
-                                if (tv) Spacer(Modifier.weight(1f)) else ArtPanel(track, state, s, Modifier.weight(1f))
-                                TitleRow(track, s)
-                            }
-                            Panel.Lyrics -> Column(Modifier.fillMaxSize()) {
-                                CompactHeader(track, s)
-                                LyricsPanel(track, Modifier.weight(1f))
-                            }
-                            Panel.Queue -> Column(Modifier.fillMaxSize()) {
-                                CompactHeader(track, s)
-                                QueuePanel(Modifier.weight(1f))
-                            }
+        Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
+            TopBar(track, state, onCollapse)
+            SharedTransitionLayout(Modifier.weight(1f).fillMaxWidth()) {
+                AnimatedContent(
+                    panel,
+                    transitionSpec = {
+                        val toArt = targetState == Panel.Art
+                        val enter = fadeIn(tween(260, delayMillis = 70)) +
+                            if (toArt) scaleIn(tween(320), initialScale = 0.97f) else slideInVertically(spring(dampingRatio = 0.9f, stiffness = 300f)) { it / 14 }
+                        val exit = fadeOut(tween(110)) +
+                            if (toArt) slideOutVertically(tween(180)) { it / 20 } else scaleOut(tween(180), targetScale = 0.98f)
+                        (enter togetherWith exit).using(SizeTransform(clip = false))
+                    },
+                    label = "panel",
+                ) { p ->
+                    val s = Shared(this@SharedTransitionLayout, this)
+                    when (p) {
+                        Panel.Art -> Column(Modifier.fillMaxSize()) {
+                            ArtPanel(track, state, s, Modifier.weight(1f))
+                            TitleRow(track, s)
+                        }
+                        Panel.Lyrics -> Column(Modifier.fillMaxSize()) {
+                            CompactHeader(track, s)
+                            LyricsPanel(track, Modifier.weight(1f))
+                        }
+                        Panel.Queue -> Column(Modifier.fillMaxSize()) {
+                            CompactHeader(track, s)
+                            QueuePanel(Modifier.weight(1f))
                         }
                     }
                 }
-                RemoteBanner()
-                Progress()
-                Controls(playButton)
-                Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    ToggleIcon(Icons.Rounded.Lyrics, stringResource(R.string.player_lyrics), panel == Panel.Lyrics) {
-                        panel = if (panel == Panel.Lyrics) Panel.Art else Panel.Lyrics
-                    }
-                    Spacer(Modifier.weight(1f))
-                    PlaybackQuickControls()
-                    Spacer(Modifier.weight(1f))
-                    DevicesButton()
-                    ToggleIcon(Icons.AutoMirrored.Rounded.QueueMusic, stringResource(R.string.player_queue), panel == Panel.Queue) {
-                        panel = if (panel == Panel.Queue) Panel.Art else Panel.Queue
-                    }
+            }
+            RemoteBanner()
+            Progress()
+            Controls()
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                ToggleIcon(Icons.Rounded.Lyrics, stringResource(R.string.player_lyrics), panel == Panel.Lyrics) {
+                    panel = if (panel == Panel.Lyrics) Panel.Art else Panel.Lyrics
+                }
+                Spacer(Modifier.weight(1f))
+                PlaybackQuickControls()
+                Spacer(Modifier.weight(1f))
+                DevicesButton()
+                ToggleIcon(Icons.AutoMirrored.Rounded.QueueMusic, stringResource(R.string.player_queue), panel == Panel.Queue) {
+                    panel = if (panel == Panel.Queue) Panel.Art else Panel.Queue
                 }
             }
         }
@@ -288,8 +258,6 @@ fun FullPlayer(onCollapse: () -> Unit) {
 @Composable
 private fun TopBar(track: Track, state: PlayerState, onCollapse: () -> Unit) {
     val mono = LocalMono.current
-    val radio by mono.container.radio.state.collectAsStateWithLifecycle()
-    val radioLoading by mono.container.radio.loading.collectAsStateWithLifecycle()
     Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = onCollapse) {
             Icon(Icons.Rounded.KeyboardArrowDown, stringResource(R.string.player_close), tint = Color.White, modifier = Modifier.size(30.dp))
@@ -301,23 +269,34 @@ private fun TopBar(track: Track, state: PlayerState, onCollapse: () -> Unit) {
             },
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(stringResource(R.string.player_playing_from), style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.6f))
-            Text(
-                when (state.currentSource) {
-                    QueueSource.Auto -> radio?.name ?: stringResource(R.string.queue_autoplay)
-                    QueueSource.Queue -> stringResource(R.string.player_your_queue)
-                    QueueSource.Context -> state.currentFrom ?: track.albumTitle ?: track.artistLine
-                },
-                style = MaterialTheme.typography.labelLarge,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            if (radioLoading) RadioLoadingLabel()
+            PlayingFromText(track, state)
         }
         IconButton(onClick = { mono.showTrackMenu(track) }) {
             Icon(Icons.Rounded.MoreHoriz, stringResource(R.string.action_more), tint = Color.White)
         }
     }
+}
+
+@Composable
+internal fun PlayingFrom(track: Track, state: PlayerState, modifier: Modifier = Modifier) = Column(modifier) { PlayingFromText(track, state) }
+
+@Composable
+private fun PlayingFromText(track: Track, state: PlayerState) {
+    val mono = LocalMono.current
+    val radio by mono.container.radio.state.collectAsStateWithLifecycle()
+    val radioLoading by mono.container.radio.loading.collectAsStateWithLifecycle()
+    Text(stringResource(R.string.player_playing_from), style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.6f))
+    Text(
+        when (state.currentSource) {
+            QueueSource.Auto -> radio?.name ?: stringResource(R.string.queue_autoplay)
+            QueueSource.Queue -> stringResource(R.string.player_your_queue)
+            QueueSource.Context -> state.currentFrom ?: track.albumTitle ?: track.artistLine
+        },
+        style = MaterialTheme.typography.labelLarge,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+    )
+    if (radioLoading) RadioLoadingLabel()
 }
 
 @Composable
@@ -419,7 +398,7 @@ private fun ArtPanel(track: Track, state: PlayerState, s: Shared, modifier: Modi
 }
 
 private val artRadius get() = MonoStyle.playerArtRadius(10.dp)
-private val artShape get() = RoundedCornerShape(artRadius)
+internal val artShape get() = RoundedCornerShape(artRadius)
 
 private fun Modifier.scaledSquare(scale: State<Float>): Modifier = layout { measurable, constraints ->
     val full = minOf(constraints.maxWidth, constraints.maxHeight)
@@ -481,7 +460,7 @@ private fun TitleRow(track: Track, s: Shared) {
 }
 
 @Composable
-private fun LikeButton(track: Track, modifier: Modifier = Modifier) {
+internal fun LikeButton(track: Track, modifier: Modifier = Modifier) {
     val mono = LocalMono.current
     val lib by mono.library.state.collectAsStateWithLifecycle()
     val liked = track.id in lib.likedIds
@@ -497,7 +476,7 @@ private fun LikeButton(track: Track, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun Progress() {
+internal fun Progress(modifier: Modifier = Modifier.padding(horizontal = 28.dp, vertical = 4.dp)) {
     val mono = LocalMono.current
     val state by mono.player.state.collectAsStateWithLifecycle()
     val position by mono.player.position.collectAsStateWithLifecycle(mono.player.positionNow())
@@ -507,7 +486,7 @@ private fun Progress() {
         buffered = buffered,
         duration = state.durationMs,
         onSeek = mono.player::seekTo,
-        modifier = Modifier.padding(horizontal = 28.dp, vertical = 4.dp),
+        modifier = modifier,
     ) {
         state.current?.let { t ->
             val downloads by mono.downloads.state.collectAsStateWithLifecycle()
@@ -655,7 +634,7 @@ private fun probeRows(p: StreamProbe, excluded: Int, res: Resources): List<Pair<
 }
 
 @Composable
-private fun Controls(playButton: FocusRequester) {
+internal fun Controls(playButton: FocusRequester? = null) {
     val mono = LocalMono.current
     val state by mono.player.state.collectAsStateWithLifecycle()
     val local = !state.isRemote
@@ -669,23 +648,25 @@ private fun Controls(playButton: FocusRequester) {
             Icon(Icons.Rounded.SkipPrevious, stringResource(R.string.player_previous), tint = Color.White, modifier = Modifier.size(40.dp))
         }
         val press = remember { MutableInteractionSource() }
+        var focused by remember { mutableStateOf(false) }
         val pressed by press.collectIsPressedAsState()
         val squish = animateFloatAsState(if (pressed) 0.9f else 1f, spring(dampingRatio = 0.55f, stiffness = 600f), label = "sq")
         val loading = animateFloatAsState(if (state.buffering && state.playWhenReady) 1f else 0f, tween(250), label = "ld")
         Box(
-            Modifier.size(76.dp).focusRequester(playButton)
+            Modifier.size(if (LocalTv.current) 64.dp else 76.dp).then(if (playButton != null) Modifier.focusRequester(playButton) else Modifier)
+                .onFocusChanged { focused = it.isFocused }
                 .graphicsLayer {
                     scaleX = squish.value
                     scaleY = squish.value
                 }
-                .clip(CircleShape).background(Color.White)
-                .tvFocusOutline().clickable(press, null, onClick = mono.player::toggle),
+                .focusRing(focused, CircleShape).clip(CircleShape).background(Color.White)
+                .clickable(press, null, onClick = mono.player::toggle),
             contentAlignment = Alignment.Center,
         ) {
             if (loading.value > 0f) CircularProgressIndicator(
                 color = Color.Black.copy(alpha = 0.25f),
                 strokeWidth = 3.dp,
-                modifier = Modifier.size(70.dp).graphicsLayer { alpha = loading.value },
+                modifier = Modifier.matchParentSize().padding(3.dp).graphicsLayer { alpha = loading.value },
             )
             PlayPauseIcon(state.playWhenReady, Color.Black, Modifier.size(38.dp))
         }
@@ -712,7 +693,7 @@ private fun Controls(playButton: FocusRequester) {
 }
 
 @Composable
-private fun ToggleIcon(icon: ImageVector, label: String, active: Boolean, enabled: Boolean = true, onClick: () -> Unit) {
+internal fun ToggleIcon(icon: ImageVector, label: String, active: Boolean, enabled: Boolean = true, onClick: () -> Unit) {
     Box(contentAlignment = Alignment.Center) {
         IconButton(onClick = onClick, enabled = enabled) {
             Icon(icon, label, tint = if (!enabled) Color.White.copy(alpha = 0.2f) else if (active) Color.White else Color.White.copy(alpha = 0.55f), modifier = Modifier.size(24.dp))

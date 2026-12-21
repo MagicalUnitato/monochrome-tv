@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.search
 
+import st.monochrome.app.ui.components.FilterChip
 import st.monochrome.app.ui.components.ArtistCard
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -84,7 +85,6 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
@@ -95,7 +95,6 @@ import st.monochrome.app.data.CatalogApi
 import st.monochrome.app.data.CatalogPlaylist
 import st.monochrome.app.data.Pages
 import st.monochrome.app.data.SearchResults
-import st.monochrome.app.data.Track
 import st.monochrome.app.data.artistLine
 import st.monochrome.app.data.isEmpty
 import st.monochrome.app.data.year
@@ -217,10 +216,18 @@ fun SearchScreen(initialQuery: String?, contentPadding: PaddingValues) {
     val completed by vm.completedQuery.collectAsStateWithLifecycle()
     val resultFocus = remember { FocusRequester() }
     val submit = rememberSearchSubmit(query, completed, resultFocus)
+    val tv = LocalTv.current
+    val keys = remember { FocusRequester() }
+    var picked by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(query) {
+        if (query.isNotEmpty() && query == picked) submit()
+        picked = null
+    }
 
     LaunchedEffect(initialQuery) {
         if (!initialQuery.isNullOrBlank()) vm.query.value = initialQuery
-        else if (vm.query.value.isEmpty()) focus.requestFocus()
+        else if (!tv && vm.query.value.isEmpty()) focus.requestFocus()
     }
 
     LaunchedEffect(query) {
@@ -244,66 +251,50 @@ fun SearchScreen(initialQuery: String?, contentPadding: PaddingValues) {
     var fieldRect by remember { mutableStateOf(Rect.Zero) }
     var rootOffset by remember { mutableStateOf(Offset.Zero) }
 
-    Column(
-        Modifier.fillMaxSize()
-            .onGloballyPositioned { rootOffset = it.positionInRoot() }
-            .pointerInput(Unit) {
-                awaitEachGesture {
-                    val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-                    val p = down.position + rootOffset
-                    if (!fieldRect.contains(p)) focusManager.clearFocus()
-                }
-            },
-    ) {
-        Column(Modifier.statusBarsPadding().padding(start = 16.dp, end = 16.dp, top = 16.dp)) {
-            Text(headingCase(stringResource(R.string.search_title)), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.padding(start = 4.dp, bottom = 14.dp))
-            Row(
-                Modifier.fillMaxWidth().height(50.dp).onGloballyPositioned { fieldRect = it.boundsInRoot() }.clip(RoundedCornerShape(12.dp)).background(Mono.Elevated).padding(start = 14.dp, end = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(Icons.Rounded.Search, null, tint = Mono.Muted)
-                Spacer(Modifier.width(10.dp))
-                Box(Modifier.weight(1f)) {
-                    if (query.isEmpty()) Text(stringResource(R.string.home_search_placeholder), color = Mono.Faint, style = MaterialTheme.typography.bodyLarge)
-                    BasicTextField(
-                        value = query,
-                        onValueChange = { if (it.length > query.length + 1 && mono.container.menu.open(it)) vm.query.value = "" else vm.query.value = it },
-                        singleLine = true,
-                        textStyle = MaterialTheme.typography.bodyLarge.copy(color = Mono.Text),
-                        cursorBrush = SolidColor(Mono.Text),
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                        keyboardActions = KeyboardActions(onSearch = { commit(); submit() }),
-                        modifier = Modifier.fillMaxWidth().tvFocusOutline().focusRequester(focus).onFocusChanged { focused = it.isFocused },
-                    )
-                }
-                if (query.isNotEmpty()) IconButton(onClick = { vm.query.value = ""; focus.requestFocus() }) {
-                    Icon(Icons.Rounded.Close, stringResource(R.string.action_clear), tint = Mono.Muted)
-                }
+    val edit = { it: String -> if (it.length > query.length + 1 && mono.container.menu.open(it)) vm.query.value = "" else vm.query.value = it }
+    val field: @Composable () -> Unit = {
+        Row(
+            Modifier.fillMaxWidth().height(50.dp).onGloballyPositioned { fieldRect = it.boundsInRoot() }.clip(RoundedCornerShape(12.dp)).background(Mono.Elevated).tvFocusOutline(12.dp).padding(start = 14.dp, end = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Icons.Rounded.Search, null, tint = Mono.Muted)
+            Spacer(Modifier.width(10.dp))
+            Box(Modifier.weight(1f)) {
+                if (query.isEmpty()) Text(stringResource(R.string.home_search_placeholder), color = Mono.Faint, style = MaterialTheme.typography.bodyLarge)
+                BasicTextField(
+                    value = query,
+                    onValueChange = edit,
+                    singleLine = true,
+                    textStyle = MaterialTheme.typography.bodyLarge.copy(color = Mono.Text),
+                    cursorBrush = SolidColor(Mono.Text),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search, showKeyboardOnFocus = !tv),
+                    keyboardActions = KeyboardActions(onSearch = { commit(); submit() }),
+                    modifier = Modifier.fillMaxWidth().focusRequester(focus).onFocusChanged { focused = it.isFocused },
+                )
             }
-            if (query.isNotBlank()) {
-                LazyRow(
-                    Modifier.padding(top = 12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    items(Filter.entries) { f ->
-                        val selected = f == filter
-                        Text(
-                            stringResource(f.label),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = if (selected) Mono.Black else Mono.Text,
-                            modifier = Modifier.clip(CircleShape)
-                                .background(if (selected) Mono.Text else Mono.Elevated)
-                                .clickable { vm.filter.value = f }
-                                .padding(horizontal = 16.dp, vertical = 8.dp),
-                        )
-                    }
-                }
+            if (query.isNotEmpty() && !tv) IconButton(onClick = { vm.query.value = ""; focus.requestFocus() }) {
+                Icon(Icons.Rounded.Close, stringResource(R.string.action_clear), tint = Mono.Muted)
             }
         }
-
-        Box(Modifier.weight(1f).focusRequester(resultFocus).focusGroup()) {
+    }
+    val filters: @Composable () -> Unit = {
+        if (query.isNotBlank()) LazyRow(
+            Modifier.padding(top = if (tv) 0.dp else 12.dp),
+            contentPadding = PaddingValues(if (tv) 20.dp else 0.dp, if (tv) 6.dp else 0.dp),
+            horizontalArrangement = Arrangement.spacedBy(if (tv) 12.dp else 8.dp),
+        ) {
+            items(Filter.entries) { f -> FilterChip(stringResource(f.label), f == filter) { vm.filter.value = f } }
+        }
+    }
+    val body: @Composable () -> Unit = {
+        Box(Modifier.fillMaxSize().focusRequester(resultFocus).focusGroup()) {
             when (val r = results) {
-                null -> Column(Modifier.fillMaxSize()) {
+                null -> if (tv) TvBrowse(lib.searches, contentPadding) {
+                    // The picked chip disappears; without this its focus falls into the field and opens the keyboard.
+                    keys.requestFocus()
+                    picked = it
+                    vm.query.value = it
+                } else Column(Modifier.fillMaxSize()) {
                     PodcastsEntry { focusManager.clearFocus(); mono.navigate(PodcastsRoute) }
                     Box(Modifier.weight(1f)) {
                         RecentSearches(lib.searches, contentPadding, onPick = { vm.query.value = it }, onRemove = mono.library::removeSearch, onClear = mono.library::clearSearches)
@@ -320,6 +311,33 @@ fun SearchScreen(initialQuery: String?, contentPadding: PaddingValues) {
                 }
             }
         }
+    }
+
+    if (tv) return TvSearch(field, query, edit, keys) {
+        Column {
+            filters()
+            Box(Modifier.weight(1f)) { body() }
+        }
+    }
+
+    Column(
+        Modifier.fillMaxSize()
+            .onGloballyPositioned { rootOffset = it.positionInRoot() }
+            .pointerInput(Unit) {
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                    val p = down.position + rootOffset
+                    if (!fieldRect.contains(p)) focusManager.clearFocus()
+                }
+            },
+    ) {
+        Column(Modifier.statusBarsPadding().padding(start = 16.dp, end = 16.dp, top = 16.dp)) {
+            Text(headingCase(stringResource(R.string.search_title)), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.padding(start = 4.dp, bottom = 14.dp))
+            field()
+            filters()
+        }
+
+        Box(Modifier.weight(1f)) { body() }
     }
 }
 
@@ -375,6 +393,10 @@ private fun RecentSearches(
 }
 
 @Composable
+private fun GridHeader(@StringRes title: Int) =
+    Text(headingCase(stringResource(title)), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 14.dp))
+
+@Composable
 internal fun Results(
     r: SearchResults,
     playlists: List<CatalogPlaylist>,
@@ -403,37 +425,37 @@ internal fun Results(
         val all = filter == Filter.All
         LazyVerticalGrid(
             columns = GridCells.Fixed(4),
-            modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp),
-            contentPadding = contentPadding,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 20.dp, end = 28.dp, top = 8.dp, bottom = contentPadding.calculateBottomPadding() + 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(20.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             if (all) r.top?.let { top ->
                 item(span = { GridItemSpan(maxLineSpan) }) { TopResultCard(top, commit) }
             }
             if ((all || filter == Filter.Songs) && r.tracks.isNotEmpty()) {
-                if (all) item(span = { GridItemSpan(maxLineSpan) }) { SectionHeader(stringResource(R.string.search_songs)) }
+                if (all) item(span = { GridItemSpan(maxLineSpan) }) { GridHeader(R.string.search_songs) }
                 val tracks = if (all) r.tracks.take(6) else r.tracks
                 items(tracks.size, key = { "track:" + tracks[it].id }, span = { GridItemSpan(2) }) { i ->
                     TrackRow(tracks[i], onClick = { commit(); mono.player.play(r.tracks, i, from = source) })
                 }
             }
             if ((all || filter == Filter.Artists) && r.artists.isNotEmpty()) {
-                if (all) item(span = { GridItemSpan(maxLineSpan) }) { SectionHeader(stringResource(R.string.search_artists)) }
+                if (all) item(span = { GridItemSpan(maxLineSpan) }) { GridHeader(R.string.search_artists) }
                 items(r.artists.size, key = { "artist:" + r.artists[it].id }) { i ->
                     val artist = r.artists[i]
                     ArtistCard(artist, { commit(); mono.open(artist) }, Modifier.fillMaxWidth())
                 }
             }
             if ((all || filter == Filter.Albums) && r.albums.isNotEmpty()) {
-                if (all) item(span = { GridItemSpan(maxLineSpan) }) { SectionHeader(stringResource(R.string.search_albums)) }
+                if (all) item(span = { GridItemSpan(maxLineSpan) }) { GridHeader(R.string.search_albums) }
                 items(r.albums.size, key = { "album:" + r.albums[it].id }) { i ->
                     val album = r.albums[i]
                     AlbumCard(album, { commit(); mono.open(album) }, Modifier.fillMaxWidth())
                 }
             }
             if ((all || filter == Filter.Playlists) && playlists.isNotEmpty()) {
-                if (all) item(span = { GridItemSpan(maxLineSpan) }) { SectionHeader(stringResource(R.string.search_playlists)) }
+                if (all) item(span = { GridItemSpan(maxLineSpan) }) { GridHeader(R.string.search_playlists) }
                 items(playlists.size, key = { "playlist:" + playlists[it].id }) { i ->
                     val p = playlists[i]
                     MediaCard(p.title, playlistSubtitle(p), p.artwork, {
@@ -554,7 +576,7 @@ private fun TopResultCard(top: TopResult, commit: () -> Unit) {
             is TopResult.OfTrack -> mono.player.play(listOf(top.track), from = source)
         }
     }
-    Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp)) {
+    Column(if (LocalTv.current) Modifier else Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp)) {
         Text(headingCase(stringResource(R.string.search_top_result)), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(start = 4.dp, bottom = 12.dp))
         Row(
             Modifier.fillMaxWidth().tvAnchor().clip(RoundedCornerShape(14.dp)).background(Mono.Raised).clickable(onClick = onClick).padding(16.dp),

@@ -1,8 +1,11 @@
 package st.monochrome.app.ui
 
-import androidx.compose.material3.LocalRippleThemeConfiguration
-import androidx.compose.material3.RippleDefaults
-import androidx.compose.material3.LocalRippleConfiguration
+import st.monochrome.app.data.PlaybackSession.Challenge
+import st.monochrome.app.ui.player.TvPlayer
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Podcasts
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.compose.runtime.mutableIntStateOf
 import android.Manifest
 import android.app.Activity
 import android.content.pm.PackageManager
@@ -26,7 +29,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -54,7 +56,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.runtime.mutableStateOf
@@ -152,6 +153,16 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
         }
     }
     LaunchedEffect(playerState.active) { if (!playerState.active) expanded = false }
+    val packages = LocalContext.current.packageManager
+    val tv = remember { packages.hasSystemFeature(PackageManager.FEATURE_LEANBACK) }
+    var returns by remember { mutableIntStateOf(0) }
+    if (tv) {
+        // No mini player on TV: picking a track opens the full one, as on other TV music apps.
+        LaunchedEffect(player) { player.started.collect { expanded = true } }
+        val challenge by container.session.challenge.collectAsStateWithLifecycle()
+        val asking = challenge == Challenge.Interactive || challenge == Challenge.Failed
+        LaunchedEffect(asking, expanded) { if (!asking && !expanded) returns++ }
+    }
     val view = LocalView.current
     val lightBars = Appearance.colors.light && !(expanded && playerState.active)
     LaunchedEffect(lightBars) {
@@ -186,6 +197,15 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
             launchSingleTop = true
             restoreState = true
         }
+    }
+
+    // Back can leave a tab without selectTab, so follow the page that is really open.
+    val here by nav.currentBackStackEntryAsState()
+    LaunchedEffect(here) {
+        val at = here?.destination ?: return@LaunchedEffect
+        if (at.hasRoute<HomeRoute>()) tab = Tab.Home
+        else if (at.hasRoute<LibraryRoute>()) tab = Tab.Library
+        else if (at.hasRoute<SearchRoute>()) tab = Tab.Search
     }
 
     val context = LocalContext.current
@@ -276,21 +296,17 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
     }
 
     val navInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-    val tv = remember { context.packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) }
-    val rail = if (tv) 88.dp else 0.dp
+    val rail = if (tv) TvRailWidth else 0.dp
     val bottomPad = navInset + (if (tv) 0.dp else 64.dp) + if (playerState.active) 76.dp else 24.dp
-    val contentPadding = PaddingValues(bottom = if (tv) 12.dp else bottomPad)
+    val contentPadding = PaddingValues(bottom = if (tv) 27.dp else bottomPad)
     var dockHeight by remember { mutableStateOf(0) }
     val dockPadding = with(LocalDensity.current) { dockHeight.toDp() }
 
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    CompositionLocalProvider(
+    TvTheme(tv) { CompositionLocalProvider(
         LocalMono provides actions,
         LocalAccent provides accent,
-        LocalTv provides tv,
-        LocalRippleThemeConfiguration provides if (tv) RippleDefaults.InsetFocusRingThemeConfiguration else LocalRippleThemeConfiguration.current,
-        LocalRippleConfiguration provides if (tv) TvRipple else LocalRippleConfiguration.current,
-        LocalBringIntoViewSpec provides if (tv) TvScrollSpec else LocalBringIntoViewSpec.current,
+        LocalTvReturn provides returns,
     ) {
         Box(Modifier.fillMaxSize().background(Mono.Black)) {
             NavHost(
@@ -327,8 +343,6 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
                 page<PodcastShowRoute> { PodcastShowScreen(it.toRoute<PodcastShowRoute>().id, contentPadding) }
             }
 
-            if (tv) SideRail(tab, ::selectTab, Modifier.align(Alignment.CenterStart).width(rail))
-
             Column(
                 Modifier.align(Alignment.BottomCenter).padding(start = rail).fillMaxWidth()
                     .then(if (tv) Modifier.onSizeChanged { dockHeight = it.height } else Modifier),
@@ -337,19 +351,35 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
                 UpdateHost(Modifier.padding(bottom = 10.dp))
                 ExportHost(Modifier.align(Alignment.CenterHorizontally).padding(bottom = 10.dp))
                 OfflineBanner(Modifier.align(Alignment.CenterHorizontally).padding(bottom = 10.dp))
-                Column(Modifier.fillMaxWidth()) {
+                if (!tv) Column(Modifier.fillMaxWidth()) {
                     Box(
                         Modifier.fillMaxWidth().background(
                             Brush.verticalGradient(listOf(Color.Transparent, Mono.Black.copy(alpha = 0.85f))),
                         ),
                     ) {
                         if (playerState.active) CompositionLocalProvider(LocalContentColor provides Color.White) { MiniPlayer(onExpand = { expanded = true }, modifier = Modifier.padding(top = 8.dp)) }
-                        else if (!tv) Spacer(Modifier.fillMaxWidth().height(24.dp))
+                        else Spacer(Modifier.fillMaxWidth().height(24.dp))
                     }
-                    if (!tv) Box(Modifier.fillMaxWidth().background(Mono.Black).navigationBarsPadding()) {
+                    Box(Modifier.fillMaxWidth().background(Mono.Black).navigationBarsPadding()) {
                         BottomBar(tab, ::selectTab)
                     }
                 }
+            }
+
+            if (tv) {
+                val podcasts = here?.destination?.hasRoute<PodcastsRoute>() == true
+                val inPodcasts = podcasts || here?.destination?.hasRoute<PodcastShowRoute>() == true
+                val settings = here?.destination?.hasRoute<SettingsRoute>() == true
+                val inSettings = settings || here?.destination?.run { hasRoute<LoginRoute>() || hasRoute<AccountRoute>() } == true
+                // Picking the page that is already open just steps back into it.
+                TvRail(
+                    Tab.entries.map { t ->
+                        val on = t == tab && !inPodcasts && !inSettings
+                        RailItem(stringResource(t.label), if (on) t.selectedIcon else t.icon, on) { selectTab(t); if (on) returns++ }
+                    } + RailItem(stringResource(R.string.podcasts_title), Icons.Rounded.Podcasts, inPodcasts) { if (podcasts) returns++ else nav.navigate(PodcastsRoute) { launchSingleTop = true } },
+                    RailItem(stringResource(R.string.settings_title), Icons.Rounded.Settings, inSettings) { if (settings) returns++ else actions.openSettings() },
+                    onPlayer = { expanded = true },
+                )
             }
 
             // Temporary messages float above the dock without resizing the list.
@@ -370,20 +400,22 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
                 enter = slideInVertically(tween(320)) { it } + fadeIn(tween(200)),
                 exit = slideOutVertically(tween(280)) { it } + fadeOut(tween(280)),
             ) {
-                CompositionLocalProvider(LocalContentColor provides Color.White) { FullPlayer(onCollapse = { expanded = false }) }
+                CompositionLocalProvider(LocalContentColor provides Color.White) {
+                    if (tv) TvPlayer(expanded, onCollapse = { expanded = false }) else FullPlayer(onCollapse = { expanded = false })
+                }
             }
 
             ChallengeHost(
                 container.session,
                 onRetried = { player.toggle() },
-                modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth()
-                    .padding(bottom = if (expanded) navInset + 140.dp else bottomPad + 8.dp),
+                modifier = if (tv) Modifier.align(Alignment.Center).width(440.dp)
+                else Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(bottom = if (expanded) navInset + 140.dp else bottomPad + 8.dp),
             )
 
             menuTrack?.let { TrackMenuSheet(it) { menuTrack = null } }
             addTracks?.let { AddToPlaylistSheet(it) { addTracks = null } }
         }
-    }
+    } }
 }
 
 @Composable
@@ -398,16 +430,6 @@ private fun BottomBar(current: Tab, onSelect: (Tab) -> Unit) {
                     indication = null,
                 ) { onSelect(t) },
             )
-        }
-    }
-}
-
-// TV: tabs down the start edge; default indication so the remote's focus is visible.
-@Composable
-private fun SideRail(current: Tab, onSelect: (Tab) -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier.fillMaxHeight().background(Mono.Black).tvFocusGroup(), verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center) {
-        Tab.entries.forEach { t ->
-            TabItem(t, t == current, Modifier.fillMaxWidth().height(72.dp).clickable { onSelect(t) })
         }
     }
 }

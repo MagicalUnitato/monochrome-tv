@@ -1,5 +1,12 @@
 package st.monochrome.app.ui.home
 
+import androidx.compose.foundation.lazy.itemsIndexed
+import st.monochrome.app.data.artistLine
+import st.monochrome.app.ui.components.PillButton
+import st.monochrome.app.ui.components.FilterChip
+import st.monochrome.app.ui.components.CardShelf
+import st.monochrome.app.ui.focusSurface
+import st.monochrome.app.ui.LocalTv
 import st.monochrome.app.ui.tvShelf
 import st.monochrome.app.ui.tvAnchor
 import st.monochrome.app.ui.theme.headingCase
@@ -82,19 +89,63 @@ import st.monochrome.app.R
 
 private data class Shortcut(val title: String, val artwork: String?, val icon: ImageVector?, val brush: Brush?, val onClick: () -> Unit)
 
-private data class JumpItem(val key: String, val title: String, val subtitle: String, val artwork: String?, val circle: Boolean, val onClick: () -> Unit)
+internal val LikedBrush = Brush.linearGradient(listOf(Color(0xFF3A3A3A), Color(0xFF8A8A8A)))
+
+internal data class JumpItem(val key: String, val title: String, val subtitle: String, val artwork: String?, val circle: Boolean, val onClick: () -> Unit)
 
 @Composable
-private fun greeting(): String = when (Calendar.getInstance().get(Calendar.HOUR_OF_DAY)) {
+internal fun greeting(): String = when (Calendar.getInstance().get(Calendar.HOUR_OF_DAY)) {
     in 5..11 -> stringResource(R.string.home_greeting_morning)
     in 12..17 -> stringResource(R.string.home_greeting_afternoon)
     else -> stringResource(R.string.home_greeting_evening)
+}
+
+@Composable
+internal fun rememberJumpItems(): List<JumpItem> {
+    val mono = LocalMono.current
+    val lib by mono.library.state.collectAsStateWithLifecycle()
+    val lists by mono.playlists.state.collectAsStateWithLifecycle()
+    val albumLabel = stringResource(R.string.home_kind_album)
+    val artistLabel = stringResource(R.string.home_kind_artist)
+    val mixLabel = stringResource(R.string.home_kind_mix)
+    val playlistLabel = stringResource(R.string.home_kind_playlist)
+    val res = LocalResources.current
+    return remember(lib.recents, lists.playlists, albumLabel, res) {
+        val fromRecents = lib.recents.map { r ->
+            val own = if (r.kind == "playlist") lists.byId(r.id) else null
+            JumpItem(
+                key = r.kind + ":" + r.id,
+                title = own?.name ?: if (r.kind == "mix") res.savedMixTitle(r.id, r.title) else r.title,
+                subtitle = when (r.kind) {
+                    "album" -> r.subtitle.ifBlank { albumLabel }
+                    "artist" -> artistLabel
+                    "mix" -> mixLabel
+                    else -> playlistLabel
+                },
+                artwork = own?.let { it.cover ?: it.images.firstOrNull() } ?: r.artwork,
+                circle = r.kind == "artist",
+            ) {
+                when (r.kind) {
+                    "album" -> mono.openAlbum(r.id)
+                    "artist" -> mono.openArtist(r.id)
+                    "mix" -> mono.openMix(r.id)
+                    else -> mono.openPlaylist(r.id)
+                }
+            }
+        }
+        val seen = fromRecents.mapTo(HashSet()) { it.key }
+        val extra = lists.playlists.sortedByDescending { it.updatedAt }.filter { "playlist:${it.id}" !in seen }.map { p ->
+            JumpItem("playlist:${p.id}", p.name, playlistLabel, p.cover ?: p.images.firstOrNull(), false) { mono.openPlaylist(p.id) }
+        }
+        (fromRecents + extra).take(12)
+    }
 }
 
 private val SongRowHeight = 62.dp
 
 @Composable
 fun HomeScreen(contentPadding: PaddingValues) {
+    if (LocalTv.current) return TvHomeScreen(contentPadding)
     val mono = LocalMono.current
     val feed = mono.container.home
     val lib by mono.library.state.collectAsStateWithLifecycle()
@@ -129,13 +180,9 @@ fun HomeScreen(contentPadding: PaddingValues) {
         lib.history.map { it.track }.filter { it.albumId != null }.distinctBy { it.albumId }.take(6)
     }
     val likedSongsLabel = stringResource(R.string.home_liked_songs)
-    val albumLabel = stringResource(R.string.home_kind_album)
-    val artistLabel = stringResource(R.string.home_kind_artist)
-    val mixLabel = stringResource(R.string.home_kind_mix)
-    val playlistLabel = stringResource(R.string.home_kind_playlist)
     val shortcuts = buildList {
         if (lib.liked.isNotEmpty()) add(
-            Shortcut(likedSongsLabel, null, Icons.Rounded.Favorite, Brush.linearGradient(listOf(Color(0xFF3A3A3A), Color(0xFF8A8A8A)))) {
+            Shortcut(likedSongsLabel, null, Icons.Rounded.Favorite, LikedBrush) {
                 mono.openCollection("liked")
             },
         )
@@ -143,36 +190,7 @@ fun HomeScreen(contentPadding: PaddingValues) {
             add(Shortcut(t.albumTitle ?: t.title, t.artwork, null, null) { mono.openAlbumOf(t) })
         }
     }
-    val res = LocalResources.current
-    val jump = remember(lib.recents, lists.playlists, albumLabel, res) {
-        val fromRecents = lib.recents.map { r ->
-            val own = if (r.kind == "playlist") lists.byId(r.id) else null
-            JumpItem(
-                key = r.kind + ":" + r.id,
-                title = own?.name ?: if (r.kind == "mix") res.savedMixTitle(r.id, r.title) else r.title,
-                subtitle = when (r.kind) {
-                    "album" -> r.subtitle.ifBlank { albumLabel }
-                    "artist" -> artistLabel
-                    "mix" -> mixLabel
-                    else -> playlistLabel
-                },
-                artwork = own?.let { it.cover ?: it.images.firstOrNull() } ?: r.artwork,
-                circle = r.kind == "artist",
-            ) {
-                when (r.kind) {
-                    "album" -> mono.openAlbum(r.id)
-                    "artist" -> mono.openArtist(r.id)
-                    "mix" -> mono.openMix(r.id)
-                    else -> mono.openPlaylist(r.id)
-                }
-            }
-        }
-        val seen = fromRecents.mapTo(HashSet()) { it.key }
-        val extra = lists.playlists.sortedByDescending { it.updatedAt }.filter { "playlist:${it.id}" !in seen }.map { p ->
-            JumpItem("playlist:${p.id}", p.name, playlistLabel, p.cover ?: p.images.firstOrNull(), false) { mono.openPlaylist(p.id) }
-        }
-        (fromRecents + extra).take(12)
-    }
+    val jump = rememberJumpItems()
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = contentPadding) {
         item(key = "header") {
@@ -187,10 +205,10 @@ fun HomeScreen(contentPadding: PaddingValues) {
         }
         item(key = "tabs") {
             Row(Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Chip(stringResource(R.string.home_tab_home), tab == 0) { tab = 0 }
-                Chip(stringResource(R.string.home_tab_explore), tab == 1) { tab = 1 }
-                if (showPicks) Chip(stringResource(R.string.home_tab_editors_picks), tab == 2) { tab = 2 }
-                Chip(stringResource(R.string.podcasts_title), false) { mono.navigate(PodcastsRoute) }
+                FilterChip(stringResource(R.string.home_tab_home), tab == 0) { tab = 0 }
+                FilterChip(stringResource(R.string.home_tab_explore), tab == 1) { tab = 1 }
+                if (showPicks) FilterChip(stringResource(R.string.home_tab_editors_picks), tab == 2) { tab = 2 }
+                FilterChip(stringResource(R.string.podcasts_title), false) { mono.navigate(PodcastsRoute) }
             }
         }
 
@@ -270,8 +288,8 @@ private fun LazyListScope.exploreContent(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.padding(top = 4.dp),
         ) {
-            item(key = 0) { Chip(stringResource(R.string.home_genre_all), selected == 0) { onSelect(0) } }
-            items(genres, key = { it.first }) { (id, name) -> Chip(name, selected == id) { onSelect(id) } }
+            item(key = 0) { FilterChip(stringResource(R.string.home_genre_all), selected == 0) { onSelect(0) } }
+            items(genres, key = { it.first }) { (id, name) -> FilterChip(name, selected == id) { onSelect(id) } }
         }
     }
     item(key = "newHeader") { ShelfHeader(stringResource(R.string.home_new_noteworthy)) }
@@ -304,7 +322,11 @@ internal fun ShelfHeader(
 }
 
 @Composable
-internal fun Placeholder(text: String) {
+internal fun Placeholder(text: String, onRetry: (() -> Unit)? = null) {
+    if (onRetry != null && LocalTv.current) return Row(Modifier.padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(text, style = MaterialTheme.typography.bodyMedium, color = Mono.Muted, modifier = Modifier.padding(end = 20.dp))
+        PillButton(stringResource(R.string.action_retry), icon = Icons.Rounded.Refresh, onClick = onRetry)
+    }
     Text(
         text,
         style = MaterialTheme.typography.bodyMedium,
@@ -313,9 +335,35 @@ internal fun Placeholder(text: String) {
     )
 }
 
+// Last tile of a TV row, where a phone has an icon beside the title.
 @Composable
-internal fun SongsShelf(shelf: Shelf<Track>, empty: String, failed: String, from: String) {
+internal fun ShelfAction(icon: ImageVector, label: String, onClick: () -> Unit) {
+    Box(Modifier.size(MonoStyle.card(150.dp)), contentAlignment = Alignment.Center) {
+        Box(Modifier.focusSurface(CircleShape, Mono.Elevated, onClick = onClick).size(64.dp), contentAlignment = Alignment.Center) {
+            Icon(icon, label, tint = Mono.Text)
+        }
+    }
+}
+
+private fun LazyListScope.refreshTile(onRefresh: (() -> Unit)?) {
+    if (onRefresh != null) item(key = "refresh") {
+        if (LocalTv.current) ShelfAction(Icons.Rounded.Refresh, stringResource(R.string.home_refresh), onRefresh)
+    }
+}
+
+@Composable
+internal fun SongsShelf(shelf: Shelf<Track>, empty: String, failed: String, from: String, onRefresh: (() -> Unit)? = null) {
     val mono = LocalMono.current
+    if (LocalTv.current) return when {
+        shelf.pending() -> CardSkeletons(150.dp, false)
+        shelf.items.isEmpty() -> Placeholder(if (shelf.failed) failed else empty, onRefresh)
+        else -> CardShelf {
+            itemsIndexed(shelf.items, key = { _, t -> t.id }) { i, t ->
+                MediaCard(t.title, t.artistLine, t.artwork, { mono.player.play(shelf.items, i, from = from) }, onLongClick = { mono.showTrackMenu(t) })
+            }
+            refreshTile(onRefresh)
+        }
+    }
     val height = SongRowHeight * 4
     when {
         shelf.pending() -> Column(Modifier.padding(horizontal = 20.dp)) {
@@ -344,25 +392,27 @@ internal fun SongsShelf(shelf: Shelf<Track>, empty: String, failed: String, from
 }
 
 @Composable
-internal fun AlbumsShelf(shelf: Shelf<Album>, empty: String, failed: String) {
+internal fun AlbumsShelf(shelf: Shelf<Album>, empty: String, failed: String, onRefresh: (() -> Unit)? = null) {
     val mono = LocalMono.current
     when {
         shelf.pending() -> CardSkeletons(150.dp, false)
-        shelf.items.isEmpty() -> Placeholder(if (shelf.failed) failed else empty)
-        else -> LazyRow(modifier = Modifier.tvShelf(), contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        shelf.items.isEmpty() -> Placeholder(if (shelf.failed) failed else empty, onRefresh)
+        else -> CardShelf {
             items(shelf.items, key = { it.id }) { a -> AlbumCard(a, onClick = { mono.open(a) }) }
+            refreshTile(onRefresh)
         }
     }
 }
 
 @Composable
-private fun ArtistsShelf(shelf: Shelf<Artist>, empty: String, failed: String) {
+internal fun ArtistsShelf(shelf: Shelf<Artist>, empty: String, failed: String, onRefresh: (() -> Unit)? = null) {
     val mono = LocalMono.current
     when {
         shelf.pending() -> CardSkeletons(130.dp, true)
-        shelf.items.isEmpty() -> Placeholder(if (shelf.failed) failed else empty)
-        else -> LazyRow(modifier = Modifier.tvShelf(), contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        shelf.items.isEmpty() -> Placeholder(if (shelf.failed) failed else empty, onRefresh)
+        else -> CardShelf {
             items(shelf.items, key = { it.id }) { a -> ArtistCard(a, onClick = { mono.open(a) }) }
+            refreshTile(onRefresh)
         }
     }
 }
@@ -370,7 +420,7 @@ private fun ArtistsShelf(shelf: Shelf<Artist>, empty: String, failed: String) {
 @Composable
 private fun CardSkeletons(width: Dp, circle: Boolean) {
     Row(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-        repeat(3) {
+        repeat(if (LocalTv.current) 6 else 3) {
             Column(Modifier.width(width), horizontalAlignment = if (circle) Alignment.CenterHorizontally else Alignment.Start) {
                 Box(
                     Modifier.fillMaxWidth().aspectRatio(1f).clip(if (circle) CircleShape else RoundedCornerShape(6.dp)).background(Mono.Raised),
@@ -389,18 +439,6 @@ private fun CardSkeletons(width: Dp, circle: Boolean) {
 @Composable
 private fun Skeleton(modifier: Modifier, radius: Dp) {
     Box(modifier.clip(RoundedCornerShape(radius)).background(Mono.Raised))
-}
-
-@Composable
-private fun Chip(text: String, selected: Boolean, onClick: () -> Unit) {
-    Box(
-        Modifier.clip(CircleShape)
-            .background(if (selected) Mono.Text else Mono.Elevated)
-            .tvAnchor().clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-    ) {
-        Text(text, style = MaterialTheme.typography.labelLarge, color = if (selected) Mono.Black else Mono.Text, maxLines = 1)
-    }
 }
 
 @Composable

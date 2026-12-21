@@ -1,9 +1,21 @@
 package st.monochrome.app.ui.components
 
+import st.monochrome.app.ui.tvLift
+import st.monochrome.app.ui.focusRing
+import st.monochrome.app.ui.LocalTv
+import st.monochrome.app.ui.LocalSpotlight
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.basicMarquee
+import androidx.compose.foundation.LocalIndication
 import st.monochrome.app.ui.tvShelf
-import st.monochrome.app.ui.tvAnchor
 import st.monochrome.app.ui.theme.MonoStyle
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -14,7 +26,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,19 +52,31 @@ fun MediaCard(
     modifier: Modifier = Modifier,
     width: Dp = 150.dp,
     circle: Boolean = false,
+    onLongClick: (() -> Unit)? = null,
+    art: @Composable (Modifier) -> Unit = { Artwork(artwork, it, radius = 6.dp, circle = circle) },
 ) {
+    val tv = LocalTv.current
+    val spotlight = LocalSpotlight.current
+    var focused by remember { mutableStateOf(false) }
+    val lift = if (tv) Modifier.tvLift(focused) {
+        focused = it
+        if (it && artwork != null) spotlight?.value = artwork
+    } else Modifier.clip(MonoStyle.shape(8.dp))
     Column(
-        modifier.width(MonoStyle.card(width)).tvAnchor().clip(MonoStyle.shape(8.dp)).clickable(onClick = onClick).padding(bottom = 4.dp),
+        modifier.width(MonoStyle.card(width)).then(lift)
+            .combinedClickable(null, if (tv) null else LocalIndication.current, onLongClick = onLongClick, onClick = onClick)
+            .padding(bottom = 4.dp),
         horizontalAlignment = if (circle) Alignment.CenterHorizontally else Alignment.Start,
     ) {
-        Artwork(artwork, Modifier.fillMaxWidth().aspectRatio(1f), radius = 6.dp, circle = circle)
+        art(Modifier.focusRing(focused, if (circle) CircleShape else MonoStyle.artShape(8.dp)).fillMaxWidth().aspectRatio(1f))
         Spacer(Modifier.height(MonoStyle.space(10.dp)))
         Text(
             title,
             style = MaterialTheme.typography.titleSmall,
-            maxLines = if (circle) 1 else 2,
+            maxLines = if (circle || tv) 1 else 2,
             overflow = TextOverflow.Ellipsis,
             textAlign = if (circle) TextAlign.Center else TextAlign.Start,
+            modifier = if (focused) Modifier.basicMarquee(iterations = Int.MAX_VALUE, initialDelayMillis = 900) else Modifier,
         )
         if (!subtitle.isNullOrBlank()) {
             Text(
@@ -66,6 +89,17 @@ fun MediaCard(
             )
         }
     }
+}
+
+// One horizontal row of cards. The gap leaves room for the TV focus lift.
+@Composable
+fun CardShelf(content: LazyListScope.() -> Unit) {
+    LazyRow(
+        modifier = Modifier.tvShelf(),
+        contentPadding = PaddingValues(horizontal = 20.dp),
+        horizontalArrangement = Arrangement.spacedBy(if (LocalTv.current) 22.dp else MonoStyle.space(14.dp)),
+        content = content,
+    )
 }
 
 @Composable
@@ -84,14 +118,14 @@ fun ArtistCard(artist: Artist, onClick: () -> Unit, modifier: Modifier = Modifie
 
 @Composable
 fun AlbumRow(albums: List<Album>, onClick: (Album) -> Unit, showArtist: Boolean = true) {
-    LazyRow(modifier = Modifier.tvShelf(), contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(MonoStyle.space(14.dp))) {
+    CardShelf {
         items(albums, key = { it.id }) { AlbumCard(it, { onClick(it) }, showArtist = showArtist) }
     }
 }
 
 @Composable
 fun ArtistRow(artists: List<Artist>, onClick: (Artist) -> Unit) {
-    LazyRow(modifier = Modifier.tvShelf(), contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(MonoStyle.space(14.dp))) {
+    CardShelf {
         items(artists, key = { it.id }) { ArtistCard(it, { onClick(it) }) }
     }
 }

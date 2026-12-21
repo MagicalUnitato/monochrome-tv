@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.settings
 
+import st.monochrome.app.ui.focusSurface
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -287,8 +288,7 @@ private fun SortChip(label: String, on: Boolean, onClick: () -> Unit) {
         label,
         style = MaterialTheme.typography.labelLarge,
         color = if (on) Mono.Black else Mono.Text,
-        modifier = Modifier.clip(CircleShape).background(if (on) Mono.Text else Mono.Elevated)
-            .clickable(onClick = onClick).semantics { selected = on }.padding(horizontal = 16.dp, vertical = 8.dp),
+        modifier = Modifier.focusSurface(CircleShape, if (on) Mono.Text else Mono.Elevated, onClick = onClick).semantics { selected = on }.padding(horizontal = 16.dp, vertical = 8.dp),
     )
 }
 
@@ -555,8 +555,7 @@ private fun ColorRow(label: String, value: String, onChange: (String) -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            Modifier.size(40.dp).clip(CircleShape).background(hexColor(value)).border(1.dp, Mono.Line, CircleShape)
-                .clickable { picking = true }
+            Modifier.size(40.dp).focusSurface(CircleShape, hexColor(value)) { picking = true }.border(1.dp, Mono.Line, CircleShape)
                 .semantics { contentDescription = label },
         )
         Spacer(Modifier.width(14.dp))
@@ -662,8 +661,7 @@ private fun ChoiceRow(title: String, options: List<Pair<String, String>>, select
                     label,
                     style = MaterialTheme.typography.labelLarge,
                     color = if (on) Mono.Black else Mono.Text,
-                    modifier = Modifier.clip(CircleShape).background(if (on) Mono.Text else Mono.Elevated)
-                        .clickable { onSelect(id) }.padding(horizontal = 16.dp, vertical = 8.dp),
+                    modifier = Modifier.focusSurface(CircleShape, if (on) Mono.Text else Mono.Elevated) { onSelect(id) }.padding(horizontal = 16.dp, vertical = 8.dp),
                 )
             }
         }

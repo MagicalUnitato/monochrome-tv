@@ -1114,6 +1114,7 @@
     <string name="search_recent">Buscas recentes</string>
     <string name="search_no_playlists">Nenhuma playlist encontrada.</string>
     <string name="search_load_more">Carregar mais</string>
+    <string name="search_key_space">Espaço</string>
     <string name="search_top_album_subtitle">%1$s · %2$s</string>
     <string name="search_top_result">Melhor resultado</string>
     <plurals name="search_playlist_subtitle">

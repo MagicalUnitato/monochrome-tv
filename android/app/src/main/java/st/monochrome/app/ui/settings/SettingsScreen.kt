@@ -1,6 +1,8 @@
 package st.monochrome.app.ui.settings
 
-import st.monochrome.app.ui.tvAnchor
+import st.monochrome.app.ui.focusSurface
+import st.monochrome.app.ui.components.TitleBar
+import st.monochrome.app.ui.theme.headingCase
 import st.monochrome.app.ui.tvFocusGroup
 import st.monochrome.app.ui.LocalTv
 import androidx.compose.ui.focus.FocusRequester
@@ -24,22 +26,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -335,10 +331,7 @@ fun SettingsScreen(contentPadding: PaddingValues) {
     }
     if (!LocalTv.current) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(contentPadding)) {
-            Row(Modifier.statusBarsPadding().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text) }
-                Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.titleLarge)
-            }
+            TitleBar(stringResource(R.string.settings_title))
             sections(null)
             Spacer(Modifier.height(24.dp))
         }
@@ -360,13 +353,10 @@ fun SettingsScreen(contentPadding: PaddingValues) {
     val pane = remember { FocusRequester() }
     var enterPane by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().padding(contentPadding)) {
-        Row(Modifier.statusBarsPadding().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = mono.back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), tint = Mono.Text) }
-            Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.titleLarge)
-        }
-        Row(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
+        Text(headingCase(stringResource(R.string.settings_title)), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.padding(start = 20.dp, top = 28.dp, bottom = 14.dp))
+        Row(Modifier.fillMaxSize().padding(start = 14.dp, end = 28.dp)) {
             Column(
-                Modifier.fillMaxWidth(0.32f).verticalScroll(rememberScrollState()).tvFocusGroup(),
+                Modifier.fillMaxWidth(0.32f).verticalScroll(rememberScrollState()).padding(6.dp).tvFocusGroup(),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 categories.forEach { category ->
@@ -375,17 +365,15 @@ fun SettingsScreen(contentPadding: PaddingValues) {
                         stringResource(category),
                         style = MaterialTheme.typography.titleSmall,
                         color = if (active) Mono.Black else Mono.Text,
-                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
-                            .background(if (active) Mono.Text else Mono.Raised)
-                            .tvAnchor(initial = active)
-                            .clickable { selected = category; enterPane = true }
-                            .padding(horizontal = 16.dp, vertical = 14.dp),
+                        modifier = Modifier.fillMaxWidth()
+                            .focusSurface(RoundedCornerShape(10.dp), if (active) Mono.Text else Mono.Raised, initialFocus = active) { selected = category; enterPane = true }
+                            .padding(horizontal = 16.dp, vertical = 13.dp),
                     )
                 }
             }
             key(selected) {
                 Column(
-                    Modifier.weight(1f).padding(start = 12.dp).clip(RoundedCornerShape(12.dp))
+                    Modifier.weight(1f).padding(start = 12.dp, top = 6.dp).clip(RoundedCornerShape(12.dp))
                         .background(Mono.Raised).verticalScroll(rememberScrollState())
                         .focusRequester(pane).focusGroup(),
                 ) {
