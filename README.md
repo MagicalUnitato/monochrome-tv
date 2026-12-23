@@ -4,6 +4,14 @@
 
 Monochrome TV is an independent fork of [Monochrome Mobile](https://github.com/monochrome-music/mobile) for Android TV and Google TV. Use the remote's directional pad to move between items, OK to select and Back to return.
 
+## Screenshots
+
+| Home | Search |
+| --- | --- |
+| ![Home screen with rows of album covers](fastlane/metadata/android/en-US/images/tvScreenshots/1.png) | ![Search with an on-screen keypad and results for Queen](fastlane/metadata/android/en-US/images/tvScreenshots/2.png) |
+| **Album** | **Artist** |
+| ![Album page with its track list](fastlane/metadata/android/en-US/images/tvScreenshots/3.png) | ![Artist page with a row of albums](fastlane/metadata/android/en-US/images/tvScreenshots/4.png) |
+
 ## Install
 
 Download the APK from [TV releases](https://github.com/MagicalUnitato/monochrome-tv/releases/latest) or [add this repository to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/MagicalUnitato/monochrome-tv). The universal APK supports Android 8.0 or newer on ARM, ARM64 and x86_64.
