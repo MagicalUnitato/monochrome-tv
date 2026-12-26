@@ -387,15 +387,6 @@ struct LoginScreen: View {
                     }
                     .buttonStyle(PressStyle(scale: 0.97))
                     .disabled(busy)
-                    ForEach([("google", "Google"), ("github", "GitHub")], id: \.0) { provider in
-                        Button { run { try await account.signIn(provider: provider.0) } } label: {
-                            Text("Continue with \(provider.1)").mono(.titleSmall).foregroundStyle(Mono.text)
-                                .frame(maxWidth: .infinity).frame(height: 50)
-                                .background(Mono.elevated, in: Capsule())
-                        }
-                        .buttonStyle(PressStyle(scale: 0.97))
-                        .disabled(busy)
-                    }
                     HStack(spacing: 12) {
                         Rectangle().fill(Mono.line).frame(height: 1)
                         Text("or").mono(.labelMedium).foregroundStyle(Mono.faint)

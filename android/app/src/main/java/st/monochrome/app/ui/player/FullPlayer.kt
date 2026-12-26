@@ -28,6 +28,7 @@ import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -79,6 +80,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -111,6 +113,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import st.monochrome.app.data.Track
@@ -175,26 +178,30 @@ fun FullPlayer(onCollapse: () -> Unit) {
     val accent = LocalAccent.current
     var panel by rememberSaveable { mutableStateOf(Panel.Art) }
     val scope = rememberCoroutineScope()
-    val drag = remember { Animatable(0f) }
+    var drag by remember { mutableFloatStateOf(0f) }
+    var settling by remember { mutableStateOf<Job?>(null) }
+    fun settle() {
+        settling?.cancel()
+        settling = scope.launch { animate(drag, 0f, animationSpec = spring(stiffness = 500f)) { v, _ -> drag = v } }
+    }
     val dismissPx = with(LocalDensity.current) { 160.dp.toPx() }
 
     BackHandler { if (panel != Panel.Art) panel = Panel.Art else onCollapse() }
     LaunchedEffect(track.id) { runCatching { mono.container.lyrics.get(track) } }
+    LaunchedEffect(panel) { if (panel != Panel.Art && drag > 0f) settle() }
 
     Box(
         Modifier.fillMaxSize()
-            .offset { IntOffset(0, drag.value.roundToInt()) }
+            .offset { IntOffset(0, drag.roundToInt()) }
             .draggable(
                 orientation = Orientation.Vertical,
-                state = rememberDraggableState { d -> scope.launch { drag.snapTo((drag.value + d).coerceAtLeast(0f)) } },
+                state = rememberDraggableState { d -> drag = (drag + d).coerceAtLeast(0f) },
                 enabled = panel == Panel.Art,
-                onDragStopped = { v ->
-                    if (drag.value > dismissPx || v > 2200f) onCollapse()
-                    else drag.animateTo(0f, spring(stiffness = 500f))
-                },
+                onDragStarted = { settling?.cancel() },
+                onDragStopped = { v -> if (drag > dismissPx || v > 2200f) onCollapse() else settle() },
             )
             .graphicsLayer {
-                val r = (drag.value / 24.dp.toPx()).coerceIn(0f, 1f) * 28.dp.toPx()
+                val r = (drag / 24.dp.toPx()).coerceIn(0f, 1f) * 28.dp.toPx()
                 clip = r > 0f
                 shape = RoundedCornerShape(topStart = r, topEnd = r)
             }

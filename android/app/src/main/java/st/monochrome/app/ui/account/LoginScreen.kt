@@ -154,8 +154,6 @@ fun LoginScreen(contentPadding: PaddingValues) {
                 Spacer(Modifier.height(4.dp))
                 if (mode != Mode.Reset) {
                     ProviderButton(stringResource(R.string.login_continue_with, "Discord"), enabled = !busy) { social("discord") }
-                    ProviderButton(stringResource(R.string.login_continue_with, "Google"), enabled = !busy) { social("google") }
-                    ProviderButton(stringResource(R.string.login_continue_with, "GitHub"), enabled = !busy) { social("github") }
                     Row(Modifier.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                         HorizontalDivider(Modifier.weight(1f), color = Mono.Line)
                         Text(stringResource(R.string.login_or), style = MaterialTheme.typography.labelMedium, color = Mono.Faint, modifier = Modifier.padding(horizontal = 12.dp))
