@@ -2796,3 +2796,4 @@
 
 /* Under the party name; the host's name. PartyScreen. */
 "Hosted by %@" = "Gospodarz: %@";
+"Show image" = "Pokaż obraz";

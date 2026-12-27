@@ -1114,3 +1114,4 @@
 
 /* Under the party name; the host's name. PartyScreen. */
 "Hosted by %@" = "房主：%@";
+"Show image" = "显示图片";

@@ -578,7 +578,12 @@ private fun MessageRow(message: PartyMessage) {
             }
             if (body.isNotBlank()) Text(body, style = MaterialTheme.typography.bodyLarge)
             message.parts.filterIsInstance<PartyChatPart.Image>().forEach {
-                AsyncImage(
+                var shown by rememberSaveable(message.id, it.url) { mutableStateOf(message.mine) }
+                if (!shown) Text(
+                    stringResource(R.string.party_chat_show_image),
+                    style = MaterialTheme.typography.labelLarge,
+                    modifier = Modifier.padding(top = 4.dp).clip(RoundedCornerShape(10.dp)).background(Mono.Surface).clickable { shown = true }.padding(horizontal = 14.dp, vertical = 12.dp),
+                ) else AsyncImage(
                     it.url, null,
                     Modifier.padding(top = 4.dp).widthIn(max = 260.dp).heightIn(min = 40.dp, max = 220.dp).clip(RoundedCornerShape(10.dp)).background(Mono.Surface),
                     contentScale = ContentScale.Fit,

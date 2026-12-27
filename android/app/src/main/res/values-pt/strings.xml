@@ -1287,6 +1287,7 @@
     <string name="party_chat_empty">Nenhuma mensagem ainda. Diga oi!</string>
     <string name="party_chat_field">Mensagem</string>
     <string name="party_chat_send">Enviar</string>
+    <string name="party_chat_show_image">Mostrar imagem</string>
     <string name="party_typing_one">%1$s está digitando…</string>
     <string name="party_typing_two">%1$s e %2$s estão digitando…</string>
     <string name="party_request">Pedir na sessão</string>

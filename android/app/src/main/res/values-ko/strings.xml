@@ -1153,6 +1153,7 @@
     <string name="party_chat_empty">아직 메시지가 없어요. 인사해 보세요!</string>
     <string name="party_chat_field">메시지</string>
     <string name="party_chat_send">보내기</string>
+    <string name="party_chat_show_image">이미지 표시</string>
     <string name="party_typing_one">%1$s님이 입력 중…</string>
     <string name="party_typing_two">%1$s님과 %2$s님이 입력 중…</string>
     <string name="party_request">파티에 신청</string>

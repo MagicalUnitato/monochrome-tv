@@ -513,6 +513,7 @@ private struct PartyChat: View {
 
 private struct MessageRow: View {
     let message: PartyMessage
+    @State private var shown: Set<URL> = []
 
     var body: some View {
         HStack(alignment: .top, spacing: 10) {
@@ -529,10 +530,20 @@ private struct MessageRow: View {
                     Text(content).mono(.bodyLarge).foregroundStyle(Mono.text).tint(Mono.text).fixedSize(horizontal: false, vertical: true)
                 }
                 ForEach(images, id: \.self) { url in
-                    AsyncImage(url: url) { $0.resizable().scaledToFit() } placeholder: { Mono.raised.frame(width: 120, height: 80) }
-                        .frame(maxWidth: 260, maxHeight: 220, alignment: .leading)
-                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    if message.mine || shown.contains(url) {
+                        AsyncImage(url: url) { $0.resizable().scaledToFit() } placeholder: { Mono.raised.frame(width: 120, height: 80) }
+                            .frame(maxWidth: 260, maxHeight: 220, alignment: .leading)
+                            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                            .padding(.top, 4)
+                    } else {
+                        Button { shown.insert(url) } label: {
+                            Text("Show image").mono(.labelLarge).foregroundStyle(Mono.text)
+                                .padding(.horizontal, 14).padding(.vertical, 12)
+                                .background(Mono.raised, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
                         .padding(.top, 4)
+                    }
                 }
             }
             Spacer(minLength: 0)

@@ -2796,3 +2796,4 @@
 
 /* Under the party name; the host's name. PartyScreen. */
 "Hosted by %@" = "主持人：%@";
+"Show image" = "顯示圖片";

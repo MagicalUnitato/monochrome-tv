@@ -1276,6 +1276,7 @@
     <string name="party_chat_empty">Сообщений пока нет. Поздоровайтесь!</string>
     <string name="party_chat_field">Сообщение</string>
     <string name="party_chat_send">Отправить</string>
+    <string name="party_chat_show_image">Показать изображение</string>
     <string name="party_typing_one">%1$s печатает…</string>
     <string name="party_typing_two">%1$s и %2$s печатают…</string>
     <string name="party_request">Запросить на вечеринке</string>

@@ -1153,6 +1153,7 @@
     <string name="party_chat_empty">Belum ada pesan. Sapa yang lain!</string>
     <string name="party_chat_field">Pesan</string>
     <string name="party_chat_send">Kirim</string>
+    <string name="party_chat_show_image">Tampilkan gambar</string>
     <string name="party_typing_one">%1$s sedang mengetik…</string>
     <string name="party_typing_two">%1$s dan %2$s sedang mengetik…</string>
     <string name="party_request">Minta di party</string>
