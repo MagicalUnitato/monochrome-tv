@@ -35,8 +35,8 @@ struct TrackMenuExtras: View {
                     dismiss()
                 }
             }
-            if let artist = track.artists.first(where: { !$0.id.isEmpty }) {
-                SheetAction(icon: "nosign", label: menu.isBlocked(artist: artist.id) ? String(localized: "Unblock artist") : String(localized: "Block artist")) {
+            ForEach(track.linkedArtists, id: \.id) { artist in
+                SheetAction(icon: "nosign", label: track.artistAction(menu.isBlocked(artist: artist.id) ? String(localized: "Unblock artist") : String(localized: "Block artist"), artist)) {
                     router.showToast(menu.toggleBlock(artist: artist))
                     dismiss()
                 }
@@ -44,6 +44,17 @@ struct TrackMenuExtras: View {
         }
         .onDisappear { MenuStore.shared.slot = nil }
         .sheet(isPresented: $info) { TrackInfoSheet(track: track) }
+    }
+}
+
+extension Track {
+    var linkedArtists: [ArtistRef] {
+        var seen = Set<String>()
+        return artists.filter { !$0.id.isEmpty && seen.insert($0.id).inserted }
+    }
+
+    func artistAction(_ label: String, _ artist: ArtistRef) -> String {
+        linkedArtists.count > 1 && !artist.name.isEmpty ? "\(label) · \(artist.name)" : label
     }
 }
 

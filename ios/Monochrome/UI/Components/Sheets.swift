@@ -259,8 +259,8 @@ struct TrackMenuSheet: View {
             if let albumId = track.albumId {
                 SheetAction(icon: "square.stack", label: String(localized: "Go to album")) { act { router.open(.album(albumId)) } }
             }
-            if let artist = track.artists.first(where: { !$0.id.isEmpty }) {
-                SheetAction(icon: "person", label: String(localized: "Go to artist")) { act { router.open(.artist(artist.id)) } }
+            ForEach(track.linkedArtists, id: \.id) { artist in
+                SheetAction(icon: "person", label: track.artistAction(String(localized: "Go to artist"), artist)) { act { router.open(.artist(artist.id)) } }
             }
             ShareLink(item: "\(track.title) — \(track.artistLine)\nhttps://monochrome.st/track/\(track.id.addingPercentEncoding(withAllowedCharacters: .alphanumerics.union(CharacterSet(charactersIn: "-_.~:"))) ?? track.id)") {
                 HStack(spacing: 18) {

@@ -78,10 +78,6 @@ class MonoActions(
     fun open(album: Album) = openAlbum(album.id)
     fun open(artist: Artist) = openArtist(artist.id)
 
-    fun openArtistOf(track: Track) {
-        track.artists.firstOrNull { it.id.isNotEmpty() }?.let { openArtist(it.id) }
-    }
-
     fun openAlbumOf(track: Track) {
         track.albumId?.let(openAlbum)
     }

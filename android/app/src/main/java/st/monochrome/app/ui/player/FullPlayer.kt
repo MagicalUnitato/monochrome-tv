@@ -105,7 +105,14 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
@@ -444,6 +451,20 @@ private fun CompactHeader(track: Track, s: Shared) {
     }
 }
 
+private val PlainLink = TextLinkStyles(SpanStyle(color = Color.White.copy(alpha = 0.65f), textDecoration = TextDecoration.None))
+
+private fun artistLinks(track: Track, open: (String) -> Unit): AnnotatedString = buildAnnotatedString {
+    if (track.artists.none { it.id.isNotEmpty() }) {
+        append(track.artistLine)
+        return@buildAnnotatedString
+    }
+    track.artists.forEachIndexed { i, artist ->
+        if (i > 0) append(", ")
+        if (artist.id.isEmpty()) append(artist.name)
+        else withLink(LinkAnnotation.Clickable("artist-$i", PlainLink) { open(artist.id) }) { append(artist.name) }
+    }
+}
+
 @Composable
 private fun TitleRow(track: Track, s: Shared) {
     val mono = LocalMono.current
@@ -465,12 +486,12 @@ private fun TitleRow(track: Track, s: Shared) {
                     modifier = Modifier.padding(end = 5.dp).size(16.dp),
                 )
                 Text(
-                    track.artistLine,
+                    artistLinks(track, mono.openArtist),
                     style = MaterialTheme.typography.bodyLarge,
                     color = Color.White.copy(alpha = 0.65f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.sharedText(s, "artist").clickable(enabled = track.artists.any { it.id.isNotEmpty() }) { mono.openArtistOf(track) },
+                    modifier = Modifier.sharedText(s, "artist"),
                 )
             }
         }

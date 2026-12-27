@@ -184,6 +184,16 @@ enum ThemeLook {
         own(size: size, weight: weights.first { $0.0 == weight }?.1 ?? 400) ?? .system(size: size, weight: weight)
     }
 
+    static func lyrics(size: CGFloat, weight: Font.Weight) -> Font {
+        let value = weights.first { $0.0 == weight }?.1 ?? 400
+        if let own = own(size: size, weight: value) { return own }
+        let target: UInt32 = value >= 650 ? 700 : value >= 480 ? 500 : 400
+        if let spec, let name = CustomThemeStore.shared.fontName(spec.fonts.body, weight: target) {
+            return .custom(name, fixedSize: size)
+        }
+        return .system(size: size, weight: weight)
+    }
+
     private static func own(size: CGFloat, weight: Double) -> Font? {
         let store = UserFontStore.shared
         return store.active.flatMap { store.font($0, size: size, weight: weight) }

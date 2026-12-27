@@ -109,14 +109,14 @@ struct LyricsPanel: View {
                         VStack(alignment: .leading, spacing: 14) {
                             if lyrics.plainLines.isEmpty {
                                 Text(lyrics.plain ?? "")
-                                    .font(ThemeLook.fixed(size: 22, weight: .semibold))
+                                    .font(ThemeLook.lyrics(size: 22, weight: .semibold))
                                     .lineSpacing(10)
                                     .foregroundStyle(.white.opacity(0.85))
                             } else {
                                 ForEach(Array(display(lyrics.plainLines).enumerated()), id: \.offset) { _, line in
                                     VStack(alignment: .leading, spacing: 4) {
                                         Text(line.text)
-                                            .font(ThemeLook.fixed(size: 22, weight: .semibold))
+                                            .font(ThemeLook.lyrics(size: 22, weight: .semibold))
                                             .foregroundStyle(.white.opacity(0.85))
                                         Sublines(line: line, romanize: romanize, translate: translate)
                                     }
@@ -316,13 +316,13 @@ private struct Sublines: View {
     var body: some View {
         if romanize, let r = line.romanized, r != line.text {
             Text(r)
-                .font(ThemeLook.fixed(size: 17, weight: .medium))
+                .font(ThemeLook.lyrics(size: 17, weight: .medium))
                 .foregroundStyle(.white.opacity(0.6))
                 .multilineTextAlignment(alignEnd ? .trailing : .leading)
         }
         if translate, let t = line.translation, t != line.text {
             Text(t)
-                .font(ThemeLook.fixed(size: 17, weight: .medium))
+                .font(ThemeLook.lyrics(size: 17, weight: .medium))
                 .italic()
                 .foregroundStyle(.white.opacity(0.5))
                 .multilineTextAlignment(alignEnd ? .trailing : .leading)
@@ -462,7 +462,7 @@ private struct LineItem: View {
                     WordFlow(words: line.words, size: 30, weight: .bold, tracking: -0.4, lineHeight: 38, alignEnd: line.alignEnd, lit: isActive, pos: pos)
                 } else if !line.text.trimmingCharacters(in: .whitespaces).isEmpty {
                     Text(line.text)
-                        .font(ThemeLook.fixed(size: 30, weight: .bold))
+                        .font(ThemeLook.lyrics(size: 30, weight: .bold))
                         .tracking(-0.4)
                         .lineSpacing(4)
                         .foregroundStyle(isActive ? .white : wordSynced ? dim : .white.opacity(0.4))
@@ -504,7 +504,7 @@ private struct WordFlow: View {
             ForEach(Array(groups.enumerated()), id: \.offset) { _, group in
                 HStack(spacing: 0) {
                     ForEach(Array(group.enumerated()), id: \.offset) { _, w in
-                        LitWord(word: w, font: .system(size: size, weight: weight), tracking: tracking, lit: lit, litScale: litScale, pos: pos)
+                        LitWord(word: w, font: ThemeLook.lyrics(size: size, weight: weight), tracking: tracking, lit: lit, litScale: litScale, pos: pos)
                     }
                 }
             }

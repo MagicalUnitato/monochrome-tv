@@ -325,21 +325,33 @@ private struct TitleRow: View {
     let ns: Namespace.ID
     @Environment(Router.self) private var router
 
+    private var artistLinks: AttributedString {
+        guard track.artists.contains(where: { !$0.id.isEmpty }) else { return AttributedString(track.artistLine) }
+        var out = AttributedString()
+        for (i, artist) in track.artists.enumerated() {
+            if i > 0 { out += AttributedString(", ") }
+            var name = AttributedString(artist.name)
+            if !artist.id.isEmpty { name.link = URL(string: "mono-artist:\(i)") }
+            out += name
+        }
+        return out
+    }
+
     var body: some View {
         HStack(spacing: 8) {
             VStack(alignment: .leading, spacing: 2) {
                 MarqueeText(text: track.title, style: .headlineSmall)
                     .matchedGeometryEffect(id: "title", in: ns)
-                Button {
-                    if let a = track.artists.first(where: { !$0.id.isEmpty }) { router.open(.artist(a.id)) }
-                } label: {
-                    HStack(spacing: 0) {
-                        if track.explicit { ExplicitBadge() }
-                        DownloadMark(trackId: track.id, size: 14)
-                        Text(track.artistLine).mono(.bodyLarge).foregroundStyle(.white.opacity(0.65)).lineLimit(1)
-                    }
+                HStack(spacing: 0) {
+                    if track.explicit { ExplicitBadge() }
+                    DownloadMark(trackId: track.id, size: 14)
+                    Text(artistLinks).mono(.bodyLarge).foregroundStyle(.white.opacity(0.65)).tint(.white.opacity(0.65)).lineLimit(1)
                 }
-                .buttonStyle(.plain)
+                .environment(\.openURL, OpenURLAction { url in
+                    guard url.scheme == "mono-artist", let i = Int(url.absoluteString.dropFirst("mono-artist:".count)), let artist = track.artists[safe: i] else { return .systemAction }
+                    router.open(.artist(artist.id))
+                    return .handled
+                })
                 .matchedGeometryEffect(id: "artist", in: ns)
             }
             .frame(maxWidth: .infinity, alignment: .leading)

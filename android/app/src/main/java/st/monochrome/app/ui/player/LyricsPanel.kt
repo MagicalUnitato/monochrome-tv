@@ -99,6 +99,7 @@ import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.LoadingState
 import st.monochrome.app.ui.components.MessageState
 import st.monochrome.app.ui.components.glass
+import st.monochrome.app.ui.theme.Appearance
 import st.monochrome.app.ui.theme.Mono
 import st.monochrome.core.LyricsExport
 import st.monochrome.core.LyricsFormat
@@ -213,11 +214,11 @@ fun LyricsPanel(track: Track, modifier: Modifier = Modifier) {
                         verticalArrangement = Arrangement.spacedBy(14.dp),
                     ) {
                         if (plainLines.isEmpty()) {
-                            Text(v.plain, style = PlainStyle, color = Color.White.copy(alpha = 0.85f))
+                            Text(v.plain, style = PlainStyle.themed(), color = Color.White.copy(alpha = 0.85f))
                         } else {
                             plainLines.forEach { line ->
                                 Column {
-                                    Text(line.text, style = PlainStyle, color = Color.White.copy(alpha = 0.85f))
+                                    Text(line.text, style = PlainStyle.themed(), color = Color.White.copy(alpha = 0.85f))
                                     Sublines(line, romanize, translate)
                                 }
                             }
@@ -293,6 +294,8 @@ fun LyricsPanel(track: Track, modifier: Modifier = Modifier) {
     }
 }
 
+private fun TextStyle.themed(): TextStyle = copy(fontFamily = Appearance.bodyFont)
+
 private val PlainStyle = TextStyle(fontSize = 22.sp, lineHeight = 30.sp, fontWeight = FontWeight.Bold)
 private val SubStyle = TextStyle(fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium)
 
@@ -335,9 +338,9 @@ private fun MenuRow(icon: ImageVector, title: String, enabled: Boolean = true, o
 private fun Sublines(line: LyricLine, romanize: Boolean, translate: Boolean, end: Boolean = false) {
     val align = if (end) TextAlign.End else TextAlign.Start
     val r = line.romanized
-    if (romanize && r != null && r != line.text) Text(r, style = SubStyle, color = Color.White.copy(alpha = 0.6f), textAlign = align, modifier = Modifier.padding(top = 4.dp))
+    if (romanize && r != null && r != line.text) Text(r, style = SubStyle.themed(), color = Color.White.copy(alpha = 0.6f), textAlign = align, modifier = Modifier.padding(top = 4.dp))
     val t = line.translation
-    if (translate && t != null && t != line.text) Text(t, style = SubStyle.copy(fontStyle = FontStyle.Italic), color = Color.White.copy(alpha = 0.5f), textAlign = align, modifier = Modifier.padding(top = 4.dp))
+    if (translate && t != null && t != line.text) Text(t, style = SubStyle.themed().copy(fontStyle = FontStyle.Italic), color = Color.White.copy(alpha = 0.5f), textAlign = align, modifier = Modifier.padding(top = 4.dp))
 }
 
 private fun buildEntries(lines: List<LyricLine>): List<Entry> {
@@ -473,13 +476,13 @@ private fun LineItem(
         horizontalAlignment = align,
     ) {
         if (line.words.isNotEmpty()) {
-            Words(line.words, LineStyle, line.alignEnd, showLit, { lit.value }, smooth)
+            Words(line.words, LineStyle.themed(), line.alignEnd, showLit, { lit.value }, smooth)
         } else if (line.text.isNotBlank()) {
             val color by animateColorAsState(if (isActive) Color.White else if (wordSynced) Dim else Color.White.copy(alpha = 0.4f), tween(400), label = "c")
-            Text(line.text, style = LineStyle, color = color)
+            Text(line.text, style = LineStyle.themed(), color = color)
         }
         if (line.background.isNotEmpty()) {
-            Box(Modifier.padding(top = 6.dp)) { Words(line.background, BgStyle, line.alignEnd, showBg, { bgLit.value * 0.85f }, smooth) }
+            Box(Modifier.padding(top = 6.dp)) { Words(line.background, BgStyle.themed(), line.alignEnd, showBg, { bgLit.value * 0.85f }, smooth) }
         }
         Sublines(line, romanize, translate, line.alignEnd)
     }

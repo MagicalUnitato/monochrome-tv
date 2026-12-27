@@ -147,7 +147,10 @@ fun TrackMenuSheet(track: Track, onDismiss: () -> Unit) {
             if (party?.isHost != false && track.playable && !track.isUnreleased) MenuItem(Icons.Rounded.Radio, stringResource(R.string.action_start_radio)) { act { mono.startRadio(listOf(track), track.title, "track") } }
             if (track.playable && !track.isUnreleased) MenuItem(Icons.Rounded.AutoAwesomeMotion, stringResource(R.string.track_menu_start_mix)) { act { mono.openMix(RadioApi.trackMix(track.id)) } }
             if (track.albumId != null) MenuItem(Icons.Rounded.Album, stringResource(R.string.track_menu_go_to_album)) { act { mono.openAlbumOf(track) } }
-            if (track.artists.any { it.id.isNotEmpty() }) MenuItem(Icons.Rounded.Person, stringResource(R.string.track_menu_go_to_artist)) { act { mono.openArtistOf(track) } }
+            val artists = track.linkedArtists
+            artists.forEach { artist ->
+                MenuItem(Icons.Rounded.Person, artistAction(stringResource(R.string.track_menu_go_to_artist), artist, artists)) { act { mono.openArtist(artist.id) } }
+            }
             MenuItem(Icons.Rounded.Share, stringResource(R.string.action_share)) {
                 act {
                     val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {

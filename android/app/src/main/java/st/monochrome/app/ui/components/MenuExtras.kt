@@ -134,14 +134,21 @@ fun TrackMenuExtras(track: Track, onDismiss: () -> Unit) {
             onDismiss()
         }
     }
-    track.artists.firstOrNull { it.id.isNotEmpty() }?.let { artist ->
-        MenuRow(Icons.Rounded.Block, stringResource(if (artist.id in blocked.artistIds) R.string.menu_unblock_artist else R.string.menu_block_artist)) {
+    val artists = track.linkedArtists
+    artists.forEach { artist ->
+        val label = stringResource(if (artist.id in blocked.artistIds) R.string.menu_unblock_artist else R.string.menu_block_artist)
+        MenuRow(Icons.Rounded.Block, artistAction(label, artist, artists)) {
             mono.toast(mono.text(menu.toggleBlock(artist)))
             onDismiss()
         }
     }
     if (info) TrackInfoSheet(track) { info = false }
 }
+
+internal val Track.linkedArtists: List<ArtistRef> get() = artists.filter { it.id.isNotEmpty() }.distinctBy { it.id }
+
+internal fun artistAction(label: String, artist: ArtistRef, all: List<ArtistRef>): String =
+    if (all.size > 1 && artist.name.isNotBlank()) "$label · ${artist.name}" else label
 
 private fun albumOf(track: Track, id: String, unknown: String): Album = Album(
     id = id,
