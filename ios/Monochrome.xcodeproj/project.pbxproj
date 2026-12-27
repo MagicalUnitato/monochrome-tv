@@ -20,6 +20,7 @@
 		1E2B12F79C0BFF20982DB91A /* ProfileModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D28521EF09DA5F95B91A184F /* ProfileModels.swift */; };
 		1E4A5134E0E8C3501FA6B108 /* Radio.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CC11FFA0EF42BA722A5DC2 /* Radio.swift */; };
 		227FC580D7977EE0633EDA2E /* TrackMenuExtras.swift in Sources */ = {isa = PBXBuildFile; fileRef = F196F77C6B7ED460BAA55526 /* TrackMenuExtras.swift */; };
+		263C224F685C2F302086A09A /* UserFonts.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD5D924CBCE57C13A9EB3164 /* UserFonts.swift */; };
 		35EFCF35131EEAEDBD1565D8 /* Updater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4951ADD6C18AB417F4C08CF3 /* Updater.swift */; };
 		3D9D60474047DCA3B390C30C /* Downloads.swift in Sources */ = {isa = PBXBuildFile; fileRef = 104F45C9EB07C6A3169770DC /* Downloads.swift */; };
 		3EE8005B0FCBE0A4E0DBAFCA /* Backdrop.metal in Sources */ = {isa = PBXBuildFile; fileRef = 6DB6A0CB8F41DFB947CA0593 /* Backdrop.metal */; };
@@ -260,6 +261,7 @@
 		FA8D02193D2226FB4B505AAE /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		FAD461E917805B143FA15497 /* Glass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glass.swift; sourceTree = "<group>"; };
 		FC81BA1C82A21DB5B9344C95 /* ScrobblingScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrobblingScreen.swift; sourceTree = "<group>"; };
+		FD5D924CBCE57C13A9EB3164 /* UserFonts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserFonts.swift; sourceTree = "<group>"; };
 		FDB4CF5729D6C508CB1A615E /* HomePageSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomePageSettings.swift; sourceTree = "<group>"; };
 		FDF794BBBCBA7AE9B305ADDC /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -367,6 +369,7 @@
 				10FBC11300977AA4303BAB73 /* ImagePipeline.swift */,
 				12C25262E7B4815A9D92CEA6 /* LocalizedFormat.swift */,
 				6AA4C3E9FDF8C08898EC0204 /* Theme.swift */,
+				FD5D924CBCE57C13A9EB3164 /* UserFonts.swift */,
 			);
 			path = Design;
 			sourceTree = "<group>";
@@ -710,6 +713,7 @@
 				97F84739A2016674D66D98BA /* UnreleasedScreens.swift in Sources */,
 				BE1BB2A7414268961046AF3A /* UpdateBanner.swift in Sources */,
 				35EFCF35131EEAEDBD1565D8 /* Updater.swift in Sources */,
+				263C224F685C2F302086A09A /* UserFonts.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

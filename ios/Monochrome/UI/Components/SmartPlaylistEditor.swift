@@ -71,7 +71,7 @@ private struct Choice: View {
             }
         } label: {
             HStack(spacing: 6) {
-                Text(label(value)).font(.system(size: 15)).foregroundStyle(Mono.text).lineLimit(1)
+                Text(label(value)).font(ThemeLook.fixed(size: 15)).foregroundStyle(Mono.text).lineLimit(1)
                 Spacer(minLength: 0)
                 if options.count > 1 {
                     Image(systemName: "chevron.up.chevron.down").font(.system(size: 11, weight: .semibold)).foregroundStyle(Mono.muted)
@@ -162,7 +162,7 @@ struct SmartPlaylistEditor: View {
                 RuleRow(rule: $row.rule) { rows.removeAll { $0.id == row.id } }
             }
             Button { rows.append(RuleItem(rule: smartNewRule(field: "artist"))) } label: {
-                Label("Add rule", systemImage: "plus").font(.system(size: 15, weight: .semibold)).foregroundStyle(Mono.text)
+                Label("Add rule", systemImage: "plus").font(ThemeLook.fixed(size: 15, weight: .semibold)).foregroundStyle(Mono.text)
                     .frame(height: 38).contentShape(Rectangle())
             }
             VStack(alignment: .leading, spacing: 6) {

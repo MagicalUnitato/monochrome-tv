@@ -322,6 +322,10 @@
     <string name="appearance_dynamic_colors_title">Dynamische Farben</string>
     <string name="appearance_dynamic_colors_detail">Bildschirme mit Farben aus dem Albumcover einfärben</string>
     <string name="appearance_font_size">Schriftgröße</string>
+    <string name="appearance_font_title">Schriftart</string>
+    <string name="appearance_font_detail">Verwende eigene TTF- oder OTF-Dateien für die ganze App</string>
+    <string name="appearance_font_add">Schrift hinzufügen</string>
+    <string name="appearance_font_failed">Diese Schrift konnte nicht hinzugefügt werden. Wähle eine TTF- oder OTF-Datei.</string>
     <string name="appearance_square_cover_title">Eckiges Albumcover</string>
     <string name="appearance_square_cover_detail">Eckige Cover im Vollbild-Player verwenden</string>
     <string name="appearance_accent_title">Akzentfarbe</string>

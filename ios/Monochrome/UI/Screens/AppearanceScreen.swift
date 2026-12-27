@@ -1,9 +1,14 @@
+import MonochromeCore
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct AppearanceScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(PlayerEngine.self) private var player
     @Environment(\.dismiss) private var dismiss
+    @Environment(Router.self) private var router
+    @State private var pickingFont = false
+    @State private var addingFont = false
     private let columns = [GridItem(.adaptive(minimum: 96), spacing: 12)]
 
     var body: some View {
@@ -50,11 +55,12 @@ struct AppearanceScreen: View {
                     Text("Songs, albums and playlists will look like this.").mono(.bodyMedium).foregroundStyle(Mono.muted)
                     if appearance.fontScale != 1 {
                         Button("Reset to 100%") { appearance.fontScale = 1 }
-                            .font(.system(size: 14, weight: .semibold))
+                            .font(ThemeLook.fixed(size: 14, weight: .semibold))
                             .foregroundStyle(Mono.text)
                     }
                 }
                 .padding(.horizontal, 20)
+                fontPicker()
                 divider()
                 if appearance.theme != "custom" {
                     title("Player")
@@ -65,6 +71,63 @@ struct AppearanceScreen: View {
         }
         .background(Mono.black)
         .nativeNav("Appearance")
+        .fileImporter(isPresented: $pickingFont, allowedContentTypes: [.font], allowsMultipleSelection: true) { result in
+            guard case .success(let urls) = result, !urls.isEmpty else { return }
+            addingFont = true
+            Task {
+                if !(await UserFontStore.shared.add(urls)) {
+                    router.showToast(String(localized: "Couldn't add that font. Choose a TTF or OTF file."))
+                }
+                addingFont = false
+            }
+        }
+    }
+
+    private func fontPicker() -> some View {
+        let store = UserFontStore.shared
+        return VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Font").mono(.titleMedium).foregroundStyle(Mono.text)
+                Text("Use your own TTF or OTF files for the whole app").mono(.bodyMedium).foregroundStyle(Mono.muted)
+            }
+            .padding(.bottom, 8)
+            if !store.fonts.isEmpty {
+                fontRow(String(localized: "Default"), font: .system(size: 16), selected: store.active == nil) { store.select("") }
+                ForEach(store.fonts, id: \.name) { f in
+                    fontRow(f.name, font: store.font(f, size: 16, weight: 400) ?? .system(size: 16), selected: store.active?.name == f.name, remove: { store.remove(f.name) }) { store.select(f.name) }
+                }
+            }
+            PillButton(title: String(localized: "Add Font"), icon: "plus") { pickingFont = true }
+                .disabled(addingFont)
+                .padding(.top, 8)
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 24)
+    }
+
+    private func fontRow(_ name: String, font: Font, selected: Bool, remove: (() -> Void)? = nil, select: @escaping () -> Void) -> some View {
+        HStack(spacing: 0) {
+            Button(action: select) {
+                HStack(spacing: 8) {
+                    Text(verbatim: name).font(font).foregroundStyle(selected ? Mono.text : Mono.muted).lineLimit(1)
+                    Spacer(minLength: 0)
+                    if selected { Image(systemName: "checkmark").font(.system(size: 14, weight: .semibold)).foregroundStyle(Mono.text) }
+                }
+                .frame(height: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(PressStyle(scale: 0.98))
+            .accessibilityAddTraits(selected ? .isSelected : [])
+            if let remove {
+                Button(action: remove) {
+                    Image(systemName: "xmark").font(.system(size: 14, weight: .semibold)).foregroundStyle(Mono.muted).frame(width: 44, height: 44).contentShape(Rectangle())
+                }
+                .buttonStyle(PressStyle(scale: 0.92))
+                .accessibilityLabel(Text("Remove") + Text(verbatim: " \(name)"))
+            } else {
+                Color.clear.frame(width: 44, height: 44)
+            }
+        }
     }
 
     private func customThemes(_ appearance: Appearance) -> some View {

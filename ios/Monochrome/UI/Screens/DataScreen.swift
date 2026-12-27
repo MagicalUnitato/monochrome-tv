@@ -78,7 +78,7 @@ private struct SmallButton: View {
 
     var body: some View {
         Button(title, action: action)
-            .font(.system(size: 14, weight: .semibold))
+            .font(ThemeLook.fixed(size: 14, weight: .semibold))
             .foregroundStyle(Mono.text)
             .padding(8)
     }

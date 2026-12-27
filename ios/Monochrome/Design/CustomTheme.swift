@@ -170,6 +170,7 @@ enum ThemeLook {
     static func font(size: CGFloat, weight: Font.Weight, display: Bool) -> Font {
         let scaled = size * textScale
         let w = scaledWeight(weight)
+        if let own = own(size: scaled, weight: w.value) { return own }
         guard let spec else { return .system(size: scaled, weight: weight) }
         let family = display && !spec.fonts.display.isEmpty ? spec.fonts.display : spec.fonts.body
         let target: UInt32 = w.value >= 650 ? 700 : w.value >= 480 ? 500 : 400
@@ -177,6 +178,15 @@ enum ThemeLook {
             return .custom(name, fixedSize: scaled)
         }
         return .system(size: scaled, weight: w.weight)
+    }
+
+    static func fixed(size: CGFloat, weight: Font.Weight = .regular) -> Font {
+        own(size: size, weight: weights.first { $0.0 == weight }?.1 ?? 400) ?? .system(size: size, weight: weight)
+    }
+
+    private static func own(size: CGFloat, weight: Double) -> Font? {
+        let store = UserFontStore.shared
+        return store.active.flatMap { store.font($0, size: size, weight: weight) }
     }
 
     private static let weights: [(Font.Weight, Double)] = [

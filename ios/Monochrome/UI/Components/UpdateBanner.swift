@@ -31,7 +31,7 @@ struct UpdateBanner: View {
             if let progress = updater.progress {
                 HStack(spacing: 0) {
                     Text("Downloading \(progress.formatted(.percent.precision(.fractionLength(0))))")
-                        .font(.system(size: 14, weight: .semibold)).monospacedDigit()
+                        .font(ThemeLook.fixed(size: 14, weight: .semibold)).monospacedDigit()
                         .foregroundStyle(Mono.text)
                     Spacer(minLength: 0)
                     Button { updater.cancelShare() } label: { label("Cancel", Mono.muted) }
@@ -68,7 +68,7 @@ struct UpdateBanner: View {
 
     private func label(_ title: LocalizedStringKey, _ color: Color) -> some View {
         Text(title)
-            .font(.system(size: 14, weight: .semibold))
+            .font(ThemeLook.fixed(size: 14, weight: .semibold))
             .foregroundStyle(color)
             .padding(.horizontal, 12)
             .frame(height: 44)

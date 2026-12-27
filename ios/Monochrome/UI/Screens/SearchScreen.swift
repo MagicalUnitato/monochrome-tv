@@ -121,7 +121,7 @@ struct SearchScreen: View {
         HStack(spacing: 10) {
             Image(systemName: "magnifyingglass").font(.system(size: 17, weight: .semibold)).foregroundStyle(Mono.muted)
             TextField("", text: $query, prompt: Text("Artists, songs or albums").foregroundStyle(Mono.faint))
-                .font(.system(size: 16))
+                .font(ThemeLook.fixed(size: 16))
                 .foregroundStyle(Mono.text)
                 .tint(Mono.text)
                 .focused($focused)
@@ -186,7 +186,7 @@ private struct RecentSearches: View {
                         Text("Recent searches").mono(.titleMedium).foregroundStyle(Mono.text)
                         Spacer()
                         Button("Clear") { withAnimation { library.clearSearches() } }
-                            .font(.system(size: 14, weight: .semibold))
+                            .font(ThemeLook.fixed(size: 14, weight: .semibold))
                             .foregroundStyle(Mono.muted)
                             .frame(height: 40)
                             .padding(.horizontal, 12)

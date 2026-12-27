@@ -356,6 +356,10 @@
     <string name="appearance_dynamic_colors_title">Cores dinâmicas</string>
     <string name="appearance_dynamic_colors_detail">Colorir as telas com as cores da capa do álbum</string>
     <string name="appearance_font_size">Tamanho da fonte</string>
+    <string name="appearance_font_title">Fonte</string>
+    <string name="appearance_font_detail">Use seus próprios arquivos TTF ou OTF em todo o app</string>
+    <string name="appearance_font_add">Adicionar fonte</string>
+    <string name="appearance_font_failed">Não foi possível adicionar essa fonte. Escolha um arquivo TTF ou OTF.</string>
     <string name="appearance_square_cover_title">Capa do álbum quadrada</string>
     <string name="appearance_square_cover_detail">Usar cantos retos na capa do player em tela cheia</string>
     <string name="appearance_accent_title">Cor de destaque</string>

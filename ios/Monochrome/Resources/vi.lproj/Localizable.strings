@@ -2619,3 +2619,15 @@
 
 /* Error when the linked playlist has no songs. */
 "That playlist has no songs in it." = "Danh sách phát này không có bài hát nào.";
+
+/* The typeface the app uses. Title in AppearanceScreen. */
+"Font" = "Phông chữ";
+
+/* Subtitle under Font in AppearanceScreen. */
+"Use your own TTF or OTF files for the whole app" = "Dùng tệp TTF hoặc OTF của bạn cho toàn bộ ứng dụng";
+
+/* Button that opens the file picker. Short. AppearanceScreen. */
+"Add Font" = "Thêm phông chữ";
+
+/* Error when the chosen font file cannot be used. AppearanceScreen. */
+"Couldn't add that font. Choose a TTF or OTF file." = "Không thể thêm phông chữ đó. Hãy chọn tệp TTF hoặc OTF.";

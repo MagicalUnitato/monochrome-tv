@@ -127,7 +127,7 @@ private struct SearchField: View {
             Image(systemName: "magnifyingglass").font(.system(size: 14, weight: .semibold)).foregroundStyle(Mono.faint)
             TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(Mono.faint))
                 .accessibilityLabel(placeholder)
-                .font(.system(size: 16))
+                .font(ThemeLook.fixed(size: 16))
                 .foregroundStyle(Mono.text)
                 .tint(Mono.text)
                 .autocorrectionDisabled()
@@ -252,7 +252,7 @@ private struct FavoriteAlbumsPicker: View {
                     }
                     TextField("", text: Binding(get: { album.description }, set: { album.description = String($0.prefix(200)) }), prompt: Text("Why is this a favorite?").foregroundStyle(Mono.faint), axis: .vertical)
                         .accessibilityLabel(String(localized: "Why is \(album.title) a favorite?"))
-                        .font(.system(size: 14))
+                        .font(ThemeLook.fixed(size: 14))
                         .foregroundStyle(Mono.text)
                         .tint(Mono.text)
                         .lineLimit(1...3)

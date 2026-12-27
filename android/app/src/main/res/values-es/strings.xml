@@ -331,6 +331,10 @@
     <string name="appearance_dynamic_colors_title">Colores dinámicos</string>
     <string name="appearance_dynamic_colors_detail">Tiñe las pantallas con los colores de la portada</string>
     <string name="appearance_font_size">Tamaño de fuente</string>
+    <string name="appearance_font_title">Fuente</string>
+    <string name="appearance_font_detail">Usa tus propios archivos TTF u OTF en toda la aplicación</string>
+    <string name="appearance_font_add">Añadir fuente</string>
+    <string name="appearance_font_failed">No se pudo añadir esa fuente. Elige un archivo TTF u OTF.</string>
     <string name="appearance_square_cover_title">Portada cuadrada</string>
     <string name="appearance_square_cover_detail">Usa esquinas rectas para la portada en el reproductor completo</string>
     <string name="appearance_accent_title">Color de acento</string>

@@ -388,7 +388,7 @@ private struct CollectionBody: View {
                 if !tracks.isEmpty {
                     DetailActions(tracks: tracks, from: title, leading: AnyView(Group {
                         if !liked {
-                            Button("Clear") { library.clearHistory() }.foregroundStyle(Mono.muted).font(.system(size: 15, weight: .medium))
+                            Button("Clear") { library.clearHistory() }.foregroundStyle(Mono.muted).font(ThemeLook.fixed(size: 15, weight: .medium))
                         }
                     }), tint: Mono.text)
                     .padding(.top, 6)
@@ -706,7 +706,7 @@ private struct PlaylistContent: View {
                 Spacer()
                 if reorder {
                     Button("Done") { withAnimation(.spring(ratio: 0.9, stiffness: 400)) { reorder = false } }
-                        .font(.system(size: 15, weight: .semibold)).foregroundStyle(Mono.text).padding(.horizontal, 12)
+                        .font(ThemeLook.fixed(size: 15, weight: .semibold)).foregroundStyle(Mono.text).padding(.horizontal, 12)
                 } else if !tracks.isEmpty {
                     IconButton(icon: "shuffle", size: 22, color: Mono.muted, frame: 48) { player.play(tracks, shuffle: true, from: playlist.name) }
                         .padding(.trailing, 8)

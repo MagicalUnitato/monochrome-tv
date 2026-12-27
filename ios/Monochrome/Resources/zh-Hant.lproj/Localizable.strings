@@ -2619,3 +2619,15 @@
 
 /* Error when the linked playlist has no songs. */
 "That playlist has no songs in it." = "該播放清單中沒有歌曲。";
+
+/* The typeface the app uses. Title in AppearanceScreen. */
+"Font" = "字型";
+
+/* Subtitle under Font in AppearanceScreen. */
+"Use your own TTF or OTF files for the whole app" = "在整個 App 中使用你自己的 TTF 或 OTF 檔案";
+
+/* Button that opens the file picker. Short. AppearanceScreen. */
+"Add Font" = "新增字型";
+
+/* Error when the chosen font file cannot be used. AppearanceScreen. */
+"Couldn't add that font. Choose a TTF or OTF file." = "無法新增該字型。請選擇 TTF 或 OTF 檔案。";

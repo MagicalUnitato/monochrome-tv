@@ -340,6 +340,10 @@
     <string name="appearance_dynamic_colors_title">Dynamiczne kolory</string>
     <string name="appearance_dynamic_colors_detail">Koloruj ekrany barwami okładki albumu</string>
     <string name="appearance_font_size">Rozmiar czcionki</string>
+    <string name="appearance_font_title">Czcionka</string>
+    <string name="appearance_font_detail">Używaj własnych plików TTF lub OTF w całej aplikacji</string>
+    <string name="appearance_font_add">Dodaj czcionkę</string>
+    <string name="appearance_font_failed">Nie udało się dodać tej czcionki. Wybierz plik TTF lub OTF.</string>
     <string name="appearance_square_cover_title">Kwadratowa okładka</string>
     <string name="appearance_square_cover_detail">Używaj ostrych rogów okładki w pełnym odtwarzaczu</string>
     <string name="appearance_accent_title">Kolor akcentu</string>

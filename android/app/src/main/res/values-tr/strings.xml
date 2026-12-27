@@ -322,6 +322,10 @@
     <string name="appearance_dynamic_colors_title">Dinamik renkler</string>
     <string name="appearance_dynamic_colors_detail">Ekranları albüm kapağındaki renklerle renklendir</string>
     <string name="appearance_font_size">Yazı tipi boyutu</string>
+    <string name="appearance_font_title">Yazı tipi</string>
+    <string name="appearance_font_detail">Uygulamanın tamamında kendi TTF veya OTF dosyalarınızı kullanın</string>
+    <string name="appearance_font_add">Yazı tipi ekle</string>
+    <string name="appearance_font_failed">Bu yazı tipi eklenemedi. Bir TTF veya OTF dosyası seçin.</string>
     <string name="appearance_square_cover_title">Kare albüm kapağı</string>
     <string name="appearance_square_cover_detail">Tam ekran oynatıcıda kapak görseli için kare köşeler kullan</string>
     <string name="appearance_accent_title">Vurgu rengi</string>

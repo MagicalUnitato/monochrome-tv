@@ -391,7 +391,7 @@ struct EditorField: View {
             Text(label).mono(.labelMedium).foregroundStyle(error ? Mono.error : Mono.muted)
             TextField("", text: $text, axis: axis)
                 .accessibilityLabel(label)
-                .font(.system(size: 16))
+                .font(ThemeLook.fixed(size: 16))
                 .foregroundStyle(Mono.text)
                 .tint(Mono.text)
                 .keyboardType(keyboard)
@@ -615,7 +615,7 @@ struct FolderAlbumsSheet: View {
                     library.setFolderAlbums(folder.id, chosen)
                     dismiss()
                 }
-                .font(.system(size: 15, weight: .semibold))
+                .font(ThemeLook.fixed(size: 15, weight: .semibold))
                 .foregroundStyle(Mono.text)
                 .padding(.horizontal, 12)
                 .frame(height: 40)
@@ -677,7 +677,7 @@ struct AddToFolderSheet: View {
                     library.addToFolder(folder.id, chosen)
                     dismiss()
                 }
-                .font(.system(size: 15, weight: .semibold))
+                .font(ThemeLook.fixed(size: 15, weight: .semibold))
                 .foregroundStyle(chosen.isEmpty ? Mono.faint : Mono.text)
                 .disabled(chosen.isEmpty)
                 .padding(.horizontal, 12)

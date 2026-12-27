@@ -331,6 +331,10 @@
     <string name="appearance_dynamic_colors_title">Couleurs dynamiques</string>
     <string name="appearance_dynamic_colors_detail">Teinter les écrans avec les couleurs de la pochette</string>
     <string name="appearance_font_size">Taille de police</string>
+    <string name="appearance_font_title">Police</string>
+    <string name="appearance_font_detail">Utilisez vos propres fichiers TTF ou OTF dans toute l\'application</string>
+    <string name="appearance_font_add">Ajouter une police</string>
+    <string name="appearance_font_failed">Impossible d\'ajouter cette police. Choisissez un fichier TTF ou OTF.</string>
     <string name="appearance_square_cover_title">Pochette carrée</string>
     <string name="appearance_square_cover_detail">Utiliser des coins carrés pour la pochette dans le lecteur</string>
     <string name="appearance_accent_title">Couleur d\'accent</string>

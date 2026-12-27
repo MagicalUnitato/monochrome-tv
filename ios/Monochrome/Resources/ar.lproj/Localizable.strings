@@ -2619,3 +2619,15 @@
 
 /* Error when the linked playlist has no songs. */
 "That playlist has no songs in it." = "لا توجد أغانٍ في قائمة التشغيل هذه.";
+
+/* The typeface the app uses. Title in AppearanceScreen. */
+"Font" = "الخط";
+
+/* Subtitle under Font in AppearanceScreen. */
+"Use your own TTF or OTF files for the whole app" = "استخدم ملفات TTF أو OTF الخاصة بك في التطبيق بأكمله";
+
+/* Button that opens the file picker. Short. AppearanceScreen. */
+"Add Font" = "إضافة خط";
+
+/* Error when the chosen font file cannot be used. AppearanceScreen. */
+"Couldn't add that font. Choose a TTF or OTF file." = "تعذّرت إضافة هذا الخط. اختر ملف TTF أو OTF.";

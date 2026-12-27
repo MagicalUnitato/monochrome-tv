@@ -313,6 +313,10 @@
     <string name="appearance_dynamic_colors_title">다이내믹 색상</string>
     <string name="appearance_dynamic_colors_detail">앨범 아트 색상으로 화면에 색조 적용</string>
     <string name="appearance_font_size">글꼴 크기</string>
+    <string name="appearance_font_title">글꼴</string>
+    <string name="appearance_font_detail">내 TTF 또는 OTF 파일을 앱 전체에 사용합니다</string>
+    <string name="appearance_font_add">글꼴 추가</string>
+    <string name="appearance_font_failed">이 글꼴을 추가하지 못했어요. TTF 또는 OTF 파일을 선택하세요.</string>
     <string name="appearance_square_cover_title">정사각형 앨범 커버</string>
     <string name="appearance_square_cover_detail">전체 플레이어에서 아트워크 모서리를 각지게 표시</string>
     <string name="appearance_accent_title">강조 색상</string>

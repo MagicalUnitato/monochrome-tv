@@ -313,6 +313,10 @@
     <string name="appearance_dynamic_colors_title">動態色彩</string>
     <string name="appearance_dynamic_colors_detail">依專輯封面的色彩調整畫面色調</string>
     <string name="appearance_font_size">字型大小</string>
+    <string name="appearance_font_title">字型</string>
+    <string name="appearance_font_detail">在整個 App 中使用你自己的 TTF 或 OTF 檔案</string>
+    <string name="appearance_font_add">新增字型</string>
+    <string name="appearance_font_failed">無法新增該字型。請選擇 TTF 或 OTF 檔案。</string>
     <string name="appearance_square_cover_title">方形專輯封面</string>
     <string name="appearance_square_cover_detail">在完整播放器中使用直角封面</string>
     <string name="appearance_accent_title">強調色</string>

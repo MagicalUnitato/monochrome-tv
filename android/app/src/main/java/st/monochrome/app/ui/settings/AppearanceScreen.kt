@@ -3,6 +3,20 @@ package st.monochrome.app.ui.settings
 import st.monochrome.app.ui.components.GlassPage
 import st.monochrome.app.ui.components.GlassTop
 import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontFamily
+import kotlinx.coroutines.launch
+import st.monochrome.app.ui.components.PillButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -61,6 +75,7 @@ import st.monochrome.core.ThemeOption
 import kotlin.math.roundToInt
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import java.text.NumberFormat
 import st.monochrome.app.R
 
@@ -140,12 +155,75 @@ fun AppearanceScreen(contentPadding: PaddingValues) {
                 colors = SliderDefaults.colors(thumbColor = Mono.Text, activeTrackColor = Mono.Text, inactiveTrackColor = Mono.Line, activeTickColor = Color.Transparent, inactiveTickColor = Color.Transparent),
                 modifier = Modifier.padding(horizontal = 20.dp),
             )
+            FontPicker()
             if (!custom) {
                 Line()
                 Heading(stringResource(R.string.appearance_group_player))
                 Toggle(stringResource(R.string.appearance_square_cover_title), stringResource(R.string.appearance_square_cover_detail), Appearance.squareCover, Appearance::updateSquareCover)
             }
             Spacer(Modifier.height(24.dp))
+        }
+    }
+}
+
+@Composable
+private fun FontPicker() {
+    val mono = LocalMono.current
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var adding by remember { mutableStateOf(false) }
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        if (uris.isEmpty() || adding) return@rememberLauncherForActivityResult
+        adding = true
+        scope.launch {
+            try {
+                if (!Appearance.addFonts(context, uris)) mono.toast(mono.str(R.string.appearance_font_failed))
+            } finally {
+                adding = false
+            }
+        }
+    }
+    Column(Modifier.fillMaxWidth().padding(top = 10.dp)) {
+        Column(Modifier.padding(horizontal = 20.dp, vertical = 6.dp)) {
+            Text(stringResource(R.string.appearance_font_title), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.appearance_font_detail), style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
+        }
+        if (Appearance.fonts.isNotEmpty()) {
+            val known = Appearance.fonts.any { it.name == Appearance.font }
+            FontRow(stringResource(R.string.settings_api_default), !known, null, { Appearance.updateFont("") }, null)
+            Appearance.fonts.forEach { f ->
+                val family = remember(f) { Appearance.ownFamily(f.name) }
+                FontRow(f.name, f.name == Appearance.font, family, { Appearance.updateFont(f.name) }) { Appearance.removeFont(f.name) }
+            }
+        }
+        PillButton(stringResource(R.string.appearance_font_add), Modifier.padding(horizontal = 20.dp, vertical = 8.dp), icon = Icons.Rounded.Add) {
+            if (!adding) runCatching { pick.launch(arrayOf("*/*")) }.onFailure { mono.toast(mono.str(R.string.appearance_font_failed)) }
+        }
+    }
+}
+
+@Composable
+private fun FontRow(name: String, selected: Boolean, family: FontFamily?, onSelect: () -> Unit, onRemove: (() -> Unit)?) {
+    Row(
+        Modifier.fillMaxWidth().selectable(selected, role = Role.RadioButton, onClick = onSelect).padding(start = 20.dp, end = 8.dp).height(48.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        val style = MaterialTheme.typography.bodyLarge
+        Text(
+            name,
+            style = if (family != null) style.copy(fontFamily = family) else style,
+            color = if (selected) Mono.Text else Mono.Muted,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        if (selected) Icon(Icons.Rounded.Check, null, tint = Mono.Text, modifier = Modifier.size(20.dp))
+        if (onRemove != null) {
+            IconButton(onClick = onRemove) {
+                Icon(Icons.Rounded.Close, stringResource(R.string.action_remove) + " " + name, tint = Mono.Muted, modifier = Modifier.size(20.dp))
+            }
+        } else {
+            Spacer(Modifier.width(48.dp))
         }
     }
 }

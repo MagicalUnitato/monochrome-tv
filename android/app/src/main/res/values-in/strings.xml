@@ -313,6 +313,10 @@
     <string name="appearance_dynamic_colors_title">Warna dinamis</string>
     <string name="appearance_dynamic_colors_detail">Warnai layar dengan warna dari sampul album</string>
     <string name="appearance_font_size">Ukuran font</string>
+    <string name="appearance_font_title">Font</string>
+    <string name="appearance_font_detail">Gunakan file TTF atau OTF milikmu untuk seluruh aplikasi</string>
+    <string name="appearance_font_add">Tambah Font</string>
+    <string name="appearance_font_failed">Tidak dapat menambahkan font itu. Pilih file TTF atau OTF.</string>
     <string name="appearance_square_cover_title">Sampul album persegi</string>
     <string name="appearance_square_cover_detail">Gunakan sudut persegi untuk sampul di pemutar penuh</string>
     <string name="appearance_accent_title">Warna aksen</string>

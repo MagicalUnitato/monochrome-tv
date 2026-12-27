@@ -313,6 +313,10 @@
     <string name="appearance_dynamic_colors_title">ダイナミックカラー</string>
     <string name="appearance_dynamic_colors_detail">アルバムアートの色で画面を色付けします</string>
     <string name="appearance_font_size">フォントサイズ</string>
+    <string name="appearance_font_title">フォント</string>
+    <string name="appearance_font_detail">自分のTTFまたはOTFファイルをアプリ全体で使用します</string>
+    <string name="appearance_font_add">フォントを追加</string>
+    <string name="appearance_font_failed">このフォントを追加できませんでした。TTFまたはOTFファイルを選んでください。</string>
     <string name="appearance_square_cover_title">正方形のアルバムカバー</string>
     <string name="appearance_square_cover_detail">全画面プレーヤーのアートワークの角を丸めずに表示します</string>
     <string name="appearance_accent_title">アクセントカラー</string>

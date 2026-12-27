@@ -18,7 +18,7 @@ private struct MemberAvatar: View {
     var body: some View {
         if member.avatar == nil, let initial = member.name?.trimmingCharacters(in: .whitespaces).first {
             Text(String(initial).uppercased())
-                .font(.system(size: size * 0.46, weight: .semibold))
+                .font(ThemeLook.fixed(size: size * 0.46, weight: .semibold))
                 .foregroundStyle(Mono.text)
                 .frame(width: size, height: size)
                 .background(Mono.elevated, in: Circle())

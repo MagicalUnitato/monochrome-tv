@@ -47,6 +47,7 @@ mod streams;
 mod sync;
 mod tags;
 mod unreleased;
+mod user_fonts;
 
 pub use account::*;
 pub use audio::{replay_gain_info, replay_gain_scale, ReplayGainInfo};

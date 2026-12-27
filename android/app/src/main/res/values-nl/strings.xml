@@ -322,6 +322,10 @@
     <string name="appearance_dynamic_colors_title">Dynamische kleuren</string>
     <string name="appearance_dynamic_colors_detail">Kleur schermen met tinten uit de albumhoes</string>
     <string name="appearance_font_size">Lettergrootte</string>
+    <string name="appearance_font_title">Lettertype</string>
+    <string name="appearance_font_detail">Gebruik je eigen TTF- of OTF-bestanden in de hele app</string>
+    <string name="appearance_font_add">Lettertype toevoegen</string>
+    <string name="appearance_font_failed">Kan dat lettertype niet toevoegen. Kies een TTF- of OTF-bestand.</string>
     <string name="appearance_square_cover_title">Vierkante albumhoes</string>
     <string name="appearance_square_cover_detail">Gebruik scherpe hoeken voor de albumhoes in de volledige speler</string>
     <string name="appearance_accent_title">Accentkleur</string>

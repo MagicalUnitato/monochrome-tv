@@ -2619,3 +2619,15 @@
 
 /* Error when the linked playlist has no songs. */
 "That playlist has no songs in it." = "У цьому плейлисті немає треків.";
+
+/* The typeface the app uses. Title in AppearanceScreen. */
+"Font" = "Шрифт";
+
+/* Subtitle under Font in AppearanceScreen. */
+"Use your own TTF or OTF files for the whole app" = "Використовуйте власні файли TTF або OTF в усьому застосунку";
+
+/* Button that opens the file picker. Short. AppearanceScreen. */
+"Add Font" = "Додати шрифт";
+
+/* Error when the chosen font file cannot be used. AppearanceScreen. */
+"Couldn't add that font. Choose a TTF or OTF file." = "Не вдалося додати цей шрифт. Виберіть файл TTF або OTF.";

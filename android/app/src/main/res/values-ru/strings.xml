@@ -340,6 +340,10 @@
     <string name="appearance_dynamic_colors_title">Динамические цвета</string>
     <string name="appearance_dynamic_colors_detail">Окрашивать экраны в цвета обложки альбома</string>
     <string name="appearance_font_size">Размер шрифта</string>
+    <string name="appearance_font_title">Шрифт</string>
+    <string name="appearance_font_detail">Используйте свои файлы TTF или OTF во всём приложении</string>
+    <string name="appearance_font_add">Добавить шрифт</string>
+    <string name="appearance_font_failed">Не удалось добавить этот шрифт. Выберите файл TTF или OTF.</string>
     <string name="appearance_square_cover_title">Квадратная обложка</string>
     <string name="appearance_square_cover_detail">Обложка без скруглённых углов в полноэкранном плеере</string>
     <string name="appearance_accent_title">Акцентный цвет</string>

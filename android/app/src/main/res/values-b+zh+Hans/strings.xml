@@ -313,6 +313,10 @@
     <string name="appearance_dynamic_colors_title">动态配色</string>
     <string name="appearance_dynamic_colors_detail">用专辑封面的颜色为界面着色</string>
     <string name="appearance_font_size">字号</string>
+    <string name="appearance_font_title">字体</string>
+    <string name="appearance_font_detail">在整个应用中使用你自己的 TTF 或 OTF 文件</string>
+    <string name="appearance_font_add">添加字体</string>
+    <string name="appearance_font_failed">无法添加该字体。请选择 TTF 或 OTF 文件。</string>
     <string name="appearance_square_cover_title">方形专辑封面</string>
     <string name="appearance_square_cover_detail">在全屏播放器中使用直角封面</string>
     <string name="appearance_accent_title">强调色</string>

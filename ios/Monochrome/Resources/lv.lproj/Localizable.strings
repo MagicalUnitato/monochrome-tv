@@ -2621,3 +2621,15 @@
 
 /* Error when the linked playlist has no songs. */
 "That playlist has no songs in it." = "Šajā sarakstā nav dziesmu.";
+
+/* The typeface the app uses. Title in AppearanceScreen. */
+"Font" = "Fonts";
+
+/* Subtitle under Font in AppearanceScreen. */
+"Use your own TTF or OTF files for the whole app" = "Izmanto savus TTF vai OTF failus visā lietotnē";
+
+/* Button that opens the file picker. Short. AppearanceScreen. */
+"Add Font" = "Pievienot fontu";
+
+/* Error when the chosen font file cannot be used. AppearanceScreen. */
+"Couldn't add that font. Choose a TTF or OTF file." = "Neizdevās pievienot šo fontu. Izvēlies TTF vai OTF failu.";

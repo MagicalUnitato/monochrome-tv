@@ -331,6 +331,10 @@
     <string name="appearance_dynamic_colors_title">צבעים דינמיים</string>
     <string name="appearance_dynamic_colors_detail">צביעת המסכים בצבעים מעטיפת האלבום</string>
     <string name="appearance_font_size">גודל גופן</string>
+    <string name="appearance_font_title">גופן</string>
+    <string name="appearance_font_detail">שימוש בקובצי TTF או OTF משלך בכל האפליקציה</string>
+    <string name="appearance_font_add">הוספת גופן</string>
+    <string name="appearance_font_failed">לא ניתן להוסיף את הגופן הזה. יש לבחור קובץ TTF או OTF.</string>
     <string name="appearance_square_cover_title">עטיפת אלבום מרובעת</string>
     <string name="appearance_square_cover_detail">פינות ישרות לעטיפה בנגן המלא</string>
     <string name="appearance_accent_title">צבע הדגשה</string>

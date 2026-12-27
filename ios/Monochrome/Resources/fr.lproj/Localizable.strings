@@ -2619,3 +2619,15 @@
 
 /* Error when the linked playlist has no songs. */
 "That playlist has no songs in it." = "Cette playlist ne contient aucun titre.";
+
+/* The typeface the app uses. Title in AppearanceScreen. */
+"Font" = "Police";
+
+/* Subtitle under Font in AppearanceScreen. */
+"Use your own TTF or OTF files for the whole app" = "Utilisez vos propres fichiers TTF ou OTF dans toute l'application";
+
+/* Button that opens the file picker. Short. AppearanceScreen. */
+"Add Font" = "Ajouter une police";
+
+/* Error when the chosen font file cannot be used. AppearanceScreen. */
+"Couldn't add that font. Choose a TTF or OTF file." = "Impossible d'ajouter cette police. Choisissez un fichier TTF ou OTF.";

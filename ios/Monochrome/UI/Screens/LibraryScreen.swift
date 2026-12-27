@@ -292,14 +292,14 @@ private struct DownloadsPage: View {
                     Spacer(minLength: 0)
                     if !done.isEmpty {
                         Button("Export") { router.export = ExportRequest(ids: done.map(\.id), folders: true) }
-                            .font(.system(size: 14, weight: .semibold))
+                            .font(ThemeLook.fixed(size: 14, weight: .semibold))
                             .foregroundStyle(Mono.text)
                             .padding(.horizontal, 4)
                             .frame(height: 38)
                     }
                     if !downloads.entries.isEmpty {
                         Button("Remove all") { confirm = true }
-                            .font(.system(size: 14, weight: .semibold))
+                            .font(ThemeLook.fixed(size: 14, weight: .semibold))
                             .foregroundStyle(Mono.error)
                             .padding(.horizontal, 4)
                             .frame(height: 38)
@@ -318,10 +318,10 @@ private struct DownloadsPage: View {
                         Spacer()
                         if !failed.isEmpty {
                             Button("Retry") { downloads.retry(failed.map(\.id)) }
-                                .font(.system(size: 14, weight: .semibold)).foregroundStyle(Mono.text)
+                                .font(ThemeLook.fixed(size: 14, weight: .semibold)).foregroundStyle(Mono.text)
                         } else {
                             Button("Cancel") { downloads.cancel(pending.map(\.id)) }
-                                .font(.system(size: 14, weight: .semibold)).foregroundStyle(Mono.muted)
+                                .font(ThemeLook.fixed(size: 14, weight: .semibold)).foregroundStyle(Mono.muted)
                         }
                     }
                     .padding(.horizontal, 20).padding(.top, 16).padding(.bottom, 4)

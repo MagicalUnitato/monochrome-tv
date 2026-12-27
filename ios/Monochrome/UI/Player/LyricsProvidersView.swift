@@ -72,7 +72,7 @@ struct LyricsProvidersList: View {
             ForEach(Array(providers.enumerated()), id: \.element.id) { i, p in
                 HStack(spacing: 10) {
                     Text("\(i + 1)")
-                        .font(.system(size: 13, weight: .semibold).monospacedDigit())
+                        .font(ThemeLook.fixed(size: 13, weight: .semibold).monospacedDigit())
                         .foregroundStyle(Mono.faint)
                         .frame(width: 18)
                     Text(p.name).mono(.titleMedium).foregroundStyle(p.enabled ? Mono.text : Mono.faint)
@@ -92,7 +92,7 @@ struct LyricsProvidersList: View {
                     .mono(.bodySmall).foregroundStyle(Mono.faint)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Button("Reset") { save([]) }
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(ThemeLook.fixed(size: 14, weight: .semibold))
                     .foregroundStyle(Mono.text)
             }
             .padding(.horizontal, 20)

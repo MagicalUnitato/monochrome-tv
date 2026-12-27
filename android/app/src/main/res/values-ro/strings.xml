@@ -331,6 +331,10 @@
     <string name="appearance_dynamic_colors_title">Culori dinamice</string>
     <string name="appearance_dynamic_colors_detail">Colorează ecranele cu nuanțe din coperta albumului</string>
     <string name="appearance_font_size">Dimensiunea fontului</string>
+    <string name="appearance_font_title">Font</string>
+    <string name="appearance_font_detail">Folosește propriile fișiere TTF sau OTF în toată aplicația</string>
+    <string name="appearance_font_add">Adaugă font</string>
+    <string name="appearance_font_failed">Fontul nu a putut fi adăugat. Alege un fișier TTF sau OTF.</string>
     <string name="appearance_square_cover_title">Copertă pătrată</string>
     <string name="appearance_square_cover_detail">Folosește colțuri drepte pentru copertă în playerul complet</string>
     <string name="appearance_accent_title">Culoare de accent</string>

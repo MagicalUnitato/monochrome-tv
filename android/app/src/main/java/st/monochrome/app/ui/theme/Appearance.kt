@@ -2,6 +2,8 @@ package st.monochrome.app.ui.theme
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.graphics.Typeface
+import android.net.Uri
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -24,6 +26,7 @@ import st.monochrome.core.AccentOption
 import st.monochrome.core.ThemeFontsLoader
 import st.monochrome.core.ThemeOption
 import st.monochrome.core.ThemeSpec
+import st.monochrome.core.UserFont
 import st.monochrome.core.accentOptions
 import st.monochrome.core.ThemePalette
 import st.monochrome.core.themeDecode
@@ -32,6 +35,9 @@ import st.monochrome.core.themeOptions
 import st.monochrome.core.themePalette
 import st.monochrome.core.themeSpecPalette
 import st.monochrome.core.themeValidate
+import st.monochrome.core.userFontAdd
+import st.monochrome.core.userFontRemove
+import st.monochrome.core.userFonts
 
 class MonoColors(p: ThemePalette) {
     val light = p.light
@@ -55,6 +61,7 @@ object Appearance {
     const val CUSTOM = "custom"
     const val DEFAULT_FONT = "Inter"
     const val MAX_SAVED = 50
+    private const val MAX_FONT_BYTES = 32 * 1024 * 1024
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var fontLoader: ThemeFontsLoader? = null
@@ -94,6 +101,12 @@ object Appearance {
         private set
     var displayFont by mutableStateOf<FontFamily?>(inter)
         private set
+    var fonts by mutableStateOf<List<UserFont>>(emptyList())
+        private set
+    var font by mutableStateOf("")
+        private set
+    private var fontDir = ""
+    private var ownFont: FontFamily? = null
 
     val spec: ThemeSpec? get() = if (theme == CUSTOM) custom else null
     val dynamicActive: Boolean get() = dynamicColors && theme != CUSTOM
@@ -112,6 +125,10 @@ object Appearance {
         saved = p.getString("saved_themes", null).orEmpty().lines().filter { it.isNotBlank() }
             .mapNotNull { runCatching { themeDecode(it) }.getOrNull() }.take(MAX_SAVED)
         if (theme == CUSTOM && custom == null) theme = "monochrome"
+        fontDir = File(context.filesDir, "user-fonts").path
+        fonts = userFonts(fontDir)
+        font = p.getString("user_font", "") ?: ""
+        ownFont = ownFamily(font)
         resolve()
     }
 
@@ -153,10 +170,80 @@ object Appearance {
         prefs?.edit()?.putString("saved_themes", saved.joinToString("\n") { themeEncode(it) })?.apply()
     }
 
+    fun updateFont(name: String) {
+        font = name
+        ownFont = ownFamily(name)
+        prefs?.edit()?.putString("user_font", name)?.apply()
+        loadFonts()
+    }
+
+    suspend fun addFonts(context: Context, uris: List<Uri>): Boolean {
+        val dir = fontDir
+        val added = withContext(Dispatchers.IO) {
+            uris.map { uri ->
+                runCatching {
+                    val data = context.contentResolver.openInputStream(uri)!!.use { input ->
+                        val out = java.io.ByteArrayOutputStream()
+                        val buffer = ByteArray(64 * 1024)
+                        while (true) {
+                            val n = input.read(buffer)
+                            if (n < 0) break
+                            out.write(buffer, 0, n)
+                            require(out.size() <= MAX_FONT_BYTES)
+                        }
+                        out.toByteArray()
+                    }
+                    val check = File.createTempFile("font", ".ttf", context.cacheDir)
+                    try {
+                        check.writeBytes(data)
+                        require(usable(check.path))
+                    } finally {
+                        check.delete()
+                    }
+                    userFontAdd(dir, data)
+                }.getOrNull()
+            }
+        }
+        fonts = withContext(Dispatchers.IO) { userFonts(dir) }
+        added.lastOrNull { it != null }?.let(::updateFont)
+        return added.all { it != null }
+    }
+
+    fun removeFont(name: String) {
+        if (name == font) updateFont("")
+        userFontRemove(fontDir, name)
+        fonts = userFonts(fontDir)
+    }
+
+    private fun usable(path: String) = runCatching { Typeface.Builder(path).build() != null }.getOrDefault(false)
+
+    @OptIn(ExperimentalTextApi::class)
+    fun ownFamily(name: String): FontFamily? {
+        val faces = fonts.firstOrNull { it.name == name }?.faces.orEmpty().filter { usable(it.path) }
+        if (faces.isEmpty()) return null
+        return runCatching {
+            FontFamily(
+                faces.flatMap { face ->
+                    val file = File(face.path)
+                    if (face.variable) {
+                        weights.map { (w, weight) -> Font(file, weight, variationSettings = FontVariation.Settings(FontVariation.weight(w))) }
+                    } else {
+                        listOf(Font(file, FontWeight(face.weight.toInt().coerceIn(1, 1000))))
+                    }
+                },
+            )
+        }.getOrNull()
+    }
+
     private fun loadFonts() {
         val s = spec
         val loader = fontLoader
         fontJob?.cancel()
+        ownFont?.let {
+            bodyFont = it
+            displayFont = it
+            return
+        }
         val body = s?.fonts?.body.orEmpty().ifBlank { DEFAULT_FONT }
         val display = s?.fonts?.display.orEmpty().ifBlank { body }
         bodyFont = families[body]

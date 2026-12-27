@@ -68,7 +68,7 @@ struct SectionHeader: View {
 struct ExplicitBadge: View {
     var body: some View {
         Text("E")
-            .font(.system(size: 9, weight: .bold))
+            .font(ThemeLook.fixed(size: 9, weight: .bold))
             .foregroundStyle(Mono.black)
             .frame(width: 15, height: 15)
             .background(Mono.muted.opacity(0.85), in: RoundedRectangle(cornerRadius: 3))

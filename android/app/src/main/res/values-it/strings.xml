@@ -331,6 +331,10 @@
     <string name="appearance_dynamic_colors_title">Colori dinamici</string>
     <string name="appearance_dynamic_colors_detail">Colora le schermate con i colori della copertina</string>
     <string name="appearance_font_size">Dimensione del testo</string>
+    <string name="appearance_font_title">Font</string>
+    <string name="appearance_font_detail">Usa i tuoi file TTF o OTF in tutta l\'app</string>
+    <string name="appearance_font_add">Aggiungi font</string>
+    <string name="appearance_font_failed">Impossibile aggiungere il font. Scegli un file TTF o OTF.</string>
     <string name="appearance_square_cover_title">Copertina quadrata</string>
     <string name="appearance_square_cover_detail">Usa angoli squadrati per la copertina nel player a schermo intero</string>
     <string name="appearance_accent_title">Colore d\'accento</string>

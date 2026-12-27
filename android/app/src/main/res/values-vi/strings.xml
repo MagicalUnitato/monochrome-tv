@@ -313,6 +313,10 @@
     <string name="appearance_dynamic_colors_title">Màu động</string>
     <string name="appearance_dynamic_colors_detail">Phủ màu màn hình theo màu của ảnh bìa album</string>
     <string name="appearance_font_size">Cỡ chữ</string>
+    <string name="appearance_font_title">Phông chữ</string>
+    <string name="appearance_font_detail">Dùng tệp TTF hoặc OTF của bạn cho toàn bộ ứng dụng</string>
+    <string name="appearance_font_add">Thêm phông chữ</string>
+    <string name="appearance_font_failed">Không thể thêm phông chữ đó. Hãy chọn tệp TTF hoặc OTF.</string>
     <string name="appearance_square_cover_title">Ảnh bìa vuông</string>
     <string name="appearance_square_cover_detail">Dùng góc vuông cho ảnh bìa trong trình phát toàn màn hình</string>
     <string name="appearance_accent_title">Màu nhấn</string>

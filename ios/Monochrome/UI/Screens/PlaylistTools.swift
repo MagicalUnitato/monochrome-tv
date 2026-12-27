@@ -53,7 +53,7 @@ struct PlaylistTracks: View {
                     HStack(spacing: 8) {
                         Image(systemName: "magnifyingglass").font(.system(size: 14, weight: .semibold)).foregroundStyle(Mono.muted)
                         TextField("", text: $query, prompt: Text("Search in playlist").foregroundStyle(Mono.faint))
-                            .font(.system(size: 15))
+                            .font(ThemeLook.fixed(size: 15))
                             .foregroundStyle(Mono.text)
                             .tint(Mono.text)
                             .autocorrectionDisabled()

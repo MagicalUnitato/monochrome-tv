@@ -17832,6 +17832,118 @@ public func FfiConverterTypeUserFolder_lift(_ buf: RustBuffer) throws -> UserFol
 }
 
 
+public struct UserFont: Equatable, Hashable {
+    public var name: String
+    public var faces: [UserFontFace]
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(name: String, faces: [UserFontFace]) {
+        self.name = name
+        self.faces = faces
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension UserFont: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeUserFont: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> UserFont {
+        return
+            try UserFont(
+                name: FfiConverterString.read(from: &buf), 
+                faces: FfiConverterSequenceTypeUserFontFace.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: UserFont, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterSequenceTypeUserFontFace.write(value.faces, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeUserFont_lift(_ buf: RustBuffer) throws -> UserFont {
+    return try FfiConverterTypeUserFont.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeUserFont_lower(_ value: UserFont) -> RustBuffer {
+    return FfiConverterTypeUserFont.lower(value)
+}
+
+
+public struct UserFontFace: Equatable, Hashable {
+    public var path: String
+    public var weight: UInt32
+    public var variable: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(path: String, weight: UInt32, variable: Bool) {
+        self.path = path
+        self.weight = weight
+        self.variable = variable
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension UserFontFace: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeUserFontFace: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> UserFontFace {
+        return
+            try UserFontFace(
+                path: FfiConverterString.read(from: &buf), 
+                weight: FfiConverterUInt32.read(from: &buf), 
+                variable: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: UserFontFace, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.path, into: &buf)
+        FfiConverterUInt32.write(value.weight, into: &buf)
+        FfiConverterBool.write(value.variable, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeUserFontFace_lift(_ buf: RustBuffer) throws -> UserFontFace {
+    return try FfiConverterTypeUserFontFace.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeUserFontFace_lower(_ value: UserFontFace) -> RustBuffer {
+    return FfiConverterTypeUserFontFace.lower(value)
+}
+
+
 public struct UserPlaylist: Equatable, Hashable {
     public var id: String
     public var name: String
@@ -22567,6 +22679,56 @@ fileprivate struct FfiConverterSequenceTypeUserFolder: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeUserFont: FfiConverterRustBuffer {
+    typealias SwiftType = [UserFont]
+
+    public static func write(_ value: [UserFont], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeUserFont.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [UserFont] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [UserFont]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeUserFont.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeUserFontFace: FfiConverterRustBuffer {
+    typealias SwiftType = [UserFontFace]
+
+    public static func write(_ value: [UserFontFace], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeUserFontFace.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [UserFontFace] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [UserFontFace]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeUserFontFace.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeUserPlaylist: FfiConverterRustBuffer {
     typealias SwiftType = [UserPlaylist]
 
@@ -23248,6 +23410,31 @@ public func unreleasedRef(albumId: String) -> UnreleasedRef?  {
     )
 })
 }
+public func userFontAdd(dir: String, data: Data) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_user_font_add(
+        FfiConverterString.lower(dir),
+        FfiConverterData.lower(data),uniffiCallStatus
+    )
+})
+}
+public func userFontRemove(dir: String, name: String)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_user_font_remove(
+        FfiConverterString.lower(dir),
+        FfiConverterString.lower(name),uniffiCallStatus
+    )
+}
+}
+public func userFonts(dir: String) -> [UserFont]  {
+    return try!  FfiConverterSequenceTypeUserFont.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_user_fonts(
+        FfiConverterString.lower(dir),uniffiCallStatus
+    )
+})
+}
 
 private enum InitializationResult {
     case ok
@@ -23457,6 +23644,15 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_func_unreleased_ref() != 31369) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_user_font_add() != 64470) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_user_font_remove() != 53447) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_user_fonts() != 4205) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_monocore_account() != 54209) {

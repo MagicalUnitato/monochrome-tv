@@ -74,7 +74,7 @@ struct SelectionBar: View {
                     Text("\(tracks.count) selected").mono(.titleMedium).foregroundStyle(Mono.text)
                     Spacer()
                     Button("Clear") { selection.clear() }
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(ThemeLook.fixed(size: 14, weight: .semibold))
                         .foregroundStyle(Mono.muted)
                 }
                 HStack(spacing: 0) {

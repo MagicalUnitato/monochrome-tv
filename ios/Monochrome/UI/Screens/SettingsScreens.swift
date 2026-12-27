@@ -156,7 +156,7 @@ struct SettingsScreen: View {
                 SettingRow(title: String(localized: "Downloads"), subtitle: "\(formatBytes(downloads.content.usedBytes)) · \(songCount(downloads.done.count))") {
                     if !downloads.entries.isEmpty {
                         Button("Remove all") { removingDownloads = true }
-                            .font(.system(size: 14, weight: .semibold))
+                            .font(ThemeLook.fixed(size: 14, weight: .semibold))
                             .foregroundStyle(Mono.error)
                             .padding(8)
                     }
@@ -188,7 +188,7 @@ struct SettingsScreen: View {
                             router.showToast(String(localized: "Cache cleared"))
                         }
                     }
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(ThemeLook.fixed(size: 14, weight: .semibold))
                     .foregroundStyle(Mono.text)
                     .padding(8)
                 }
@@ -290,7 +290,7 @@ private struct APIEditor: View {
                     router.showToast(String(localized: "Using default API"))
                     dismiss()
                 }
-                .font(.system(size: 15, weight: .medium))
+                .font(ThemeLook.fixed(size: 15, weight: .medium))
                 .foregroundStyle(Mono.muted)
                 .disabled(testing)
             }
@@ -436,7 +436,7 @@ struct LoginScreen: View {
                         Button("Already have an account? Sign in") { switchMode(.signIn) }.foregroundStyle(Mono.text)
                     }
                 }
-                .font(.system(size: 14, weight: .medium))
+                .font(ThemeLook.fixed(size: 14, weight: .medium))
                 .buttonStyle(.plain)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 6)
@@ -519,7 +519,7 @@ private struct LoginField: View {
                     TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(Mono.faint))
                 }
             }
-            .font(.system(size: 16))
+            .font(ThemeLook.fixed(size: 16))
             .foregroundStyle(Mono.text)
             .tint(Mono.text)
             .textInputAutocapitalization(.never)

@@ -2619,3 +2619,15 @@
 
 /* Error when the linked playlist has no songs. */
 "That playlist has no songs in it." = "이 플레이리스트에는 곡이 없습니다.";
+
+/* The typeface the app uses. Title in AppearanceScreen. */
+"Font" = "글꼴";
+
+/* Subtitle under Font in AppearanceScreen. */
+"Use your own TTF or OTF files for the whole app" = "내 TTF 또는 OTF 파일을 앱 전체에 사용합니다";
+
+/* Button that opens the file picker. Short. AppearanceScreen. */
+"Add Font" = "글꼴 추가";
+
+/* Error when the chosen font file cannot be used. AppearanceScreen. */
+"Couldn't add that font. Choose a TTF or OTF file." = "이 글꼴을 추가하지 못했어요. TTF 또는 OTF 파일을 선택하세요.";

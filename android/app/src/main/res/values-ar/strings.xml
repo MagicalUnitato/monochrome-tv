@@ -358,6 +358,10 @@
     <string name="appearance_dynamic_colors_title">ألوان ديناميكية</string>
     <string name="appearance_dynamic_colors_detail">تلوين الشاشات بألوان غلاف الألبوم</string>
     <string name="appearance_font_size">حجم الخط</string>
+    <string name="appearance_font_title">الخط</string>
+    <string name="appearance_font_detail">استخدم ملفات TTF أو OTF الخاصة بك في التطبيق بأكمله</string>
+    <string name="appearance_font_add">إضافة خط</string>
+    <string name="appearance_font_failed">تعذّرت إضافة هذا الخط. اختر ملف TTF أو OTF.</string>
     <string name="appearance_square_cover_title">غلاف ألبوم مربّع</string>
     <string name="appearance_square_cover_detail">استخدام زوايا مربّعة للغلاف في المشغّل الكامل</string>
     <string name="appearance_accent_title">لون التمييز</string>

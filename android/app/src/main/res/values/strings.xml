@@ -644,6 +644,14 @@
     <string name="appearance_dynamic_colors_detail">Tint screens with colors from the album art</string>
     <!-- Appearance setting title: text size. -->
     <string name="appearance_font_size">Font size</string>
+    <!-- Appearance setting title: the typeface the app uses. -->
+    <string name="appearance_font_title">Font</string>
+    <!-- Appearance setting subtitle. -->
+    <string name="appearance_font_detail">Use your own TTF or OTF files for the whole app</string>
+    <!-- Button that opens the file picker. Short. -->
+    <string name="appearance_font_add">Add Font</string>
+    <!-- Error when the chosen font file cannot be used. -->
+    <string name="appearance_font_failed">Couldn\'t add that font. Choose a TTF or OTF file.</string>
     <!-- Appearance toggle title. -->
     <string name="appearance_square_cover_title">Square album cover</string>
     <!-- Appearance toggle subtitle. -->

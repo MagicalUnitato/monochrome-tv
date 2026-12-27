@@ -109,14 +109,14 @@ struct LyricsPanel: View {
                         VStack(alignment: .leading, spacing: 14) {
                             if lyrics.plainLines.isEmpty {
                                 Text(lyrics.plain ?? "")
-                                    .font(.system(size: 22, weight: .semibold))
+                                    .font(ThemeLook.fixed(size: 22, weight: .semibold))
                                     .lineSpacing(10)
                                     .foregroundStyle(.white.opacity(0.85))
                             } else {
                                 ForEach(Array(display(lyrics.plainLines).enumerated()), id: \.offset) { _, line in
                                     VStack(alignment: .leading, spacing: 4) {
                                         Text(line.text)
-                                            .font(.system(size: 22, weight: .semibold))
+                                            .font(ThemeLook.fixed(size: 22, weight: .semibold))
                                             .foregroundStyle(.white.opacity(0.85))
                                         Sublines(line: line, romanize: romanize, translate: translate)
                                     }
@@ -296,7 +296,7 @@ private struct LyricsChip: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 13, weight: .semibold))
+                .font(ThemeLook.fixed(size: 13, weight: .semibold))
                 .foregroundStyle(on ? .black : .white.opacity(0.85))
                 .padding(.horizontal, 12)
                 .frame(height: 34)
@@ -316,13 +316,13 @@ private struct Sublines: View {
     var body: some View {
         if romanize, let r = line.romanized, r != line.text {
             Text(r)
-                .font(.system(size: 17, weight: .medium))
+                .font(ThemeLook.fixed(size: 17, weight: .medium))
                 .foregroundStyle(.white.opacity(0.6))
                 .multilineTextAlignment(alignEnd ? .trailing : .leading)
         }
         if translate, let t = line.translation, t != line.text {
             Text(t)
-                .font(.system(size: 17, weight: .medium))
+                .font(ThemeLook.fixed(size: 17, weight: .medium))
                 .italic()
                 .foregroundStyle(.white.opacity(0.5))
                 .multilineTextAlignment(alignEnd ? .trailing : .leading)
@@ -462,7 +462,7 @@ private struct LineItem: View {
                     WordFlow(words: line.words, size: 30, weight: .bold, tracking: -0.4, lineHeight: 38, alignEnd: line.alignEnd, lit: isActive, pos: pos)
                 } else if !line.text.trimmingCharacters(in: .whitespaces).isEmpty {
                     Text(line.text)
-                        .font(.system(size: 30, weight: .bold))
+                        .font(ThemeLook.fixed(size: 30, weight: .bold))
                         .tracking(-0.4)
                         .lineSpacing(4)
                         .foregroundStyle(isActive ? .white : wordSynced ? dim : .white.opacity(0.4))
@@ -680,13 +680,13 @@ private struct LyricsOptionsSheet: View {
                         HStack(spacing: 10) {
                             pill("minus") { setOffset(offset - 500) }
                             Text(String(format: "%+.1fs", Double(offset) / 1000))
-                                .font(.system(size: 17, weight: .semibold).monospacedDigit())
+                                .font(ThemeLook.fixed(size: 17, weight: .semibold).monospacedDigit())
                                 .foregroundStyle(Mono.text)
                                 .frame(minWidth: 70)
                             pill("plus") { setOffset(offset + 500) }
                             Spacer()
                             Button("Reset") { setOffset(0) }
-                                .font(.system(size: 14, weight: .semibold))
+                                .font(ThemeLook.fixed(size: 14, weight: .semibold))
                                 .foregroundStyle(Mono.text)
                                 .disabled(offset == 0)
                                 .opacity(offset == 0 ? 0.4 : 1)
@@ -751,7 +751,7 @@ private struct LyricsOptionsSheet: View {
     private func action(_ t: LocalizedStringKey, _ icon: String, _ f: @escaping () -> Void) -> some View {
         Button(action: f) {
             Label(t, systemImage: icon)
-                .font(.system(size: 14, weight: .semibold))
+                .font(ThemeLook.fixed(size: 14, weight: .semibold))
                 .foregroundStyle(Mono.text)
                 .lineLimit(1)
                 .fixedSize()

@@ -114,7 +114,7 @@ struct QueuePanel: View {
             switch source {
             case .queue:
                 Button("Clear") { withAnimation { player.clearQueue() } }
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(ThemeLook.fixed(size: 14, weight: .semibold))
                     .foregroundStyle(.white.opacity(0.8))
                     .padding(.horizontal, 12)
                     .frame(height: 36)

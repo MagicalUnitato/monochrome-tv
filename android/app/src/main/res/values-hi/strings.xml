@@ -322,6 +322,10 @@
     <string name="appearance_dynamic_colors_title">डायनैमिक रंग</string>
     <string name="appearance_dynamic_colors_detail">एल्बम कवर के रंगों से स्क्रीन रंगें</string>
     <string name="appearance_font_size">फ़ॉन्ट साइज़</string>
+    <string name="appearance_font_title">फ़ॉन्ट</string>
+    <string name="appearance_font_detail">पूरे ऐप के लिए अपनी TTF या OTF फ़ाइलें इस्तेमाल करें</string>
+    <string name="appearance_font_add">फ़ॉन्ट जोड़ें</string>
+    <string name="appearance_font_failed">यह फ़ॉन्ट नहीं जोड़ा जा सका। TTF या OTF फ़ाइल चुनें।</string>
     <string name="appearance_square_cover_title">चौकोर एल्बम कवर</string>
     <string name="appearance_square_cover_detail">फ़ुल प्लेयर में कवर के कोने चौकोर रखें</string>
     <string name="appearance_accent_title">एक्सेंट रंग</string>

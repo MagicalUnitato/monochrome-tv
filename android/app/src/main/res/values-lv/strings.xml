@@ -331,6 +331,10 @@
     <string name="appearance_dynamic_colors_title">Dinamiskās krāsas</string>
     <string name="appearance_dynamic_colors_detail">Iekrāsot ekrānus albuma vāciņa krāsās</string>
     <string name="appearance_font_size">Fonta lielums</string>
+    <string name="appearance_font_title">Fonts</string>
+    <string name="appearance_font_detail">Izmanto savus TTF vai OTF failus visā lietotnē</string>
+    <string name="appearance_font_add">Pievienot fontu</string>
+    <string name="appearance_font_failed">Neizdevās pievienot šo fontu. Izvēlies TTF vai OTF failu.</string>
     <string name="appearance_square_cover_title">Kvadrātveida albuma vāciņš</string>
     <string name="appearance_square_cover_detail">Pilnekrāna atskaņotājā rādīt vāciņu ar taisniem stūriem</string>
     <string name="appearance_accent_title">Akcenta krāsa</string>

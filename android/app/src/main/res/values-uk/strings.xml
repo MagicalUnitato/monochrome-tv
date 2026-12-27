@@ -365,6 +365,10 @@
     <string name="appearance_dynamic_colors_title">Динамічні кольори</string>
     <string name="appearance_dynamic_colors_detail">Підфарбовувати екрани кольорами обкладинки</string>
     <string name="appearance_font_size">Розмір шрифту</string>
+    <string name="appearance_font_title">Шрифт</string>
+    <string name="appearance_font_detail">Використовуйте власні файли TTF або OTF в усьому застосунку</string>
+    <string name="appearance_font_add">Додати шрифт</string>
+    <string name="appearance_font_failed">Не вдалося додати цей шрифт. Виберіть файл TTF або OTF.</string>
     <string name="appearance_square_cover_title">Квадратна обкладинка</string>
     <string name="appearance_square_cover_detail">Прямі кути обкладинки в повноекранному плеєрі</string>
     <string name="appearance_accent_title">Акцентний колір</string>

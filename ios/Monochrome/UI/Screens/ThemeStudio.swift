@@ -254,7 +254,7 @@ struct ThemeSectionTitle: View {
 
     var body: some View {
         Text(text)
-            .font(.system(size: 11, weight: .bold))
+            .font(ThemeLook.fixed(size: 11, weight: .bold))
             .tracking(0.8)
             .textCase(.uppercase)
             .foregroundStyle(Mono.muted)
@@ -354,7 +354,7 @@ private struct CommunitySection: View {
                     .submitLabel(.search)
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
-                    .font(.system(size: 15))
+                    .font(ThemeLook.fixed(size: 15))
                     .foregroundStyle(Mono.text)
                 if !model.query.isEmpty {
                     Button { model.query = "" } label: {
@@ -592,7 +592,7 @@ private struct EditorTextField: View {
                 .focused($focused)
                 .submitLabel(.done)
                 .autocorrectionDisabled()
-                .font(.system(size: 15))
+                .font(ThemeLook.fixed(size: 15))
                 .foregroundStyle(Mono.text)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 10)

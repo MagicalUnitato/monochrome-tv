@@ -132,7 +132,7 @@ struct RemoteCard: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Button("Play here") { devices.playHere() }
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(ThemeLook.fixed(size: 14, weight: .semibold))
                     .foregroundStyle(.black)
                     .padding(.horizontal, 14).padding(.vertical, 8)
                     .background(.white, in: Capsule())
