@@ -7,7 +7,7 @@ import SwiftUI
 final class UserFontStore: @unchecked Sendable {
     static let shared = UserFontStore()
     static let maxBytes = 32 * 1024 * 1024
-    private static let weightAxis = NSNumber(value: 0x7767_6874)
+    private static let weightAxis = 0x7767_6874
 
     @ObservationIgnored private let dir: String
     @ObservationIgnored private var cache: [String: Font] = [:]
@@ -67,7 +67,7 @@ final class UserFontStore: @unchecked Sendable {
               var descriptor = descriptor(face.path)
         else { return nil }
         if face.variable {
-            let variation = [kCTFontVariationAttribute: [Self.weightAxis: NSNumber(value: weight)]] as CFDictionary
+            let variation = [kCTFontVariationAttribute: [NSNumber(value: Self.weightAxis): NSNumber(value: weight)]] as CFDictionary
             descriptor = CTFontDescriptorCreateCopyWithAttributes(descriptor, variation)
         }
         let font = Font(CTFontCreateWithFontDescriptor(descriptor, size, nil))
