@@ -163,6 +163,16 @@ fun PlaybackSettingsScreen(contentPadding: PaddingValues) {
             ) {
                 Switch(syncOn, connect::setEnabled, colors = monoSwitchColors())
             }
+            if (syncOn) {
+                val showOthers by connect.showOthers.collectAsStateWithLifecycle()
+                Option(
+                    stringResource(R.string.playback_settings_others_title),
+                    stringResource(R.string.playback_settings_others_detail),
+                    onClick = { connect.setShowOthers(!showOthers) },
+                ) {
+                    Switch(showOthers, connect::setShowOthers, colors = monoSwitchColors())
+                }
+            }
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it.take(64) },

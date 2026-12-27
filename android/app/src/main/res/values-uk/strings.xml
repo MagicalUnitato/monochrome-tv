@@ -354,6 +354,8 @@
     <string name="playback_settings_group_devices">Пристрої</string>
     <string name="playback_settings_sync_title">Синхронізація між пристроями</string>
     <string name="playback_settings_sync_detail">Переглядайте відтворення на інших пристроях, де ви ввійшли, і керуйте ним</string>
+    <string name="playback_settings_others_title">Показувати інші пристрої в сповіщеннях</string>
+    <string name="playback_settings_others_detail">Керуйте відтворенням на інших пристроях зі сповіщень цього телефона</string>
     <string name="playback_settings_device_name">Назва пристрою</string>
 
     <string name="appearance_group_theme">Тема</string>

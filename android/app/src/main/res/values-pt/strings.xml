@@ -345,6 +345,8 @@
     <string name="playback_settings_group_devices">Dispositivos</string>
     <string name="playback_settings_sync_title">Sincronizar entre dispositivos</string>
     <string name="playback_settings_sync_detail">Veja e controle a reprodução nos seus outros dispositivos conectados</string>
+    <string name="playback_settings_others_title">Mostrar outros dispositivos nas notificações</string>
+    <string name="playback_settings_others_detail">Controle o que toca nos seus outros dispositivos pelas notificações deste telefone</string>
     <string name="playback_settings_device_name">Nome do dispositivo</string>
 
     <string name="appearance_group_theme">Tema</string>

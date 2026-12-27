@@ -432,7 +432,11 @@ impl Connect {
                         r.playing = action == "play";
                     }
                     "seek" => r.position = value.unwrap_or(r.position),
-                    _ => {}
+                    "volume" => {
+                        r.position += elapsed;
+                        r.volume = value.unwrap_or(r.volume).clamp(0.0, 1.0);
+                    }
+                    _ => r.position += elapsed,
                 }
                 s.remote_at = now_ms();
             }

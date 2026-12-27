@@ -303,6 +303,8 @@
     <string name="playback_settings_group_devices">裝置</string>
     <string name="playback_settings_sync_title">跨裝置同步</string>
     <string name="playback_settings_sync_detail">查看並控制你在其他已登入裝置上的播放</string>
+    <string name="playback_settings_others_title">在通知中顯示其他裝置</string>
+    <string name="playback_settings_others_detail">從這支手機的通知控制其他裝置上的播放</string>
     <string name="playback_settings_device_name">裝置名稱</string>
     <string name="appearance_group_theme">主題</string>
     <string name="appearance_group_colors">色彩</string>

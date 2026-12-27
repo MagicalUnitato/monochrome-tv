@@ -62,6 +62,7 @@ class MainActivity : AppCompatActivity() {
         vm.container.sync.refreshIfStale()
         vm.container.connect.reconnect()
         vm.container.connect.resumeCast()
+        vm.container.connect.setVisible(true)
         vm.container.shared.setActive(true)
         vm.container.updater.onResume()
         vm.container.updater.checkIfDue()
@@ -69,6 +70,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStop() {
         vm.container.shared.setActive(false)
+        vm.container.connect.setVisible(false)
         super.onStop()
     }
 

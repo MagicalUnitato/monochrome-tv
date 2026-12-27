@@ -321,6 +321,8 @@
     <string name="playback_settings_group_devices">Appareils</string>
     <string name="playback_settings_sync_title">Synchroniser entre appareils</string>
     <string name="playback_settings_sync_detail">Voir et contrôler la lecture sur vos autres appareils connectés</string>
+    <string name="playback_settings_others_title">Afficher les autres appareils dans les notifications</string>
+    <string name="playback_settings_others_detail">Contrôlez la lecture sur vos autres appareils depuis les notifications de ce téléphone</string>
     <string name="playback_settings_device_name">Nom de l\'appareil</string>
     <string name="appearance_group_theme">Thème</string>
     <string name="appearance_group_colors">Couleurs</string>

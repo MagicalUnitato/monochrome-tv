@@ -303,6 +303,8 @@
     <string name="playback_settings_group_devices">デバイス</string>
     <string name="playback_settings_sync_title">デバイス間で同期</string>
     <string name="playback_settings_sync_detail">ログイン中の他のデバイスで再生状況を確認・操作します</string>
+    <string name="playback_settings_others_title">他のデバイスを通知に表示</string>
+    <string name="playback_settings_others_detail">他のデバイスでの再生をこのスマートフォンの通知から操作します</string>
     <string name="playback_settings_device_name">デバイス名</string>
     <string name="appearance_group_theme">テーマ</string>
     <string name="appearance_group_colors">カラー</string>

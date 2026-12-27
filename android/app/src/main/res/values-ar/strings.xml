@@ -348,6 +348,8 @@
     <string name="playback_settings_group_devices">الأجهزة</string>
     <string name="playback_settings_sync_title">المزامنة بين الأجهزة</string>
     <string name="playback_settings_sync_detail">عرض التشغيل والتحكم فيه على أجهزتك الأخرى المسجّل دخولها</string>
+    <string name="playback_settings_others_title">عرض الأجهزة الأخرى في الإشعارات</string>
+    <string name="playback_settings_others_detail">تحكّم فيما يتم تشغيله على أجهزتك الأخرى من إشعارات هذا الهاتف</string>
     <string name="playback_settings_device_name">اسم الجهاز</string>
     <string name="appearance_group_theme">السمة</string>
     <string name="appearance_group_colors">الألوان</string>

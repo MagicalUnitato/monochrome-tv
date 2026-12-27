@@ -37,6 +37,8 @@ interface ConnectReceiver {
     fun onCommand(action: String, value: Double?)
 }
 
+data class Elsewhere(val device: String, val playback: ConnectPlayback, val atMs: Long, val waiting: Boolean, val cast: Boolean)
+
 class DeviceConnect(private val context: Context, private val connect: Connect, private val cast: Cast, private val quality: () -> String) {
     private val prefs = context.getSharedPreferences("connect", Context.MODE_PRIVATE)
     private val main = Handler(Looper.getMainLooper())
@@ -59,6 +61,12 @@ class DeviceConnect(private val context: Context, private val connect: Connect, 
     private var handed: String? = null
     private val _status = MutableStateFlow(EMPTY)
     val status: StateFlow<ConnectStatus> = _status.asStateFlow()
+    private val _elsewhere = MutableStateFlow<Elsewhere?>(null)
+    val elsewhere: StateFlow<Elsewhere?> = _elsewhere.asStateFlow()
+    private val _showOthers = MutableStateFlow(prefs.getBoolean("show_others", true))
+    val showOthers: StateFlow<Boolean> = _showOthers.asStateFlow()
+    private var hidden = false
+    private var visible = false
     val messages = MutableSharedFlow<UiText>(extraBufferCapacity = 4)
 
     var receiver: ConnectReceiver? = null
@@ -124,6 +132,43 @@ class DeviceConnect(private val context: Context, private val connect: Connect, 
             remote = c.playback,
             remoteAtMs = c.atMs,
         )
+        updateElsewhere()
+    }
+
+    private fun updateElsewhere() {
+        val c = _casting.value
+        val remote = account.remote?.takeIf { it.track != null }
+        _elsewhere.value = when {
+            c != null -> Elsewhere(c.device.name, c.playback, c.atMs, c.connecting || c.buffering, true)
+            remote != null && _showOthers.value && !hidden -> Elsewhere(account.activeName.orEmpty(), remote, account.remoteAtMs, false, false)
+            else -> null
+        }
+        if (c == null && visible && _elsewhere.value?.playback?.playing == true) CastService.start(context)
+    }
+
+    val returnWait: Long get() = when {
+        !_enabled.value || !_showOthers.value || hidden || account.active == deviceId -> 0
+        account.connected -> 15_000
+        else -> 90_000
+    }
+
+    fun setVisible(on: Boolean) {
+        visible = on
+        if (on) {
+            hidden = false
+            updateElsewhere()
+        }
+    }
+
+    fun hideOthers() {
+        hidden = true
+        updateElsewhere()
+    }
+
+    fun setShowOthers(on: Boolean) {
+        _showOthers.value = on
+        prefs.edit().putBoolean("show_others", on).apply()
+        updateElsewhere()
     }
 
     private fun onCast(status: CastStatus) {

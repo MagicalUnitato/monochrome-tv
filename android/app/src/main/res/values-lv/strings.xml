@@ -321,6 +321,8 @@
     <string name="playback_settings_group_devices">Ierīces</string>
     <string name="playback_settings_sync_title">Sinhronizēt ierīcēs</string>
     <string name="playback_settings_sync_detail">Skati un vadi atskaņošanu citās ierīcēs, kurās esi pierakstījies</string>
+    <string name="playback_settings_others_title">Rādīt citas ierīces paziņojumos</string>
+    <string name="playback_settings_others_detail">Vadi atskaņošanu citās savās ierīcēs no šī tālruņa paziņojumiem</string>
     <string name="playback_settings_device_name">Ierīces nosaukums</string>
     <string name="appearance_group_theme">Motīvs</string>
     <string name="appearance_group_colors">Krāsas</string>

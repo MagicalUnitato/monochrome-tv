@@ -9,16 +9,15 @@ import androidx.media3.common.SimpleBasePlayer
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import st.monochrome.app.data.StreamQuality
-import st.monochrome.core.CastStatus
 import st.monochrome.core.Track
 import kotlin.math.roundToInt
 
 class CastPlayer(private val connect: DeviceConnect, private val quality: () -> StreamQuality) : SimpleBasePlayer(Looper.getMainLooper()) {
     private var shown = emptyMap<String, MediaItem>()
-    private var last: CastStatus? = connect.casting.value
+    private var last: Elsewhere? = connect.elsewhere.value
 
     fun update() {
-        last = connect.casting.value ?: return
+        last = connect.elsewhere.value ?: return
         invalidateState()
     }
 
@@ -32,7 +31,7 @@ class CastPlayer(private val connect: DeviceConnect, private val quality: () -> 
             .mapNotNull { (i, t) -> t?.let { i to it } }
         val items = window.associate { (i, t) -> "$i:${t.id}" to item("$i:${t.id}", t) }
         shown = items
-        val waiting = status.connecting || status.buffering
+        val waiting = status.waiting
         val passed = if (p.playing && !waiting) (System.currentTimeMillis() - status.atMs).coerceAtLeast(0) else 0
         val duration = (p.duration * 1000).toLong().takeIf { it > 0 } ?: current.durationMs.toLong()
         val position = ((p.position * 1000).toLong() + passed).coerceAtLeast(0).let { if (duration > 0) it.coerceAtMost(duration) else it }
@@ -75,7 +74,7 @@ class CastPlayer(private val connect: DeviceConnect, private val quality: () -> 
     }
 
     private fun send(action: String, value: Double? = null): ListenableFuture<*> {
-        if (connect.casting.value != null) connect.command(action, value)
+        if (connect.elsewhere.value != null) connect.command(action, value)
         return Futures.immediateVoidFuture()
     }
 

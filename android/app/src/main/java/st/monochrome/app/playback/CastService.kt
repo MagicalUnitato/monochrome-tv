@@ -27,6 +27,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -36,7 +38,6 @@ import st.monochrome.app.MonoApp
 import st.monochrome.app.R
 import st.monochrome.app.data.artistLine
 import st.monochrome.app.i18n.localized
-import st.monochrome.core.CastStatus
 import androidx.media3.session.R as MediaR
 
 class CastService : Service() {
@@ -55,30 +56,53 @@ class CastService : Service() {
         val manager = getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(NotificationChannel(CHANNEL, localized().getString(R.string.notification_channel_casting), NotificationManager.IMPORTANCE_LOW))
         try {
-            ServiceCompat.startForeground(this, ID, build(connect.casting.value), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
+            ServiceCompat.startForeground(this, ID, build(connect.elsewhere.value), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
         } catch (_: Exception) {
             stopSelf()
             return START_NOT_STICKY
         }
         when (intent?.action) {
-            STOP -> connect.stopCast()
+            STOP -> end()
             null -> Unit
             else -> connect.command(intent.action!!)
         }
         if (fresh) {
-            scope.launch { connect.casting.collect { player?.update() } }
+            scope.launch { connect.elsewhere.collect { player?.update() } }
             scope.launch {
-                connect.casting.map { s -> s?.let { Shown(it.device.name, it.playback.track?.id, it.playback.playing) } }.distinctUntilChanged().collect { shown ->
+                var cast = connect.elsewhere.value?.cast == true
+                connect.elsewhere.map { s -> s?.let { Shown(it.device, it.playback.track?.id, it.playback.playing, it.cast) } }.distinctUntilChanged().collectLatest { shown ->
                     if (shown == null) {
-                        ServiceCompat.stopForeground(this@CastService, ServiceCompat.STOP_FOREGROUND_REMOVE)
-                        stopSelf()
-                    } else {
-                        manager.notify(ID, build(connect.casting.value))
+                        if (!cast) delay(connect.returnWait)
+                        close()
+                        return@collectLatest
+                    }
+                    cast = shown.cast
+                    session?.setMediaButtonPreferences(listOf(endButton(cast)))
+                    manager.notify(ID, build(connect.elsewhere.value))
+                    if (!shown.cast && !shown.playing) {
+                        delay(PAUSED_MS)
+                        close()
                     }
                 }
             }
         }
         return START_NOT_STICKY
+    }
+
+    private fun close() {
+        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+        stopSelf()
+    }
+
+    private fun end() {
+        val connect = (application as MonoApp).container.connect
+        if (connect.casting.value != null) connect.stopCast() else connect.hideOthers()
+    }
+
+    private fun endButton(cast: Boolean): CommandButton {
+        val command = SessionCommand(STOP, Bundle.EMPTY)
+        val button = if (cast) CommandButton.Builder(CommandButton.ICON_STOP) else CommandButton.Builder(CommandButton.ICON_UNDEFINED).setCustomIconResId(R.drawable.ic_close)
+        return button.setDisplayName(localized().getString(if (cast) R.string.cast_stop else R.string.player_close)).setSessionCommand(command).build()
     }
 
     private fun open(container: AppContainer) {
@@ -89,7 +113,7 @@ class CastService : Service() {
             .setId("cast")
             .setSessionActivity(openPlayer())
             .setBitmapLoader(CacheBitmapLoader(OfflineArtwork(DataSourceBitmapLoader(this), container::offlineArtwork)))
-            .setMediaButtonPreferences(listOf(CommandButton.Builder(CommandButton.ICON_STOP).setDisplayName(localized().getString(R.string.cast_stop)).setSessionCommand(stop).build()))
+            .setMediaButtonPreferences(listOf(endButton(container.connect.elsewhere.value?.cast == true)))
             .setCallback(object : MediaSession.Callback {
                 override fun onConnect(session: MediaSession, controller: MediaSession.ControllerInfo): MediaSession.ConnectionResult =
                     MediaSession.ConnectionResult.AcceptedResultBuilder(session)
@@ -97,7 +121,7 @@ class CastService : Service() {
                         .build()
 
                 override fun onCustomCommand(session: MediaSession, controller: MediaSession.ControllerInfo, customCommand: SessionCommand, args: Bundle): ListenableFuture<SessionResult> {
-                    if (customCommand.customAction == STOP) container.connect.stopCast()
+                    if (customCommand.customAction == STOP) end()
                     return Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS))
                 }
             })
@@ -113,9 +137,9 @@ class CastService : Service() {
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 
-    private data class Shown(val device: String, val track: String?, val playing: Boolean)
+    private data class Shown(val device: String, val track: String?, val playing: Boolean, val cast: Boolean)
 
-    private fun build(status: CastStatus?): Notification {
+    private fun build(status: Elsewhere?): Notification {
         val res = localized().resources
         val track = status?.playback?.track
         val playing = status?.playback?.playing == true
@@ -123,14 +147,14 @@ class CastService : Service() {
             .setSmallIcon(R.drawable.media3_notification_small_icon)
             .setContentTitle(track?.title ?: res.getString(R.string.app_name))
             .setContentText(track?.artistLine)
-            .setSubText(status?.device?.name)
+            .setSubText(status?.device?.ifBlank { null })
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setSilent(true)
             .setContentIntent(openPlayer())
             .addAction(if (playing) MediaR.drawable.media3_icon_pause else MediaR.drawable.media3_icon_play, res.getString(if (playing) R.string.player_pause else R.string.action_play), action(if (playing) "pause" else "play", 3))
             .addAction(MediaR.drawable.media3_icon_next, res.getString(R.string.player_next), action("next", 4))
-            .addAction(MediaR.drawable.media3_icon_stop, res.getString(R.string.cast_stop), action(STOP, 5))
+            .addAction(if (status?.cast == false) R.drawable.ic_close else MediaR.drawable.media3_icon_stop, res.getString(if (status?.cast == false) R.string.player_close else R.string.cast_stop), action(STOP, 5))
             .apply { session?.let { setStyle(MediaStyleNotificationHelper.MediaStyle(it).setShowActionsInCompactView(0, 1, 2)) } }
             .build()
     }
@@ -153,6 +177,7 @@ class CastService : Service() {
         private const val CHANNEL = "casting"
         private const val ID = 8
         private const val STOP = "stop"
+        private const val PAUSED_MS = 600_000L
 
         fun start(context: Context) {
             runCatching { ContextCompat.startForegroundService(context, Intent(context, CastService::class.java)) }

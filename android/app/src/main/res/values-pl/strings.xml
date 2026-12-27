@@ -330,6 +330,8 @@
     <string name="playback_settings_group_devices">Urządzenia</string>
     <string name="playback_settings_sync_title">Synchronizacja między urządzeniami</string>
     <string name="playback_settings_sync_detail">Podglądaj odtwarzanie i steruj nim na innych urządzeniach, na których się zalogowano</string>
+    <string name="playback_settings_others_title">Pokazuj inne urządzenia w powiadomieniach</string>
+    <string name="playback_settings_others_detail">Steruj odtwarzaniem na innych urządzeniach z powiadomień tego telefonu</string>
     <string name="playback_settings_device_name">Nazwa urządzenia</string>
     <string name="appearance_group_theme">Motyw</string>
     <string name="appearance_group_colors">Kolory</string>

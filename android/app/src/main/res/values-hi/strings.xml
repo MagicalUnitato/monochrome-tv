@@ -312,6 +312,8 @@
     <string name="playback_settings_group_devices">डिवाइस</string>
     <string name="playback_settings_sync_title">सभी डिवाइसों पर सिंक करें</string>
     <string name="playback_settings_sync_detail">साइन इन किए गए अपने दूसरे डिवाइसों पर प्लेबैक देखें और कंट्रोल करें</string>
+    <string name="playback_settings_others_title">सूचनाओं में दूसरे डिवाइस दिखाएँ</string>
+    <string name="playback_settings_others_detail">इस फ़ोन की सूचनाओं से अपने दूसरे डिवाइसों पर चल रहा संगीत नियंत्रित करें</string>
     <string name="playback_settings_device_name">डिवाइस का नाम</string>
     <string name="appearance_group_theme">थीम</string>
     <string name="appearance_group_colors">रंग</string>

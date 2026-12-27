@@ -312,6 +312,8 @@
     <string name="playback_settings_group_devices">Geräte</string>
     <string name="playback_settings_sync_title">Geräteübergreifend synchronisieren</string>
     <string name="playback_settings_sync_detail">Wiedergabe auf deinen anderen angemeldeten Geräten sehen und steuern</string>
+    <string name="playback_settings_others_title">Andere Geräte in Benachrichtigungen anzeigen</string>
+    <string name="playback_settings_others_detail">Steuere die Wiedergabe auf deinen anderen Geräten über die Benachrichtigungen dieses Handys</string>
     <string name="playback_settings_device_name">Gerätename</string>
     <string name="appearance_group_theme">Design</string>
     <string name="appearance_group_colors">Farben</string>

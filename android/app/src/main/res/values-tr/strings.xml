@@ -312,6 +312,8 @@
     <string name="playback_settings_group_devices">Cihazlar</string>
     <string name="playback_settings_sync_title">Cihazlar arasında senkronize et</string>
     <string name="playback_settings_sync_detail">Giriş yaptığın diğer cihazlardaki çalmayı gör ve kontrol et</string>
+    <string name="playback_settings_others_title">Diğer cihazları bildirimlerde göster</string>
+    <string name="playback_settings_others_detail">Diğer cihazlarınızda çalanları bu telefonun bildirimlerinden kontrol edin</string>
     <string name="playback_settings_device_name">Cihaz adı</string>
     <string name="appearance_group_theme">Tema</string>
     <string name="appearance_group_colors">Renkler</string>

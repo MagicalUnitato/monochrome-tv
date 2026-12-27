@@ -321,6 +321,8 @@
     <string name="playback_settings_group_devices">מכשירים</string>
     <string name="playback_settings_sync_title">סנכרון בין מכשירים</string>
     <string name="playback_settings_sync_detail">צפייה בניגון ושליטה בו במכשירים האחרים שמחוברים לחשבון</string>
+    <string name="playback_settings_others_title">הצגת מכשירים אחרים בהתראות</string>
+    <string name="playback_settings_others_detail">שליטה במה שמתנגן במכשירים האחרים שלך מההתראות של הטלפון הזה</string>
     <string name="playback_settings_device_name">שם המכשיר</string>
     <string name="appearance_group_theme">ערכת נושא</string>
     <string name="appearance_group_colors">צבעים</string>

@@ -330,6 +330,8 @@
     <string name="playback_settings_group_devices">Устройства</string>
     <string name="playback_settings_sync_title">Синхронизация между устройствами</string>
     <string name="playback_settings_sync_detail">Смотрите и управляйте воспроизведением на других устройствах, где вы вошли в аккаунт</string>
+    <string name="playback_settings_others_title">Показывать другие устройства в уведомлениях</string>
+    <string name="playback_settings_others_detail">Управляйте воспроизведением на других устройствах из уведомлений этого телефона</string>
     <string name="playback_settings_device_name">Название устройства</string>
     <string name="appearance_group_theme">Тема</string>
     <string name="appearance_group_colors">Цвета</string>

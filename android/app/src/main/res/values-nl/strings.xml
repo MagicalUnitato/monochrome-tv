@@ -312,6 +312,8 @@
     <string name="playback_settings_group_devices">Apparaten</string>
     <string name="playback_settings_sync_title">Synchroniseren tussen apparaten</string>
     <string name="playback_settings_sync_detail">Bekijk en bedien het afspelen op je andere ingelogde apparaten</string>
+    <string name="playback_settings_others_title">Andere apparaten in meldingen tonen</string>
+    <string name="playback_settings_others_detail">Bedien wat er op je andere apparaten speelt via de meldingen van deze telefoon</string>
     <string name="playback_settings_device_name">Apparaatnaam</string>
     <string name="appearance_group_theme">Thema</string>
     <string name="appearance_group_colors">Kleuren</string>

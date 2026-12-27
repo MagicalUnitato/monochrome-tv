@@ -321,6 +321,8 @@
     <string name="playback_settings_group_devices">Dispozitive</string>
     <string name="playback_settings_sync_title">Sincronizare între dispozitive</string>
     <string name="playback_settings_sync_detail">Vezi și controlează redarea pe celelalte dispozitive conectate la cont</string>
+    <string name="playback_settings_others_title">Afișează alte dispozitive în notificări</string>
+    <string name="playback_settings_others_detail">Controlează redarea de pe celelalte dispozitive din notificările acestui telefon</string>
     <string name="playback_settings_device_name">Numele dispozitivului</string>
     <string name="appearance_group_theme">Temă</string>
     <string name="appearance_group_colors">Culori</string>

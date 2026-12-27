@@ -615,6 +615,10 @@
     <string name="playback_settings_sync_title">Sync Across Devices</string>
     <!-- Playback settings toggle subtitle. -->
     <string name="playback_settings_sync_detail">See and control playback on your other signed-in devices</string>
+    <!-- Playback settings toggle title: other signed-in devices appear in the media notification. -->
+    <string name="playback_settings_others_title">Show Other Devices in Notifications</string>
+    <!-- Playback settings toggle subtitle. -->
+    <string name="playback_settings_others_detail">Control what\'s playing on your other devices from this phone\'s notifications</string>
     <!-- Text field label: the name this device shows to the user's other devices. -->
     <string name="playback_settings_device_name">Device Name</string>
 

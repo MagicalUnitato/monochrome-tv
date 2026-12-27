@@ -303,6 +303,8 @@
     <string name="playback_settings_group_devices">Thiết bị</string>
     <string name="playback_settings_sync_title">Đồng bộ giữa các thiết bị</string>
     <string name="playback_settings_sync_detail">Xem và điều khiển việc phát nhạc trên các thiết bị khác đã đăng nhập của bạn</string>
+    <string name="playback_settings_others_title">Hiện thiết bị khác trong thông báo</string>
+    <string name="playback_settings_others_detail">Điều khiển nhạc đang phát trên các thiết bị khác từ thông báo của điện thoại này</string>
     <string name="playback_settings_device_name">Tên thiết bị</string>
     <string name="appearance_group_theme">Chủ đề</string>
     <string name="appearance_group_colors">Màu sắc</string>
