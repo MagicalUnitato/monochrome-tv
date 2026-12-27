@@ -37,6 +37,7 @@ class PlaybackService : MediaLibraryService() {
     private var audio: PlaybackAudio? = null
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var sync: ConnectSync? = null
+    private var partySync: PartySync? = null
     private var watch: QueueWatch? = null
     private var nextLoader: NextLoader? = null
     private var notice: AudioSessionNotice? = null
@@ -167,7 +168,7 @@ class PlaybackService : MediaLibraryService() {
                 }
             }
         }
-        audio = PlaybackAudio(this, player, sources, scope, mixSink, container.menu::hides, container.core.smart()::ended)
+        audio = PlaybackAudio(this, player, sources, scope, mixSink, container.menu::hides, container.party.following, container.core.smart()::ended)
         scope.launch {
             container.radio.state.collect {
                 autoJob?.cancel()
@@ -179,6 +180,7 @@ class PlaybackService : MediaLibraryService() {
         session = MediaLibrarySession.Builder(this, player, AutoLibrary(this, packageName, container, scope)).setSessionActivity(intent)
             .setBitmapLoader(CacheBitmapLoader(OfflineArtwork(DataSourceBitmapLoader(this), container::offlineArtwork))).build()
         sync = ConnectSync(player, container, scope).also { it.attach() }
+        partySync = PartySync(player, container, scope, ::topUp).also { it.attach() }
     }
 
     private fun remaining(): Int {
@@ -195,6 +197,10 @@ class PlaybackService : MediaLibraryService() {
 
     private fun topUp() {
         val container = (application as MonoApp).container
+        if (container.party.following.value) {
+            autoJob?.cancel()
+            return
+        }
         if (container.offline.isOffline) return
         container.radio.state.value?.let { return radioTopUp(it) }
         if (!container.library.state.value.autoplay) return
@@ -248,6 +254,8 @@ class PlaybackService : MediaLibraryService() {
     override fun onDestroy() {
         sync?.detach()
         sync = null
+        partySync?.detach()
+        partySync = null
         watch?.release()
         nextLoader?.release()
         notice?.close()

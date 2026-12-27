@@ -189,6 +189,7 @@ struct TrackMenuSheet: View {
     @Environment(PlayerEngine.self) private var player
     @Environment(Router.self) private var router
     @Environment(DownloadStore.self) private var downloads
+    @Environment(PartyStore.self) private var party
     @Environment(\.dismiss) private var dismiss
     @State private var loadingAlbum = false
 
@@ -238,14 +239,21 @@ struct TrackMenuSheet: View {
                     }
                 }
             }
-            SheetAction(icon: "text.line.first.and.arrowtriangle.forward", label: String(localized: "Play next")) {
-                act { player.playNext(track); router.showToast(String(localized: "Playing next")) }
+            if !party.following {
+                SheetAction(icon: "text.line.first.and.arrowtriangle.forward", label: String(localized: "Play next")) {
+                    act { player.playNext(track); router.showToast(String(localized: "Playing next")) }
+                }
+                SheetAction(icon: "text.badge.plus", label: String(localized: "Add to queue")) {
+                    act { player.addToQueue(track); router.showToast(String(localized: "Added to queue")) }
+                }
             }
-            SheetAction(icon: "text.badge.plus", label: String(localized: "Add to queue")) {
-                act { player.addToQueue(track); router.showToast(String(localized: "Added to queue")) }
+            if party.state != nil, track.playable {
+                SheetAction(icon: "person.2", label: String(localized: "Request in party")) { act { party.request(track) } }
             }
             if track.playable, !isUnreleasedTrackId(track.id) {
-                SheetAction(icon: "dot.radiowaves.left.and.right", label: String(localized: "Start radio")) { act { model.startRadio([track], title: track.title, type: "track") } }
+                if !party.following {
+                    SheetAction(icon: "dot.radiowaves.left.and.right", label: String(localized: "Start radio")) { act { model.startRadio([track], title: track.title, type: "track") } }
+                }
                 SheetAction(icon: "square.stack.3d.down.right", label: String(localized: "Start mix")) { act { router.open(.mix(MixIds.track(track.id))) } }
             }
             if let albumId = track.albumId {

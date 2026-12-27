@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.components
 
+import androidx.compose.material.icons.rounded.Group
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -73,6 +74,7 @@ fun TrackMenuSheet(track: Track, onDismiss: () -> Unit) {
     val context = LocalContext.current
     val library by mono.library.state.collectAsStateWithLifecycle()
     val liked = track.id in library.likedIds
+    val party by mono.container.party.state.collectAsStateWithLifecycle()
     val downloads by mono.downloads.state.collectAsStateWithLifecycle()
     val download = downloads.byId[track.id]
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -131,13 +133,18 @@ fun TrackMenuSheet(track: Track, onDismiss: () -> Unit) {
             if (track.playable && download?.state == DownloadState.COMPLETED) MenuItem(Icons.Rounded.FileDownload, stringResource(R.string.common_export_to_folder)) {
                 act { mono.container.exporter.request(listOf(track.id), false) }
             }
-            MenuItem(Icons.AutoMirrored.Rounded.QueueMusic, stringResource(R.string.track_menu_play_next)) {
-                act { mono.player.playNext(track); mono.toast(mono.str(R.string.track_menu_playing_next)) }
+            if (party?.isHost != false) {
+                MenuItem(Icons.AutoMirrored.Rounded.QueueMusic, stringResource(R.string.track_menu_play_next)) {
+                    act { mono.player.playNext(track); mono.toast(mono.str(R.string.track_menu_playing_next)) }
+                }
+                MenuItem(Icons.AutoMirrored.Rounded.PlaylistAdd, stringResource(R.string.common_add_to_queue)) {
+                    act { mono.player.addToQueue(track); mono.toast(mono.str(R.string.track_menu_added_to_queue)) }
+                }
             }
-            MenuItem(Icons.AutoMirrored.Rounded.PlaylistAdd, stringResource(R.string.common_add_to_queue)) {
-                act { mono.player.addToQueue(track); mono.toast(mono.str(R.string.track_menu_added_to_queue)) }
+            if (party != null && track.playable) MenuItem(Icons.Rounded.Group, stringResource(R.string.party_request)) {
+                act { mono.toast(mono.str(if (mono.container.party.request(track)) R.string.party_requested else R.string.party_reconnecting)) }
             }
-            if (track.playable && !track.isUnreleased) MenuItem(Icons.Rounded.Radio, stringResource(R.string.action_start_radio)) { act { mono.startRadio(listOf(track), track.title, "track") } }
+            if (party?.isHost != false && track.playable && !track.isUnreleased) MenuItem(Icons.Rounded.Radio, stringResource(R.string.action_start_radio)) { act { mono.startRadio(listOf(track), track.title, "track") } }
             if (track.playable && !track.isUnreleased) MenuItem(Icons.Rounded.AutoAwesomeMotion, stringResource(R.string.track_menu_start_mix)) { act { mono.openMix(RadioApi.trackMix(track.id)) } }
             if (track.albumId != null) MenuItem(Icons.Rounded.Album, stringResource(R.string.track_menu_go_to_album)) { act { mono.openAlbumOf(track) } }
             if (track.artists.any { it.id.isNotEmpty() }) MenuItem(Icons.Rounded.Person, stringResource(R.string.track_menu_go_to_artist)) { act { mono.openArtistOf(track) } }

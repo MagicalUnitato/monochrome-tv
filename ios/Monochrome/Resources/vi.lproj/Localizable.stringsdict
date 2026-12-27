@@ -459,5 +459,33 @@
 			<string>%lld bài khả dụng</string>
 		</dict>
 	</dict>
+	<key>%lld listening</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld người đang nghe</string>
+		</dict>
+	</dict>
+	<key>%@ and %lld others are typing…</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%2$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%1$@ và %2$lld người khác đang nhập…</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

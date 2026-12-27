@@ -2631,3 +2631,168 @@
 
 /* Error when the chosen font file cannot be used. AppearanceScreen. */
 "Couldn't add that font. Choose a TTF or OTF file." = "Impossibile aggiungere il font. Scegli un file TTF o OTF.";
+
+/* Title of the listening party page. PartyScreen. */
+"Listening Parties" = "Party d'ascolto";
+
+/* Short name of the listening parties page. Library button. PartyScreen. */
+"Parties" = "Party";
+
+/* Intro on the listening party page. PartyScreen. */
+"Listen to music together with your friends in real time. Host controls the music, everyone enjoys it." = "Ascolta musica insieme ai tuoi amici in tempo reale. L'host sceglie la musica, tutti se la godono.";
+
+/* Title when the party server is down. PartyScreen. */
+"Temporarily unavailable" = "Temporaneamente non disponibile";
+
+/* Body when the party server is down. PartyScreen. */
+"Listening parties could not connect to the realtime server. Try again in a moment." = "I party d'ascolto non sono riusciti a connettersi al server in tempo reale. Riprova tra poco.";
+
+/* Hint for signed-out people who start a party. PartyScreen. */
+"Hosting as a guest works. Sign in to use your profile name and avatar in chat." = "Puoi organizzare un party anche come ospite. Accedi per usare il nome e l'avatar del tuo profilo nella chat.";
+
+/* Button that opens sign in. PartyScreen. */
+"Sign In" = "Accedi";
+
+/* Shown when the user can go back to a party. PartyScreen. */
+"You are already in a listening party." = "Sei già in un party d'ascolto.";
+
+/* Button that goes back to the current party. PartyScreen. */
+"Return to Party" = "Torna al party";
+
+/* Text field label. PartyScreen. */
+"Party name" = "Nome del party";
+
+/* Button that starts a party. PartyScreen. */
+"Create Listening Party" = "Crea party d'ascolto";
+
+/* Error toast. PartyScreen. */
+"Could not create party" = "Impossibile creare il party";
+
+/* Sheet title and button: join a party. PartyScreen. */
+"Join Party" = "Unisciti al party";
+
+/* Sheet text before joining a party. PartyScreen. */
+"You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?" = "Stai per unirti a un party d'ascolto. Tutti i partecipanti vedranno il tuo profilo. Vuoi ascoltare insieme a loro?";
+
+/* Button: join with a nickname. PartyScreen. */
+"Join as Guest" = "Unisciti come ospite";
+
+/* Sheet text above the nickname field. PartyScreen. */
+"Enter a nickname to join the party!" = "Inserisci un nickname per unirti al party!";
+
+/* Text field label. PartyScreen. */
+"Your nickname" = "Il tuo nickname";
+
+/* Error when joining fails. PartyScreen. */
+"Failed to join the party. It may have ended." = "Impossibile unirsi al party. Potrebbe essere terminato.";
+
+/* Title when the party is over. PartyScreen. */
+"Party ended" = "Party terminato";
+
+/* Body when the host ended the party. PartyScreen. */
+"The host has ended the listening party." = "L'host ha terminato il party d'ascolto.";
+
+/* Heading above the people in the party. PartyScreen. */
+"Listeners" = "Ascoltatori";
+
+/* Tag next to the party's host. PartyScreen. */
+"Host" = "Host";
+
+/* Tag next to the user in the list. PartyScreen. */
+"You" = "Tu";
+
+/* Shown when the party has no song yet. PartyScreen. */
+"Nothing playing" = "Nessuna riproduzione";
+
+/* Hint for the host when nothing plays. PartyScreen. */
+"Play something to start the party" = "Riproduci qualcosa per avviare il party";
+
+/* Hint for guests when nothing plays. PartyScreen. */
+"Waiting for the host to play something" = "In attesa che l'host riproduca qualcosa";
+
+/* Label above the party's song. PartyScreen. */
+"Now playing" = "In riproduzione";
+
+/* Label above the party's song while paused. PartyScreen. */
+"Paused" = "In pausa";
+
+/* Button: leave the party. PartyScreen. */
+"Leave" = "Esci";
+
+/* Dialog title when the host leaves. PartyScreen. */
+"End Party?" = "Terminare il party?";
+
+/* Dialog body when the host leaves. PartyScreen. */
+"Leaving will end the party for everyone. Are you sure?" = "Se esci, il party terminerà per tutti. Vuoi continuare?";
+
+/* Dialog button: end the party for everyone. PartyScreen. */
+"End Party" = "Termina party";
+
+/* Heading above songs people asked for. PartyScreen. */
+"Requests" = "Richieste";
+
+/* Button: add the requested song to the queue. Short. PartyScreen. */
+"Queue" = "Accoda";
+
+/* Toast; the song's title. PartyScreen. */
+"Added \"%@\" to queue" = "Aggiunto alla coda: «%@»";
+
+/* Heading of the party chat. PartyScreen. */
+"Chat" = "Chat";
+
+/* Shown when nobody has written yet. PartyScreen. */
+"No messages yet. Say hi!" = "Ancora nessun messaggio. Saluta!";
+
+/* Placeholder of the chat field. Short. PartyScreen. */
+"Message" = "Messaggio";
+
+/* Button: send the chat message. PartyScreen. */
+"Send" = "Invia";
+
+/* One person is typing. PartyScreen. */
+"%@ is typing…" = "%@ sta scrivendo…";
+
+/* Two people are typing. PartyScreen. */
+"%@ and %@ are typing…" = "%1$@ e %2$@ stanno scrivendo…";
+
+/* Song menu item: ask the party's host to play this song. PartyScreen. */
+"Request in party" = "Richiedi nel party";
+
+/* Default party name; the user's name. PartyScreen. */
+"%@'s Party" = "Party di %@";
+
+/* Default party name without a user name. PartyScreen. */
+"Listening Party" = "Party d'ascolto";
+
+/* Section title: join with a party code. PartyScreen. */
+"Join with a code" = "Partecipa con un codice";
+
+/* Text field label. PartyScreen. */
+"Party code or link" = "Codice o link del party";
+
+/* Error under the code field. PartyScreen. */
+"That isn't a party code or link" = "Questo non è un codice o un link di un party";
+
+/* The party's code, to tell someone else. PartyScreen. */
+"Party code: %@" = "Codice del party: %@";
+
+/* Shown when nobody asked for a song; the song menu item's name. PartyScreen. */
+"No requests yet. Open a song's menu and choose “%@”." = "Ancora nessuna richiesta. Apri il menu di un brano e scegli «%@».";
+
+/* Shown while the party connection is being restored. PartyScreen. */
+"Reconnecting…" = "Riconnessione…";
+
+/* Toast when a guest tries to change the music. PartyScreen. */
+"The host controls the music. You can request songs instead." = "L'host controlla la musica. Puoi però richiedere dei brani.";
+
+/* Toast when a guest presses play while the host is paused. PartyScreen. */
+"The host paused the music" = "L'host ha messo in pausa la musica";
+
+/* Shown to a guest who paused the party's music. PartyScreen. */
+"You paused. Press play to catch up with the party." = "Hai messo in pausa. Premi play per riprendere il party.";
+
+/* Toast after asking for a song. PartyScreen. */
+"Sent to the party" = "Inviato al party";
+
+/* Under the party name; the host's name. PartyScreen. */
+"Hosted by %@" = "Organizzato da %@";

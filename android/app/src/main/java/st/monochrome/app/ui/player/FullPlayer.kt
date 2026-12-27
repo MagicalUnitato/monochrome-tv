@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.player
 
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.material.icons.automirrored.rounded.FormatListBulleted
 import androidx.compose.material.icons.rounded.FastForward
@@ -272,20 +273,22 @@ private fun TopBar(track: Track, state: PlayerState, onCollapse: () -> Unit) {
     val mono = LocalMono.current
     val radio by mono.container.radio.state.collectAsStateWithLifecycle()
     val radioLoading by mono.container.radio.loading.collectAsStateWithLifecycle()
+    val party by mono.container.party.state.collectAsStateWithLifecycle()
     Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         ClearButton(onClick = onCollapse) {
             Icon(Icons.Rounded.KeyboardArrowDown, stringResource(R.string.player_close), tint = Color.White, modifier = Modifier.size(30.dp))
         }
         Column(
-            Modifier.weight(1f).clickable(enabled = track.albumId != null) {
+            Modifier.weight(1f).clickable(enabled = party != null || track.albumId != null) {
                 onCollapse()
-                mono.openAlbumOf(track)
+                if (party != null) mono.openParty() else mono.openAlbumOf(track)
             },
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(stringResource(R.string.player_playing_from), style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.6f))
+            val room = party
+            Text(room?.let { pluralStringResource(R.plurals.party_listening, it.members.size, it.members.size) } ?: stringResource(R.string.player_playing_from), style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.6f))
             Text(
-                when (state.currentSource) {
+                room?.name ?: when (state.currentSource) {
                     QueueSource.Auto -> radio?.name ?: stringResource(R.string.queue_autoplay)
                     QueueSource.Queue -> stringResource(R.string.player_your_queue)
                     QueueSource.Context -> state.currentFrom ?: track.albumTitle ?: track.artistLine

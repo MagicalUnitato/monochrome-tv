@@ -2631,3 +2631,168 @@
 
 /* Error when the chosen font file cannot be used. AppearanceScreen. */
 "Couldn't add that font. Choose a TTF or OTF file." = "無法新增該字型。請選擇 TTF 或 OTF 檔案。";
+
+/* Title of the listening party page. PartyScreen. */
+"Listening Parties" = "聆聽派對";
+
+/* Short name of the listening parties page. Library button. PartyScreen. */
+"Parties" = "派對";
+
+/* Intro on the listening party page. PartyScreen. */
+"Listen to music together with your friends in real time. Host controls the music, everyone enjoys it." = "和朋友即時一起聽音樂。由主持人掌控音樂，大家一起享受。";
+
+/* Title when the party server is down. PartyScreen. */
+"Temporarily unavailable" = "暫時無法使用";
+
+/* Body when the party server is down. PartyScreen. */
+"Listening parties could not connect to the realtime server. Try again in a moment." = "聆聽派對無法連線至即時伺服器，請稍後再試。";
+
+/* Hint for signed-out people who start a party. PartyScreen. */
+"Hosting as a guest works. Sign in to use your profile name and avatar in chat." = "你可以以訪客身分主持派對。登入後即可在聊天中使用你的個人檔案名稱和大頭貼。";
+
+/* Button that opens sign in. PartyScreen. */
+"Sign In" = "登入";
+
+/* Shown when the user can go back to a party. PartyScreen. */
+"You are already in a listening party." = "你已經在一場聆聽派對中。";
+
+/* Button that goes back to the current party. PartyScreen. */
+"Return to Party" = "返回派對";
+
+/* Text field label. PartyScreen. */
+"Party name" = "派對名稱";
+
+/* Button that starts a party. PartyScreen. */
+"Create Listening Party" = "建立聆聽派對";
+
+/* Error toast. PartyScreen. */
+"Could not create party" = "無法建立派對";
+
+/* Sheet title and button: join a party. PartyScreen. */
+"Join Party" = "加入派對";
+
+/* Sheet text before joining a party. PartyScreen. */
+"You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?" = "你即將加入一場聆聽派對，派對中的所有人都能看到你的個人檔案。準備好一起聽音樂了嗎？";
+
+/* Button: join with a nickname. PartyScreen. */
+"Join as Guest" = "以訪客身分加入";
+
+/* Sheet text above the nickname field. PartyScreen. */
+"Enter a nickname to join the party!" = "輸入暱稱即可加入派對！";
+
+/* Text field label. PartyScreen. */
+"Your nickname" = "你的暱稱";
+
+/* Error when joining fails. PartyScreen. */
+"Failed to join the party. It may have ended." = "無法加入派對，派對可能已經結束。";
+
+/* Title when the party is over. PartyScreen. */
+"Party ended" = "派對已結束";
+
+/* Body when the host ended the party. PartyScreen. */
+"The host has ended the listening party." = "主持人已結束這場聆聽派對。";
+
+/* Heading above the people in the party. PartyScreen. */
+"Listeners" = "聽眾";
+
+/* Tag next to the party's host. PartyScreen. */
+"Host" = "主持人";
+
+/* Tag next to the user in the list. PartyScreen. */
+"You" = "你";
+
+/* Shown when the party has no song yet. PartyScreen. */
+"Nothing playing" = "目前沒有播放任何內容";
+
+/* Hint for the host when nothing plays. PartyScreen. */
+"Play something to start the party" = "播放音樂來開始派對";
+
+/* Hint for guests when nothing plays. PartyScreen. */
+"Waiting for the host to play something" = "正在等待主持人播放音樂";
+
+/* Label above the party's song. PartyScreen. */
+"Now playing" = "正在播放";
+
+/* Label above the party's song while paused. PartyScreen. */
+"Paused" = "已暫停";
+
+/* Button: leave the party. PartyScreen. */
+"Leave" = "離開";
+
+/* Dialog title when the host leaves. PartyScreen. */
+"End Party?" = "要結束派對嗎？";
+
+/* Dialog body when the host leaves. PartyScreen. */
+"Leaving will end the party for everyone. Are you sure?" = "你離開後，派對將對所有人結束。確定要離開嗎？";
+
+/* Dialog button: end the party for everyone. PartyScreen. */
+"End Party" = "結束派對";
+
+/* Heading above songs people asked for. PartyScreen. */
+"Requests" = "點歌";
+
+/* Button: add the requested song to the queue. Short. PartyScreen. */
+"Queue" = "加入佇列";
+
+/* Toast; the song's title. PartyScreen. */
+"Added \"%@\" to queue" = "已將「%@」加入播放佇列";
+
+/* Heading of the party chat. PartyScreen. */
+"Chat" = "聊天";
+
+/* Shown when nobody has written yet. PartyScreen. */
+"No messages yet. Say hi!" = "還沒有訊息，打聲招呼吧！";
+
+/* Placeholder of the chat field. Short. PartyScreen. */
+"Message" = "訊息";
+
+/* Button: send the chat message. PartyScreen. */
+"Send" = "傳送";
+
+/* One person is typing. PartyScreen. */
+"%@ is typing…" = "%@ 正在輸入…";
+
+/* Two people are typing. PartyScreen. */
+"%@ and %@ are typing…" = "%1$@ 和 %2$@ 正在輸入…";
+
+/* Song menu item: ask the party's host to play this song. PartyScreen. */
+"Request in party" = "在派對中點歌";
+
+/* Default party name; the user's name. PartyScreen. */
+"%@'s Party" = "%@ 的派對";
+
+/* Default party name without a user name. PartyScreen. */
+"Listening Party" = "聆聽派對";
+
+/* Section title: join with a party code. PartyScreen. */
+"Join with a code" = "使用代碼加入";
+
+/* Text field label. PartyScreen. */
+"Party code or link" = "派對代碼或連結";
+
+/* Error under the code field. PartyScreen. */
+"That isn't a party code or link" = "這不是派對代碼或連結";
+
+/* The party's code, to tell someone else. PartyScreen. */
+"Party code: %@" = "派對代碼：%@";
+
+/* Shown when nobody asked for a song; the song menu item's name. PartyScreen. */
+"No requests yet. Open a song's menu and choose “%@”." = "還沒有點歌。開啟歌曲選單並選擇「%@」。";
+
+/* Shown while the party connection is being restored. PartyScreen. */
+"Reconnecting…" = "正在重新連線…";
+
+/* Toast when a guest tries to change the music. PartyScreen. */
+"The host controls the music. You can request songs instead." = "音樂由主持人控制，但你可以點歌。";
+
+/* Toast when a guest presses play while the host is paused. PartyScreen. */
+"The host paused the music" = "主持人暫停了音樂";
+
+/* Shown to a guest who paused the party's music. PartyScreen. */
+"You paused. Press play to catch up with the party." = "你已暫停。按播放即可跟上派對。";
+
+/* Toast after asking for a song. PartyScreen. */
+"Sent to the party" = "已傳送到派對";
+
+/* Under the party name; the host's name. PartyScreen. */
+"Hosted by %@" = "主持人：%@";

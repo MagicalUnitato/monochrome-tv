@@ -591,5 +591,41 @@
 			<string>%lld disponíveis</string>
 		</dict>
 	</dict>
+	<key>%lld listening</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld ouvindo</string>
+			<key>many</key>
+			<string>%lld ouvindo</string>
+			<key>other</key>
+			<string>%lld ouvindo</string>
+		</dict>
+	</dict>
+	<key>%@ and %lld others are typing…</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%2$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$@ e mais %2$lld pessoa estão digitando…</string>
+			<key>many</key>
+			<string>%1$@ e mais %2$lld pessoas estão digitando…</string>
+			<key>other</key>
+			<string>%1$@ e mais %2$lld pessoas estão digitando…</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.library
 
+import androidx.compose.material.icons.rounded.Group
 import st.monochrome.app.ui.components.GlassShelf
 import st.monochrome.app.ui.components.GlassActions
 import st.monochrome.app.ui.components.GlassAction
@@ -129,6 +130,7 @@ fun LibraryScreen(contentPadding: PaddingValues) {
             ) {
                 Text(headingCase(stringResource(R.string.library_title)), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.weight(1f))
                 GlassActions(
+                    GlassAction(Icons.Rounded.Group, stringResource(R.string.party_nav), mono.openParty),
                     GlassAction(Icons.Rounded.History, stringResource(R.string.collection_history_title)) { mono.openCollection("history") },
                     GlassAction(Icons.Rounded.Settings, stringResource(R.string.library_settings), mono.openSettings),
                 )

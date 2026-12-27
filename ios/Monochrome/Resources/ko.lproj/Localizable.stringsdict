@@ -459,5 +459,33 @@
 			<string>%lld곡 재생 가능</string>
 		</dict>
 	</dict>
+	<key>%lld listening</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld명 청취 중</string>
+		</dict>
+	</dict>
+	<key>%@ and %lld others are typing…</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%2$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%1$@님 외 %2$lld명이 입력 중…</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

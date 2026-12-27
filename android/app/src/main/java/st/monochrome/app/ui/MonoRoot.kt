@@ -1,5 +1,8 @@
 package st.monochrome.app.ui
 
+import androidx.compose.runtime.key
+import st.monochrome.app.ui.party.PartyScreen
+import st.monochrome.app.ui.party.JoinPartySheet
 import st.monochrome.app.ui.components.rememberGlassSource
 import st.monochrome.app.ui.components.LocalGlassStage
 import androidx.compose.animation.animateColorAsState
@@ -245,6 +248,7 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
             openPlaybackSettings = { nav.navigate(PlaybackSettingsRoute) { launchSingleTop = true } },
             navigate = { nav.navigate(it) },
             openData = { nav.navigate(DataRoute) { launchSingleTop = true } },
+            openParty = { expanded = false; nav.navigate(PartyRoute) { launchSingleTop = true } },
         )
     }
 
@@ -272,6 +276,7 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
                 invite = l.code
                 inviteWaiting = false
             }
+            is LinkTarget.Party -> container.party.pending.value = l.id
         }
         container.menu.links.value = null
     }
@@ -284,6 +289,10 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
     LaunchedEffect(container.connect) {
         container.connect.messages.collect { actions.toast(actions.text(it)) }
     }
+    LaunchedEffect(container.party) {
+        container.party.messages.collect { actions.toast(actions.text(it)) }
+    }
+    val partyInvite by container.party.pending.collectAsStateWithLifecycle()
     LaunchedEffect(container.account) {
         container.account.events.collect { e ->
             val here = nav.currentDestination
@@ -349,6 +358,7 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
                 page<HomeSettingsRoute> { HomePageSettingsScreen(contentPadding) }
                 page<ProfileRoute> { ProfileScreen(it.toRoute<ProfileRoute>().username, contentPadding) }
                 page<AppearanceRoute> { AppearanceScreen(contentPadding) }
+                page<PartyRoute> { PartyScreen(contentPadding) }
                 page<PodcastsRoute> { PodcastsScreen(contentPadding) }
                 page<PodcastShowRoute> { PodcastShowScreen(it.toRoute<PodcastShowRoute>().id, contentPadding) }
                 page<UnreleasedRoute> { UnreleasedScreen(contentPadding) }
@@ -410,6 +420,11 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
 
             menuTrack?.let { TrackMenuSheet(it) { menuTrack = null } }
             addTracks?.let { AddToPlaylistSheet(it) { addTracks = null } }
+            partyInvite?.let { id ->
+                key(id) {
+                    JoinPartySheet(id, onJoined = { container.party.pending.value = null; actions.openParty() }, onDismiss = { container.party.pending.value = null })
+                }
+            }
             invite?.takeIf { !inviteWaiting }?.let {
                 JoinSheet(it, onSignIn = { inviteWaiting = true; actions.openLogin() }, onDismiss = { invite = null })
             }

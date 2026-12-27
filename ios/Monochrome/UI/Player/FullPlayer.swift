@@ -182,6 +182,7 @@ extension EnvironmentValues {
 
 private struct TopBar: View {
     let track: Track
+    @Environment(PartyStore.self) private var party
     @Environment(PlayerEngine.self) private var player
     @Environment(Router.self) private var router
 
@@ -191,17 +192,21 @@ private struct TopBar: View {
                 withAnimation { router.playerExpanded = false }
             }
             Button {
-                if let id = track.albumId { router.open(.album(id)) }
+                if party.state != nil { router.openParty() } else if let id = track.albumId { router.open(.album(id)) }
             } label: {
                 VStack(spacing: 1) {
-                    Text("PLAYING FROM").mono(.labelSmall).foregroundStyle(.white.opacity(0.6))
-                    Text(source).mono(.labelLarge).foregroundStyle(.white).lineLimit(1)
+                    if let s = party.state {
+                        Text("\(s.members.count) listening").mono(.labelSmall).foregroundStyle(.white.opacity(0.6))
+                    } else {
+                        Text("PLAYING FROM").mono(.labelSmall).foregroundStyle(.white.opacity(0.6))
+                    }
+                    Text(party.state?.name ?? source).mono(.labelLarge).foregroundStyle(.white).lineLimit(1)
                     if player.radioLoading { RadioLoadingLabel(size: .labelSmall) }
                 }
                 .frame(maxWidth: .infinity)
             }
             .buttonStyle(.plain)
-            .disabled(track.albumId == nil)
+            .disabled(track.albumId == nil && party.state == nil)
             IconButton(icon: "ellipsis", size: 20, color: .white, frame: 48, glass: true) { router.trackMenu = track }
         }
         .padding(.horizontal, 8)

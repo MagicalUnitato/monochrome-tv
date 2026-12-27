@@ -53,6 +53,7 @@ enum Route: Hashable {
     case podcasts
     case podcast(String)
     case unreleased
+    case party
     case unreleasedArtist(String)
     case unreleasedProject(String, String)
 }
@@ -71,6 +72,9 @@ final class Router {
     var addToPlaylist: [Track]?
     var export: ExportRequest?
     var invite: Invite?
+    var partyInvite: Invite?
+    var typing = false
+    @ObservationIgnored weak var parties: PartyStore?
     @ObservationIgnored var waitingInvite: String?
     var searchFocusToken = 0
     @ObservationIgnored private var toastTask: Task<Void, Never>?
@@ -143,6 +147,7 @@ final class AppModel {
     let player: PlayerEngine
     let router = Router()
     let devices: DeviceConnect
+    let party: PartyStore
     var accent: Color = Mono.defaultAccent
 
     init(data: MonoData) {
@@ -154,6 +159,7 @@ final class AppModel {
         downloads = DownloadStore(data: data)
         player = PlayerEngine(data: data, library: library, downloads: downloads)
         devices = DeviceConnect(data: data, library: library, player: player, router: router)
+        party = PartyStore(data: data, player: player, devices: devices, router: router)
         MenuStore.shared.attach(data)
         CoverStore.shared.attach(data)
         data.connect { [weak self] in self?.handle($0) }

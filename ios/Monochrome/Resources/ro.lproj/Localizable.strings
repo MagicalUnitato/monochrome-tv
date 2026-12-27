@@ -2631,3 +2631,168 @@
 
 /* Error when the chosen font file cannot be used. AppearanceScreen. */
 "Couldn't add that font. Choose a TTF or OTF file." = "Fontul nu a putut fi adăugat. Alege un fișier TTF sau OTF.";
+
+/* Title of the listening party page. PartyScreen. */
+"Listening Parties" = "Sesiuni de ascultare";
+
+/* Short name of the listening parties page. Library button. PartyScreen. */
+"Parties" = "Sesiuni";
+
+/* Intro on the listening party page. PartyScreen. */
+"Listen to music together with your friends in real time. Host controls the music, everyone enjoys it." = "Ascultă muzică împreună cu prietenii, în timp real. Gazda controlează muzica, toată lumea se bucură de ea.";
+
+/* Title when the party server is down. PartyScreen. */
+"Temporarily unavailable" = "Temporar indisponibil";
+
+/* Body when the party server is down. PartyScreen. */
+"Listening parties could not connect to the realtime server. Try again in a moment." = "Sesiunile de ascultare nu s-au putut conecta la serverul în timp real. Încearcă din nou peste câteva momente.";
+
+/* Hint for signed-out people who start a party. PartyScreen. */
+"Hosting as a guest works. Sign in to use your profile name and avatar in chat." = "Poți găzdui și ca invitat. Conectează-te ca să folosești numele și avatarul din profil în chat.";
+
+/* Button that opens sign in. PartyScreen. */
+"Sign In" = "Conectează-te";
+
+/* Shown when the user can go back to a party. PartyScreen. */
+"You are already in a listening party." = "Ești deja într-o sesiune de ascultare.";
+
+/* Button that goes back to the current party. PartyScreen. */
+"Return to Party" = "Revino la sesiune";
+
+/* Text field label. PartyScreen. */
+"Party name" = "Numele sesiunii";
+
+/* Button that starts a party. PartyScreen. */
+"Create Listening Party" = "Creează o sesiune de ascultare";
+
+/* Error toast. PartyScreen. */
+"Could not create party" = "Sesiunea nu a putut fi creată";
+
+/* Sheet title and button: join a party. PartyScreen. */
+"Join Party" = "Alătură-te sesiunii";
+
+/* Sheet text before joining a party. PartyScreen. */
+"You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?" = "Ești pe cale să te alături unei sesiuni de ascultare. Toți participanții îți vor vedea profilul. Ești gata să ascultați împreună?";
+
+/* Button: join with a nickname. PartyScreen. */
+"Join as Guest" = "Intră ca invitat";
+
+/* Sheet text above the nickname field. PartyScreen. */
+"Enter a nickname to join the party!" = "Introdu un pseudonim ca să te alături sesiunii!";
+
+/* Text field label. PartyScreen. */
+"Your nickname" = "Pseudonimul tău";
+
+/* Error when joining fails. PartyScreen. */
+"Failed to join the party. It may have ended." = "Nu te-ai putut alătura sesiunii. Este posibil să se fi încheiat.";
+
+/* Title when the party is over. PartyScreen. */
+"Party ended" = "Sesiunea s-a încheiat";
+
+/* Body when the host ended the party. PartyScreen. */
+"The host has ended the listening party." = "Gazda a încheiat sesiunea de ascultare.";
+
+/* Heading above the people in the party. PartyScreen. */
+"Listeners" = "Ascultători";
+
+/* Tag next to the party's host. PartyScreen. */
+"Host" = "Gazdă";
+
+/* Tag next to the user in the list. PartyScreen. */
+"You" = "Tu";
+
+/* Shown when the party has no song yet. PartyScreen. */
+"Nothing playing" = "Nu se redă nimic";
+
+/* Hint for the host when nothing plays. PartyScreen. */
+"Play something to start the party" = "Redă ceva ca să pornești sesiunea";
+
+/* Hint for guests when nothing plays. PartyScreen. */
+"Waiting for the host to play something" = "Se așteaptă ca gazda să redea ceva";
+
+/* Label above the party's song. PartyScreen. */
+"Now playing" = "Se redă acum";
+
+/* Label above the party's song while paused. PartyScreen. */
+"Paused" = "Pauză";
+
+/* Button: leave the party. PartyScreen. */
+"Leave" = "Ieși";
+
+/* Dialog title when the host leaves. PartyScreen. */
+"End Party?" = "Închei sesiunea?";
+
+/* Dialog body when the host leaves. PartyScreen. */
+"Leaving will end the party for everyone. Are you sure?" = "Dacă ieși, sesiunea se va încheia pentru toată lumea. Ești sigur?";
+
+/* Dialog button: end the party for everyone. PartyScreen. */
+"End Party" = "Încheie sesiunea";
+
+/* Heading above songs people asked for. PartyScreen. */
+"Requests" = "Cereri";
+
+/* Button: add the requested song to the queue. Short. PartyScreen. */
+"Queue" = "Pune în coadă";
+
+/* Toast; the song's title. PartyScreen. */
+"Added \"%@\" to queue" = "Am adăugat „%@” în coadă";
+
+/* Heading of the party chat. PartyScreen. */
+"Chat" = "Chat";
+
+/* Shown when nobody has written yet. PartyScreen. */
+"No messages yet. Say hi!" = "Încă nu există mesaje. Salută-i pe ceilalți!";
+
+/* Placeholder of the chat field. Short. PartyScreen. */
+"Message" = "Mesaj";
+
+/* Button: send the chat message. PartyScreen. */
+"Send" = "Trimite";
+
+/* One person is typing. PartyScreen. */
+"%@ is typing…" = "%@ scrie…";
+
+/* Two people are typing. PartyScreen. */
+"%@ and %@ are typing…" = "%1$@ și %2$@ scriu…";
+
+/* Song menu item: ask the party's host to play this song. PartyScreen. */
+"Request in party" = "Cere în sesiune";
+
+/* Default party name; the user's name. PartyScreen. */
+"%@'s Party" = "Sesiunea lui %@";
+
+/* Default party name without a user name. PartyScreen. */
+"Listening Party" = "Sesiune de ascultare";
+
+/* Section title: join with a party code. PartyScreen. */
+"Join with a code" = "Intră cu un cod";
+
+/* Text field label. PartyScreen. */
+"Party code or link" = "Codul sau linkul sesiunii";
+
+/* Error under the code field. PartyScreen. */
+"That isn't a party code or link" = "Acesta nu este un cod sau un link de sesiune";
+
+/* The party's code, to tell someone else. PartyScreen. */
+"Party code: %@" = "Codul sesiunii: %@";
+
+/* Shown when nobody asked for a song; the song menu item's name. PartyScreen. */
+"No requests yet. Open a song's menu and choose “%@”." = "Încă nu există cereri. Deschide meniul unei piese și alege „%@”.";
+
+/* Shown while the party connection is being restored. PartyScreen. */
+"Reconnecting…" = "Se reconectează…";
+
+/* Toast when a guest tries to change the music. PartyScreen. */
+"The host controls the music. You can request songs instead." = "Gazda controlează muzica. Poți însă să ceri piese.";
+
+/* Toast when a guest presses play while the host is paused. PartyScreen. */
+"The host paused the music" = "Gazda a pus muzica pe pauză";
+
+/* Shown to a guest who paused the party's music. PartyScreen. */
+"You paused. Press play to catch up with the party." = "Ai pus pauză. Apasă pe redare ca să ajungi din urmă sesiunea.";
+
+/* Toast after asking for a song. PartyScreen. */
+"Sent to the party" = "Trimis în sesiune";
+
+/* Under the party name; the host's name. PartyScreen. */
+"Hosted by %@" = "Gazdă: %@";

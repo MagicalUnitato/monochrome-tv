@@ -2760,4 +2760,126 @@
     <string name="core_link_failed">Couldn\'t read that playlist right now. Try again later.</string>
     <!-- Error when the linked playlist has no songs. -->
     <string name="core_link_empty">That playlist has no songs in it.</string>
+    <!-- Title of the listening party page. -->
+    <string name="party_title">Listening Parties</string>
+    <!-- Short name of the listening parties page. Library button. -->
+    <string name="party_nav">Parties</string>
+    <!-- Intro on the listening party page. -->
+    <string name="party_lede">Listen to music together with your friends in real time. Host controls the music, everyone enjoys it.</string>
+    <!-- Title when the party server is down. -->
+    <string name="party_unavailable_title">Temporarily unavailable</string>
+    <!-- Body when the party server is down. -->
+    <string name="party_unavailable">Listening parties could not connect to the realtime server. Try again in a moment.</string>
+    <!-- Hint for signed-out people who start a party. -->
+    <string name="party_guest_hint">Hosting as a guest works. Sign in to use your profile name and avatar in chat.</string>
+    <!-- Button that opens sign in. -->
+    <string name="party_sign_in">Sign In</string>
+    <!-- Shown when the user can go back to a party. -->
+    <string name="party_already_in">You are already in a listening party.</string>
+    <!-- Button that goes back to the current party. -->
+    <string name="party_return">Return to Party</string>
+    <!-- Text field label. -->
+    <string name="party_name_label">Party name</string>
+    <!-- Button that starts a party. -->
+    <string name="party_create">Create Listening Party</string>
+    <!-- Error toast. -->
+    <string name="party_create_failed">Could not create party</string>
+    <!-- Sheet title and button: join a party. -->
+    <string name="party_join_title">Join Party</string>
+    <!-- Sheet text before joining a party. -->
+    <string name="party_join_confirm">You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?</string>
+    <!-- Button: join with a nickname. -->
+    <string name="party_join_guest">Join as Guest</string>
+    <!-- Sheet text above the nickname field. -->
+    <string name="party_join_nickname_hint">Enter a nickname to join the party!</string>
+    <!-- Text field label. -->
+    <string name="party_nickname">Your nickname</string>
+    <!-- Error when joining fails. -->
+    <string name="party_join_failed">Failed to join the party. It may have ended.</string>
+    <!-- Title when the party is over. -->
+    <string name="party_ended_title">Party ended</string>
+    <!-- Body when the host ended the party. -->
+    <string name="party_ended_body">The host has ended the listening party.</string>
+    <!-- Heading above the people in the party. -->
+    <string name="party_listeners">Listeners</string>
+    <!-- Tag next to the party's host. -->
+    <string name="party_host">Host</string>
+    <!-- Tag next to the user in the list. -->
+    <string name="party_you">You</string>
+    <!-- Shown when the party has no song yet. -->
+    <string name="party_nothing">Nothing playing</string>
+    <!-- Hint for the host when nothing plays. -->
+    <string name="party_host_hint">Play something to start the party</string>
+    <!-- Hint for guests when nothing plays. -->
+    <string name="party_guest_wait">Waiting for the host to play something</string>
+    <!-- Label above the party's song. -->
+    <string name="party_now_playing">Now playing</string>
+    <!-- Label above the party's song while paused. -->
+    <string name="party_paused">Paused</string>
+    <!-- Button: leave the party. -->
+    <string name="party_leave">Leave</string>
+    <!-- Host name when it is not known. -->
+    <string name="party_unknown_host">Unknown</string>
+    <!-- Dialog title when the host leaves. -->
+    <string name="party_end_title">End Party?</string>
+    <!-- Dialog body when the host leaves. -->
+    <string name="party_end_body">Leaving will end the party for everyone. Are you sure?</string>
+    <!-- Dialog button: end the party for everyone. -->
+    <string name="party_end_confirm">End Party</string>
+    <!-- Heading above songs people asked for. -->
+    <string name="party_requests">Requests</string>
+    <!-- Button: add the requested song to the queue. Short. -->
+    <string name="party_accept">Queue</string>
+    <!-- Toast; the song's title. -->
+    <string name="party_added">Added \"%1$s\" to queue</string>
+    <!-- Heading of the party chat. -->
+    <string name="party_chat">Chat</string>
+    <!-- Shown when nobody has written yet. -->
+    <string name="party_chat_empty">No messages yet. Say hi!</string>
+    <!-- Placeholder of the chat field. Short. -->
+    <string name="party_chat_field">Message</string>
+    <!-- Button: send the chat message. -->
+    <string name="party_chat_send">Send</string>
+    <!-- One person is typing. -->
+    <string name="party_typing_one">%1$s is typing…</string>
+    <!-- Two people are typing. -->
+    <string name="party_typing_two">%1$s and %2$s are typing…</string>
+    <!-- Song menu item: ask the party's host to play this song. -->
+    <string name="party_request">Request in party</string>
+    <!-- Default party name; the user's name. -->
+    <string name="party_default_name">%1$s\'s Party</string>
+    <!-- Default party name without a user name. -->
+    <string name="party_default_name_guest">Listening Party</string>
+    <!-- Section title: join with a party code. -->
+    <string name="party_code_title">Join with a code</string>
+    <!-- Text field label. -->
+    <string name="party_code_field">Party code or link</string>
+    <!-- Error under the code field. -->
+    <string name="party_code_invalid">That isn\'t a party code or link</string>
+    <!-- The party's code, to tell someone else. -->
+    <string name="party_code">Party code: %1$s</string>
+    <!-- Shown when nobody asked for a song; the song menu item's name. -->
+    <string name="party_requests_empty">No requests yet. Open a song\'s menu and choose “%1$s”.</string>
+    <!-- Shown while the party connection is being restored. -->
+    <string name="party_reconnecting">Reconnecting…</string>
+    <!-- Toast when a guest tries to change the music. -->
+    <string name="party_host_controls">The host controls the music. You can request songs instead.</string>
+    <!-- Toast when a guest presses play while the host is paused. -->
+    <string name="party_host_paused">The host paused the music</string>
+    <!-- Shown to a guest who paused the party's music. -->
+    <string name="party_held">You paused. Press play to catch up with the party.</string>
+    <!-- Toast after asking for a song. -->
+    <string name="party_requested">Sent to the party</string>
+    <!-- Under the party name; the host's name. -->
+    <string name="party_hosted_by">Hosted by %1$s</string>
+    <!-- How many people are in the party. -->
+    <plurals name="party_listening">
+        <item quantity="one">%1$d listening</item>
+        <item quantity="other">%1$d listening</item>
+    </plurals>
+    <!-- Several people are typing; a name and how many others. -->
+    <plurals name="party_typing_many">
+        <item quantity="one">%1$s and %2$d other are typing…</item>
+        <item quantity="other">%1$s and %2$d others are typing…</item>
+    </plurals>
 </resources>

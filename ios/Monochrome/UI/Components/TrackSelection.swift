@@ -82,6 +82,7 @@ struct SelectionBar: View {
                         player.play(tracks)
                     }
                     item("text.badge.plus", "Add to queue") {
+                        if player.blocked { return }
                         tracks.forEach(player.addToQueue)
                         router.showToast(String(localized: "Added \(tracks.count) tracks to queue"))
                     }

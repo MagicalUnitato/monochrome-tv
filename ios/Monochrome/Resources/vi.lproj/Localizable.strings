@@ -2631,3 +2631,168 @@
 
 /* Error when the chosen font file cannot be used. AppearanceScreen. */
 "Couldn't add that font. Choose a TTF or OTF file." = "Không thể thêm phông chữ đó. Hãy chọn tệp TTF hoặc OTF.";
+
+/* Title of the listening party page. PartyScreen. */
+"Listening Parties" = "Phòng nghe chung";
+
+/* Short name of the listening parties page. Library button. PartyScreen. */
+"Parties" = "Nghe chung";
+
+/* Intro on the listening party page. PartyScreen. */
+"Listen to music together with your friends in real time. Host controls the music, everyone enjoys it." = "Nghe nhạc cùng bạn bè theo thời gian thực. Chủ phòng chọn nhạc, mọi người cùng thưởng thức.";
+
+/* Title when the party server is down. PartyScreen. */
+"Temporarily unavailable" = "Tạm thời không khả dụng";
+
+/* Body when the party server is down. PartyScreen. */
+"Listening parties could not connect to the realtime server. Try again in a moment." = "Không thể kết nối phòng nghe chung tới máy chủ thời gian thực. Hãy thử lại sau giây lát.";
+
+/* Hint for signed-out people who start a party. PartyScreen. */
+"Hosting as a guest works. Sign in to use your profile name and avatar in chat." = "Bạn có thể tạo phòng với tư cách khách. Đăng nhập để dùng tên và ảnh đại diện trong hồ sơ khi trò chuyện.";
+
+/* Button that opens sign in. PartyScreen. */
+"Sign In" = "Đăng nhập";
+
+/* Shown when the user can go back to a party. PartyScreen. */
+"You are already in a listening party." = "Bạn đang ở trong một phòng nghe chung.";
+
+/* Button that goes back to the current party. PartyScreen. */
+"Return to Party" = "Quay lại phòng";
+
+/* Text field label. PartyScreen. */
+"Party name" = "Tên phòng";
+
+/* Button that starts a party. PartyScreen. */
+"Create Listening Party" = "Tạo phòng nghe chung";
+
+/* Error toast. PartyScreen. */
+"Could not create party" = "Không thể tạo phòng";
+
+/* Sheet title and button: join a party. PartyScreen. */
+"Join Party" = "Vào phòng";
+
+/* Sheet text before joining a party. PartyScreen. */
+"You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?" = "Bạn sắp tham gia một phòng nghe chung. Mọi người trong phòng sẽ thấy hồ sơ của bạn. Bạn đã sẵn sàng nghe cùng nhau chưa?";
+
+/* Button: join with a nickname. PartyScreen. */
+"Join as Guest" = "Vào với tư cách khách";
+
+/* Sheet text above the nickname field. PartyScreen. */
+"Enter a nickname to join the party!" = "Nhập biệt danh để vào phòng!";
+
+/* Text field label. PartyScreen. */
+"Your nickname" = "Biệt danh của bạn";
+
+/* Error when joining fails. PartyScreen. */
+"Failed to join the party. It may have ended." = "Không thể vào phòng. Có thể phòng đã kết thúc.";
+
+/* Title when the party is over. PartyScreen. */
+"Party ended" = "Phòng đã kết thúc";
+
+/* Body when the host ended the party. PartyScreen. */
+"The host has ended the listening party." = "Chủ phòng đã kết thúc phòng nghe chung.";
+
+/* Heading above the people in the party. PartyScreen. */
+"Listeners" = "Người nghe";
+
+/* Tag next to the party's host. PartyScreen. */
+"Host" = "Chủ phòng";
+
+/* Tag next to the user in the list. PartyScreen. */
+"You" = "Bạn";
+
+/* Shown when the party has no song yet. PartyScreen. */
+"Nothing playing" = "Không có gì đang phát";
+
+/* Hint for the host when nothing plays. PartyScreen. */
+"Play something to start the party" = "Hãy phát một bài để bắt đầu";
+
+/* Hint for guests when nothing plays. PartyScreen. */
+"Waiting for the host to play something" = "Đang chờ chủ phòng phát nhạc";
+
+/* Label above the party's song. PartyScreen. */
+"Now playing" = "Đang phát";
+
+/* Label above the party's song while paused. PartyScreen. */
+"Paused" = "Đã tạm dừng";
+
+/* Button: leave the party. PartyScreen. */
+"Leave" = "Rời phòng";
+
+/* Dialog title when the host leaves. PartyScreen. */
+"End Party?" = "Kết thúc phòng?";
+
+/* Dialog body when the host leaves. PartyScreen. */
+"Leaving will end the party for everyone. Are you sure?" = "Nếu bạn rời đi, phòng sẽ kết thúc với tất cả mọi người. Bạn chắc chứ?";
+
+/* Dialog button: end the party for everyone. PartyScreen. */
+"End Party" = "Kết thúc phòng";
+
+/* Heading above songs people asked for. PartyScreen. */
+"Requests" = "Yêu cầu";
+
+/* Button: add the requested song to the queue. Short. PartyScreen. */
+"Queue" = "Thêm";
+
+/* Toast; the song's title. PartyScreen. */
+"Added \"%@\" to queue" = "Đã thêm “%@” vào danh sách chờ";
+
+/* Heading of the party chat. PartyScreen. */
+"Chat" = "Trò chuyện";
+
+/* Shown when nobody has written yet. PartyScreen. */
+"No messages yet. Say hi!" = "Chưa có tin nhắn nào. Hãy chào mọi người!";
+
+/* Placeholder of the chat field. Short. PartyScreen. */
+"Message" = "Tin nhắn";
+
+/* Button: send the chat message. PartyScreen. */
+"Send" = "Gửi";
+
+/* One person is typing. PartyScreen. */
+"%@ is typing…" = "%@ đang nhập…";
+
+/* Two people are typing. PartyScreen. */
+"%@ and %@ are typing…" = "%1$@ và %2$@ đang nhập…";
+
+/* Song menu item: ask the party's host to play this song. PartyScreen. */
+"Request in party" = "Yêu cầu trong phòng";
+
+/* Default party name; the user's name. PartyScreen. */
+"%@'s Party" = "Phòng của %@";
+
+/* Default party name without a user name. PartyScreen. */
+"Listening Party" = "Phòng nghe chung";
+
+/* Section title: join with a party code. PartyScreen. */
+"Join with a code" = "Tham gia bằng mã";
+
+/* Text field label. PartyScreen. */
+"Party code or link" = "Mã hoặc liên kết phòng";
+
+/* Error under the code field. PartyScreen. */
+"That isn't a party code or link" = "Đó không phải là mã hoặc liên kết phòng";
+
+/* The party's code, to tell someone else. PartyScreen. */
+"Party code: %@" = "Mã phòng: %@";
+
+/* Shown when nobody asked for a song; the song menu item's name. PartyScreen. */
+"No requests yet. Open a song's menu and choose “%@”." = "Chưa có yêu cầu nào. Mở menu của một bài hát và chọn “%@”.";
+
+/* Shown while the party connection is being restored. PartyScreen. */
+"Reconnecting…" = "Đang kết nối lại…";
+
+/* Toast when a guest tries to change the music. PartyScreen. */
+"The host controls the music. You can request songs instead." = "Chủ phòng điều khiển nhạc. Bạn có thể yêu cầu bài hát.";
+
+/* Toast when a guest presses play while the host is paused. PartyScreen. */
+"The host paused the music" = "Chủ phòng đã tạm dừng nhạc";
+
+/* Shown to a guest who paused the party's music. PartyScreen. */
+"You paused. Press play to catch up with the party." = "Bạn đã tạm dừng. Nhấn phát để theo kịp phòng.";
+
+/* Toast after asking for a song. PartyScreen. */
+"Sent to the party" = "Đã gửi vào phòng";
+
+/* Under the party name; the host's name. PartyScreen. */
+"Hosted by %@" = "Chủ phòng: %@";

@@ -44,6 +44,7 @@ import st.monochrome.app.data.StreamingQuality
 import st.monochrome.app.data.Updater
 import st.monochrome.app.data.createCore
 import st.monochrome.app.playback.DeviceConnect
+import st.monochrome.app.playback.PartyMode
 import st.monochrome.app.playback.DownloadService
 
 class AppContainer(private val context: Context) {
@@ -91,6 +92,7 @@ class AppContainer(private val context: Context) {
     val exporter = Exporter(context, core)
     val downloadFolder = DownloadFolder(context, core, downloads)
     val connect = DeviceConnect(context, core.connect(), core.cast()) { streaming.now.name.lowercase() }
+    val party = PartyMode(core.party())
     val updater = Updater(context, http)
 
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)

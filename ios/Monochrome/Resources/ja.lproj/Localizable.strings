@@ -2631,3 +2631,168 @@
 
 /* Error when the chosen font file cannot be used. AppearanceScreen. */
 "Couldn't add that font. Choose a TTF or OTF file." = "このフォントを追加できませんでした。TTFまたはOTFファイルを選んでください。";
+
+/* Title of the listening party page. PartyScreen. */
+"Listening Parties" = "リスニングパーティー";
+
+/* Short name of the listening parties page. Library button. PartyScreen. */
+"Parties" = "パーティー";
+
+/* Intro on the listening party page. PartyScreen. */
+"Listen to music together with your friends in real time. Host controls the music, everyone enjoys it." = "友達とリアルタイムで一緒に音楽を聴きましょう。ホストが音楽を操作し、みんなで楽しめます。";
+
+/* Title when the party server is down. PartyScreen. */
+"Temporarily unavailable" = "一時的に利用できません";
+
+/* Body when the party server is down. PartyScreen. */
+"Listening parties could not connect to the realtime server. Try again in a moment." = "リアルタイムサーバーに接続できないため、リスニングパーティーを利用できません。しばらくしてからもう一度お試しください。";
+
+/* Hint for signed-out people who start a party. PartyScreen. */
+"Hosting as a guest works. Sign in to use your profile name and avatar in chat." = "ゲストのままでもホストになれます。ログインすると、チャットでプロフィールの名前とアバターを使用できます。";
+
+/* Button that opens sign in. PartyScreen. */
+"Sign In" = "ログイン";
+
+/* Shown when the user can go back to a party. PartyScreen. */
+"You are already in a listening party." = "すでにリスニングパーティーに参加しています。";
+
+/* Button that goes back to the current party. PartyScreen. */
+"Return to Party" = "パーティーに戻る";
+
+/* Text field label. PartyScreen. */
+"Party name" = "パーティー名";
+
+/* Button that starts a party. PartyScreen. */
+"Create Listening Party" = "リスニングパーティーを作成";
+
+/* Error toast. PartyScreen. */
+"Could not create party" = "パーティーを作成できませんでした";
+
+/* Sheet title and button: join a party. PartyScreen. */
+"Join Party" = "パーティーに参加";
+
+/* Sheet text before joining a party. PartyScreen. */
+"You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?" = "リスニングパーティーに参加しようとしています。パーティーの全員にあなたのプロフィールが表示されます。一緒に聴く準備はできましたか？";
+
+/* Button: join with a nickname. PartyScreen. */
+"Join as Guest" = "ゲストとして参加";
+
+/* Sheet text above the nickname field. PartyScreen. */
+"Enter a nickname to join the party!" = "ニックネームを入力してパーティーに参加しましょう！";
+
+/* Text field label. PartyScreen. */
+"Your nickname" = "ニックネーム";
+
+/* Error when joining fails. PartyScreen. */
+"Failed to join the party. It may have ended." = "パーティーに参加できませんでした。すでに終了している可能性があります。";
+
+/* Title when the party is over. PartyScreen. */
+"Party ended" = "パーティーが終了しました";
+
+/* Body when the host ended the party. PartyScreen. */
+"The host has ended the listening party." = "ホストがリスニングパーティーを終了しました。";
+
+/* Heading above the people in the party. PartyScreen. */
+"Listeners" = "リスナー";
+
+/* Tag next to the party's host. PartyScreen. */
+"Host" = "ホスト";
+
+/* Tag next to the user in the list. PartyScreen. */
+"You" = "あなた";
+
+/* Shown when the party has no song yet. PartyScreen. */
+"Nothing playing" = "再生中の曲はありません";
+
+/* Hint for the host when nothing plays. PartyScreen. */
+"Play something to start the party" = "何か再生してパーティーを始めましょう";
+
+/* Hint for guests when nothing plays. PartyScreen. */
+"Waiting for the host to play something" = "ホストが再生を始めるのを待っています";
+
+/* Label above the party's song. PartyScreen. */
+"Now playing" = "再生中";
+
+/* Label above the party's song while paused. PartyScreen. */
+"Paused" = "一時停止中";
+
+/* Button: leave the party. PartyScreen. */
+"Leave" = "退出";
+
+/* Dialog title when the host leaves. PartyScreen. */
+"End Party?" = "パーティーを終了しますか？";
+
+/* Dialog body when the host leaves. PartyScreen. */
+"Leaving will end the party for everyone. Are you sure?" = "退出すると、全員のパーティーが終了します。よろしいですか？";
+
+/* Dialog button: end the party for everyone. PartyScreen. */
+"End Party" = "パーティーを終了";
+
+/* Heading above songs people asked for. PartyScreen. */
+"Requests" = "リクエスト";
+
+/* Button: add the requested song to the queue. Short. PartyScreen. */
+"Queue" = "キューに追加";
+
+/* Toast; the song's title. PartyScreen. */
+"Added \"%@\" to queue" = "「%@」をキューに追加しました";
+
+/* Heading of the party chat. PartyScreen. */
+"Chat" = "チャット";
+
+/* Shown when nobody has written yet. PartyScreen. */
+"No messages yet. Say hi!" = "まだメッセージはありません。あいさつしてみましょう！";
+
+/* Placeholder of the chat field. Short. PartyScreen. */
+"Message" = "メッセージ";
+
+/* Button: send the chat message. PartyScreen. */
+"Send" = "送信";
+
+/* One person is typing. PartyScreen. */
+"%@ is typing…" = "%@さんが入力中…";
+
+/* Two people are typing. PartyScreen. */
+"%@ and %@ are typing…" = "%1$@さんと%2$@さんが入力中…";
+
+/* Song menu item: ask the party's host to play this song. PartyScreen. */
+"Request in party" = "パーティーでリクエスト";
+
+/* Default party name; the user's name. PartyScreen. */
+"%@'s Party" = "%@のパーティー";
+
+/* Default party name without a user name. PartyScreen. */
+"Listening Party" = "リスニングパーティー";
+
+/* Section title: join with a party code. PartyScreen. */
+"Join with a code" = "コードで参加";
+
+/* Text field label. PartyScreen. */
+"Party code or link" = "パーティーのコードまたはリンク";
+
+/* Error under the code field. PartyScreen. */
+"That isn't a party code or link" = "パーティーのコードまたはリンクではありません";
+
+/* The party's code, to tell someone else. PartyScreen. */
+"Party code: %@" = "パーティーコード：%@";
+
+/* Shown when nobody asked for a song; the song menu item's name. PartyScreen. */
+"No requests yet. Open a song's menu and choose “%@”." = "まだリクエストはありません。曲のメニューを開いて「%@」を選択してください。";
+
+/* Shown while the party connection is being restored. PartyScreen. */
+"Reconnecting…" = "再接続中…";
+
+/* Toast when a guest tries to change the music. PartyScreen. */
+"The host controls the music. You can request songs instead." = "音楽はホストが操作します。曲のリクエストはできます。";
+
+/* Toast when a guest presses play while the host is paused. PartyScreen. */
+"The host paused the music" = "ホストが音楽を一時停止しました";
+
+/* Shown to a guest who paused the party's music. PartyScreen. */
+"You paused. Press play to catch up with the party." = "一時停止中です。再生を押すとパーティーに追いつきます。";
+
+/* Toast after asking for a song. PartyScreen. */
+"Sent to the party" = "パーティーに送信しました";
+
+/* Under the party name; the host's name. PartyScreen. */
+"Hosted by %@" = "ホスト：%@";

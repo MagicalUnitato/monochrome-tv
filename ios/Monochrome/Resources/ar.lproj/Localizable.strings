@@ -2631,3 +2631,168 @@
 
 /* Error when the chosen font file cannot be used. AppearanceScreen. */
 "Couldn't add that font. Choose a TTF or OTF file." = "تعذّرت إضافة هذا الخط. اختر ملف TTF أو OTF.";
+
+/* Title of the listening party page. PartyScreen. */
+"Listening Parties" = "حفلات الاستماع";
+
+/* Short name of the listening parties page. Library button. PartyScreen. */
+"Parties" = "الحفلات";
+
+/* Intro on the listening party page. PartyScreen. */
+"Listen to music together with your friends in real time. Host controls the music, everyone enjoys it." = "استمع إلى الموسيقى مع أصدقائك في الوقت الفعلي. يتحكم المضيف في الموسيقى ويستمتع بها الجميع.";
+
+/* Title when the party server is down. PartyScreen. */
+"Temporarily unavailable" = "غير متاحة مؤقتًا";
+
+/* Body when the party server is down. PartyScreen. */
+"Listening parties could not connect to the realtime server. Try again in a moment." = "تعذّر الاتصال بخادم حفلات الاستماع. حاول مرة أخرى بعد قليل.";
+
+/* Hint for signed-out people who start a party. PartyScreen. */
+"Hosting as a guest works. Sign in to use your profile name and avatar in chat." = "يمكنك الاستضافة كضيف. سجّل الدخول لاستخدام اسم ملفك الشخصي وصورتك الرمزية في الدردشة.";
+
+/* Button that opens sign in. PartyScreen. */
+"Sign In" = "تسجيل الدخول";
+
+/* Shown when the user can go back to a party. PartyScreen. */
+"You are already in a listening party." = "أنت بالفعل في حفلة استماع.";
+
+/* Button that goes back to the current party. PartyScreen. */
+"Return to Party" = "العودة إلى الحفلة";
+
+/* Text field label. PartyScreen. */
+"Party name" = "اسم الحفلة";
+
+/* Button that starts a party. PartyScreen. */
+"Create Listening Party" = "إنشاء حفلة استماع";
+
+/* Error toast. PartyScreen. */
+"Could not create party" = "تعذّر إنشاء الحفلة";
+
+/* Sheet title and button: join a party. PartyScreen. */
+"Join Party" = "الانضمام إلى الحفلة";
+
+/* Sheet text before joining a party. PartyScreen. */
+"You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?" = "أنت على وشك الانضمام إلى حفلة استماع. سيرى جميع من في الحفلة ملفك الشخصي. هل أنت مستعد للاستماع معًا؟";
+
+/* Button: join with a nickname. PartyScreen. */
+"Join as Guest" = "الانضمام كضيف";
+
+/* Sheet text above the nickname field. PartyScreen. */
+"Enter a nickname to join the party!" = "أدخل اسمًا مستعارًا للانضمام إلى الحفلة!";
+
+/* Text field label. PartyScreen. */
+"Your nickname" = "اسمك المستعار";
+
+/* Error when joining fails. PartyScreen. */
+"Failed to join the party. It may have ended." = "تعذّر الانضمام إلى الحفلة. ربما تكون قد انتهت.";
+
+/* Title when the party is over. PartyScreen. */
+"Party ended" = "انتهت الحفلة";
+
+/* Body when the host ended the party. PartyScreen. */
+"The host has ended the listening party." = "أنهى المضيف حفلة الاستماع.";
+
+/* Heading above the people in the party. PartyScreen. */
+"Listeners" = "المستمعون";
+
+/* Tag next to the party's host. PartyScreen. */
+"Host" = "المضيف";
+
+/* Tag next to the user in the list. PartyScreen. */
+"You" = "أنت";
+
+/* Shown when the party has no song yet. PartyScreen. */
+"Nothing playing" = "لا شيء قيد التشغيل";
+
+/* Hint for the host when nothing plays. PartyScreen. */
+"Play something to start the party" = "شغّل شيئًا لبدء الحفلة";
+
+/* Hint for guests when nothing plays. PartyScreen. */
+"Waiting for the host to play something" = "في انتظار أن يشغّل المضيف شيئًا";
+
+/* Label above the party's song. PartyScreen. */
+"Now playing" = "قيد التشغيل";
+
+/* Label above the party's song while paused. PartyScreen. */
+"Paused" = "متوقف مؤقتًا";
+
+/* Button: leave the party. PartyScreen. */
+"Leave" = "مغادرة";
+
+/* Dialog title when the host leaves. PartyScreen. */
+"End Party?" = "إنهاء الحفلة؟";
+
+/* Dialog body when the host leaves. PartyScreen. */
+"Leaving will end the party for everyone. Are you sure?" = "ستؤدي مغادرتك إلى إنهاء الحفلة للجميع. هل أنت متأكد؟";
+
+/* Dialog button: end the party for everyone. PartyScreen. */
+"End Party" = "إنهاء الحفلة";
+
+/* Heading above songs people asked for. PartyScreen. */
+"Requests" = "الطلبات";
+
+/* Button: add the requested song to the queue. Short. PartyScreen. */
+"Queue" = "إضافة";
+
+/* Toast; the song's title. PartyScreen. */
+"Added \"%@\" to queue" = "تمت إضافة «%@» إلى قائمة الانتظار";
+
+/* Heading of the party chat. PartyScreen. */
+"Chat" = "الدردشة";
+
+/* Shown when nobody has written yet. PartyScreen. */
+"No messages yet. Say hi!" = "لا توجد رسائل بعد. ألقِ التحية!";
+
+/* Placeholder of the chat field. Short. PartyScreen. */
+"Message" = "رسالة";
+
+/* Button: send the chat message. PartyScreen. */
+"Send" = "إرسال";
+
+/* One person is typing. PartyScreen. */
+"%@ is typing…" = "%@ يكتب…";
+
+/* Two people are typing. PartyScreen. */
+"%@ and %@ are typing…" = "%1$@ و%2$@ يكتبان…";
+
+/* Song menu item: ask the party's host to play this song. PartyScreen. */
+"Request in party" = "طلب في الحفلة";
+
+/* Default party name; the user's name. PartyScreen. */
+"%@'s Party" = "حفلة %@";
+
+/* Default party name without a user name. PartyScreen. */
+"Listening Party" = "حفلة استماع";
+
+/* Section title: join with a party code. PartyScreen. */
+"Join with a code" = "الانضمام برمز";
+
+/* Text field label. PartyScreen. */
+"Party code or link" = "رمز الحفلة أو رابطها";
+
+/* Error under the code field. PartyScreen. */
+"That isn't a party code or link" = "هذا ليس رمز حفلة أو رابطها";
+
+/* The party's code, to tell someone else. PartyScreen. */
+"Party code: %@" = "رمز الحفلة: %@";
+
+/* Shown when nobody asked for a song; the song menu item's name. PartyScreen. */
+"No requests yet. Open a song's menu and choose “%@”." = "لا توجد طلبات بعد. افتح قائمة أغنية واختر «%@».";
+
+/* Shown while the party connection is being restored. PartyScreen. */
+"Reconnecting…" = "جارٍ إعادة الاتصال…";
+
+/* Toast when a guest tries to change the music. PartyScreen. */
+"The host controls the music. You can request songs instead." = "المضيف يتحكم في الموسيقى. يمكنك طلب أغانٍ بدلًا من ذلك.";
+
+/* Toast when a guest presses play while the host is paused. PartyScreen. */
+"The host paused the music" = "أوقف المضيف الموسيقى مؤقتًا";
+
+/* Shown to a guest who paused the party's music. PartyScreen. */
+"You paused. Press play to catch up with the party." = "أوقفت التشغيل مؤقتًا. اضغط على تشغيل للحاق بالحفلة.";
+
+/* Toast after asking for a song. PartyScreen. */
+"Sent to the party" = "تم إرسال الطلب إلى الحفلة";
+
+/* Under the party name; the host's name. PartyScreen. */
+"Hosted by %@" = "يستضيفها %@";

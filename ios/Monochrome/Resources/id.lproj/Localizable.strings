@@ -949,3 +949,168 @@
 
 /* Error when the chosen font file cannot be used. AppearanceScreen. */
 "Couldn't add that font. Choose a TTF or OTF file." = "Tidak dapat menambahkan font itu. Pilih file TTF atau OTF.";
+
+/* Title of the listening party page. PartyScreen. */
+"Listening Parties" = "Party Dengar Bersama";
+
+/* Short name of the listening parties page. Library button. PartyScreen. */
+"Parties" = "Party";
+
+/* Intro on the listening party page. PartyScreen. */
+"Listen to music together with your friends in real time. Host controls the music, everyone enjoys it." = "Dengarkan musik bareng teman secara real-time. Host memegang kendali musik, semua orang menikmatinya.";
+
+/* Title when the party server is down. PartyScreen. */
+"Temporarily unavailable" = "Untuk sementara tidak tersedia";
+
+/* Body when the party server is down. PartyScreen. */
+"Listening parties could not connect to the realtime server. Try again in a moment." = "Party tidak dapat terhubung ke server real-time. Coba lagi sebentar lagi.";
+
+/* Hint for signed-out people who start a party. PartyScreen. */
+"Hosting as a guest works. Sign in to use your profile name and avatar in chat." = "Kamu bisa menjadi host sebagai tamu. Masuk untuk memakai nama dan avatar profilmu di chat.";
+
+/* Button that opens sign in. PartyScreen. */
+"Sign In" = "Masuk";
+
+/* Shown when the user can go back to a party. PartyScreen. */
+"You are already in a listening party." = "Kamu sudah berada di sebuah party.";
+
+/* Button that goes back to the current party. PartyScreen. */
+"Return to Party" = "Kembali ke Party";
+
+/* Text field label. PartyScreen. */
+"Party name" = "Nama party";
+
+/* Button that starts a party. PartyScreen. */
+"Create Listening Party" = "Buat Party Dengar Bersama";
+
+/* Error toast. PartyScreen. */
+"Could not create party" = "Tidak dapat membuat party";
+
+/* Sheet title and button: join a party. PartyScreen. */
+"Join Party" = "Gabung Party";
+
+/* Sheet text before joining a party. PartyScreen. */
+"You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?" = "Kamu akan bergabung ke party dengar bersama. Semua orang di party akan melihat profilmu. Siap mendengarkan bersama?";
+
+/* Button: join with a nickname. PartyScreen. */
+"Join as Guest" = "Gabung sebagai Tamu";
+
+/* Sheet text above the nickname field. PartyScreen. */
+"Enter a nickname to join the party!" = "Masukkan nama panggilan untuk bergabung ke party!";
+
+/* Text field label. PartyScreen. */
+"Your nickname" = "Nama panggilanmu";
+
+/* Error when joining fails. PartyScreen. */
+"Failed to join the party. It may have ended." = "Gagal bergabung ke party. Mungkin party sudah berakhir.";
+
+/* Title when the party is over. PartyScreen. */
+"Party ended" = "Party berakhir";
+
+/* Body when the host ended the party. PartyScreen. */
+"The host has ended the listening party." = "Host telah mengakhiri party.";
+
+/* Heading above the people in the party. PartyScreen. */
+"Listeners" = "Pendengar";
+
+/* Tag next to the party's host. PartyScreen. */
+"Host" = "Host";
+
+/* Tag next to the user in the list. PartyScreen. */
+"You" = "Kamu";
+
+/* Shown when the party has no song yet. PartyScreen. */
+"Nothing playing" = "Tidak ada yang diputar";
+
+/* Hint for the host when nothing plays. PartyScreen. */
+"Play something to start the party" = "Putar sesuatu untuk memulai party";
+
+/* Hint for guests when nothing plays. PartyScreen. */
+"Waiting for the host to play something" = "Menunggu host memutar sesuatu";
+
+/* Label above the party's song. PartyScreen. */
+"Now playing" = "Sedang diputar";
+
+/* Label above the party's song while paused. PartyScreen. */
+"Paused" = "Dijeda";
+
+/* Button: leave the party. PartyScreen. */
+"Leave" = "Keluar";
+
+/* Dialog title when the host leaves. PartyScreen. */
+"End Party?" = "Akhiri Party?";
+
+/* Dialog body when the host leaves. PartyScreen. */
+"Leaving will end the party for everyone. Are you sure?" = "Jika kamu keluar, party akan berakhir untuk semua orang. Yakin?";
+
+/* Dialog button: end the party for everyone. PartyScreen. */
+"End Party" = "Akhiri Party";
+
+/* Heading above songs people asked for. PartyScreen. */
+"Requests" = "Permintaan";
+
+/* Button: add the requested song to the queue. Short. PartyScreen. */
+"Queue" = "Antrekan";
+
+/* Toast; the song's title. PartyScreen. */
+"Added \"%@\" to queue" = "“%@” ditambahkan ke antrean";
+
+/* Heading of the party chat. PartyScreen. */
+"Chat" = "Chat";
+
+/* Shown when nobody has written yet. PartyScreen. */
+"No messages yet. Say hi!" = "Belum ada pesan. Sapa yang lain!";
+
+/* Placeholder of the chat field. Short. PartyScreen. */
+"Message" = "Pesan";
+
+/* Button: send the chat message. PartyScreen. */
+"Send" = "Kirim";
+
+/* One person is typing. PartyScreen. */
+"%@ is typing…" = "%@ sedang mengetik…";
+
+/* Two people are typing. PartyScreen. */
+"%@ and %@ are typing…" = "%1$@ dan %2$@ sedang mengetik…";
+
+/* Song menu item: ask the party's host to play this song. PartyScreen. */
+"Request in party" = "Minta di party";
+
+/* Default party name; the user's name. PartyScreen. */
+"%@'s Party" = "Party %@";
+
+/* Default party name without a user name. PartyScreen. */
+"Listening Party" = "Party Dengar Bersama";
+
+/* Section title: join with a party code. PartyScreen. */
+"Join with a code" = "Gabung dengan kode";
+
+/* Text field label. PartyScreen. */
+"Party code or link" = "Kode atau link party";
+
+/* Error under the code field. PartyScreen. */
+"That isn't a party code or link" = "Itu bukan kode atau link party";
+
+/* The party's code, to tell someone else. PartyScreen. */
+"Party code: %@" = "Kode party: %@";
+
+/* Shown when nobody asked for a song; the song menu item's name. PartyScreen. */
+"No requests yet. Open a song's menu and choose “%@”." = "Belum ada permintaan. Buka menu lagu lalu pilih “%@”.";
+
+/* Shown while the party connection is being restored. PartyScreen. */
+"Reconnecting…" = "Menghubungkan kembali…";
+
+/* Toast when a guest tries to change the music. PartyScreen. */
+"The host controls the music. You can request songs instead." = "Host memegang kendali musik. Kamu bisa meminta lagu.";
+
+/* Toast when a guest presses play while the host is paused. PartyScreen. */
+"The host paused the music" = "Host menjeda musik";
+
+/* Shown to a guest who paused the party's music. PartyScreen. */
+"You paused. Press play to catch up with the party." = "Kamu menjeda. Tekan putar untuk mengikuti party lagi.";
+
+/* Toast after asking for a song. PartyScreen. */
+"Sent to the party" = "Dikirim ke party";
+
+/* Under the party name; the host's name. PartyScreen. */
+"Hosted by %@" = "Host: %@";

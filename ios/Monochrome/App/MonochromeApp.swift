@@ -17,6 +17,7 @@ struct MonochromeApp: App {
                 .environment(model.session)
                 .environment(model.downloads)
                 .environment(model.devices)
+                .environment(model.party)
                 .monoAppearance()
                 .task {
                     CustomThemeStore.shared.loader = (model.data as? CoreData)?.core.themeFonts()
@@ -31,7 +32,7 @@ struct MonochromeApp: App {
                     if let url = a.webpageURL { _ = model.router.openLink(url.absoluteString) }
                 }
                 .onChange(of: phase, initial: true) { _, p in
-                    if p == .active { model.data.shared.setActive(active: true); model.account.refreshIfStale(); model.devices.reconnect(); Updater.shared.checkIfDue() }
+                    if p == .active { model.data.shared.setActive(active: true); model.account.refreshIfStale(); model.devices.reconnect(); model.party.reconnect(); Updater.shared.checkIfDue() }
                     if p == .background { model.player.saveQueue(); model.data.shared.setActive(active: false) }
                 }
         }

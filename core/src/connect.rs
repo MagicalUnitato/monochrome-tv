@@ -287,11 +287,11 @@ pub(crate) async fn open_socket(url: &str) -> Option<Socket> {
     Some(ws)
 }
 
-fn track_json(t: &Track) -> Value {
+pub(crate) fn track_json(t: &Track) -> Value {
     Value::Object(min_track(t, 0))
 }
 
-fn parse_one(v: &Value) -> Option<Track> {
+pub(crate) fn parse_one(v: &Value) -> Option<Track> {
     let o = v.as_object()?;
     let mut t = parse_track(o, None)?;
     if t.artwork.is_none() {
@@ -301,7 +301,7 @@ fn parse_one(v: &Value) -> Option<Track> {
     Some(t)
 }
 
-fn num(o: &Obj, k: &str) -> f64 {
+pub(crate) fn num(o: &Obj, k: &str) -> f64 {
     o.get(k).and_then(Value::as_f64).filter(|n| n.is_finite()).unwrap_or(0.0)
 }
 

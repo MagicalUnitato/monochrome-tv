@@ -66,13 +66,14 @@ class PlayerConnection(context: Context, private val library: Library) {
     private val resolver = (context.applicationContext as MonoApp).container.resolver
     private val downloads = (context.applicationContext as MonoApp).container.downloads
     val connect = (context.applicationContext as MonoApp).container.connect
+    val party = (context.applicationContext as MonoApp).container.party
 
     private val _state = MutableStateFlow(PlayerState())
-    val state: StateFlow<PlayerState> = combine(_state, connect.status, connect.casting) { local, s, c ->
-        s.remote?.takeIf { it.track != null }?.let(::remoteState)?.copy(buffering = c != null && (c.connecting || c.buffering)) ?: local
+    val state: StateFlow<PlayerState> = combine(_state, connect.status, connect.casting, party.following) { local, s, c, following ->
+        s.remote?.takeIf { it.track != null && !following }?.let(::remoteState)?.copy(buffering = c != null && (c.connecting || c.buffering)) ?: local
     }.stateIn(scope, SharingStarted.Eagerly, PlayerState())
 
-    val remote: Boolean get() = connect.status.value.remote?.track != null
+    val remote: Boolean get() = connect.status.value.remote?.track != null && !party.following.value
 
     init {
         val app = context.applicationContext
@@ -131,9 +132,15 @@ class PlayerConnection(context: Context, private val library: Library) {
 
     fun playHere() = connect.transfer(connect.deviceId)
 
-    fun transferTo(id: String) = connect.transfer(id)
+    fun transferTo(id: String) {
+        if (party.blocked()) return
+        connect.transfer(id)
+    }
 
-    fun castTo(device: CastDevice) = connect.castTo(device)
+    fun castTo(device: CastDevice) {
+        if (party.blocked()) return
+        connect.castTo(device)
+    }
 
     private val casting: Boolean get() = connect.casting.value != null
 
@@ -243,23 +250,27 @@ class PlayerConnection(context: Context, private val library: Library) {
         return tracks.filter { offline.canPlay(it) }.map { it.toMediaItem(q, source, from) }
     }
 
-    fun play(tracks: List<Track>, start: Int = 0, shuffle: Boolean = false, from: String? = null, session: RadioSession? = null) = withController { c ->
-        radio.set(session)
-        val playable = tracks.filter { offline.canPlay(it) }
-        if (playable.isEmpty()) return@withController
-        val startTrack = tracks.getOrNull(start)
-        val startIndex = if (shuffle) (playable.indices).random() else playable.indexOfFirst { it.id == startTrack?.id }.coerceAtLeast(0)
-        val queued = (c.currentMediaItemIndex + 1 until c.mediaItemCount)
-            .map { c.getMediaItemAt(it) }
-            .filter { it.source == QueueSource.Queue }
-        c.shuffleModeEnabled = shuffle
-        c.setMediaItems(items(playable, QueueSource.Context, from), startIndex, 0)
-        if (queued.isNotEmpty()) c.addMediaItems(startIndex + 1, queued)
-        c.prepare()
-        c.play()
+    fun play(tracks: List<Track>, start: Int = 0, shuffle: Boolean = false, from: String? = null, session: RadioSession? = null) {
+        if (party.blocked()) return
+        withController { c ->
+            radio.set(session)
+            val playable = tracks.filter { offline.canPlay(it) }
+            if (playable.isEmpty()) return@withController
+            val startTrack = tracks.getOrNull(start)
+            val startIndex = if (shuffle) (playable.indices).random() else playable.indexOfFirst { it.id == startTrack?.id }.coerceAtLeast(0)
+            val queued = (c.currentMediaItemIndex + 1 until c.mediaItemCount)
+                .map { c.getMediaItemAt(it) }
+                .filter { it.source == QueueSource.Queue }
+            c.shuffleModeEnabled = shuffle
+            c.setMediaItems(items(playable, QueueSource.Context, from), startIndex, 0)
+            if (queued.isNotEmpty()) c.addMediaItems(startIndex + 1, queued)
+            c.prepare()
+            c.play()
+        }
     }
 
     fun startRadio(seeds: List<Track>, name: String) {
+        if (party.blocked()) return
         val playable = seeds.filter { it.playable }
         if (playable.isEmpty()) return
         val session = RadioSession(name, playable)
@@ -280,28 +291,40 @@ class PlayerConnection(context: Context, private val library: Library) {
         }
     }
 
-    fun playNext(track: Track) = if (casting) connect.enqueue(listOf(track), true) else withController { c ->
-        if (c.mediaItemCount == 0) return@withController play(listOf(track))
-        c.addMediaItems(c.currentMediaItemIndex + 1, items(listOf(track), QueueSource.Queue))
-    }
-
-    fun addToQueue(track: Track) = if (casting) connect.enqueue(listOf(track), false) else withController { c ->
-        if (c.mediaItemCount == 0) return@withController play(listOf(track))
-        var at = c.currentMediaItemIndex + 1
-        while (at < c.mediaItemCount && c.getMediaItemAt(at).source == QueueSource.Queue) at++
-        c.addMediaItems(at, items(listOf(track), QueueSource.Queue))
-    }
-
-    fun clearQueue() = withController { c ->
-        for (i in c.mediaItemCount - 1 downTo c.currentMediaItemIndex + 1) {
-            if (c.getMediaItemAt(i).source == QueueSource.Queue) c.removeMediaItem(i)
+    fun playNext(track: Track) {
+        if (party.blocked()) return
+        if (casting) connect.enqueue(listOf(track), true) else withController { c ->
+            if (c.mediaItemCount == 0) return@withController play(listOf(track))
+            c.addMediaItems(c.currentMediaItemIndex + 1, items(listOf(track), QueueSource.Queue))
         }
     }
 
-    fun clearAll() = if (casting) state.value.let { s -> (s.queue.size - 1 downTo s.index + 1).forEach { connect.command("remove", it.toDouble()) } } else withController { c ->
-        val cur = c.currentMediaItemIndex
-        if (cur + 1 < c.mediaItemCount) c.removeMediaItems(cur + 1, c.mediaItemCount)
-        if (cur > 0) c.removeMediaItems(0, cur)
+    fun addToQueue(track: Track) {
+        if (party.blocked()) return
+        if (casting) connect.enqueue(listOf(track), false) else withController { c ->
+            if (c.mediaItemCount == 0) return@withController play(listOf(track))
+            var at = c.currentMediaItemIndex + 1
+            while (at < c.mediaItemCount && c.getMediaItemAt(at).source == QueueSource.Queue) at++
+            c.addMediaItems(at, items(listOf(track), QueueSource.Queue))
+        }
+    }
+
+    fun clearQueue() {
+        if (party.blocked()) return
+        withController { c ->
+            for (i in c.mediaItemCount - 1 downTo c.currentMediaItemIndex + 1) {
+                if (c.getMediaItemAt(i).source == QueueSource.Queue) c.removeMediaItem(i)
+            }
+        }
+    }
+
+    fun clearAll() {
+        if (party.blocked()) return
+        if (casting) state.value.let { s -> (s.queue.size - 1 downTo s.index + 1).forEach { connect.command("remove", it.toDouble()) } } else withController { c ->
+            val cur = c.currentMediaItemIndex
+            if (cur + 1 < c.mediaItemCount) c.removeMediaItems(cur + 1, c.mediaItemCount)
+            if (cur > 0) c.removeMediaItems(0, cur)
+        }
     }
 
     fun setAutoplay(on: Boolean) {
@@ -314,6 +337,10 @@ class PlayerConnection(context: Context, private val library: Library) {
     }
 
     fun toggle() {
+        if (party.following.value) {
+            if (state.value.playWhenReady || !party.waiting()) toggleLocal()
+            return
+        }
         if (!routed("toggle")) toggleLocal()
     }
 
@@ -328,10 +355,12 @@ class PlayerConnection(context: Context, private val library: Library) {
     }
 
     fun next() {
+        if (party.blocked()) return
         if (!routed("next")) withController { it.seekToNext() }
     }
 
     fun previous() {
+        if (party.blocked()) return
         if (!routed("previous")) previousLocal()
     }
 
@@ -340,33 +369,51 @@ class PlayerConnection(context: Context, private val library: Library) {
     }
 
     fun seekTo(ms: Long) {
+        if (party.blocked()) return
         if (!routed("seek", ms / 1000.0)) withController { it.seekTo(ms) }
     }
 
     fun skipNextItem() {
+        if (party.blocked()) return
         if (!routed("next")) withController { if (it.hasNextMediaItem()) it.seekToNextMediaItem() }
     }
 
     fun skipPreviousItem() {
+        if (party.blocked()) return
         if (!routed("previous")) withController { if (it.hasPreviousMediaItem()) it.seekToPreviousMediaItem() }
     }
 
-    fun skipTo(index: Int) = if (casting) connect.command("jump", index.toDouble()) else if (remote) Unit else withController { c ->
-        c.seekTo(index, 0)
-        c.play()
+    fun skipTo(index: Int) {
+        if (party.blocked()) return
+        if (casting) connect.command("jump", index.toDouble()) else if (remote) Unit else withController { c ->
+            c.seekTo(index, 0)
+            c.play()
+        }
     }
 
-    fun remove(index: Int) = if (casting) connect.command("remove", index.toDouble()) else if (remote) Unit else withController { it.removeMediaItem(index) }
+    fun remove(index: Int) {
+        if (party.blocked()) return
+        if (casting) connect.command("remove", index.toDouble()) else if (remote) Unit else withController { it.removeMediaItem(index) }
+    }
 
-    fun move(from: Int, to: Int) = if (casting) connect.moveItem(from, to) else if (remote) Unit else withController { it.moveMediaItem(from, to) }
+    fun move(from: Int, to: Int) {
+        if (party.blocked()) return
+        if (casting) connect.moveItem(from, to) else if (remote) Unit else withController { it.moveMediaItem(from, to) }
+    }
 
-    fun toggleShuffle() = if (casting) connect.command("shuffle") else if (remote) Unit else withController { it.shuffleModeEnabled = !it.shuffleModeEnabled }
+    fun toggleShuffle() {
+        if (party.blocked()) return
+        if (casting) connect.command("shuffle") else if (remote) Unit else withController { it.shuffleModeEnabled = !it.shuffleModeEnabled }
+    }
 
-    fun cycleRepeat() = if (casting) connect.command("repeat") else if (remote) Unit else withController { c ->
-        c.repeatMode = when (c.repeatMode) {
-            Player.REPEAT_MODE_OFF -> Player.REPEAT_MODE_ALL
-            Player.REPEAT_MODE_ALL -> Player.REPEAT_MODE_ONE
-            else -> Player.REPEAT_MODE_OFF
+    fun cycleRepeat() {
+        if (party.blocked()) return
+        if (casting) connect.command("repeat") else if (remote) Unit else withController { c ->
+            c.repeatMode = when (c.repeatMode) {
+                Player.REPEAT_MODE_OFF -> Player.REPEAT_MODE_ALL
+                Player.REPEAT_MODE_ALL -> Player.REPEAT_MODE_ONE
+                else -> Player.REPEAT_MODE_OFF
+            }
         }
     }
 

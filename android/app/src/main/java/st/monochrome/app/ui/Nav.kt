@@ -21,6 +21,7 @@ import st.monochrome.app.playback.PlayerConnection
 @Serializable data class CollectionRoute(val kind: String)
 @Serializable object SettingsRoute
 @Serializable object DataRoute
+@Serializable object PartyRoute
 @Serializable object LoginRoute
 @Serializable object AccountRoute
 @Serializable data class PlaylistRoute(val id: String)
@@ -63,6 +64,7 @@ class MonoActions(
     val openMix: (String) -> Unit = {},
     val navigate: (Any) -> Unit = {},
     val openData: () -> Unit = {},
+    val openParty: () -> Unit = {},
 ) {
     val library get() = container.library
     val playlists get() = container.playlists

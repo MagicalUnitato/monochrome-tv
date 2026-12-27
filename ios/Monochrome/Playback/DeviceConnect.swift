@@ -56,7 +56,7 @@ final class DeviceConnect {
         if enabled { start() }
     }
 
-    var remote: ConnectPlayback? { enabled || casting != nil ? status.remote : nil }
+    var remote: ConnectPlayback? { (enabled || casting != nil) && !player.following ? status.remote : nil }
     var remoteTrack: Track? { remote?.track.map(Track.init) }
     var available: Bool { connect != nil }
 
@@ -87,7 +87,10 @@ final class DeviceConnect {
         if casting != nil { cast?.refresh() }
     }
 
+    func endCast() { leaveCast() }
+
     func transfer(to id: String) {
+        if player.blocked { return }
         if let c = casting {
             if id == deviceId { return stopCast(playHere: true) }
             let p = Self.now(c)
@@ -153,7 +156,7 @@ final class DeviceConnect {
             castCommand(action)
             return true
         }
-        guard enabled, !applying, status.remote != nil, let c = connect else { return false }
+        guard enabled, !applying, remote != nil, let c = connect else { return false }
         c.command(action: action, value: nil)
         return true
     }
@@ -184,7 +187,7 @@ final class DeviceConnect {
     }
 
     fileprivate func onTakeover(_ p: ConnectPlayback, play: Bool) {
-        guard enabled else { return }
+        guard enabled, !player.blocked else { return }
         leaveCast()
         quietly {
             player.connectVolume = min(max(p.volume, 0), 1)
@@ -226,7 +229,7 @@ final class DeviceConnect {
 
 extension DeviceConnect {
     func castTo(_ device: CastDevice) {
-        guard let cast, casting?.device.id != device.id else { return }
+        guard !player.blocked, let cast, casting?.device.id != device.id else { return }
         let playback: ConnectPlayback? = if let c = casting {
             Self.now(c)
         } else if enabled, let r = account.remote, r.track != nil {

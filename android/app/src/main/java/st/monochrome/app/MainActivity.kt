@@ -61,6 +61,7 @@ class MainActivity : AppCompatActivity() {
         super.onStart()
         vm.container.sync.refreshIfStale()
         vm.container.connect.reconnect()
+        vm.container.party.reconnect()
         vm.container.connect.resumeCast()
         vm.container.connect.setVisible(true)
         vm.container.shared.setActive(true)

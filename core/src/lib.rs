@@ -29,6 +29,7 @@ mod mixes;
 mod models;
 mod pins;
 mod pages;
+mod party;
 mod playlist_io;
 mod playlist_link;
 mod playlists;
@@ -72,6 +73,7 @@ pub use lyrics::*;
 pub use messages::{core_message, CoreMessage};
 pub use mixes::{saved_mix_seed, Mix, MixPage};
 pub use models::*;
+pub use party::*;
 pub use pins::{PinnedItem, Pins};
 pub use playlist_io::*;
 pub use playlists::*;
@@ -151,6 +153,7 @@ pub struct MonoCore {
     custom_covers: Arc<CustomCovers>,
     smart: Arc<SmartPlaylists>,
     shared: Arc<SharedPlaylists>,
+    party: Arc<Party>,
 }
 
 #[uniffi::export]
@@ -186,10 +189,11 @@ impl MonoCore {
         let home = Arc::new(Home::new(recommendations.clone(), library.clone(), playlists.clone(), listener.clone()));
         let downloads = Downloads::new(ctx.clone(), session.clone(), streams.clone(), library.clone(), index, listener.clone());
         let connect = connect::Connect::new(account.clone());
+        let party = Party::new(ctx.file("party.json"), account.clone());
         let custom_covers = Arc::new(CustomCovers::new(&ctx.data_dir, listener.clone()));
         let smart = Arc::new(SmartPlaylists::new(ctx.file("listening.json"), library.clone(), playlists.clone()));
         let cast = Cast::new(streams.clone(), library.clone(), recommendations.clone(), smart.clone());
-        Arc::new(MonoCore { ctx, settings, listener, catalog, podcasts, unreleased, theme_fonts, session, streams, lyrics, library, playlists, recommendations, account, sync, home, downloads, connect, cast, custom_covers, smart, shared })
+        Arc::new(MonoCore { ctx, settings, listener, catalog, podcasts, unreleased, theme_fonts, session, streams, lyrics, library, playlists, recommendations, account, sync, home, downloads, connect, cast, custom_covers, smart, shared, party })
     }
 
     pub fn catalog(&self) -> Arc<Catalog> {
@@ -238,6 +242,10 @@ impl MonoCore {
 
     pub fn shared(&self) -> Arc<SharedPlaylists> {
         self.shared.clone()
+    }
+
+    pub fn party(&self) -> Arc<Party> {
+        self.party.clone()
     }
 
     pub fn recommendations(&self) -> Arc<Recommendations> {

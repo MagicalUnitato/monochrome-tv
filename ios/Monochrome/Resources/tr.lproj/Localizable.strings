@@ -2631,3 +2631,168 @@
 
 /* Error when the chosen font file cannot be used. AppearanceScreen. */
 "Couldn't add that font. Choose a TTF or OTF file." = "Bu yazı tipi eklenemedi. Bir TTF veya OTF dosyası seçin.";
+
+/* Title of the listening party page. PartyScreen. */
+"Listening Parties" = "Dinleme partileri";
+
+/* Short name of the listening parties page. Library button. PartyScreen. */
+"Parties" = "Partiler";
+
+/* Intro on the listening party page. PartyScreen. */
+"Listen to music together with your friends in real time. Host controls the music, everyone enjoys it." = "Arkadaşlarınla gerçek zamanlı olarak birlikte müzik dinle. Müziği ev sahibi yönetir, herkes keyfini çıkarır.";
+
+/* Title when the party server is down. PartyScreen. */
+"Temporarily unavailable" = "Geçici olarak kullanılamıyor";
+
+/* Body when the party server is down. PartyScreen. */
+"Listening parties could not connect to the realtime server. Try again in a moment." = "Dinleme partileri gerçek zamanlı sunucuya bağlanamadı. Biraz sonra tekrar dene.";
+
+/* Hint for signed-out people who start a party. PartyScreen. */
+"Hosting as a guest works. Sign in to use your profile name and avatar in chat." = "Misafir olarak da parti düzenleyebilirsin. Sohbette profil adını ve avatarını kullanmak için giriş yap.";
+
+/* Button that opens sign in. PartyScreen. */
+"Sign In" = "Giriş yap";
+
+/* Shown when the user can go back to a party. PartyScreen. */
+"You are already in a listening party." = "Zaten bir dinleme partisindesin.";
+
+/* Button that goes back to the current party. PartyScreen. */
+"Return to Party" = "Partiye dön";
+
+/* Text field label. PartyScreen. */
+"Party name" = "Parti adı";
+
+/* Button that starts a party. PartyScreen. */
+"Create Listening Party" = "Dinleme partisi oluştur";
+
+/* Error toast. PartyScreen. */
+"Could not create party" = "Parti oluşturulamadı";
+
+/* Sheet title and button: join a party. PartyScreen. */
+"Join Party" = "Partiye katıl";
+
+/* Sheet text before joining a party. PartyScreen. */
+"You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?" = "Bir dinleme partisine katılmak üzeresin. Partideki herkes profilini görebilecek. Birlikte dinlemeye hazır mısın?";
+
+/* Button: join with a nickname. PartyScreen. */
+"Join as Guest" = "Misafir olarak katıl";
+
+/* Sheet text above the nickname field. PartyScreen. */
+"Enter a nickname to join the party!" = "Partiye katılmak için bir takma ad gir!";
+
+/* Text field label. PartyScreen. */
+"Your nickname" = "Takma adın";
+
+/* Error when joining fails. PartyScreen. */
+"Failed to join the party. It may have ended." = "Partiye katılınamadı. Parti sona ermiş olabilir.";
+
+/* Title when the party is over. PartyScreen. */
+"Party ended" = "Parti sona erdi";
+
+/* Body when the host ended the party. PartyScreen. */
+"The host has ended the listening party." = "Ev sahibi dinleme partisini sonlandırdı.";
+
+/* Heading above the people in the party. PartyScreen. */
+"Listeners" = "Dinleyiciler";
+
+/* Tag next to the party's host. PartyScreen. */
+"Host" = "Ev sahibi";
+
+/* Tag next to the user in the list. PartyScreen. */
+"You" = "Sen";
+
+/* Shown when the party has no song yet. PartyScreen. */
+"Nothing playing" = "Hiçbir şey çalmıyor";
+
+/* Hint for the host when nothing plays. PartyScreen. */
+"Play something to start the party" = "Partiyi başlatmak için bir şey çal";
+
+/* Hint for guests when nothing plays. PartyScreen. */
+"Waiting for the host to play something" = "Ev sahibinin bir şey çalması bekleniyor";
+
+/* Label above the party's song. PartyScreen. */
+"Now playing" = "Şimdi çalıyor";
+
+/* Label above the party's song while paused. PartyScreen. */
+"Paused" = "Duraklatıldı";
+
+/* Button: leave the party. PartyScreen. */
+"Leave" = "Ayrıl";
+
+/* Dialog title when the host leaves. PartyScreen. */
+"End Party?" = "Parti sonlandırılsın mı?";
+
+/* Dialog body when the host leaves. PartyScreen. */
+"Leaving will end the party for everyone. Are you sure?" = "Ayrılırsan parti herkes için sona erer. Emin misin?";
+
+/* Dialog button: end the party for everyone. PartyScreen. */
+"End Party" = "Partiyi sonlandır";
+
+/* Heading above songs people asked for. PartyScreen. */
+"Requests" = "İstekler";
+
+/* Button: add the requested song to the queue. Short. PartyScreen. */
+"Queue" = "Sıraya ekle";
+
+/* Toast; the song's title. PartyScreen. */
+"Added \"%@\" to queue" = "“%@” sıraya eklendi";
+
+/* Heading of the party chat. PartyScreen. */
+"Chat" = "Sohbet";
+
+/* Shown when nobody has written yet. PartyScreen. */
+"No messages yet. Say hi!" = "Henüz mesaj yok. Bir merhaba de!";
+
+/* Placeholder of the chat field. Short. PartyScreen. */
+"Message" = "Mesaj";
+
+/* Button: send the chat message. PartyScreen. */
+"Send" = "Gönder";
+
+/* One person is typing. PartyScreen. */
+"%@ is typing…" = "%@ yazıyor…";
+
+/* Two people are typing. PartyScreen. */
+"%@ and %@ are typing…" = "%1$@ ve %2$@ yazıyor…";
+
+/* Song menu item: ask the party's host to play this song. PartyScreen. */
+"Request in party" = "Partide iste";
+
+/* Default party name; the user's name. PartyScreen. */
+"%@'s Party" = "%@ ile dinleme partisi";
+
+/* Default party name without a user name. PartyScreen. */
+"Listening Party" = "Dinleme partisi";
+
+/* Section title: join with a party code. PartyScreen. */
+"Join with a code" = "Kodla katıl";
+
+/* Text field label. PartyScreen. */
+"Party code or link" = "Parti kodu veya bağlantısı";
+
+/* Error under the code field. PartyScreen. */
+"That isn't a party code or link" = "Bu bir parti kodu veya bağlantısı değil";
+
+/* The party's code, to tell someone else. PartyScreen. */
+"Party code: %@" = "Parti kodu: %@";
+
+/* Shown when nobody asked for a song; the song menu item's name. PartyScreen. */
+"No requests yet. Open a song's menu and choose “%@”." = "Henüz istek yok. Bir şarkının menüsünü açıp “%@” seçeneğini seç.";
+
+/* Shown while the party connection is being restored. PartyScreen. */
+"Reconnecting…" = "Yeniden bağlanıyor…";
+
+/* Toast when a guest tries to change the music. PartyScreen. */
+"The host controls the music. You can request songs instead." = "Müziği ev sahibi yönetir. Sen de şarkı isteyebilirsin.";
+
+/* Toast when a guest presses play while the host is paused. PartyScreen. */
+"The host paused the music" = "Ev sahibi müziği duraklattı";
+
+/* Shown to a guest who paused the party's music. PartyScreen. */
+"You paused. Press play to catch up with the party." = "Duraklattın. Partiye yetişmek için oynata bas.";
+
+/* Toast after asking for a song. PartyScreen. */
+"Sent to the party" = "Partiye gönderildi";
+
+/* Under the party name; the host's name. PartyScreen. */
+"Hosted by %@" = "Ev sahibi: %@";

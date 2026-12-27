@@ -525,5 +525,37 @@
 			<string>%lld उपलब्ध</string>
 		</dict>
 	</dict>
+	<key>%lld listening</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld सुन रहे हैं</string>
+			<key>other</key>
+			<string>%lld सुन रहे हैं</string>
+		</dict>
+	</dict>
+	<key>%@ and %lld others are typing…</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%2$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$@ और %2$lld अन्य टाइप कर रहे हैं…</string>
+			<key>other</key>
+			<string>%1$@ और %2$lld अन्य टाइप कर रहे हैं…</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

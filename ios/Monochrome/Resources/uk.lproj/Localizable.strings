@@ -2631,3 +2631,168 @@
 
 /* Error when the chosen font file cannot be used. AppearanceScreen. */
 "Couldn't add that font. Choose a TTF or OTF file." = "Не вдалося додати цей шрифт. Виберіть файл TTF або OTF.";
+
+/* Title of the listening party page. PartyScreen. */
+"Listening Parties" = "Музичні вечірки";
+
+/* Short name of the listening parties page. Library button. PartyScreen. */
+"Parties" = "Вечірки";
+
+/* Intro on the listening party page. PartyScreen. */
+"Listen to music together with your friends in real time. Host controls the music, everyone enjoys it." = "Слухайте музику разом із друзями в реальному часі. Організатор керує музикою, а насолоджуються всі.";
+
+/* Title when the party server is down. PartyScreen. */
+"Temporarily unavailable" = "Тимчасово недоступно";
+
+/* Body when the party server is down. PartyScreen. */
+"Listening parties could not connect to the realtime server. Try again in a moment." = "Не вдалося підключитися до сервера музичних вечірок. Спробуйте ще раз за мить.";
+
+/* Hint for signed-out people who start a party. PartyScreen. */
+"Hosting as a guest works. Sign in to use your profile name and avatar in chat." = "Організувати вечірку можна й як гість. Увійдіть, щоб у чаті показувалися ім’я та аватар із вашого профілю.";
+
+/* Button that opens sign in. PartyScreen. */
+"Sign In" = "Увійти";
+
+/* Shown when the user can go back to a party. PartyScreen. */
+"You are already in a listening party." = "Ви вже берете участь у музичній вечірці.";
+
+/* Button that goes back to the current party. PartyScreen. */
+"Return to Party" = "Повернутися на вечірку";
+
+/* Text field label. PartyScreen. */
+"Party name" = "Назва вечірки";
+
+/* Button that starts a party. PartyScreen. */
+"Create Listening Party" = "Створити музичну вечірку";
+
+/* Error toast. PartyScreen. */
+"Could not create party" = "Не вдалося створити вечірку";
+
+/* Sheet title and button: join a party. PartyScreen. */
+"Join Party" = "Приєднатися до вечірки";
+
+/* Sheet text before joining a party. PartyScreen. */
+"You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?" = "Ви збираєтеся приєднатися до музичної вечірки. Усі учасники бачитимуть ваш профіль. Готові слухати разом?";
+
+/* Button: join with a nickname. PartyScreen. */
+"Join as Guest" = "Приєднатися як гість";
+
+/* Sheet text above the nickname field. PartyScreen. */
+"Enter a nickname to join the party!" = "Введіть псевдонім, щоб приєднатися до вечірки!";
+
+/* Text field label. PartyScreen. */
+"Your nickname" = "Ваш псевдонім";
+
+/* Error when joining fails. PartyScreen. */
+"Failed to join the party. It may have ended." = "Не вдалося приєднатися до вечірки. Можливо, вона вже завершилася.";
+
+/* Title when the party is over. PartyScreen. */
+"Party ended" = "Вечірку завершено";
+
+/* Body when the host ended the party. PartyScreen. */
+"The host has ended the listening party." = "Організатор завершив музичну вечірку.";
+
+/* Heading above the people in the party. PartyScreen. */
+"Listeners" = "Слухачі";
+
+/* Tag next to the party's host. PartyScreen. */
+"Host" = "Організатор";
+
+/* Tag next to the user in the list. PartyScreen. */
+"You" = "Ви";
+
+/* Shown when the party has no song yet. PartyScreen. */
+"Nothing playing" = "Нічого не грає";
+
+/* Hint for the host when nothing plays. PartyScreen. */
+"Play something to start the party" = "Увімкніть щось, щоб почати вечірку";
+
+/* Hint for guests when nothing plays. PartyScreen. */
+"Waiting for the host to play something" = "Очікуємо, поки організатор щось увімкне";
+
+/* Label above the party's song. PartyScreen. */
+"Now playing" = "Зараз грає";
+
+/* Label above the party's song while paused. PartyScreen. */
+"Paused" = "Пауза";
+
+/* Button: leave the party. PartyScreen. */
+"Leave" = "Вийти";
+
+/* Dialog title when the host leaves. PartyScreen. */
+"End Party?" = "Завершити вечірку?";
+
+/* Dialog body when the host leaves. PartyScreen. */
+"Leaving will end the party for everyone. Are you sure?" = "Якщо ви вийдете, вечірка завершиться для всіх. Продовжити?";
+
+/* Dialog button: end the party for everyone. PartyScreen. */
+"End Party" = "Завершити вечірку";
+
+/* Heading above songs people asked for. PartyScreen. */
+"Requests" = "Замовлення";
+
+/* Button: add the requested song to the queue. Short. PartyScreen. */
+"Queue" = "У чергу";
+
+/* Toast; the song's title. PartyScreen. */
+"Added \"%@\" to queue" = "Додано в чергу: «%@»";
+
+/* Heading of the party chat. PartyScreen. */
+"Chat" = "Чат";
+
+/* Shown when nobody has written yet. PartyScreen. */
+"No messages yet. Say hi!" = "Повідомлень ще немає. Привітайтеся!";
+
+/* Placeholder of the chat field. Short. PartyScreen. */
+"Message" = "Повідомлення";
+
+/* Button: send the chat message. PartyScreen. */
+"Send" = "Надіслати";
+
+/* One person is typing. PartyScreen. */
+"%@ is typing…" = "%@ друкує…";
+
+/* Two people are typing. PartyScreen. */
+"%@ and %@ are typing…" = "%1$@ і %2$@ друкують…";
+
+/* Song menu item: ask the party's host to play this song. PartyScreen. */
+"Request in party" = "Замовити на вечірці";
+
+/* Default party name; the user's name. PartyScreen. */
+"%@'s Party" = "Вечірка: %@";
+
+/* Default party name without a user name. PartyScreen. */
+"Listening Party" = "Музична вечірка";
+
+/* Section title: join with a party code. PartyScreen. */
+"Join with a code" = "Приєднатися за кодом";
+
+/* Text field label. PartyScreen. */
+"Party code or link" = "Код або посилання на вечірку";
+
+/* Error under the code field. PartyScreen. */
+"That isn't a party code or link" = "Це не код і не посилання на вечірку";
+
+/* The party's code, to tell someone else. PartyScreen. */
+"Party code: %@" = "Код вечірки: %@";
+
+/* Shown when nobody asked for a song; the song menu item's name. PartyScreen. */
+"No requests yet. Open a song's menu and choose “%@”." = "Замовлень ще немає. Відкрийте меню пісні й виберіть «%@».";
+
+/* Shown while the party connection is being restored. PartyScreen. */
+"Reconnecting…" = "Повторне з’єднання…";
+
+/* Toast when a guest tries to change the music. PartyScreen. */
+"The host controls the music. You can request songs instead." = "Музикою керує організатор. Натомість ви можете замовити пісню.";
+
+/* Toast when a guest presses play while the host is paused. PartyScreen. */
+"The host paused the music" = "Організатор призупинив музику";
+
+/* Shown to a guest who paused the party's music. PartyScreen. */
+"You paused. Press play to catch up with the party." = "Ви призупинили музику. Натисніть відтворення, щоб наздогнати вечірку.";
+
+/* Toast after asking for a song. PartyScreen. */
+"Sent to the party" = "Надіслано на вечірку";
+
+/* Under the party name; the host's name. PartyScreen. */
+"Hosted by %@" = "Організатор: %@";

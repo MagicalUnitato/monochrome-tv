@@ -2631,3 +2631,168 @@
 
 /* Error when the chosen font file cannot be used. AppearanceScreen. */
 "Couldn't add that font. Choose a TTF or OTF file." = "Не удалось добавить этот шрифт. Выберите файл TTF или OTF.";
+
+/* Title of the listening party page. PartyScreen. */
+"Listening Parties" = "Совместное прослушивание";
+
+/* Short name of the listening parties page. Library button. PartyScreen. */
+"Parties" = "Вечеринки";
+
+/* Intro on the listening party page. PartyScreen. */
+"Listen to music together with your friends in real time. Host controls the music, everyone enjoys it." = "Слушайте музыку вместе с друзьями в реальном времени. Хост управляет музыкой, а наслаждаются все.";
+
+/* Title when the party server is down. PartyScreen. */
+"Temporarily unavailable" = "Временно недоступно";
+
+/* Body when the party server is down. PartyScreen. */
+"Listening parties could not connect to the realtime server. Try again in a moment." = "Не удалось подключиться к серверу совместного прослушивания. Попробуйте чуть позже.";
+
+/* Hint for signed-out people who start a party. PartyScreen. */
+"Hosting as a guest works. Sign in to use your profile name and avatar in chat." = "Можно создать вечеринку и как гость. Войдите, чтобы в чате отображались имя и аватар из вашего профиля.";
+
+/* Button that opens sign in. PartyScreen. */
+"Sign In" = "Войти";
+
+/* Shown when the user can go back to a party. PartyScreen. */
+"You are already in a listening party." = "Вы уже участвуете в совместном прослушивании.";
+
+/* Button that goes back to the current party. PartyScreen. */
+"Return to Party" = "Вернуться на вечеринку";
+
+/* Text field label. PartyScreen. */
+"Party name" = "Название вечеринки";
+
+/* Button that starts a party. PartyScreen. */
+"Create Listening Party" = "Создать вечеринку";
+
+/* Error toast. PartyScreen. */
+"Could not create party" = "Не удалось создать вечеринку";
+
+/* Sheet title and button: join a party. PartyScreen. */
+"Join Party" = "Присоединиться к вечеринке";
+
+/* Sheet text before joining a party. PartyScreen. */
+"You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?" = "Вы собираетесь присоединиться к совместному прослушиванию. Все участники увидят ваш профиль. Готовы слушать вместе?";
+
+/* Button: join with a nickname. PartyScreen. */
+"Join as Guest" = "Войти как гость";
+
+/* Sheet text above the nickname field. PartyScreen. */
+"Enter a nickname to join the party!" = "Введите никнейм, чтобы присоединиться к вечеринке!";
+
+/* Text field label. PartyScreen. */
+"Your nickname" = "Ваш никнейм";
+
+/* Error when joining fails. PartyScreen. */
+"Failed to join the party. It may have ended." = "Не удалось присоединиться к вечеринке. Возможно, она уже завершилась.";
+
+/* Title when the party is over. PartyScreen. */
+"Party ended" = "Вечеринка завершена";
+
+/* Body when the host ended the party. PartyScreen. */
+"The host has ended the listening party." = "Хост завершил совместное прослушивание.";
+
+/* Heading above the people in the party. PartyScreen. */
+"Listeners" = "Слушатели";
+
+/* Tag next to the party's host. PartyScreen. */
+"Host" = "Хост";
+
+/* Tag next to the user in the list. PartyScreen. */
+"You" = "Вы";
+
+/* Shown when the party has no song yet. PartyScreen. */
+"Nothing playing" = "Ничего не играет";
+
+/* Hint for the host when nothing plays. PartyScreen. */
+"Play something to start the party" = "Включите что-нибудь, чтобы начать вечеринку";
+
+/* Hint for guests when nothing plays. PartyScreen. */
+"Waiting for the host to play something" = "Ждём, пока хост что-нибудь включит";
+
+/* Label above the party's song. PartyScreen. */
+"Now playing" = "Играет";
+
+/* Label above the party's song while paused. PartyScreen. */
+"Paused" = "На паузе";
+
+/* Button: leave the party. PartyScreen. */
+"Leave" = "Выйти";
+
+/* Dialog title when the host leaves. PartyScreen. */
+"End Party?" = "Завершить вечеринку?";
+
+/* Dialog body when the host leaves. PartyScreen. */
+"Leaving will end the party for everyone. Are you sure?" = "Если вы выйдете, вечеринка завершится для всех. Вы уверены?";
+
+/* Dialog button: end the party for everyone. PartyScreen. */
+"End Party" = "Завершить вечеринку";
+
+/* Heading above songs people asked for. PartyScreen. */
+"Requests" = "Заявки";
+
+/* Button: add the requested song to the queue. Short. PartyScreen. */
+"Queue" = "В очередь";
+
+/* Toast; the song's title. PartyScreen. */
+"Added \"%@\" to queue" = "Добавлено в очередь: «%@»";
+
+/* Heading of the party chat. PartyScreen. */
+"Chat" = "Чат";
+
+/* Shown when nobody has written yet. PartyScreen. */
+"No messages yet. Say hi!" = "Сообщений пока нет. Поздоровайтесь!";
+
+/* Placeholder of the chat field. Short. PartyScreen. */
+"Message" = "Сообщение";
+
+/* Button: send the chat message. PartyScreen. */
+"Send" = "Отправить";
+
+/* One person is typing. PartyScreen. */
+"%@ is typing…" = "%@ печатает…";
+
+/* Two people are typing. PartyScreen. */
+"%@ and %@ are typing…" = "%1$@ и %2$@ печатают…";
+
+/* Song menu item: ask the party's host to play this song. PartyScreen. */
+"Request in party" = "Запросить на вечеринке";
+
+/* Default party name; the user's name. PartyScreen. */
+"%@'s Party" = "Вечеринка: %@";
+
+/* Default party name without a user name. PartyScreen. */
+"Listening Party" = "Совместное прослушивание";
+
+/* Section title: join with a party code. PartyScreen. */
+"Join with a code" = "Войти по коду";
+
+/* Text field label. PartyScreen. */
+"Party code or link" = "Код или ссылка на вечеринку";
+
+/* Error under the code field. PartyScreen. */
+"That isn't a party code or link" = "Это не код и не ссылка на вечеринку";
+
+/* The party's code, to tell someone else. PartyScreen. */
+"Party code: %@" = "Код вечеринки: %@";
+
+/* Shown when nobody asked for a song; the song menu item's name. PartyScreen. */
+"No requests yet. Open a song's menu and choose “%@”." = "Заявок пока нет. Откройте меню песни и выберите «%@».";
+
+/* Shown while the party connection is being restored. PartyScreen. */
+"Reconnecting…" = "Переподключение…";
+
+/* Toast when a guest tries to change the music. PartyScreen. */
+"The host controls the music. You can request songs instead." = "Музыкой управляет хост. Зато вы можете заказать песню.";
+
+/* Toast when a guest presses play while the host is paused. PartyScreen. */
+"The host paused the music" = "Хост поставил музыку на паузу";
+
+/* Shown to a guest who paused the party's music. PartyScreen. */
+"You paused. Press play to catch up with the party." = "Вы поставили на паузу. Нажмите воспроизведение, чтобы догнать вечеринку.";
+
+/* Toast after asking for a song. PartyScreen. */
+"Sent to the party" = "Отправлено на вечеринку";
+
+/* Under the party name; the host's name. PartyScreen. */
+"Hosted by %@" = "Хост: %@";

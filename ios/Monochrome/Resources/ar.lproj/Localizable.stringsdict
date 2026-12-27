@@ -789,5 +789,53 @@
 			<string>%lld أغنية متاحة</string>
 		</dict>
 	</dict>
+	<key>%lld listening</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld مستمع</string>
+			<key>one</key>
+			<string>مستمع واحد</string>
+			<key>two</key>
+			<string>مستمعان</string>
+			<key>few</key>
+			<string>%lld مستمعين</string>
+			<key>many</key>
+			<string>%lld مستمعًا</string>
+			<key>other</key>
+			<string>%lld مستمع</string>
+		</dict>
+	</dict>
+	<key>%@ and %lld others are typing…</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%2$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%1$@ و%2$lld آخرين يكتبون…</string>
+			<key>one</key>
+			<string>%1$@ وشخص آخر يكتبان…</string>
+			<key>two</key>
+			<string>%1$@ وشخصان آخران يكتبون…</string>
+			<key>few</key>
+			<string>%1$@ و%2$lld أشخاص آخرين يكتبون…</string>
+			<key>many</key>
+			<string>%1$@ و%2$lld شخصًا آخر يكتبون…</string>
+			<key>other</key>
+			<string>%1$@ و%2$lld شخص آخر يكتبون…</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

@@ -2631,3 +2631,168 @@
 
 /* Error when the chosen font file cannot be used. AppearanceScreen. */
 "Couldn't add that font. Choose a TTF or OTF file." = "이 글꼴을 추가하지 못했어요. TTF 또는 OTF 파일을 선택하세요.";
+
+/* Title of the listening party page. PartyScreen. */
+"Listening Parties" = "리스닝 파티";
+
+/* Short name of the listening parties page. Library button. PartyScreen. */
+"Parties" = "파티";
+
+/* Intro on the listening party page. PartyScreen. */
+"Listen to music together with your friends in real time. Host controls the music, everyone enjoys it." = "친구들과 실시간으로 함께 음악을 들어 보세요. 호스트가 음악을 고르고 모두가 함께 즐겨요.";
+
+/* Title when the party server is down. PartyScreen. */
+"Temporarily unavailable" = "일시적으로 이용할 수 없음";
+
+/* Body when the party server is down. PartyScreen. */
+"Listening parties could not connect to the realtime server. Try again in a moment." = "리스닝 파티 실시간 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.";
+
+/* Hint for signed-out people who start a party. PartyScreen. */
+"Hosting as a guest works. Sign in to use your profile name and avatar in chat." = "게스트로도 파티를 열 수 있어요. 로그인하면 채팅에서 프로필 이름과 아바타를 사용할 수 있어요.";
+
+/* Button that opens sign in. PartyScreen. */
+"Sign In" = "로그인";
+
+/* Shown when the user can go back to a party. PartyScreen. */
+"You are already in a listening party." = "이미 리스닝 파티에 참여 중이에요.";
+
+/* Button that goes back to the current party. PartyScreen. */
+"Return to Party" = "파티로 돌아가기";
+
+/* Text field label. PartyScreen. */
+"Party name" = "파티 이름";
+
+/* Button that starts a party. PartyScreen. */
+"Create Listening Party" = "리스닝 파티 만들기";
+
+/* Error toast. PartyScreen. */
+"Could not create party" = "파티를 만들지 못했어요";
+
+/* Sheet title and button: join a party. PartyScreen. */
+"Join Party" = "파티 참여";
+
+/* Sheet text before joining a party. PartyScreen. */
+"You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?" = "리스닝 파티에 참여하려고 해요. 파티의 모든 참여자가 회원님의 프로필을 볼 수 있어요. 함께 들을 준비가 됐나요?";
+
+/* Button: join with a nickname. PartyScreen. */
+"Join as Guest" = "게스트로 참여";
+
+/* Sheet text above the nickname field. PartyScreen. */
+"Enter a nickname to join the party!" = "파티에 참여하려면 닉네임을 입력하세요!";
+
+/* Text field label. PartyScreen. */
+"Your nickname" = "닉네임";
+
+/* Error when joining fails. PartyScreen. */
+"Failed to join the party. It may have ended." = "파티에 참여하지 못했어요. 파티가 종료됐을 수 있어요.";
+
+/* Title when the party is over. PartyScreen. */
+"Party ended" = "파티 종료";
+
+/* Body when the host ended the party. PartyScreen. */
+"The host has ended the listening party." = "호스트가 리스닝 파티를 종료했어요.";
+
+/* Heading above the people in the party. PartyScreen. */
+"Listeners" = "청취자";
+
+/* Tag next to the party's host. PartyScreen. */
+"Host" = "호스트";
+
+/* Tag next to the user in the list. PartyScreen. */
+"You" = "나";
+
+/* Shown when the party has no song yet. PartyScreen. */
+"Nothing playing" = "재생 중인 곡 없음";
+
+/* Hint for the host when nothing plays. PartyScreen. */
+"Play something to start the party" = "음악을 재생해 파티를 시작하세요";
+
+/* Hint for guests when nothing plays. PartyScreen. */
+"Waiting for the host to play something" = "호스트가 음악을 재생하길 기다리는 중";
+
+/* Label above the party's song. PartyScreen. */
+"Now playing" = "재생 중";
+
+/* Label above the party's song while paused. PartyScreen. */
+"Paused" = "일시정지됨";
+
+/* Button: leave the party. PartyScreen. */
+"Leave" = "나가기";
+
+/* Dialog title when the host leaves. PartyScreen. */
+"End Party?" = "파티를 종료할까요?";
+
+/* Dialog body when the host leaves. PartyScreen. */
+"Leaving will end the party for everyone. Are you sure?" = "나가면 모든 참여자의 파티가 종료돼요. 계속할까요?";
+
+/* Dialog button: end the party for everyone. PartyScreen. */
+"End Party" = "파티 종료";
+
+/* Heading above songs people asked for. PartyScreen. */
+"Requests" = "신청곡";
+
+/* Button: add the requested song to the queue. Short. PartyScreen. */
+"Queue" = "대기열에 추가";
+
+/* Toast; the song's title. PartyScreen. */
+"Added \"%@\" to queue" = "‘%@’을(를) 대기열에 추가했어요";
+
+/* Heading of the party chat. PartyScreen. */
+"Chat" = "채팅";
+
+/* Shown when nobody has written yet. PartyScreen. */
+"No messages yet. Say hi!" = "아직 메시지가 없어요. 인사해 보세요!";
+
+/* Placeholder of the chat field. Short. PartyScreen. */
+"Message" = "메시지";
+
+/* Button: send the chat message. PartyScreen. */
+"Send" = "보내기";
+
+/* One person is typing. PartyScreen. */
+"%@ is typing…" = "%@님이 입력 중…";
+
+/* Two people are typing. PartyScreen. */
+"%@ and %@ are typing…" = "%1$@님과 %2$@님이 입력 중…";
+
+/* Song menu item: ask the party's host to play this song. PartyScreen. */
+"Request in party" = "파티에 신청";
+
+/* Default party name; the user's name. PartyScreen. */
+"%@'s Party" = "%@님의 파티";
+
+/* Default party name without a user name. PartyScreen. */
+"Listening Party" = "리스닝 파티";
+
+/* Section title: join with a party code. PartyScreen. */
+"Join with a code" = "코드로 참여";
+
+/* Text field label. PartyScreen. */
+"Party code or link" = "파티 코드 또는 링크";
+
+/* Error under the code field. PartyScreen. */
+"That isn't a party code or link" = "파티 코드나 링크가 아니에요";
+
+/* The party's code, to tell someone else. PartyScreen. */
+"Party code: %@" = "파티 코드: %@";
+
+/* Shown when nobody asked for a song; the song menu item's name. PartyScreen. */
+"No requests yet. Open a song's menu and choose “%@”." = "아직 신청곡이 없어요. 곡 메뉴를 열고 ‘%@’을(를) 선택하세요.";
+
+/* Shown while the party connection is being restored. PartyScreen. */
+"Reconnecting…" = "다시 연결하는 중…";
+
+/* Toast when a guest tries to change the music. PartyScreen. */
+"The host controls the music. You can request songs instead." = "음악은 호스트가 조작해요. 대신 곡을 신청할 수 있어요.";
+
+/* Toast when a guest presses play while the host is paused. PartyScreen. */
+"The host paused the music" = "호스트가 음악을 일시정지했어요";
+
+/* Shown to a guest who paused the party's music. PartyScreen. */
+"You paused. Press play to catch up with the party." = "일시정지했어요. 재생을 누르면 파티를 따라잡아요.";
+
+/* Toast after asking for a song. PartyScreen. */
+"Sent to the party" = "파티에 신청했어요";
+
+/* Under the party name; the host's name. PartyScreen. */
+"Hosted by %@" = "호스트: %@";

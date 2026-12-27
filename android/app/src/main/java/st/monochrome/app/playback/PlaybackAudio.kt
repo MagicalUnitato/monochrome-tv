@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
@@ -153,6 +154,7 @@ class PlaybackAudio(
     private val scope: CoroutineScope,
     mixSink: MixSink,
     hidden: (Track) -> Boolean,
+    following: StateFlow<Boolean>,
     private val onEnd: () -> Unit,
 ) {
     private val settings = PlaybackSettings.get(context)
@@ -220,7 +222,7 @@ class PlaybackAudio(
     init {
         player.addListener(listener)
         jobs += scope.launch {
-            settings.state.collect {
+            combine(settings.state, following) { s, f -> if (f) s.copy(speed = 1f) else s }.collect {
                 config = it
                 apply()
             }

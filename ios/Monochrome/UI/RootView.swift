@@ -24,6 +24,7 @@ struct RootView: View {
             AddToPlaylistSheet(tracks: batch.tracks)
         }
         .sheet(item: $router.invite) { JoinSheet(code: $0.id) }
+        .sheet(item: $router.partyInvite) { JoinPartySheet(id: $0.id) }
         .exportHost()
         .onChange(of: shown) { _, active in if !active { router.playerExpanded = false } }
         .task(id: (devices.remoteTrack ?? player.currentTrack)?.cover) { await model.updateAccent(for: (devices.remoteTrack ?? player.currentTrack)?.cover) }
@@ -222,6 +223,7 @@ struct TabStack: View {
         case .podcasts: PodcastsScreen()
         case .podcast(let id): PodcastShowScreen(id: id)
         case .unreleased: UnreleasedScreen()
+        case .party: PartyScreen()
         case .unreleasedArtist(let id): UnreleasedArtistScreen(sheetId: id)
         case .unreleasedProject(let id, let era): UnreleasedProjectScreen(sheetId: id, era: era)
         }
@@ -269,10 +271,11 @@ private struct BottomBarInset: ViewModifier {
     @Environment(DeviceConnect.self) private var devices
     private var shown: Bool { player.active || devices.remote != nil }
     @Environment(\.glassChrome) private var glass
+    @Environment(Router.self) private var router
 
     func body(content: Content) -> some View {
         content.safeAreaInset(edge: .bottom, spacing: 0) {
-            Color.clear.frame(height: glass ? 16 : 64 + (shown ? 76 : 24))
+            Color.clear.frame(height: router.typing ? 0 : glass ? 16 : 64 + (shown ? 76 : 24))
         }
     }
 }
