@@ -257,6 +257,10 @@ fn with_session(url: String, s: &str) -> String {
     format!("{url}{sep}s={}", enc_component(s))
 }
 
+fn media_url(root: &str, direct: &str, s: &str) -> String {
+    with_session(format!("{root}/v2/media?u={}", enc_component(direct)), s)
+}
+
 pub(crate) fn play_url(root: &str, track_id: &str, quality: &str, choice: SourceChoice, failed: Option<&str>, s: &str) -> String {
     let mut url = format!("{root}/v2/play/{}?q={}", enc_component(track_id), enc(quality));
     if let Some(o) = choice.only() {
@@ -640,10 +644,21 @@ impl Streams {
     }
 
     async fn unreleased(&self, track_id: &str, quality: &str) -> Result<StreamInfo> {
-        let url = locate(&self.ctx, track_id).await?.ok_or_else(|| no_stream(404))?;
+        let direct = locate(&self.ctx, track_id).await?.ok_or_else(|| no_stream(404))?;
+        let url = if self.ctx.is_default_root() {
+            let s = self.session.ensure_inner(false).await;
+            media_url(&self.ctx.root(), &direct, &s)
+        } else {
+            direct
+        };
         let res = self.ctx.http.get(&url).header("Range", "bytes=0-0").send().await?;
+        let code = res.status().as_u16();
+        if code == 401 && self.ctx.is_default_root() {
+            self.session.invalidate();
+            return Err(CoreError::SessionRequired);
+        }
         if !res.status().is_success() {
-            return Err(no_stream(res.status().as_u16()));
+            return Err(no_stream(code));
         }
         let ctype = res.headers().get("content-type").and_then(|h| h.to_str().ok()).unwrap_or_default().to_ascii_lowercase();
         let wav = ctype.contains("wav");
@@ -904,6 +919,7 @@ pub(crate) mod tests {
     #[test]
     fn builds_play_urls() {
         let r = "https://api.jukebox.work";
+        assert_eq!(media_url(r, "https://a.example/x y.mp3?b=1&s=2", "t k"), "https://api.jukebox.work/v2/media?u=https%3A%2F%2Fa.example%2Fx%20y.mp3%3Fb%3D1%26s%3D2&s=t%20k");
         assert_eq!(play_url(r, "x:a/b", "lossless", SourceChoice::Automatic, None, ""), "https://api.jukebox.work/v2/play/x%3Aa%2Fb?q=lossless");
         assert_eq!(play_url(r, "123", "high", SourceChoice::Automatic, Some("r1"), "t k"), "https://api.jukebox.work/v2/play/123?q=high&failed=r1&s=t%20k");
         assert_eq!(with_session("https://h/a".into(), "s"), "https://h/a?s=s");
