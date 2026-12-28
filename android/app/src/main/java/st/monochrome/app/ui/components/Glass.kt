@@ -437,7 +437,7 @@ fun GlassTabs(
             }.glass(CircleShape, touch),
         )
         Box(
-            Modifier.fillMaxSize().drawBehind {
+            Modifier.fillMaxSize().then(if (scroll != null) Modifier.clip(CircleShape) else Modifier).drawBehind {
                 val r = pill()
                 val p = touch.press.coerceIn(0f, 1f)
                 val a = maxOf(shown.value, p) * if (drop == null) 1f else 1f - p
