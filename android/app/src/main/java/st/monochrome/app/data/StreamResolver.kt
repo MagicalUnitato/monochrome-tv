@@ -1,6 +1,7 @@
 package st.monochrome.app.data
 
 import androidx.annotation.StringRes
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -24,7 +25,8 @@ class SessionRequiredException : IOException("Playback check required")
         SourceChoice.SOURCE3 -> R.string.source_3
     }
 
-class StreamResolver internal constructor(private val core: Streams, private val changes: MutableStateFlow<Int>, val messages: SharedFlow<UiText>) {
+class StreamResolver internal constructor(private val core: Streams, private val changes: MutableStateFlow<Int>, private val notices: MutableSharedFlow<UiText>) {
+    val messages: SharedFlow<UiText> = notices
     val sources: StateFlow<Int> = changes
 
     fun canChoose(trackId: String): Boolean = core.canChooseSource(trackId)
@@ -36,6 +38,10 @@ class StreamResolver internal constructor(private val core: Streams, private val
     fun choose(track: Track, choice: SourceChoice) {
         core.setSourceChoice(track.id, track.title, choice)
         changes.update { it + 1 }
+    }
+
+    fun skipped(title: String) {
+        notices.tryEmit(UiText.Res(R.string.playback_skipped, title))
     }
 
     fun clear() = core.clearCache()

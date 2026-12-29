@@ -140,6 +140,7 @@ class PlaybackService : MediaLibraryService() {
                     player.play()
                 } else if (player.hasNextMediaItem()) {
                     retries.remove(id)
+                    item.track?.let { resolver.skipped(it.title) }
                     player.seekToNextMediaItem()
                     player.prepare()
                     player.play()

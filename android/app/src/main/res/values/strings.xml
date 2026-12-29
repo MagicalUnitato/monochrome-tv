@@ -1554,6 +1554,7 @@
     <string name="playback_error_load_track">Couldn\'t load this track</string>
     <!-- Player error: any other playback failure. -->
     <string name="playback_error_generic">Playback error</string>
+    <string name="playback_skipped">Couldn\'t play “%1$s”, so it was skipped</string>
 
     <!-- ReplayGain mode option: disabled. Short. -->
     <string name="replaygain_mode_off">Off</string>
