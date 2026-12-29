@@ -61,7 +61,8 @@ struct FullPlayer: View {
     @Environment(Router.self) private var router
     @Environment(\.accent) private var accent
     @Namespace private var ns
-    @State private var dragY: CGFloat = 0
+    @State private var start: CGFloat = 0
+    private var morph: PlayerMorph { router.morph }
     @State private var axis: Axis?
     @State private var swipe = ArtSwipe()
     @State private var artScale: CGFloat = 1
@@ -94,13 +95,19 @@ struct FullPlayer: View {
                     }
                     .padding(.top, geo.safeAreaInsets.top)
                     .padding(.bottom, max(geo.safeAreaInsets.bottom - 8, 8))
+                    .morphFade(morph, 0.2, 0.65)
+                    if morph.at < 1 || !router.playerExpanded { PillCopy() }
                     FloatingArt(track: track, swipe: swipe, ns: ns, compact: router.panel != .art)
                 }
-                .clipShape(RoundedRectangle(cornerRadius: dragY > 0 ? 28 : 0, style: .continuous))
-                .offset(y: dragY)
+                .coordinateSpace(.named("player"))
+                .morphWindow(morph)
+                .allowsHitTesting(router.playerExpanded)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { morph.height = $0 }
                 .gesture(dragGesture, including: router.panel == .art ? .all : .subviews)
                 .ignoresSafeArea()
             }
+            .onAppear { morph.onAppear() }
+            .onDisappear { morph.onDisappear() }
             .onChange(of: player.playWhenReady, initial: true) { _, on in
                 withAnimation(.spring(ratio: 0.6, stiffness: 220)) { artScale = on ? 1 : 0.86 }
             }
@@ -155,22 +162,26 @@ struct FullPlayer: View {
             .onChanged { v in
                 if axis == nil {
                     axis = abs(v.translation.width) > abs(v.translation.height) ? .horizontal : .vertical
+                    if axis == .vertical {
+                        morph.grab()
+                        start = morph.grabbed
+                    }
                 }
                 if axis == .horizontal {
                     swipe.drag(v.translation.width, hasPrev: player.previousTrack != nil, hasNext: player.nextTrack != nil)
                 } else {
-                    dragY = max(0, v.translation.height)
+                    morph.drag(v.translation.height, from: start)
                 }
             }
             .onEnded { v in
                 defer { axis = nil }
                 if axis == .horizontal {
                     swipe.end(velocity: v.velocity.width, player: player)
-                } else if dragY > 160 || v.velocity.height > 2200 {
-                    withAnimation(.easeIn(duration: 0.24)) { router.playerExpanded = false }
-                    Task { try? await Task.sleep(for: .milliseconds(300)); dragY = 0 }
                 } else {
-                    withAnimation(.spring(ratio: 1, stiffness: 500)) { dragY = 0 }
+                    let vy = v.velocity.height
+                    let close = vy > -600 && (morph.pulled > 160 || vy > 1600)
+                    morph.settle(!close, velocity: vy)
+                    router.playerExpanded = !close
                 }
             }
     }
@@ -189,7 +200,7 @@ private struct TopBar: View {
     var body: some View {
         HStack(spacing: 0) {
             IconButton(icon: "chevron.down", size: 22, color: .white, frame: 48, glass: true) {
-                withAnimation { router.playerExpanded = false }
+                router.playerExpanded = false
             }
             Button {
                 if party.state != nil { router.openParty() } else if let id = track.albumId { router.open(.album(id)) }
@@ -256,6 +267,7 @@ private struct FloatingArt: View {
     let ns: Namespace.ID
     let compact: Bool
     @Environment(PlayerEngine.self) private var player
+    @Environment(Router.self) private var router
 
     var body: some View {
         let shown = swipe.pending ?? track
@@ -276,11 +288,12 @@ private struct FloatingArt: View {
                         .id(shown.id)
                         .transition(swipe.swiped ? .identity : .opacity.animation(.easeInOut(duration: 0.3)))
                 }
-                .clipShape(ThemeLook.coverShape(circle: false, radius: radius))
+                .morphCorner(router.morph, width: g.size.width, radius: radius)
                 .themedShadow(color: .black.opacity(compact ? 0.25 : 0.45), radius: compact ? 8 : 28, y: compact ? 4 : 14)
                 .offset(x: swipe.offset)
             }
             .frame(width: g.size.width, height: g.size.height)
+            .morphArt(router.morph, frame: g.frame(in: .named("player")))
         }
         .matchedGeometryEffect(id: "art", in: ns, isSource: false)
         .allowsHitTesting(false)

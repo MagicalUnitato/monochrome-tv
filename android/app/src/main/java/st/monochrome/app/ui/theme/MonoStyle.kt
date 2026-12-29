@@ -57,6 +57,12 @@ object MonoStyle {
         else -> RoundedCornerShape(r(base))
     }
 
+    fun artRadius(base: Dp): Dp = when (s?.layout?.covers) {
+        "square" -> 0.dp
+        "circle" -> 2000.dp
+        else -> r(base)
+    }
+
     fun playerArtRadius(base: Dp): Dp = when (s?.layout?.covers) {
         null -> if (Appearance.squareCover) 0.dp else base
         "square" -> 0.dp

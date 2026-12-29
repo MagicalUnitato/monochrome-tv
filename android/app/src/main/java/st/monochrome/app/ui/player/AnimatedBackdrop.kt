@@ -1,6 +1,8 @@
 package st.monochrome.app.ui.player
 
+import android.content.Context
 import android.graphics.Bitmap
+import android.util.LruCache
 import android.graphics.RuntimeShader
 import android.os.Build
 import androidx.annotation.RequiresApi
@@ -110,11 +112,16 @@ fun AnimatedBackdrop(artwork: String?, accent: Color, playing: Boolean) {
 @Composable
 private fun rememberCoverBitmap(artwork: String?): androidx.compose.runtime.State<Bitmap?> {
     val context = LocalContext.current
-    return produceState<Bitmap?>(null, artwork) {
-        if (artwork == null) return@produceState
-        val req = ImageRequest.Builder(context).data(artwork).size(48).allowHardware(false).build()
-        value = runCatching { SingletonImageLoader.get(context).execute(req).image?.toBitmap() }.getOrNull()
-    }
+    val ready = remember(artwork) { artwork?.let { coverBitmaps[it] } }
+    return produceState(ready, artwork) { value = artwork?.let { coverBitmap(context, it) } }
+}
+
+private val coverBitmaps = LruCache<String, Bitmap>(8)
+
+/** The small cover behind the full player. The mini player asks for it first, so it is there when the player opens. */
+internal suspend fun coverBitmap(context: Context, artwork: String): Bitmap? = coverBitmaps[artwork] ?: run {
+    val req = ImageRequest.Builder(context).data(artwork).size(48).allowHardware(false).build()
+    runCatching { SingletonImageLoader.get(context).execute(req).image?.toBitmap() }.getOrNull()?.also { coverBitmaps.put(artwork, it) }
 }
 
 @Composable

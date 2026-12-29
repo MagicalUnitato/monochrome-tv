@@ -26,6 +26,7 @@ struct RootView: View {
         .sheet(item: $router.invite) { JoinSheet(code: $0.id) }
         .sheet(item: $router.partyInvite) { JoinPartySheet(id: $0.id) }
         .exportHost()
+        .onChange(of: router.playerExpanded, initial: true) { _, open in router.morph.sync(open) }
         .onChange(of: shown) { _, active in if !active { router.playerExpanded = false } }
         .task(id: (devices.remoteTrack ?? player.currentTrack)?.cover) { await model.updateAccent(for: (devices.remoteTrack ?? player.currentTrack)?.cover) }
 
@@ -72,12 +73,9 @@ struct RootView: View {
                 .frame(maxHeight: .infinity, alignment: .bottom)
                 .ignoresSafeArea(.keyboard)
 
-                if router.playerExpanded, shown {
+                if router.morph.mounted, shown {
                     FullPlayer()
-                        .transition(.asymmetric(
-                            insertion: .move(edge: .bottom).combined(with: .opacity).animation(.spring(ratio: 0.9, stiffness: 300)),
-                            removal: .move(edge: .bottom).animation(.easeIn(duration: 0.28))
-                        ))
+                        .transition(.identity)
                         .zIndex(2)
                 }
 
@@ -112,12 +110,9 @@ private struct GlassRoot: View {
             .tabViewBottomAccessory(isEnabled: shown) { AccessoryPlayer() }
             .environment(\.glassChrome, true)
 
-            if router.playerExpanded, shown {
+            if router.morph.mounted, shown {
                 FullPlayer()
-                    .transition(.asymmetric(
-                        insertion: .move(edge: .bottom).combined(with: .opacity).animation(.spring(ratio: 0.9, stiffness: 300)),
-                        removal: .move(edge: .bottom).animation(.easeIn(duration: 0.28))
-                    ))
+                    .transition(.identity)
                     .zIndex(2)
             }
 

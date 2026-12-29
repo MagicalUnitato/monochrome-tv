@@ -8,6 +8,13 @@ struct AnimatedBackdrop: View {
     @State private var cover: UIImage?
     @State private var failed = false
 
+    init(artwork: String?, accent: Color, playing: Bool) {
+        self.artwork = artwork
+        self.accent = accent
+        self.playing = playing
+        _cover = State(initialValue: artwork.flatMap { ImagePipeline.cached($0, pixels: 64) })
+    }
+
     var body: some View {
         ZStack {
             LinearGradient(stops: [

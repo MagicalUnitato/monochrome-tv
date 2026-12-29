@@ -29,7 +29,6 @@ import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -81,7 +80,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -114,14 +112,12 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import st.monochrome.app.data.Track
@@ -150,7 +146,7 @@ private enum class Panel { Art, Lyrics, Queue }
 private val SharedSpring = BoundsTransform { _, _ -> spring(dampingRatio = 0.86f, stiffness = 340f) }
 
 @OptIn(ExperimentalSharedTransitionApi::class)
-private class Shared(val transition: SharedTransitionScope, val visibility: AnimatedVisibilityScope)
+private class Shared(val transition: SharedTransitionScope, val visibility: AnimatedVisibilityScope, val morph: PlayerMorph)
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
@@ -179,45 +175,37 @@ private fun Modifier.sharedText(s: Shared, key: String): Modifier = with(s.trans
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
-fun FullPlayer(onCollapse: () -> Unit) {
+fun FullPlayer(morph: PlayerMorph, onCollapse: () -> Unit) {
     val mono = LocalMono.current
     val state by mono.player.state.collectAsStateWithLifecycle()
     val track = state.current ?: return
     val accent = LocalAccent.current
     var panel by rememberSaveable { mutableStateOf(Panel.Art) }
-    val scope = rememberCoroutineScope()
-    var drag by remember { mutableFloatStateOf(0f) }
-    var settling by remember { mutableStateOf<Job?>(null) }
-    fun settle() {
-        settling?.cancel()
-        settling = scope.launch { animate(drag, 0f, animationSpec = spring(stiffness = 500f)) { v, _ -> drag = v } }
-    }
     val dismissPx = with(LocalDensity.current) { 160.dp.toPx() }
 
     BackHandler { if (panel != Panel.Art) panel = Panel.Art else onCollapse() }
     LaunchedEffect(track.id) { runCatching { mono.container.lyrics.get(track) } }
-    LaunchedEffect(panel) { if (panel != Panel.Art && drag > 0f) settle() }
+    LaunchedEffect(panel) { if (panel != Panel.Art && morph.moving) morph.settle(true) }
 
     Box(
         Modifier.fillMaxSize()
-            .offset { IntOffset(0, drag.roundToInt()) }
+            .morphWindow(morph)
             .draggable(
                 orientation = Orientation.Vertical,
-                state = rememberDraggableState { d -> drag = (drag + d).coerceAtLeast(0f) },
+                state = rememberDraggableState { d -> morph.drag(d) },
                 enabled = panel == Panel.Art,
-                onDragStarted = { settling?.cancel() },
-                onDragStopped = { v -> if (drag > dismissPx || v > 2200f) onCollapse() else settle() },
+                onDragStarted = { morph.grab() },
+                onDragStopped = { v ->
+                    val close = v > -600f && (morph.pulled > dismissPx || v > 1600f)
+                    morph.settle(!close, v)
+                    if (close) onCollapse()
+                },
             )
-            .graphicsLayer {
-                val r = (drag / 24.dp.toPx()).coerceIn(0f, 1f) * 28.dp.toPx()
-                clip = r > 0f
-                shape = RoundedCornerShape(topStart = r, topEnd = r)
-            }
-            .background(Color.Black),
+            .morphContent(morph),
     ) {
         val art = rememberGlassSource()
-        Box(Modifier.fillMaxSize().glassSource(art)) { AnimatedBackdrop(track.cover, accent, state.isPlaying) }
-        CompositionLocalProvider(LocalGlassSource provides art) { Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
+        Box(Modifier.fillMaxSize().morphBackdrop(morph).background(Color.Black).glassSource(art)) { AnimatedBackdrop(track.cover, accent, state.isPlaying) }
+        CompositionLocalProvider(LocalGlassSource provides art) { Column(Modifier.fillMaxSize().graphicsLayer { alpha = ramp(morph.value, 0.2f, 0.65f) }.statusBarsPadding().navigationBarsPadding()) {
             TopBar(track, state, onCollapse)
             SharedTransitionLayout(Modifier.weight(1f).fillMaxWidth()) {
                 AnimatedContent(
@@ -232,7 +220,7 @@ fun FullPlayer(onCollapse: () -> Unit) {
                     },
                     label = "panel",
                 ) { p ->
-                    val s = Shared(this@SharedTransitionLayout, this)
+                    val s = Shared(this@SharedTransitionLayout, this, morph)
                     when (p) {
                         Panel.Art -> Column(Modifier.fillMaxSize()) {
                             ArtPanel(track, state, s, Modifier.weight(1f))
@@ -272,6 +260,10 @@ fun FullPlayer(onCollapse: () -> Unit) {
                 }
             }
         } }
+        Box(Modifier.fillMaxSize().morphPillCopy(morph))
+        val end = if (panel == Panel.Art) artRadius else 6.dp
+        val corner = remember(morph, end) { TravellerShape(morph, morph.pillArtRadius, end) }
+        Artwork(track.cover, Modifier.morphTraveller(morph), shape = corner)
     }
 }
 
@@ -392,6 +384,7 @@ private fun ArtPanel(track: Track, state: PlayerState, s: Shared, modifier: Modi
                     .graphicsLayer { translationX = offset.value }
                     .scaledSquare(scale)
                     .shared(s, "art", artRadius)
+                    .morphArt(s.morph)
                     .monoShadow(28.dp, artShape),
             ) {
                 AnimatedContent(
@@ -438,7 +431,7 @@ private fun Neighbor(track: Track, scale: State<Float>, visible: () -> Boolean, 
 @Composable
 private fun CompactHeader(track: Track, s: Shared) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Artwork(track.cover, Modifier.size(52.dp).shared(s, "art", 6.dp), radius = 6.dp)
+        Artwork(track.cover, Modifier.size(52.dp).shared(s, "art", 6.dp).morphArt(s.morph), radius = 6.dp)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(track.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.sharedText(s, "title"))

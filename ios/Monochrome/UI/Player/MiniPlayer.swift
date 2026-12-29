@@ -1,11 +1,12 @@
 import SwiftUI
 
 struct MiniPlayer: View {
+    var copy = false
     @Environment(PlayerEngine.self) private var player
     @Environment(DeviceConnect.self) private var devices
     @Environment(Router.self) private var router
     @Environment(\.accent) private var accent
-    @State private var drag: CGSize = .zero
+    @State private var drag: CGFloat = 0
 
     var body: some View {
         if let track = devices.remoteTrack ?? player.currentTrack {
@@ -16,6 +17,7 @@ struct MiniPlayer: View {
                 HStack(spacing: 0) {
                     Artwork(url: track.cover, radius: 5, pixels: 160)
                         .frame(width: minimal ? 32 : 44, height: minimal ? 32 : 44)
+                        .morphPillArt(router.morph, radius: 5, copy: copy)
                         .padding(.trailing, minimal ? 10 : 12)
                     ZStack(alignment: .leading) {
                         VStack(alignment: .leading, spacing: 1) {
@@ -75,25 +77,13 @@ struct MiniPlayer: View {
             .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
             .themeGlow(accent, radius: 14)
             .contentShape(Rectangle())
-            .offset(x: drag.width * 0.25, y: min(0, drag.height) * 0.25)
-            .onTapGesture { expand() }
-            .gesture(
-                DragGesture(minimumDistance: 10)
-                    .onChanged { drag = $0.translation }
-                    .onEnded { v in
-                        let dx = v.translation.width, dy = v.translation.height
-                        if dy < -60 && abs(dy) > abs(dx) { expand() }
-                        else if dx < -120 { player.next() }
-                        else if dx > 120 { player.previous() }
-                        withAnimation(.spring(ratio: 0.8, stiffness: 500)) { drag = .zero }
-                    }
-            )
-            .padding(.horizontal, style == .docked ? 0 : minimal ? 16 : 8)
+            .task(id: track.cover) { if !copy, let cover = track.cover { _ = await ImagePipeline.shared.image(cover, pixels: 64) } }
+            .morphPill(router.morph, radius: radius, copy: copy)
+            .offset(x: drag * 0.25)
+            .onTapGesture { router.playerExpanded = true }
+            .pillGesture(router.morph, sideways: $drag, reach: 120, player: player) { router.playerExpanded = $0 }
+            .padding(.horizontal, copy || style == .docked ? 0 : minimal ? 16 : 8)
         }
-    }
-
-    private func expand() {
-        withAnimation(.spring(ratio: 0.9, stiffness: 380)) { router.playerExpanded = true }
     }
 }
 
@@ -126,6 +116,7 @@ private struct MiniProgress: View {
 
 @available(iOS 26.1, *)
 struct AccessoryPlayer: View {
+    var copy = false
     @Environment(PlayerEngine.self) private var player
     @Environment(DeviceConnect.self) private var devices
     @Environment(Router.self) private var router
@@ -134,10 +125,11 @@ struct AccessoryPlayer: View {
 
     var body: some View {
         if let track = devices.remoteTrack ?? player.currentTrack {
-            let inline = placement == .inline
+            let inline = copy ? router.morph.pillInline : placement == .inline
             HStack(spacing: 10) {
                 Artwork(url: track.cover, radius: inline ? 4 : 6, pixels: 120)
                     .frame(width: inline ? 26 : 34, height: inline ? 26 : 34)
+                    .morphPillArt(router.morph, radius: inline ? 4 : 6, copy: copy)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(track.title).mono(.titleSmall).foregroundStyle(Mono.text).lineLimit(1)
                     if !inline {
@@ -179,23 +171,13 @@ struct AccessoryPlayer: View {
             .padding(.trailing, 6)
             .animation(.spring(ratio: 0.9, stiffness: 400), value: track.id)
             .contentShape(Rectangle())
+            .frame(maxHeight: .infinity)
+            .onChange(of: inline, initial: true) { _, v in if !copy { router.morph.pillInline = v } }
+            .task(id: track.cover) { if !copy, let cover = track.cover { _ = await ImagePipeline.shared.image(cover, pixels: 64) } }
+            .morphPill(router.morph, radius: nil, copy: copy)
             .offset(x: drag * 0.2)
-            .onTapGesture { expand() }
-            .gesture(
-                DragGesture(minimumDistance: 12)
-                    .onChanged { drag = $0.translation.width }
-                    .onEnded { v in
-                        let dx = v.translation.width, dy = v.translation.height
-                        if dy < -40 && abs(dy) > abs(dx) { expand() }
-                        else if dx < -100 { player.next() }
-                        else if dx > 100 { player.previous() }
-                        withAnimation(.spring(ratio: 0.8, stiffness: 500)) { drag = 0 }
-                    }
-            )
+            .onTapGesture { router.playerExpanded = true }
+            .pillGesture(router.morph, sideways: $drag, reach: 100, player: player) { router.playerExpanded = $0 }
         }
-    }
-
-    private func expand() {
-        withAnimation(.spring(ratio: 0.9, stiffness: 380)) { router.playerExpanded = true }
     }
 }

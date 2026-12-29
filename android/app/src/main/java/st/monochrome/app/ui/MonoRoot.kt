@@ -35,13 +35,10 @@ import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.AnimatedContentTransitionScope
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -127,6 +124,8 @@ import st.monochrome.app.ui.library.LibraryScreen
 import st.monochrome.app.ui.mix.MixScreen
 import st.monochrome.app.ui.player.FullPlayer
 import st.monochrome.app.ui.player.MiniPlayer
+import st.monochrome.app.ui.player.rememberPlayerMorph
+import androidx.compose.ui.draw.drawBehind
 import st.monochrome.app.ui.playlist.AddToPlaylistSheet
 import st.monochrome.app.ui.playlist.JoinSheet
 import st.monochrome.app.ui.playlist.PlaylistScreen
@@ -323,6 +322,8 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
     val backdrop = rememberGlassSource()
     val playing = rememberGlassSource(idle = true)
     val playerOpen = expanded && playerState.active
+    val morph = rememberPlayerMorph(playerOpen)
+    LaunchedEffect(playerOpen) { morph.sync(playerOpen) }
     val contentPadding = PaddingValues(bottom = bottomPad)
 
     val side = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
@@ -386,7 +387,7 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
                         .navigationBarsPadding().padding(bottom = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    if (playerState.active) MiniPlayer(onExpand = { expanded = true })
+                    if (playerState.active) MiniPlayer(morph, onExpand = { expanded = true })
                     FloatingBar(tab, ::selectTab)
                 } else Column(Modifier.fillMaxWidth()) {
                     Box(
@@ -394,7 +395,7 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
                             Brush.verticalGradient(listOf(Color.Transparent, Mono.Black.copy(alpha = 0.85f))),
                         ),
                     ) {
-                        if (playerState.active) CompositionLocalProvider(LocalContentColor provides Color.White) { MiniPlayer(onExpand = { expanded = true }, modifier = Modifier.padding(top = 8.dp)) }
+                        if (playerState.active) CompositionLocalProvider(LocalContentColor provides Color.White) { MiniPlayer(morph, onExpand = { expanded = true }, modifier = Modifier.padding(top = 8.dp)) }
                         else Spacer(Modifier.fillMaxWidth().height(24.dp))
                     }
                     Box(Modifier.fillMaxWidth().background(Mono.Black).navigationBarsPadding()) {
@@ -403,12 +404,9 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
                 }
             }
 
-            AnimatedVisibility(
-                visible = expanded && playerState.active,
-                enter = slideInVertically(tween(320)) { it } + fadeIn(tween(200)),
-                exit = slideOutVertically(tween(280)) { it } + fadeOut(tween(280)),
-            ) {
-                CompositionLocalProvider(LocalContentColor provides Color.White, LocalGlassStage provides playing) { Box(Modifier.fillMaxSize().glassSource(playing)) { FullPlayer(onCollapse = { expanded = false }) } }
+            if (playerState.active && (playerOpen || morph.shown || morph.warm)) {
+                Box(Modifier.fillMaxSize().drawBehind { drawRect(Color.Black, alpha = 0.5f * morph.value) })
+                CompositionLocalProvider(LocalContentColor provides Color.White, LocalGlassStage provides playing) { Box(Modifier.fillMaxSize().glassSource(playing)) { FullPlayer(morph, onCollapse = { expanded = false }) } }
             }
 
             ChallengeHost(

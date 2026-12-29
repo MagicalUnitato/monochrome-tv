@@ -66,6 +66,7 @@ final class Router {
     var tab: Tab = .home
     var paths: [Tab: [Route]] = [.home: [], .search: [], .library: []]
     var playerExpanded = false
+    @ObservationIgnored let morph = PlayerMorph()
     var panel: PlayerPanel = .art
     var toast: String?
     var trackMenu: Track?
