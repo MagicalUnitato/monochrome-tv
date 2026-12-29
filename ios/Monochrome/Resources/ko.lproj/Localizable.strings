@@ -1588,9 +1588,6 @@
 /* Description of the Public toggle. */
 "Anyone with the link can view it." = "링크가 있는 누구나 볼 수 있어요.";
 
-/* Section heading. */
-"Import tracks from a file" = "파일에서 곡 가져오기";
-
 /* Toggle title. */
 "Strict album matching" = "엄격한 앨범 일치";
 
@@ -2536,3 +2533,267 @@
 /* Crossfeed strength option. Short. */
 "crossfeed.high" = "높음";
 
+/* Title of the unreleased music screen and its entry points (noun). Short. Used in UnreleasedScreens. */
+"Unreleased Music" = "미발매 음악";
+
+/* Credit shown on the unreleased music screen. ArtistGrid is a brand name. Used in UnreleasedScreens. */
+"Unreleased songs and info provided by ArtistGrid. Consider donating to them." = "미발매 곡과 정보는 ArtistGrid에서 제공해요. ArtistGrid 후원도 고려해 주세요.";
+
+/* Placeholder in the artist search field on the unreleased music screen. Used in UnreleasedScreens. */
+"Search artists" = "아티스트 검색";
+
+/* Placeholder in the song search field on an unreleased artist screen. Used in UnreleasedScreens. */
+"Search all unreleased songs" = "모든 미발매 곡 검색";
+
+/* Shown when unreleased music could not be loaded. Used in UnreleasedScreens. */
+"Could not load unreleased music" = "미발매 음악을 불러오지 못했어요";
+
+/* Shown when an unreleased artist search returned nothing. Used in UnreleasedScreens. */
+"No artists found matching your search." = "검색과 일치하는 아티스트가 없어요.";
+
+/* Shown when an unreleased song search returned nothing. Used in UnreleasedScreens. */
+"No songs found." = "곡을 찾을 수 없어요.";
+
+/* Shown when an unreleased project has no songs. Used in UnreleasedScreens. */
+"No tracks in this project." = "이 프로젝트에 곡이 없어요.";
+
+/* Section title: unreleased projects of an artist. Used in UnreleasedScreens. */
+"Projects" = "프로젝트";
+
+/* Section title: other unreleased projects of the artist. The placeholder is the artist name. Used in UnreleasedScreens. */
+"More unreleased from %@" = "%@의 다른 미발매 프로젝트";
+
+/* Label above the link and file format chips. */
+"Import from a link or file" = "링크 또는 파일에서 가져오기";
+
+/* Chip next to CSV, XML etc.: import from a pasted link (noun). Short. */
+"Link" = "링크";
+
+/* Label of the text field for the playlist link. */
+"Paste a playlist link" = "플레이리스트 링크 붙여넣기";
+
+/* Hint below the playlist link field. */
+"Works with public playlists on Spotify, Apple Music, YouTube Music, Deezer and Tidal. Tidal only shows us the first 50 songs." = "Spotify, Apple Music, YouTube Music, Deezer, Tidal의 공개 플레이리스트를 지원합니다. Tidal은 처음 50곡만 읽을 수 있습니다.";
+
+/* Second hint below the playlist link field. */
+"New songs are added whenever you open the playlist. Nothing is ever removed." = "플레이리스트를 열 때마다 새 곡이 추가됩니다. 삭제되는 곡은 없습니다.";
+
+/* Shown while the linked playlist is being loaded. */
+"Reading the playlist..." = "플레이리스트 읽는 중…";
+
+/* Toast after importing part of a playlist. First placeholder: number of songs, second: service name. */
+"Only the first %@ songs could be read from %@." = "%2$@에서 처음 %1$@곡만 읽을 수 있었습니다.";
+
+/* Button on a playlist made from a link. */
+"Check for new songs" = "새 곡 확인";
+
+/* Playlist subtitle: the service the playlist was imported from. The placeholder is the service name. */
+"From %@" = "%@에서 가져옴";
+
+/* Toast after new songs were added. The placeholder is the number of songs. */
+"New songs added: %@" = "추가된 새 곡: %@";
+
+/* Toast when the linked playlist has nothing new. */
+"No new songs" = "새 곡 없음";
+
+/* Toast when checking the linked playlist failed. */
+"Could not check for new songs" = "새 곡을 확인할 수 없습니다";
+
+/* Menu item: stop adding songs from the linked playlist. */
+"Stop adding new songs" = "새 곡 추가 중지";
+
+/* Toast after choosing to stop adding new songs. */
+"New songs won't be added anymore" = "이제 새 곡이 추가되지 않습니다";
+
+/* Error when the pasted text is not a supported playlist link. */
+"That isn't a playlist link we can read." = "읽을 수 있는 플레이리스트 링크가 아닙니다.";
+
+/* Error when the linked playlist is missing or private. */
+"That playlist wasn't found. Make sure it's public." = "플레이리스트를 찾을 수 없습니다. 공개 상태인지 확인하세요.";
+
+/* Error when too many links were read in a short time. */
+"Too many links in a short time. Try again in a few minutes." = "짧은 시간에 링크가 너무 많습니다. 몇 분 후 다시 시도하세요.";
+
+/* Error when the linked playlist could not be loaded. */
+"Couldn't read that playlist right now. Try again later." = "지금은 플레이리스트를 읽을 수 없습니다. 나중에 다시 시도하세요.";
+
+/* Error when the linked playlist has no songs. */
+"That playlist has no songs in it." = "이 플레이리스트에는 곡이 없습니다.";
+
+/* The typeface the app uses. Title in AppearanceScreen. */
+"Font" = "글꼴";
+
+/* Subtitle under Font in AppearanceScreen. */
+"Use your own TTF or OTF files for the whole app" = "내 TTF 또는 OTF 파일을 앱 전체에 사용합니다";
+
+/* Button that opens the file picker. Short. AppearanceScreen. */
+"Add Font" = "글꼴 추가";
+
+/* Error when the chosen font file cannot be used. AppearanceScreen. */
+"Couldn't add that font. Choose a TTF or OTF file." = "이 글꼴을 추가하지 못했어요. TTF 또는 OTF 파일을 선택하세요.";
+
+/* Title of the listening party page. PartyScreen. */
+"Listening Parties" = "리스닝 파티";
+
+/* Short name of the listening parties page. Library button. PartyScreen. */
+"Parties" = "파티";
+
+/* Intro on the listening party page. PartyScreen. */
+"Listen to music together with your friends in real time. Host controls the music, everyone enjoys it." = "친구들과 실시간으로 함께 음악을 들어 보세요. 호스트가 음악을 고르고 모두가 함께 즐겨요.";
+
+/* Title when the party server is down. PartyScreen. */
+"Temporarily unavailable" = "일시적으로 이용할 수 없음";
+
+/* Body when the party server is down. PartyScreen. */
+"Listening parties could not connect to the realtime server. Try again in a moment." = "리스닝 파티 실시간 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.";
+
+/* Hint for signed-out people who start a party. PartyScreen. */
+"Hosting as a guest works. Sign in to use your profile name and avatar in chat." = "게스트로도 파티를 열 수 있어요. 로그인하면 채팅에서 프로필 이름과 아바타를 사용할 수 있어요.";
+
+/* Button that opens sign in. PartyScreen. */
+"Sign In" = "로그인";
+
+/* Shown when the user can go back to a party. PartyScreen. */
+"You are already in a listening party." = "이미 리스닝 파티에 참여 중이에요.";
+
+/* Button that goes back to the current party. PartyScreen. */
+"Return to Party" = "파티로 돌아가기";
+
+/* Text field label. PartyScreen. */
+"Party name" = "파티 이름";
+
+/* Button that starts a party. PartyScreen. */
+"Create Listening Party" = "리스닝 파티 만들기";
+
+/* Error toast. PartyScreen. */
+"Could not create party" = "파티를 만들지 못했어요";
+
+/* Sheet title and button: join a party. PartyScreen. */
+"Join Party" = "파티 참여";
+
+/* Sheet text before joining a party. PartyScreen. */
+"You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?" = "리스닝 파티에 참여하려고 해요. 파티의 모든 참여자가 회원님의 프로필을 볼 수 있어요. 함께 들을 준비가 됐나요?";
+
+/* Button: join with a nickname. PartyScreen. */
+"Join as Guest" = "게스트로 참여";
+
+/* Sheet text above the nickname field. PartyScreen. */
+"Enter a nickname to join the party!" = "파티에 참여하려면 닉네임을 입력하세요!";
+
+/* Text field label. PartyScreen. */
+"Your nickname" = "닉네임";
+
+/* Error when joining fails. PartyScreen. */
+"Failed to join the party. It may have ended." = "파티에 참여하지 못했어요. 파티가 종료됐을 수 있어요.";
+
+/* Title when the party is over. PartyScreen. */
+"Party ended" = "파티 종료";
+
+/* Body when the host ended the party. PartyScreen. */
+"The host has ended the listening party." = "호스트가 리스닝 파티를 종료했어요.";
+
+/* Heading above the people in the party. PartyScreen. */
+"Listeners" = "청취자";
+
+/* Tag next to the party's host. PartyScreen. */
+"Host" = "호스트";
+
+/* Tag next to the user in the list. PartyScreen. */
+"You" = "나";
+
+/* Shown when the party has no song yet. PartyScreen. */
+"Nothing playing" = "재생 중인 곡 없음";
+
+/* Hint for the host when nothing plays. PartyScreen. */
+"Play something to start the party" = "음악을 재생해 파티를 시작하세요";
+
+/* Hint for guests when nothing plays. PartyScreen. */
+"Waiting for the host to play something" = "호스트가 음악을 재생하길 기다리는 중";
+
+/* Label above the party's song. PartyScreen. */
+"Now playing" = "재생 중";
+
+/* Label above the party's song while paused. PartyScreen. */
+"Paused" = "일시정지됨";
+
+/* Button: leave the party. PartyScreen. */
+"Leave" = "나가기";
+
+/* Dialog title when the host leaves. PartyScreen. */
+"End Party?" = "파티를 종료할까요?";
+
+/* Dialog body when the host leaves. PartyScreen. */
+"Leaving will end the party for everyone. Are you sure?" = "나가면 모든 참여자의 파티가 종료돼요. 계속할까요?";
+
+/* Dialog button: end the party for everyone. PartyScreen. */
+"End Party" = "파티 종료";
+
+/* Heading above songs people asked for. PartyScreen. */
+"Requests" = "신청곡";
+
+/* Button: add the requested song to the queue. Short. PartyScreen. */
+"Queue" = "대기열에 추가";
+
+/* Toast; the song's title. PartyScreen. */
+"Added \"%@\" to queue" = "‘%@’을(를) 대기열에 추가했어요";
+
+/* Heading of the party chat. PartyScreen. */
+"Chat" = "채팅";
+
+/* Shown when nobody has written yet. PartyScreen. */
+"No messages yet. Say hi!" = "아직 메시지가 없어요. 인사해 보세요!";
+
+/* Placeholder of the chat field. Short. PartyScreen. */
+"Message" = "메시지";
+
+/* Button: send the chat message. PartyScreen. */
+"Send" = "보내기";
+
+/* One person is typing. PartyScreen. */
+"%@ is typing…" = "%@님이 입력 중…";
+
+/* Two people are typing. PartyScreen. */
+"%@ and %@ are typing…" = "%1$@님과 %2$@님이 입력 중…";
+
+/* Song menu item: ask the party's host to play this song. PartyScreen. */
+"Request in party" = "파티에 신청";
+
+/* Default party name; the user's name. PartyScreen. */
+"%@'s Party" = "%@님의 파티";
+
+/* Default party name without a user name. PartyScreen. */
+"Listening Party" = "리스닝 파티";
+
+/* Section title: join with a party code. PartyScreen. */
+"Join with a code" = "코드로 참여";
+
+/* Text field label. PartyScreen. */
+"Party code or link" = "파티 코드 또는 링크";
+
+/* Error under the code field. PartyScreen. */
+"That isn't a party code or link" = "파티 코드나 링크가 아니에요";
+
+/* The party's code, to tell someone else. PartyScreen. */
+"Party code: %@" = "파티 코드: %@";
+
+/* Shown when nobody asked for a song; the song menu item's name. PartyScreen. */
+"No requests yet. Open a song's menu and choose “%@”." = "아직 신청곡이 없어요. 곡 메뉴를 열고 ‘%@’을(를) 선택하세요.";
+
+/* Shown while the party connection is being restored. PartyScreen. */
+"Reconnecting…" = "다시 연결하는 중…";
+
+/* Toast when a guest tries to change the music. PartyScreen. */
+"The host controls the music. You can request songs instead." = "음악은 호스트가 조작해요. 대신 곡을 신청할 수 있어요.";
+
+/* Toast when a guest presses play while the host is paused. PartyScreen. */
+"The host paused the music" = "호스트가 음악을 일시정지했어요";
+
+/* Shown to a guest who paused the party's music. PartyScreen. */
+"You paused. Press play to catch up with the party." = "일시정지했어요. 재생을 누르면 파티를 따라잡아요.";
+
+/* Toast after asking for a song. PartyScreen. */
+"Sent to the party" = "파티에 신청했어요";
+
+/* Under the party name; the host's name. PartyScreen. */
+"Hosted by %@" = "호스트: %@";
+"Show image" = "이미지 표시";

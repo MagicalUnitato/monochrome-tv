@@ -1429,9 +1429,6 @@
 /* Menu action: pin the playlist to the top of the Library. Short. Used in Sheets. */
 "Pin to top" = "تثبيت في الأعلى";
 
-/* Section heading. Used in PlaylistImport. */
-"Import tracks from a file" = "استيراد أغانٍ من ملف";
-
 /* Button: shows fewer tracks. Short. Used in ArtistSections. */
 "Show less" = "عرض أقل";
 
@@ -2536,3 +2533,267 @@
 /* Crossfeed strength option. Short. */
 "crossfeed.high" = "عالية";
 
+/* Title of the unreleased music screen and its entry points (noun). Short. Used in UnreleasedScreens. */
+"Unreleased Music" = "موسيقى غير منشورة";
+
+/* Credit shown on the unreleased music screen. ArtistGrid is a brand name. Used in UnreleasedScreens. */
+"Unreleased songs and info provided by ArtistGrid. Consider donating to them." = "الأغاني غير المنشورة ومعلوماتها مقدّمة من ArtistGrid. فكّر في التبرع لهم.";
+
+/* Placeholder in the artist search field on the unreleased music screen. Used in UnreleasedScreens. */
+"Search artists" = "البحث عن فنانين";
+
+/* Placeholder in the song search field on an unreleased artist screen. Used in UnreleasedScreens. */
+"Search all unreleased songs" = "البحث في كل الأغاني غير المنشورة";
+
+/* Shown when unreleased music could not be loaded. Used in UnreleasedScreens. */
+"Could not load unreleased music" = "تعذّر تحميل الموسيقى غير المنشورة";
+
+/* Shown when an unreleased artist search returned nothing. Used in UnreleasedScreens. */
+"No artists found matching your search." = "لم يتم العثور على فنانين يطابقون بحثك.";
+
+/* Shown when an unreleased song search returned nothing. Used in UnreleasedScreens. */
+"No songs found." = "لم يتم العثور على أغانٍ.";
+
+/* Shown when an unreleased project has no songs. Used in UnreleasedScreens. */
+"No tracks in this project." = "لا توجد أغانٍ في هذا المشروع.";
+
+/* Section title: unreleased projects of an artist. Used in UnreleasedScreens. */
+"Projects" = "المشاريع";
+
+/* Section title: other unreleased projects of the artist. The placeholder is the artist name. Used in UnreleasedScreens. */
+"More unreleased from %@" = "المزيد من الأعمال غير المنشورة لـ %@";
+
+/* Label above the link and file format chips. */
+"Import from a link or file" = "استيراد من رابط أو ملف";
+
+/* Chip next to CSV, XML etc.: import from a pasted link (noun). Short. */
+"Link" = "رابط";
+
+/* Label of the text field for the playlist link. */
+"Paste a playlist link" = "ألصق رابط قائمة تشغيل";
+
+/* Hint below the playlist link field. */
+"Works with public playlists on Spotify, Apple Music, YouTube Music, Deezer and Tidal. Tidal only shows us the first 50 songs." = "يعمل مع قوائم التشغيل العامة على Spotify, Apple Music, YouTube Music, Deezer وTidal. لا يعرض Tidal لنا سوى أول 50 أغنية.";
+
+/* Second hint below the playlist link field. */
+"New songs are added whenever you open the playlist. Nothing is ever removed." = "تُضاف الأغاني الجديدة كلما فتحت قائمة التشغيل، ولا يُحذف أي شيء أبدًا.";
+
+/* Shown while the linked playlist is being loaded. */
+"Reading the playlist..." = "جارٍ قراءة قائمة التشغيل…";
+
+/* Toast after importing part of a playlist. First placeholder: number of songs, second: service name. */
+"Only the first %@ songs could be read from %@." = "تعذّرت قراءة أكثر من أول %1$@ من أغاني %2$@.";
+
+/* Button on a playlist made from a link. */
+"Check for new songs" = "البحث عن أغانٍ جديدة";
+
+/* Playlist subtitle: the service the playlist was imported from. The placeholder is the service name. */
+"From %@" = "من %@";
+
+/* Toast after new songs were added. The placeholder is the number of songs. */
+"New songs added: %@" = "الأغاني الجديدة المضافة: %@";
+
+/* Toast when the linked playlist has nothing new. */
+"No new songs" = "لا توجد أغانٍ جديدة";
+
+/* Toast when checking the linked playlist failed. */
+"Could not check for new songs" = "تعذّر البحث عن أغانٍ جديدة";
+
+/* Menu item: stop adding songs from the linked playlist. */
+"Stop adding new songs" = "إيقاف إضافة الأغاني الجديدة";
+
+/* Toast after choosing to stop adding new songs. */
+"New songs won't be added anymore" = "لن تُضاف أغانٍ جديدة بعد الآن";
+
+/* Error when the pasted text is not a supported playlist link. */
+"That isn't a playlist link we can read." = "هذا ليس رابط قائمة تشغيل يمكننا قراءته.";
+
+/* Error when the linked playlist is missing or private. */
+"That playlist wasn't found. Make sure it's public." = "لم يُعثر على قائمة التشغيل. تأكد من أنها عامة.";
+
+/* Error when too many links were read in a short time. */
+"Too many links in a short time. Try again in a few minutes." = "روابط كثيرة في وقت قصير. حاول مجددًا بعد بضع دقائق.";
+
+/* Error when the linked playlist could not be loaded. */
+"Couldn't read that playlist right now. Try again later." = "تعذّرت قراءة قائمة التشغيل الآن. حاول لاحقًا.";
+
+/* Error when the linked playlist has no songs. */
+"That playlist has no songs in it." = "لا توجد أغانٍ في قائمة التشغيل هذه.";
+
+/* The typeface the app uses. Title in AppearanceScreen. */
+"Font" = "الخط";
+
+/* Subtitle under Font in AppearanceScreen. */
+"Use your own TTF or OTF files for the whole app" = "استخدم ملفات TTF أو OTF الخاصة بك في التطبيق بأكمله";
+
+/* Button that opens the file picker. Short. AppearanceScreen. */
+"Add Font" = "إضافة خط";
+
+/* Error when the chosen font file cannot be used. AppearanceScreen. */
+"Couldn't add that font. Choose a TTF or OTF file." = "تعذّرت إضافة هذا الخط. اختر ملف TTF أو OTF.";
+
+/* Title of the listening party page. PartyScreen. */
+"Listening Parties" = "حفلات الاستماع";
+
+/* Short name of the listening parties page. Library button. PartyScreen. */
+"Parties" = "الحفلات";
+
+/* Intro on the listening party page. PartyScreen. */
+"Listen to music together with your friends in real time. Host controls the music, everyone enjoys it." = "استمع إلى الموسيقى مع أصدقائك في الوقت الفعلي. يتحكم المضيف في الموسيقى ويستمتع بها الجميع.";
+
+/* Title when the party server is down. PartyScreen. */
+"Temporarily unavailable" = "غير متاحة مؤقتًا";
+
+/* Body when the party server is down. PartyScreen. */
+"Listening parties could not connect to the realtime server. Try again in a moment." = "تعذّر الاتصال بخادم حفلات الاستماع. حاول مرة أخرى بعد قليل.";
+
+/* Hint for signed-out people who start a party. PartyScreen. */
+"Hosting as a guest works. Sign in to use your profile name and avatar in chat." = "يمكنك الاستضافة كضيف. سجّل الدخول لاستخدام اسم ملفك الشخصي وصورتك الرمزية في الدردشة.";
+
+/* Button that opens sign in. PartyScreen. */
+"Sign In" = "تسجيل الدخول";
+
+/* Shown when the user can go back to a party. PartyScreen. */
+"You are already in a listening party." = "أنت بالفعل في حفلة استماع.";
+
+/* Button that goes back to the current party. PartyScreen. */
+"Return to Party" = "العودة إلى الحفلة";
+
+/* Text field label. PartyScreen. */
+"Party name" = "اسم الحفلة";
+
+/* Button that starts a party. PartyScreen. */
+"Create Listening Party" = "إنشاء حفلة استماع";
+
+/* Error toast. PartyScreen. */
+"Could not create party" = "تعذّر إنشاء الحفلة";
+
+/* Sheet title and button: join a party. PartyScreen. */
+"Join Party" = "الانضمام إلى الحفلة";
+
+/* Sheet text before joining a party. PartyScreen. */
+"You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?" = "أنت على وشك الانضمام إلى حفلة استماع. سيرى جميع من في الحفلة ملفك الشخصي. هل أنت مستعد للاستماع معًا؟";
+
+/* Button: join with a nickname. PartyScreen. */
+"Join as Guest" = "الانضمام كضيف";
+
+/* Sheet text above the nickname field. PartyScreen. */
+"Enter a nickname to join the party!" = "أدخل اسمًا مستعارًا للانضمام إلى الحفلة!";
+
+/* Text field label. PartyScreen. */
+"Your nickname" = "اسمك المستعار";
+
+/* Error when joining fails. PartyScreen. */
+"Failed to join the party. It may have ended." = "تعذّر الانضمام إلى الحفلة. ربما تكون قد انتهت.";
+
+/* Title when the party is over. PartyScreen. */
+"Party ended" = "انتهت الحفلة";
+
+/* Body when the host ended the party. PartyScreen. */
+"The host has ended the listening party." = "أنهى المضيف حفلة الاستماع.";
+
+/* Heading above the people in the party. PartyScreen. */
+"Listeners" = "المستمعون";
+
+/* Tag next to the party's host. PartyScreen. */
+"Host" = "المضيف";
+
+/* Tag next to the user in the list. PartyScreen. */
+"You" = "أنت";
+
+/* Shown when the party has no song yet. PartyScreen. */
+"Nothing playing" = "لا شيء قيد التشغيل";
+
+/* Hint for the host when nothing plays. PartyScreen. */
+"Play something to start the party" = "شغّل شيئًا لبدء الحفلة";
+
+/* Hint for guests when nothing plays. PartyScreen. */
+"Waiting for the host to play something" = "في انتظار أن يشغّل المضيف شيئًا";
+
+/* Label above the party's song. PartyScreen. */
+"Now playing" = "قيد التشغيل";
+
+/* Label above the party's song while paused. PartyScreen. */
+"Paused" = "متوقف مؤقتًا";
+
+/* Button: leave the party. PartyScreen. */
+"Leave" = "مغادرة";
+
+/* Dialog title when the host leaves. PartyScreen. */
+"End Party?" = "إنهاء الحفلة؟";
+
+/* Dialog body when the host leaves. PartyScreen. */
+"Leaving will end the party for everyone. Are you sure?" = "ستؤدي مغادرتك إلى إنهاء الحفلة للجميع. هل أنت متأكد؟";
+
+/* Dialog button: end the party for everyone. PartyScreen. */
+"End Party" = "إنهاء الحفلة";
+
+/* Heading above songs people asked for. PartyScreen. */
+"Requests" = "الطلبات";
+
+/* Button: add the requested song to the queue. Short. PartyScreen. */
+"Queue" = "إضافة";
+
+/* Toast; the song's title. PartyScreen. */
+"Added \"%@\" to queue" = "تمت إضافة «%@» إلى قائمة الانتظار";
+
+/* Heading of the party chat. PartyScreen. */
+"Chat" = "الدردشة";
+
+/* Shown when nobody has written yet. PartyScreen. */
+"No messages yet. Say hi!" = "لا توجد رسائل بعد. ألقِ التحية!";
+
+/* Placeholder of the chat field. Short. PartyScreen. */
+"Message" = "رسالة";
+
+/* Button: send the chat message. PartyScreen. */
+"Send" = "إرسال";
+
+/* One person is typing. PartyScreen. */
+"%@ is typing…" = "%@ يكتب…";
+
+/* Two people are typing. PartyScreen. */
+"%@ and %@ are typing…" = "%1$@ و%2$@ يكتبان…";
+
+/* Song menu item: ask the party's host to play this song. PartyScreen. */
+"Request in party" = "طلب في الحفلة";
+
+/* Default party name; the user's name. PartyScreen. */
+"%@'s Party" = "حفلة %@";
+
+/* Default party name without a user name. PartyScreen. */
+"Listening Party" = "حفلة استماع";
+
+/* Section title: join with a party code. PartyScreen. */
+"Join with a code" = "الانضمام برمز";
+
+/* Text field label. PartyScreen. */
+"Party code or link" = "رمز الحفلة أو رابطها";
+
+/* Error under the code field. PartyScreen. */
+"That isn't a party code or link" = "هذا ليس رمز حفلة أو رابطها";
+
+/* The party's code, to tell someone else. PartyScreen. */
+"Party code: %@" = "رمز الحفلة: %@";
+
+/* Shown when nobody asked for a song; the song menu item's name. PartyScreen. */
+"No requests yet. Open a song's menu and choose “%@”." = "لا توجد طلبات بعد. افتح قائمة أغنية واختر «%@».";
+
+/* Shown while the party connection is being restored. PartyScreen. */
+"Reconnecting…" = "جارٍ إعادة الاتصال…";
+
+/* Toast when a guest tries to change the music. PartyScreen. */
+"The host controls the music. You can request songs instead." = "المضيف يتحكم في الموسيقى. يمكنك طلب أغانٍ بدلًا من ذلك.";
+
+/* Toast when a guest presses play while the host is paused. PartyScreen. */
+"The host paused the music" = "أوقف المضيف الموسيقى مؤقتًا";
+
+/* Shown to a guest who paused the party's music. PartyScreen. */
+"You paused. Press play to catch up with the party." = "أوقفت التشغيل مؤقتًا. اضغط على تشغيل للحاق بالحفلة.";
+
+/* Toast after asking for a song. PartyScreen. */
+"Sent to the party" = "تم إرسال الطلب إلى الحفلة";
+
+/* Under the party name; the host's name. PartyScreen. */
+"Hosted by %@" = "يستضيفها %@";
+"Show image" = "عرض الصورة";

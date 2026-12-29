@@ -1,4 +1,5 @@
 import Foundation
+import struct MonochromeCore.SmartRules
 import Observation
 
 @MainActor
@@ -49,7 +50,7 @@ final class LibraryStore {
     private func run(_ c: LibraryCommand) {
         data.perform(c)
         switch c {
-        case .updatePlaylist, .setPublic, .deletePlaylist, .removeAt, .setOrder, .togglePin, .updateFolder, .deleteFolder, .moveToFolder, .addToFolder:
+        case .updatePlaylist, .setPublic, .deletePlaylist, .removeTrack, .setOrder, .togglePin, .updateFolder, .deleteFolder, .moveToFolder, .addToFolder, .setFolderAlbums:
             refreshPlaylists()
         default:
             let (lib, r) = data.library()
@@ -57,7 +58,7 @@ final class LibraryStore {
         }
     }
 
-    private func refreshPlaylists() {
+    func refreshPlaylists() {
         let (pl, r) = data.playlists()
         apply(pl, revision: r)
     }
@@ -123,6 +124,50 @@ final class LibraryStore {
         return p
     }
 
+    func smartCount(_ rules: SmartRules) async -> Int? { await data.smartCount(rules) }
+
+    func createSmart(name: String, rules: SmartRules) async -> UserPlaylist {
+        let p = await data.createSmart(name: name, rules: rules)
+        refreshPlaylists()
+        return p
+    }
+
+    func editSmart(_ id: String, name: String, rules: SmartRules) async {
+        await data.editSmart(id, name: name, rules: rules)
+        refreshPlaylists()
+    }
+
+    func refreshSmart(_ id: String) async {
+        await data.refreshSmart(id)
+        refreshPlaylists()
+    }
+
+    func createLinked(name: String, description: String, isPublic: Bool, list: LinkedList) -> UserPlaylist? {
+        let p = data.playlistIO?.createLinked(
+            name: name.trimmingCharacters(in: .whitespaces), description: description.trimmingCharacters(in: .whitespaces), isPublic: isPublic, list: list
+        )
+        refreshPlaylists()
+        return p
+    }
+
+    func checkLink(_ id: String, manual: Bool) async throws -> (added: Int, missing: [ImportEntry]) {
+        guard let io = data.playlistIO else { return (0, []) }
+        let r = try await io.checkLink(id, manual: manual)
+        refreshPlaylists()
+        return r
+    }
+
+    func stopLink(_ id: String) {
+        data.playlistIO?.stopLink(id)
+        refreshPlaylists()
+    }
+
+    func createPlaylists(_ lists: [ImportedList], description: String, isPublic: Bool) -> [UserPlaylist] {
+        let made = data.createPlaylists(lists, description: description.trimmingCharacters(in: .whitespaces), isPublic: isPublic)
+        refreshPlaylists()
+        return made
+    }
+
     func updatePlaylist(_ id: String, name: String, description: String, cover: String?, isPublic: Bool) {
         run(.updatePlaylist(
             id: id, name: name.trimmingCharacters(in: .whitespaces), description: description.trimmingCharacters(in: .whitespaces),
@@ -134,8 +179,8 @@ final class LibraryStore {
     func deletePlaylist(_ id: String) { run(.deletePlaylist(id)) }
 
     @discardableResult
-    func createFolder(name: String, cover: String? = nil) -> UserFolder {
-        let f = data.createFolder(name: name.trimmingCharacters(in: .whitespaces), cover: cover?.trimmingCharacters(in: .whitespaces).nilIfEmpty)
+    func createFolder(name: String, cover: String? = nil, albums: Bool = false) -> UserFolder {
+        let f = data.createFolder(name: name.trimmingCharacters(in: .whitespaces), cover: cover?.trimmingCharacters(in: .whitespaces).nilIfEmpty, albums: albums)
         refreshPlaylists()
         return f
     }
@@ -147,6 +192,7 @@ final class LibraryStore {
     func deleteFolder(_ id: String) { run(.deleteFolder(id)) }
     func moveToFolder(_ playlistId: String, _ folderId: String?) { run(.moveToFolder(playlistId, folderId)) }
     func addToFolder(_ folderId: String, _ ids: [String]) { run(.addToFolder(folderId, ids)) }
+    func setFolderAlbums(_ folderId: String, _ ids: [String]) { run(.setFolderAlbums(folderId, ids)) }
 
     func addTracks(_ id: String, _ tracks: [Track]) -> Int {
         let n = data.addTracks(tracks, to: id)
@@ -154,7 +200,7 @@ final class LibraryStore {
         return n
     }
 
-    func removeAt(_ id: String, _ index: Int) { run(.removeAt(id, index)) }
+    func removeTrack(_ id: String, _ trackId: String, at index: Int) { run(.removeTrack(id, trackId, index)) }
     func setOrder(_ id: String, _ tracks: [SavedTrack]) { run(.setOrder(id, tracks)) }
     func togglePin(_ id: String) { run(.togglePin(id)) }
 }

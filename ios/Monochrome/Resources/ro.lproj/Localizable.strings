@@ -1588,9 +1588,6 @@
 /* Description of the Public toggle. Used in PlaylistImport. */
 "Anyone with the link can view it." = "Oricine are linkul îl poate vedea.";
 
-/* Section heading. Used in PlaylistImport. */
-"Import tracks from a file" = "Importă piese dintr-un fișier";
-
 /* Toggle title. Used in PlaylistImport. */
 "Strict album matching" = "Potrivire strictă după album";
 
@@ -2536,3 +2533,267 @@
 /* Crossfeed strength option. Short. */
 "crossfeed.high" = "Ridicat";
 
+/* Title of the unreleased music screen and its entry points (noun). Short. Used in UnreleasedScreens. */
+"Unreleased Music" = "Muzică nelansată";
+
+/* Credit shown on the unreleased music screen. ArtistGrid is a brand name. Used in UnreleasedScreens. */
+"Unreleased songs and info provided by ArtistGrid. Consider donating to them." = "Piesele nelansate și informațiile sunt oferite de ArtistGrid. Dacă poți, susține-i cu o donație.";
+
+/* Placeholder in the artist search field on the unreleased music screen. Used in UnreleasedScreens. */
+"Search artists" = "Caută artiști";
+
+/* Placeholder in the song search field on an unreleased artist screen. Used in UnreleasedScreens. */
+"Search all unreleased songs" = "Caută în toate piesele nelansate";
+
+/* Shown when unreleased music could not be loaded. Used in UnreleasedScreens. */
+"Could not load unreleased music" = "Muzica nelansată nu a putut fi încărcată";
+
+/* Shown when an unreleased artist search returned nothing. Used in UnreleasedScreens. */
+"No artists found matching your search." = "Niciun artist nu corespunde căutării.";
+
+/* Shown when an unreleased song search returned nothing. Used in UnreleasedScreens. */
+"No songs found." = "Nu s-au găsit piese.";
+
+/* Shown when an unreleased project has no songs. Used in UnreleasedScreens. */
+"No tracks in this project." = "Nicio piesă în acest proiect.";
+
+/* Section title: unreleased projects of an artist. Used in UnreleasedScreens. */
+"Projects" = "Proiecte";
+
+/* Section title: other unreleased projects of the artist. The placeholder is the artist name. Used in UnreleasedScreens. */
+"More unreleased from %@" = "Mai multe piese nelansate de la %@";
+
+/* Label above the link and file format chips. */
+"Import from a link or file" = "Importă dintr-un link sau fișier";
+
+/* Chip next to CSV, XML etc.: import from a pasted link (noun). Short. */
+"Link" = "Link";
+
+/* Label of the text field for the playlist link. */
+"Paste a playlist link" = "Lipește linkul unui playlist";
+
+/* Hint below the playlist link field. */
+"Works with public playlists on Spotify, Apple Music, YouTube Music, Deezer and Tidal. Tidal only shows us the first 50 songs." = "Funcționează cu playlisturi publice de pe Spotify, Apple Music, YouTube Music, Deezer și Tidal. Tidal ne arată doar primele 50 de piese.";
+
+/* Second hint below the playlist link field. */
+"New songs are added whenever you open the playlist. Nothing is ever removed." = "Piesele noi se adaugă de fiecare dată când deschizi playlistul. Nimic nu este eliminat.";
+
+/* Shown while the linked playlist is being loaded. */
+"Reading the playlist..." = "Se citește playlistul…";
+
+/* Toast after importing part of a playlist. First placeholder: number of songs, second: service name. */
+"Only the first %@ songs could be read from %@." = "S-au putut citi doar primele %1$@ piese de pe %2$@.";
+
+/* Button on a playlist made from a link. */
+"Check for new songs" = "Caută piese noi";
+
+/* Playlist subtitle: the service the playlist was imported from. The placeholder is the service name. */
+"From %@" = "De pe %@";
+
+/* Toast after new songs were added. The placeholder is the number of songs. */
+"New songs added: %@" = "Piese noi adăugate: %@";
+
+/* Toast when the linked playlist has nothing new. */
+"No new songs" = "Nicio piesă nouă";
+
+/* Toast when checking the linked playlist failed. */
+"Could not check for new songs" = "Nu s-au putut căuta piese noi";
+
+/* Menu item: stop adding songs from the linked playlist. */
+"Stop adding new songs" = "Nu mai adăuga piese noi";
+
+/* Toast after choosing to stop adding new songs. */
+"New songs won't be added anymore" = "Piesele noi nu vor mai fi adăugate";
+
+/* Error when the pasted text is not a supported playlist link. */
+"That isn't a playlist link we can read." = "Acesta nu este un link de playlist pe care îl putem citi.";
+
+/* Error when the linked playlist is missing or private. */
+"That playlist wasn't found. Make sure it's public." = "Playlistul nu a fost găsit. Verifică dacă este public.";
+
+/* Error when too many links were read in a short time. */
+"Too many links in a short time. Try again in a few minutes." = "Prea multe linkuri în scurt timp. Încearcă din nou peste câteva minute.";
+
+/* Error when the linked playlist could not be loaded. */
+"Couldn't read that playlist right now. Try again later." = "Playlistul nu poate fi citit acum. Încearcă mai târziu.";
+
+/* Error when the linked playlist has no songs. */
+"That playlist has no songs in it." = "Acest playlist nu conține piese.";
+
+/* The typeface the app uses. Title in AppearanceScreen. */
+"Font" = "Font";
+
+/* Subtitle under Font in AppearanceScreen. */
+"Use your own TTF or OTF files for the whole app" = "Folosește propriile fișiere TTF sau OTF în toată aplicația";
+
+/* Button that opens the file picker. Short. AppearanceScreen. */
+"Add Font" = "Adaugă font";
+
+/* Error when the chosen font file cannot be used. AppearanceScreen. */
+"Couldn't add that font. Choose a TTF or OTF file." = "Fontul nu a putut fi adăugat. Alege un fișier TTF sau OTF.";
+
+/* Title of the listening party page. PartyScreen. */
+"Listening Parties" = "Sesiuni de ascultare";
+
+/* Short name of the listening parties page. Library button. PartyScreen. */
+"Parties" = "Sesiuni";
+
+/* Intro on the listening party page. PartyScreen. */
+"Listen to music together with your friends in real time. Host controls the music, everyone enjoys it." = "Ascultă muzică împreună cu prietenii, în timp real. Gazda controlează muzica, toată lumea se bucură de ea.";
+
+/* Title when the party server is down. PartyScreen. */
+"Temporarily unavailable" = "Temporar indisponibil";
+
+/* Body when the party server is down. PartyScreen. */
+"Listening parties could not connect to the realtime server. Try again in a moment." = "Sesiunile de ascultare nu s-au putut conecta la serverul în timp real. Încearcă din nou peste câteva momente.";
+
+/* Hint for signed-out people who start a party. PartyScreen. */
+"Hosting as a guest works. Sign in to use your profile name and avatar in chat." = "Poți găzdui și ca invitat. Conectează-te ca să folosești numele și avatarul din profil în chat.";
+
+/* Button that opens sign in. PartyScreen. */
+"Sign In" = "Conectează-te";
+
+/* Shown when the user can go back to a party. PartyScreen. */
+"You are already in a listening party." = "Ești deja într-o sesiune de ascultare.";
+
+/* Button that goes back to the current party. PartyScreen. */
+"Return to Party" = "Revino la sesiune";
+
+/* Text field label. PartyScreen. */
+"Party name" = "Numele sesiunii";
+
+/* Button that starts a party. PartyScreen. */
+"Create Listening Party" = "Creează o sesiune de ascultare";
+
+/* Error toast. PartyScreen. */
+"Could not create party" = "Sesiunea nu a putut fi creată";
+
+/* Sheet title and button: join a party. PartyScreen. */
+"Join Party" = "Alătură-te sesiunii";
+
+/* Sheet text before joining a party. PartyScreen. */
+"You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?" = "Ești pe cale să te alături unei sesiuni de ascultare. Toți participanții îți vor vedea profilul. Ești gata să ascultați împreună?";
+
+/* Button: join with a nickname. PartyScreen. */
+"Join as Guest" = "Intră ca invitat";
+
+/* Sheet text above the nickname field. PartyScreen. */
+"Enter a nickname to join the party!" = "Introdu un pseudonim ca să te alături sesiunii!";
+
+/* Text field label. PartyScreen. */
+"Your nickname" = "Pseudonimul tău";
+
+/* Error when joining fails. PartyScreen. */
+"Failed to join the party. It may have ended." = "Nu te-ai putut alătura sesiunii. Este posibil să se fi încheiat.";
+
+/* Title when the party is over. PartyScreen. */
+"Party ended" = "Sesiunea s-a încheiat";
+
+/* Body when the host ended the party. PartyScreen. */
+"The host has ended the listening party." = "Gazda a încheiat sesiunea de ascultare.";
+
+/* Heading above the people in the party. PartyScreen. */
+"Listeners" = "Ascultători";
+
+/* Tag next to the party's host. PartyScreen. */
+"Host" = "Gazdă";
+
+/* Tag next to the user in the list. PartyScreen. */
+"You" = "Tu";
+
+/* Shown when the party has no song yet. PartyScreen. */
+"Nothing playing" = "Nu se redă nimic";
+
+/* Hint for the host when nothing plays. PartyScreen. */
+"Play something to start the party" = "Redă ceva ca să pornești sesiunea";
+
+/* Hint for guests when nothing plays. PartyScreen. */
+"Waiting for the host to play something" = "Se așteaptă ca gazda să redea ceva";
+
+/* Label above the party's song. PartyScreen. */
+"Now playing" = "Se redă acum";
+
+/* Label above the party's song while paused. PartyScreen. */
+"Paused" = "Pauză";
+
+/* Button: leave the party. PartyScreen. */
+"Leave" = "Ieși";
+
+/* Dialog title when the host leaves. PartyScreen. */
+"End Party?" = "Închei sesiunea?";
+
+/* Dialog body when the host leaves. PartyScreen. */
+"Leaving will end the party for everyone. Are you sure?" = "Dacă ieși, sesiunea se va încheia pentru toată lumea. Ești sigur?";
+
+/* Dialog button: end the party for everyone. PartyScreen. */
+"End Party" = "Încheie sesiunea";
+
+/* Heading above songs people asked for. PartyScreen. */
+"Requests" = "Cereri";
+
+/* Button: add the requested song to the queue. Short. PartyScreen. */
+"Queue" = "Pune în coadă";
+
+/* Toast; the song's title. PartyScreen. */
+"Added \"%@\" to queue" = "Am adăugat „%@” în coadă";
+
+/* Heading of the party chat. PartyScreen. */
+"Chat" = "Chat";
+
+/* Shown when nobody has written yet. PartyScreen. */
+"No messages yet. Say hi!" = "Încă nu există mesaje. Salută-i pe ceilalți!";
+
+/* Placeholder of the chat field. Short. PartyScreen. */
+"Message" = "Mesaj";
+
+/* Button: send the chat message. PartyScreen. */
+"Send" = "Trimite";
+
+/* One person is typing. PartyScreen. */
+"%@ is typing…" = "%@ scrie…";
+
+/* Two people are typing. PartyScreen. */
+"%@ and %@ are typing…" = "%1$@ și %2$@ scriu…";
+
+/* Song menu item: ask the party's host to play this song. PartyScreen. */
+"Request in party" = "Cere în sesiune";
+
+/* Default party name; the user's name. PartyScreen. */
+"%@'s Party" = "Sesiunea lui %@";
+
+/* Default party name without a user name. PartyScreen. */
+"Listening Party" = "Sesiune de ascultare";
+
+/* Section title: join with a party code. PartyScreen. */
+"Join with a code" = "Intră cu un cod";
+
+/* Text field label. PartyScreen. */
+"Party code or link" = "Codul sau linkul sesiunii";
+
+/* Error under the code field. PartyScreen. */
+"That isn't a party code or link" = "Acesta nu este un cod sau un link de sesiune";
+
+/* The party's code, to tell someone else. PartyScreen. */
+"Party code: %@" = "Codul sesiunii: %@";
+
+/* Shown when nobody asked for a song; the song menu item's name. PartyScreen. */
+"No requests yet. Open a song's menu and choose “%@”." = "Încă nu există cereri. Deschide meniul unei piese și alege „%@”.";
+
+/* Shown while the party connection is being restored. PartyScreen. */
+"Reconnecting…" = "Se reconectează…";
+
+/* Toast when a guest tries to change the music. PartyScreen. */
+"The host controls the music. You can request songs instead." = "Gazda controlează muzica. Poți însă să ceri piese.";
+
+/* Toast when a guest presses play while the host is paused. PartyScreen. */
+"The host paused the music" = "Gazda a pus muzica pe pauză";
+
+/* Shown to a guest who paused the party's music. PartyScreen. */
+"You paused. Press play to catch up with the party." = "Ai pus pauză. Apasă pe redare ca să ajungi din urmă sesiunea.";
+
+/* Toast after asking for a song. PartyScreen. */
+"Sent to the party" = "Trimis în sesiune";
+
+/* Under the party name; the host's name. PartyScreen. */
+"Hosted by %@" = "Gazdă: %@";
+"Show image" = "Afișează imaginea";

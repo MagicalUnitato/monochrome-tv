@@ -1588,9 +1588,6 @@
 /* Description of the Public toggle. Used in PlaylistImport. */
 "Anyone with the link can view it." = "Iedereen met de link kan hem bekijken.";
 
-/* Section heading. Used in PlaylistImport. */
-"Import tracks from a file" = "Nummers importeren uit een bestand";
-
 /* Toggle title. Used in PlaylistImport. */
 "Strict album matching" = "Strikt op album koppelen";
 
@@ -2536,3 +2533,267 @@
 /* Crossfeed strength option. Short. */
 "crossfeed.high" = "Hoog";
 
+/* Title of the unreleased music screen and its entry points (noun). Short. Used in UnreleasedScreens. */
+"Unreleased Music" = "Onuitgebrachte muziek";
+
+/* Credit shown on the unreleased music screen. ArtistGrid is a brand name. Used in UnreleasedScreens. */
+"Unreleased songs and info provided by ArtistGrid. Consider donating to them." = "Onuitgebrachte nummers en info geleverd door ArtistGrid. Overweeg hen met een donatie te steunen.";
+
+/* Placeholder in the artist search field on the unreleased music screen. Used in UnreleasedScreens. */
+"Search artists" = "Artiesten zoeken";
+
+/* Placeholder in the song search field on an unreleased artist screen. Used in UnreleasedScreens. */
+"Search all unreleased songs" = "Alle onuitgebrachte nummers doorzoeken";
+
+/* Shown when unreleased music could not be loaded. Used in UnreleasedScreens. */
+"Could not load unreleased music" = "Kan onuitgebrachte muziek niet laden";
+
+/* Shown when an unreleased artist search returned nothing. Used in UnreleasedScreens. */
+"No artists found matching your search." = "Geen artiesten gevonden die overeenkomen met je zoekopdracht.";
+
+/* Shown when an unreleased song search returned nothing. Used in UnreleasedScreens. */
+"No songs found." = "Geen nummers gevonden.";
+
+/* Shown when an unreleased project has no songs. Used in UnreleasedScreens. */
+"No tracks in this project." = "Geen nummers in dit project.";
+
+/* Section title: unreleased projects of an artist. Used in UnreleasedScreens. */
+"Projects" = "Projecten";
+
+/* Section title: other unreleased projects of the artist. The placeholder is the artist name. Used in UnreleasedScreens. */
+"More unreleased from %@" = "Meer onuitgebracht werk van %@";
+
+/* Label above the link and file format chips. */
+"Import from a link or file" = "Importeren via link of bestand";
+
+/* Chip next to CSV, XML etc.: import from a pasted link (noun). Short. */
+"Link" = "Link";
+
+/* Label of the text field for the playlist link. */
+"Paste a playlist link" = "Plak een afspeellijstlink";
+
+/* Hint below the playlist link field. */
+"Works with public playlists on Spotify, Apple Music, YouTube Music, Deezer and Tidal. Tidal only shows us the first 50 songs." = "Werkt met openbare afspeellijsten van Spotify, Apple Music, YouTube Music, Deezer en Tidal. Tidal toont ons alleen de eerste 50 nummers.";
+
+/* Second hint below the playlist link field. */
+"New songs are added whenever you open the playlist. Nothing is ever removed." = "Nieuwe nummers worden toegevoegd zodra je de afspeellijst opent. Er wordt nooit iets verwijderd.";
+
+/* Shown while the linked playlist is being loaded. */
+"Reading the playlist..." = "Afspeellijst lezen…";
+
+/* Toast after importing part of a playlist. First placeholder: number of songs, second: service name. */
+"Only the first %@ songs could be read from %@." = "Alleen de eerste %1$@ nummers van %2$@ konden worden gelezen.";
+
+/* Button on a playlist made from a link. */
+"Check for new songs" = "Zoeken naar nieuwe nummers";
+
+/* Playlist subtitle: the service the playlist was imported from. The placeholder is the service name. */
+"From %@" = "Van %@";
+
+/* Toast after new songs were added. The placeholder is the number of songs. */
+"New songs added: %@" = "Nieuwe nummers toegevoegd: %@";
+
+/* Toast when the linked playlist has nothing new. */
+"No new songs" = "Geen nieuwe nummers";
+
+/* Toast when checking the linked playlist failed. */
+"Could not check for new songs" = "Kon niet zoeken naar nieuwe nummers";
+
+/* Menu item: stop adding songs from the linked playlist. */
+"Stop adding new songs" = "Geen nieuwe nummers meer toevoegen";
+
+/* Toast after choosing to stop adding new songs. */
+"New songs won't be added anymore" = "Nieuwe nummers worden niet meer toegevoegd";
+
+/* Error when the pasted text is not a supported playlist link. */
+"That isn't a playlist link we can read." = "Dat is geen afspeellijstlink die we kunnen lezen.";
+
+/* Error when the linked playlist is missing or private. */
+"That playlist wasn't found. Make sure it's public." = "Afspeellijst niet gevonden. Controleer of die openbaar is.";
+
+/* Error when too many links were read in a short time. */
+"Too many links in a short time. Try again in a few minutes." = "Te veel links in korte tijd. Probeer het over een paar minuten opnieuw.";
+
+/* Error when the linked playlist could not be loaded. */
+"Couldn't read that playlist right now. Try again later." = "De afspeellijst kan nu niet worden gelezen. Probeer het later opnieuw.";
+
+/* Error when the linked playlist has no songs. */
+"That playlist has no songs in it." = "Deze afspeellijst bevat geen nummers.";
+
+/* The typeface the app uses. Title in AppearanceScreen. */
+"Font" = "Lettertype";
+
+/* Subtitle under Font in AppearanceScreen. */
+"Use your own TTF or OTF files for the whole app" = "Gebruik je eigen TTF- of OTF-bestanden in de hele app";
+
+/* Button that opens the file picker. Short. AppearanceScreen. */
+"Add Font" = "Lettertype toevoegen";
+
+/* Error when the chosen font file cannot be used. AppearanceScreen. */
+"Couldn't add that font. Choose a TTF or OTF file." = "Kan dat lettertype niet toevoegen. Kies een TTF- of OTF-bestand.";
+
+/* Title of the listening party page. PartyScreen. */
+"Listening Parties" = "Luisterparty's";
+
+/* Short name of the listening parties page. Library button. PartyScreen. */
+"Parties" = "Luisterparty's";
+
+/* Intro on the listening party page. PartyScreen. */
+"Listen to music together with your friends in real time. Host controls the music, everyone enjoys it." = "Luister in realtime samen met je vrienden naar muziek. De host bepaalt de muziek, iedereen geniet mee.";
+
+/* Title when the party server is down. PartyScreen. */
+"Temporarily unavailable" = "Tijdelijk niet beschikbaar";
+
+/* Body when the party server is down. PartyScreen. */
+"Listening parties could not connect to the realtime server. Try again in a moment." = "Luisterparty's kunnen geen verbinding maken met de realtimeserver. Probeer het zo opnieuw.";
+
+/* Hint for signed-out people who start a party. PartyScreen. */
+"Hosting as a guest works. Sign in to use your profile name and avatar in chat." = "Je kunt ook als gast een party hosten. Log in om je profielnaam en avatar in de chat te gebruiken.";
+
+/* Button that opens sign in. PartyScreen. */
+"Sign In" = "Inloggen";
+
+/* Shown when the user can go back to a party. PartyScreen. */
+"You are already in a listening party." = "Je zit al in een luisterparty.";
+
+/* Button that goes back to the current party. PartyScreen. */
+"Return to Party" = "Terug naar party";
+
+/* Text field label. PartyScreen. */
+"Party name" = "Partynaam";
+
+/* Button that starts a party. PartyScreen. */
+"Create Listening Party" = "Luisterparty maken";
+
+/* Error toast. PartyScreen. */
+"Could not create party" = "Kan party niet maken";
+
+/* Sheet title and button: join a party. PartyScreen. */
+"Join Party" = "Deelnemen aan party";
+
+/* Sheet text before joining a party. PartyScreen. */
+"You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?" = "Je staat op het punt deel te nemen aan een luisterparty. Iedereen in de party ziet je profiel. Klaar om samen te luisteren?";
+
+/* Button: join with a nickname. PartyScreen. */
+"Join as Guest" = "Deelnemen als gast";
+
+/* Sheet text above the nickname field. PartyScreen. */
+"Enter a nickname to join the party!" = "Vul een bijnaam in om deel te nemen aan de party!";
+
+/* Text field label. PartyScreen. */
+"Your nickname" = "Je bijnaam";
+
+/* Error when joining fails. PartyScreen. */
+"Failed to join the party. It may have ended." = "Deelnemen aan de party is mislukt. Mogelijk is de party al afgelopen.";
+
+/* Title when the party is over. PartyScreen. */
+"Party ended" = "Party beëindigd";
+
+/* Body when the host ended the party. PartyScreen. */
+"The host has ended the listening party." = "De host heeft de luisterparty beëindigd.";
+
+/* Heading above the people in the party. PartyScreen. */
+"Listeners" = "Luisteraars";
+
+/* Tag next to the party's host. PartyScreen. */
+"Host" = "Host";
+
+/* Tag next to the user in the list. PartyScreen. */
+"You" = "Jij";
+
+/* Shown when the party has no song yet. PartyScreen. */
+"Nothing playing" = "Er wordt niets afgespeeld";
+
+/* Hint for the host when nothing plays. PartyScreen. */
+"Play something to start the party" = "Speel iets af om de party te starten";
+
+/* Hint for guests when nothing plays. PartyScreen. */
+"Waiting for the host to play something" = "Wachten tot de host iets afspeelt";
+
+/* Label above the party's song. PartyScreen. */
+"Now playing" = "Speelt af";
+
+/* Label above the party's song while paused. PartyScreen. */
+"Paused" = "Gepauzeerd";
+
+/* Button: leave the party. PartyScreen. */
+"Leave" = "Verlaten";
+
+/* Dialog title when the host leaves. PartyScreen. */
+"End Party?" = "Party beëindigen?";
+
+/* Dialog body when the host leaves. PartyScreen. */
+"Leaving will end the party for everyone. Are you sure?" = "Als je weggaat, eindigt de party voor iedereen. Weet je het zeker?";
+
+/* Dialog button: end the party for everyone. PartyScreen. */
+"End Party" = "Party beëindigen";
+
+/* Heading above songs people asked for. PartyScreen. */
+"Requests" = "Verzoeken";
+
+/* Button: add the requested song to the queue. Short. PartyScreen. */
+"Queue" = "Toevoegen";
+
+/* Toast; the song's title. PartyScreen. */
+"Added \"%@\" to queue" = "“%@” toegevoegd aan wachtrij";
+
+/* Heading of the party chat. PartyScreen. */
+"Chat" = "Chat";
+
+/* Shown when nobody has written yet. PartyScreen. */
+"No messages yet. Say hi!" = "Nog geen berichten. Zeg hallo!";
+
+/* Placeholder of the chat field. Short. PartyScreen. */
+"Message" = "Bericht";
+
+/* Button: send the chat message. PartyScreen. */
+"Send" = "Versturen";
+
+/* One person is typing. PartyScreen. */
+"%@ is typing…" = "%@ is aan het typen…";
+
+/* Two people are typing. PartyScreen. */
+"%@ and %@ are typing…" = "%1$@ en %2$@ zijn aan het typen…";
+
+/* Song menu item: ask the party's host to play this song. PartyScreen. */
+"Request in party" = "Aanvragen in party";
+
+/* Default party name; the user's name. PartyScreen. */
+"%@'s Party" = "Party van %@";
+
+/* Default party name without a user name. PartyScreen. */
+"Listening Party" = "Luisterparty";
+
+/* Section title: join with a party code. PartyScreen. */
+"Join with a code" = "Deelnemen met een code";
+
+/* Text field label. PartyScreen. */
+"Party code or link" = "Partycode of link";
+
+/* Error under the code field. PartyScreen. */
+"That isn't a party code or link" = "Dat is geen partycode of link";
+
+/* The party's code, to tell someone else. PartyScreen. */
+"Party code: %@" = "Partycode: %@";
+
+/* Shown when nobody asked for a song; the song menu item's name. PartyScreen. */
+"No requests yet. Open a song's menu and choose “%@”." = "Nog geen verzoeken. Open het menu van een nummer en kies “%@”.";
+
+/* Shown while the party connection is being restored. PartyScreen. */
+"Reconnecting…" = "Opnieuw verbinden…";
+
+/* Toast when a guest tries to change the music. PartyScreen. */
+"The host controls the music. You can request songs instead." = "De host bepaalt de muziek. Je kunt wel nummers aanvragen.";
+
+/* Toast when a guest presses play while the host is paused. PartyScreen. */
+"The host paused the music" = "De host heeft de muziek gepauzeerd";
+
+/* Shown to a guest who paused the party's music. PartyScreen. */
+"You paused. Press play to catch up with the party." = "Je hebt gepauzeerd. Druk op afspelen om weer mee te luisteren.";
+
+/* Toast after asking for a song. PartyScreen. */
+"Sent to the party" = "Naar de party gestuurd";
+
+/* Under the party name; the host's name. PartyScreen. */
+"Hosted by %@" = "Host: %@";
+"Show image" = "Afbeelding tonen";

@@ -20,7 +20,7 @@ struct ArtistAbout: View {
                         .fixedSize(horizontal: false, vertical: true)
                     if long {
                         Button("Read more") { showBio = true }
-                            .font(.system(size: 14, weight: .semibold))
+                            .font(ThemeLook.fixed(size: 14, weight: .semibold))
                             .foregroundStyle(Mono.text)
                     }
                 }
@@ -186,7 +186,7 @@ struct PopularTracks: View {
                 if loading { ProgressView().controlSize(.small).tint(Mono.muted).padding(.leading, 8) }
             }
             .buttonStyle(.plain)
-            .font(.system(size: 14, weight: .semibold))
+            .font(ThemeLook.fixed(size: 14, weight: .semibold))
             .foregroundStyle(Mono.muted)
             .padding(.horizontal, 20)
             .padding(.vertical, 10)

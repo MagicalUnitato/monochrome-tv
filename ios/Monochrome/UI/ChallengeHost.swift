@@ -41,7 +41,7 @@ struct ChallengeHost: View {
                             .padding(.horizontal, 12)
                             .frame(height: 40)
                         }
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(ThemeLook.fixed(size: 14, weight: .semibold))
                     } else {
                         Color.clear.frame(height: 10 + 65)
                     }

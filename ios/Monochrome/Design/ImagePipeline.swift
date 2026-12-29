@@ -1,9 +1,11 @@
 import ImageIO
+import os
 import SwiftUI
 import UIKit
 
 actor ImagePipeline {
     static let shared = ImagePipeline()
+    static let offlineCopy = OSAllocatedUnfairLock<@Sendable (String) -> String?>(initialState: { _ in nil })
 
     private let cache = NSCache<NSString, UIImage>()
     private var tasks: [String: Task<UIImage?, Never>] = [:]
@@ -36,6 +38,12 @@ actor ImagePipeline {
         if let hit = cache.object(forKey: key as NSString) { return hit }
         if let t = tasks[key] { return await t.value }
         let task = Task<UIImage?, Never> { [session] in
+            if url.hasPrefix("file:") {
+                return URL(string: url).flatMap { try? Data(contentsOf: $0) }.flatMap { Self.downsample($0, pixels: size) }
+            }
+            if let path = Self.offlineCopy.withLock({ $0 })(url), let data = try? Data(contentsOf: URL(filePath: path)), let img = Self.downsample(data, pixels: size) {
+                return img
+            }
             guard let u = URL(string: url), let data = await Self.load(u, session: session) else { return nil }
             return Self.downsample(data, pixels: size)
         }
@@ -119,15 +127,18 @@ struct Artwork: View {
     var radius: CGFloat = 6
     var circle = false
     var pixels: Int = 320
+    var fallback: String?
 
     @State private var image: UIImage?
     @State private var wake = 0
 
-    init(url: String?, radius: CGFloat = 6, circle: Bool = false, pixels: Int = 320) {
+    init(url: String?, radius: CGFloat = 6, circle: Bool = false, pixels: Int = 320, fallback: String? = nil) {
+        let url = CoverStore.shared.display(url)
         self.url = url
         self.radius = radius
         self.circle = circle
         self.pixels = pixels
+        self.fallback = fallback
         _image = State(initialValue: url.flatMap { ImagePipeline.cached($0, pixels: pixels) })
     }
 
@@ -159,7 +170,10 @@ struct Artwork: View {
                 return
             }
             if image != nil { image = nil }
-            let img = await ImagePipeline.shared.image(url, pixels: pixels)
+            var img = await ImagePipeline.shared.image(url, pixels: pixels)
+            if img == nil, let fallback, fallback != url, !Task.isCancelled {
+                img = await ImagePipeline.shared.image(fallback, pixels: pixels)
+            }
             image = img
         }
     }

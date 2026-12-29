@@ -61,12 +61,14 @@ import androidx.compose.ui.res.stringResource
 import st.monochrome.app.R
 import st.monochrome.app.data.Track
 import st.monochrome.app.data.artistLine
+import st.monochrome.app.data.cover
 import st.monochrome.app.playback.QueueEntry
 import st.monochrome.app.playback.QueueSource
 import st.monochrome.app.ui.LocalTv
 import st.monochrome.app.ui.components.MoveButtons
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.Artwork
+import st.monochrome.app.ui.components.ExplicitBadge
 import st.monochrome.app.ui.components.monoSwitchColors
 
 private sealed interface QueueItem {
@@ -291,11 +293,14 @@ private fun SwipeRow(
                 .alpha(if (LocalMono.current.container.menu.blocked.collectAsStateWithLifecycle().value.hides(track)) 0.4f else 1f),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Artwork(track.artwork, Modifier.size(46.dp), radius = 4.dp)
+            Artwork(track.cover, Modifier.size(46.dp), radius = 4.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(track.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(track.artistLine, style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.6f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (track.explicit) ExplicitBadge()
+                    Text(track.artistLine, style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.6f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
             }
             if (canDrag) Box(
                 Modifier.size(48.dp).clip(RoundedCornerShape(8.dp)).then(dragModifier),
@@ -326,7 +331,7 @@ internal fun TvQueueRow(
                 .alpha(if (blocked.hides(track)) 0.4f else 1f),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Artwork(track.artwork, Modifier.size(52.dp), radius = 6.dp)
+            Artwork(track.cover, Modifier.size(52.dp), radius = 6.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(track.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)

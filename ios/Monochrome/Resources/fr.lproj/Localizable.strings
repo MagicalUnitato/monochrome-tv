@@ -1588,9 +1588,6 @@
 /* Description of the Public toggle. Used in PlaylistImport. */
 "Anyone with the link can view it." = "Toute personne disposant du lien peut la consulter.";
 
-/* Section heading. Used in PlaylistImport. */
-"Import tracks from a file" = "Importer des titres depuis un fichier";
-
 /* Toggle title. Used in PlaylistImport. */
 "Strict album matching" = "Correspondance stricte des albums";
 
@@ -2536,3 +2533,267 @@
 /* Crossfeed strength option. Short. */
 "crossfeed.high" = "Élevé";
 
+/* Title of the unreleased music screen and its entry points (noun). Short. Used in UnreleasedScreens. */
+"Unreleased Music" = "Musique inédite";
+
+/* Credit shown on the unreleased music screen. ArtistGrid is a brand name. Used in UnreleasedScreens. */
+"Unreleased songs and info provided by ArtistGrid. Consider donating to them." = "Titres inédits et informations fournis par ArtistGrid. Pensez à leur faire un don.";
+
+/* Placeholder in the artist search field on the unreleased music screen. Used in UnreleasedScreens. */
+"Search artists" = "Rechercher des artistes";
+
+/* Placeholder in the song search field on an unreleased artist screen. Used in UnreleasedScreens. */
+"Search all unreleased songs" = "Rechercher dans tous les titres inédits";
+
+/* Shown when unreleased music could not be loaded. Used in UnreleasedScreens. */
+"Could not load unreleased music" = "Impossible de charger la musique inédite";
+
+/* Shown when an unreleased artist search returned nothing. Used in UnreleasedScreens. */
+"No artists found matching your search." = "Aucun artiste ne correspond à votre recherche.";
+
+/* Shown when an unreleased song search returned nothing. Used in UnreleasedScreens. */
+"No songs found." = "Aucun titre trouvé.";
+
+/* Shown when an unreleased project has no songs. Used in UnreleasedScreens. */
+"No tracks in this project." = "Aucun titre dans ce projet.";
+
+/* Section title: unreleased projects of an artist. Used in UnreleasedScreens. */
+"Projects" = "Projets";
+
+/* Section title: other unreleased projects of the artist. The placeholder is the artist name. Used in UnreleasedScreens. */
+"More unreleased from %@" = "Autres inédits de %@";
+
+/* Label above the link and file format chips. */
+"Import from a link or file" = "Importer depuis un lien ou un fichier";
+
+/* Chip next to CSV, XML etc.: import from a pasted link (noun). Short. */
+"Link" = "Lien";
+
+/* Label of the text field for the playlist link. */
+"Paste a playlist link" = "Colle un lien de playlist";
+
+/* Hint below the playlist link field. */
+"Works with public playlists on Spotify, Apple Music, YouTube Music, Deezer and Tidal. Tidal only shows us the first 50 songs." = "Fonctionne avec les playlists publiques de Spotify, Apple Music, YouTube Music, Deezer et Tidal. Tidal ne nous montre que les 50 premiers titres.";
+
+/* Second hint below the playlist link field. */
+"New songs are added whenever you open the playlist. Nothing is ever removed." = "Les nouveaux titres sont ajoutés chaque fois que tu ouvres la playlist. Rien n’est jamais retiré.";
+
+/* Shown while the linked playlist is being loaded. */
+"Reading the playlist..." = "Lecture de la playlist…";
+
+/* Toast after importing part of a playlist. First placeholder: number of songs, second: service name. */
+"Only the first %@ songs could be read from %@." = "Seuls les %1$@ premiers titres ont pu être lus sur %2$@.";
+
+/* Button on a playlist made from a link. */
+"Check for new songs" = "Chercher de nouveaux titres";
+
+/* Playlist subtitle: the service the playlist was imported from. The placeholder is the service name. */
+"From %@" = "Depuis %@";
+
+/* Toast after new songs were added. The placeholder is the number of songs. */
+"New songs added: %@" = "Nouveaux titres ajoutés : %@";
+
+/* Toast when the linked playlist has nothing new. */
+"No new songs" = "Aucun nouveau titre";
+
+/* Toast when checking the linked playlist failed. */
+"Could not check for new songs" = "Impossible de chercher de nouveaux titres";
+
+/* Menu item: stop adding songs from the linked playlist. */
+"Stop adding new songs" = "Ne plus ajouter les nouveaux titres";
+
+/* Toast after choosing to stop adding new songs. */
+"New songs won't be added anymore" = "Les nouveaux titres ne seront plus ajoutés";
+
+/* Error when the pasted text is not a supported playlist link. */
+"That isn't a playlist link we can read." = "Ce n’est pas un lien de playlist que nous pouvons lire.";
+
+/* Error when the linked playlist is missing or private. */
+"That playlist wasn't found. Make sure it's public." = "Playlist introuvable. Vérifie qu’elle est publique.";
+
+/* Error when too many links were read in a short time. */
+"Too many links in a short time. Try again in a few minutes." = "Trop de liens en peu de temps. Réessaie dans quelques minutes.";
+
+/* Error when the linked playlist could not be loaded. */
+"Couldn't read that playlist right now. Try again later." = "Impossible de lire cette playlist pour le moment. Réessaie plus tard.";
+
+/* Error when the linked playlist has no songs. */
+"That playlist has no songs in it." = "Cette playlist ne contient aucun titre.";
+
+/* The typeface the app uses. Title in AppearanceScreen. */
+"Font" = "Police";
+
+/* Subtitle under Font in AppearanceScreen. */
+"Use your own TTF or OTF files for the whole app" = "Utilisez vos propres fichiers TTF ou OTF dans toute l'application";
+
+/* Button that opens the file picker. Short. AppearanceScreen. */
+"Add Font" = "Ajouter une police";
+
+/* Error when the chosen font file cannot be used. AppearanceScreen. */
+"Couldn't add that font. Choose a TTF or OTF file." = "Impossible d'ajouter cette police. Choisissez un fichier TTF ou OTF.";
+
+/* Title of the listening party page. PartyScreen. */
+"Listening Parties" = "Sessions d'écoute";
+
+/* Short name of the listening parties page. Library button. PartyScreen. */
+"Parties" = "Sessions";
+
+/* Intro on the listening party page. PartyScreen. */
+"Listen to music together with your friends in real time. Host controls the music, everyone enjoys it." = "Écoutez de la musique avec vos amis en temps réel. L'hôte choisit la musique, tout le monde en profite.";
+
+/* Title when the party server is down. PartyScreen. */
+"Temporarily unavailable" = "Temporairement indisponible";
+
+/* Body when the party server is down. PartyScreen. */
+"Listening parties could not connect to the realtime server. Try again in a moment." = "Les sessions d'écoute n'ont pas pu se connecter au serveur en temps réel. Réessayez dans un instant.";
+
+/* Hint for signed-out people who start a party. PartyScreen. */
+"Hosting as a guest works. Sign in to use your profile name and avatar in chat." = "Vous pouvez organiser une session en tant qu'invité. Connectez-vous pour utiliser le nom et l'avatar de votre profil dans le chat.";
+
+/* Button that opens sign in. PartyScreen. */
+"Sign In" = "Se connecter";
+
+/* Shown when the user can go back to a party. PartyScreen. */
+"You are already in a listening party." = "Vous participez déjà à une session d'écoute.";
+
+/* Button that goes back to the current party. PartyScreen. */
+"Return to Party" = "Revenir à la session";
+
+/* Text field label. PartyScreen. */
+"Party name" = "Nom de la session";
+
+/* Button that starts a party. PartyScreen. */
+"Create Listening Party" = "Créer une session d'écoute";
+
+/* Error toast. PartyScreen. */
+"Could not create party" = "Impossible de créer la session";
+
+/* Sheet title and button: join a party. PartyScreen. */
+"Join Party" = "Rejoindre la session";
+
+/* Sheet text before joining a party. PartyScreen. */
+"You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?" = "Vous êtes sur le point de rejoindre une session d'écoute. Tous les participants verront votre profil. Envie d'écouter ensemble ?";
+
+/* Button: join with a nickname. PartyScreen. */
+"Join as Guest" = "Rejoindre en tant qu'invité";
+
+/* Sheet text above the nickname field. PartyScreen. */
+"Enter a nickname to join the party!" = "Saisissez un pseudo pour rejoindre la session !";
+
+/* Text field label. PartyScreen. */
+"Your nickname" = "Votre pseudo";
+
+/* Error when joining fails. PartyScreen. */
+"Failed to join the party. It may have ended." = "Impossible de rejoindre la session. Elle est peut-être terminée.";
+
+/* Title when the party is over. PartyScreen. */
+"Party ended" = "Session terminée";
+
+/* Body when the host ended the party. PartyScreen. */
+"The host has ended the listening party." = "L'hôte a mis fin à la session d'écoute.";
+
+/* Heading above the people in the party. PartyScreen. */
+"Listeners" = "Auditeurs";
+
+/* Tag next to the party's host. PartyScreen. */
+"Host" = "Hôte";
+
+/* Tag next to the user in the list. PartyScreen. */
+"You" = "Vous";
+
+/* Shown when the party has no song yet. PartyScreen. */
+"Nothing playing" = "Aucune lecture en cours";
+
+/* Hint for the host when nothing plays. PartyScreen. */
+"Play something to start the party" = "Lancez un titre pour démarrer la session";
+
+/* Hint for guests when nothing plays. PartyScreen. */
+"Waiting for the host to play something" = "L'hôte n'a encore rien lancé";
+
+/* Label above the party's song. PartyScreen. */
+"Now playing" = "En lecture";
+
+/* Label above the party's song while paused. PartyScreen. */
+"Paused" = "En pause";
+
+/* Button: leave the party. PartyScreen. */
+"Leave" = "Quitter";
+
+/* Dialog title when the host leaves. PartyScreen. */
+"End Party?" = "Mettre fin à la session ?";
+
+/* Dialog body when the host leaves. PartyScreen. */
+"Leaving will end the party for everyone. Are you sure?" = "Si vous partez, la session prendra fin pour tout le monde. Voulez-vous continuer ?";
+
+/* Dialog button: end the party for everyone. PartyScreen. */
+"End Party" = "Terminer la session";
+
+/* Heading above songs people asked for. PartyScreen. */
+"Requests" = "Demandes";
+
+/* Button: add the requested song to the queue. Short. PartyScreen. */
+"Queue" = "Ajouter";
+
+/* Toast; the song's title. PartyScreen. */
+"Added \"%@\" to queue" = "« %@ » ajouté à la file d'attente";
+
+/* Heading of the party chat. PartyScreen. */
+"Chat" = "Chat";
+
+/* Shown when nobody has written yet. PartyScreen. */
+"No messages yet. Say hi!" = "Aucun message pour l'instant. Dites bonjour !";
+
+/* Placeholder of the chat field. Short. PartyScreen. */
+"Message" = "Message";
+
+/* Button: send the chat message. PartyScreen. */
+"Send" = "Envoyer";
+
+/* One person is typing. PartyScreen. */
+"%@ is typing…" = "%@ est en train d'écrire…";
+
+/* Two people are typing. PartyScreen. */
+"%@ and %@ are typing…" = "%1$@ et %2$@ sont en train d'écrire…";
+
+/* Song menu item: ask the party's host to play this song. PartyScreen. */
+"Request in party" = "Demander dans la session";
+
+/* Default party name; the user's name. PartyScreen. */
+"%@'s Party" = "Session de %@";
+
+/* Default party name without a user name. PartyScreen. */
+"Listening Party" = "Session d'écoute";
+
+/* Section title: join with a party code. PartyScreen. */
+"Join with a code" = "Rejoindre avec un code";
+
+/* Text field label. PartyScreen. */
+"Party code or link" = "Code ou lien de la session";
+
+/* Error under the code field. PartyScreen. */
+"That isn't a party code or link" = "Ce n'est pas un code ou un lien de session";
+
+/* The party's code, to tell someone else. PartyScreen. */
+"Party code: %@" = "Code de la session : %@";
+
+/* Shown when nobody asked for a song; the song menu item's name. PartyScreen. */
+"No requests yet. Open a song's menu and choose “%@”." = "Aucune demande pour l'instant. Ouvrez le menu d'un titre et choisissez « %@ ».";
+
+/* Shown while the party connection is being restored. PartyScreen. */
+"Reconnecting…" = "Reconnexion…";
+
+/* Toast when a guest tries to change the music. PartyScreen. */
+"The host controls the music. You can request songs instead." = "L'hôte contrôle la musique. Vous pouvez toutefois demander des titres.";
+
+/* Toast when a guest presses play while the host is paused. PartyScreen. */
+"The host paused the music" = "L'hôte a mis la musique en pause";
+
+/* Shown to a guest who paused the party's music. PartyScreen. */
+"You paused. Press play to catch up with the party." = "Vous avez mis en pause. Appuyez sur lecture pour rattraper la session.";
+
+/* Toast after asking for a song. PartyScreen. */
+"Sent to the party" = "Demande envoyée à la session";
+
+/* Under the party name; the host's name. PartyScreen. */
+"Hosted by %@" = "Organisée par %@";
+"Show image" = "Afficher l’image";

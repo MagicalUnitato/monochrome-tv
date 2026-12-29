@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import st.monochrome.app.data.artistLine
+import st.monochrome.app.data.cover
 import st.monochrome.app.ui.components.typeName
 import st.monochrome.app.ui.LocalTv
 import st.monochrome.app.ui.LocalMono
@@ -62,7 +63,7 @@ fun CollectionScreen(kind: String, contentPadding: PaddingValues) {
     }
     val tint = if (kind == "liked") Color(0xFF8A8A8A) else Color(0xFF4A4A4A)
 
-    DetailScaffold(title, listState, tint, threshold = 240) {
+    DetailScaffold(title, listState, threshold = 240, tvTint = tint) {
         TrackListLayout(listState, contentPadding, header = {
             Column(
                 Modifier.fillMaxWidth()
@@ -71,7 +72,7 @@ fun CollectionScreen(kind: String, contentPadding: PaddingValues) {
                     .padding(start = 20.dp, end = 16.dp, top = if (tv) 8.dp else 72.dp, bottom = if (tv) 8.dp else 0.dp),
                 horizontalAlignment = if (tv) Alignment.CenterHorizontally else Alignment.Start,
             ) {
-                if (tv) Artwork(tracks.firstOrNull()?.artwork, Modifier.padding(bottom = 20.dp).fillMaxWidth(0.62f).aspectRatio(1f), radius = 8.dp)
+                if (tv) Artwork(tracks.firstOrNull()?.cover, Modifier.padding(bottom = 20.dp).fillMaxWidth(0.62f).aspectRatio(1f), radius = 8.dp)
                 Text(title, style = if (tv) MaterialTheme.typography.headlineLarge else MaterialTheme.typography.displayMedium)
                 Spacer(Modifier.height(6.dp))
                 Text(
@@ -92,7 +93,7 @@ fun CollectionScreen(kind: String, contentPadding: PaddingValues) {
             if (kind == "albums") {
                 if (lib.albums.isEmpty()) item { MessageState(stringResource(R.string.collection_albums_empty_title), stringResource(R.string.collection_albums_empty_body), icon = Icons.Rounded.Album) }
                 items(lib.albums, key = { it.album.id }) { s ->
-                    ListRow(s.album.artwork, s.album.title, "${s.album.typeName()} · ${s.album.artistLine}") { mono.open(s.album) }
+                    ListRow(s.album.cover, s.album.title, "${s.album.typeName()} · ${s.album.artistLine}") { mono.open(s.album) }
                 }
             } else {
                 if (tracks.isEmpty()) item {

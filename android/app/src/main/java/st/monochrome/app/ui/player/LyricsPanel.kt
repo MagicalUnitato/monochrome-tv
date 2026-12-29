@@ -9,6 +9,9 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.foundation.focusGroup
 import androidx.activity.compose.BackHandler
 import androidx.compose.material3.TextButton
+import st.monochrome.app.ui.components.GlassItem
+import st.monochrome.app.ui.components.GlassMenu
+import st.monochrome.app.ui.components.GlassSplit
 import android.content.Context
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -54,11 +57,10 @@ import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.SwapHoriz
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -86,7 +88,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -102,10 +107,15 @@ import st.monochrome.app.data.artistLine
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.LoadingState
 import st.monochrome.app.ui.components.MessageState
+import st.monochrome.app.ui.components.glass
+import st.monochrome.app.ui.theme.Appearance
 import st.monochrome.app.ui.theme.Mono
 import st.monochrome.core.LyricsExport
+import st.monochrome.core.LyricsFormat
 import st.monochrome.app.R
 import kotlin.math.abs
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 
 private val Dim = Color.White.copy(alpha = 0.34f)
 private const val GAP_MS = 5500L
@@ -116,6 +126,37 @@ private sealed interface Entry {
 
     data class Line(val index: Int, val line: LyricLine, override val start: Long, override val end: Long) : Entry
     data class Gap(override val start: Long, override val end: Long) : Entry
+}
+
+private data class Live(val active: Int = -1, val focus: Int = -1, val lines: Set<Int> = emptySet(), val background: Set<Int> = emptySet()) {
+    fun distance(i: Int): Int = if (active < 0) i + 1 else lines.fold(abs(i - active)) { d, l -> minOf(d, abs(i - l)) }
+}
+
+private fun liveAt(entries: List<Entry>, pos: Long): Live {
+    val p = pos + 120
+    var active = -1
+    for (i in entries.indices) {
+        val e = entries[i]
+        if (e.start > p) break
+        if (e is Entry.Gap && p >= e.end) continue
+        active = i
+    }
+    if (active < 0) return Live()
+    val lines = HashSet<Int>()
+    val background = HashSet<Int>()
+    var focus = active
+    if (entries[active] is Entry.Line) lines.add(active)
+    for (i in maxOf(0, active - 12) until active) {
+        val e = entries[i] as? Entry.Line ?: continue
+        val sung = e.line.words.maxOfOrNull { it.endMs }
+        if (if (sung != null) sung > pos else e.end > p) {
+            lines.add(i)
+            if (i >= active - 3) focus = minOf(focus, i)
+        } else if ((e.line.background.maxOfOrNull { it.endMs } ?: 0L) > pos) {
+            background.add(i)
+        }
+    }
+    return Live(active, focus, lines, background)
 }
 
 @Composable
@@ -129,18 +170,20 @@ fun LyricsPanel(track: Track, modifier: Modifier = Modifier) {
     var offset by remember(track.id) { mutableLongStateOf(mono.container.lyrics.offset(track.id)) }
     var lyrics by remember(track.id) { mutableStateOf(mono.container.lyrics.peek(track)) }
     var pending by remember { mutableStateOf<LyricsExport?>(null) }
-    val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
+    var switched by remember(track.id) { mutableStateOf(0) }
+    val scope = rememberCoroutineScope()
+    val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
         val file = pending
         pending = null
         if (uri != null && file != null) runCatching { context.contentResolver.openOutputStream(uri)?.use { it.write(file.content.toByteArray()) } }
     }
     LaunchedEffect(track.id) { if (lyrics == null) lyrics = mono.container.lyrics.get(track) }
     val loaded = lyrics != null
-    LaunchedEffect(track.id, loaded, romanize) {
+    LaunchedEffect(track.id, loaded, romanize, switched) {
         val l = lyrics ?: return@LaunchedEffect
         if (romanize && l.allLines().any { it.romanized == null && !isLatin(it.text) }) lyrics = mono.container.lyrics.romanize(track)
     }
-    LaunchedEffect(track.id, loaded, translate) {
+    LaunchedEffect(track.id, loaded, translate, switched) {
         val l = lyrics ?: return@LaunchedEffect
         if (translate && l.allLines().any { it.translation == null }) lyrics = mono.container.lyrics.translate(track)
     }
@@ -149,8 +192,8 @@ fun LyricsPanel(track: Track, modifier: Modifier = Modifier) {
         offset = ms
         mono.container.lyrics.setOffset(track.id, ms)
     }
-    fun export(lrc: Boolean, file: Boolean) {
-        val e = mono.container.lyrics.export(track, lrc) ?: return
+    fun export(format: LyricsFormat, file: Boolean) {
+        val e = mono.container.lyrics.export(track, format) ?: return
         if (file) {
             pending = e
             save.launch(e.filename)
@@ -180,11 +223,11 @@ fun LyricsPanel(track: Track, modifier: Modifier = Modifier) {
                         verticalArrangement = Arrangement.spacedBy(14.dp),
                     ) {
                         if (plainLines.isEmpty()) {
-                            Text(v.plain, style = PlainStyle, color = Color.White.copy(alpha = 0.85f))
+                            Text(v.plain, style = PlainStyle.themed(), color = Color.White.copy(alpha = 0.85f))
                         } else {
                             plainLines.forEach { line ->
                                 Column {
-                                    Text(line.text, style = PlainStyle, color = Color.White.copy(alpha = 0.85f))
+                                    Text(line.text, style = PlainStyle.themed(), color = Color.White.copy(alpha = 0.85f))
                                     Sublines(line, romanize, translate)
                                 }
                             }
@@ -207,38 +250,53 @@ fun LyricsPanel(track: Track, modifier: Modifier = Modifier) {
                         Chip(stringResource(R.string.lyrics_translate_english), translate) { translate = !translate; setPref("lyrics-translate", translate) }
                         Box {
                             var menu by remember { mutableStateOf(false) }
+                            var providersOpen by remember { mutableStateOf(false) }
+                            var sourcesOpen by remember { mutableStateOf(false) }
+                            if (sourcesOpen) LyricsSourcesSheet(track, onPick = { lyrics = it; switched++ }, onDismiss = { sourcesOpen = false })
+                            if (providersOpen) LyricsProvidersSheet {
+                                providersOpen = false
+                                scope.launch { lyrics = mono.container.lyrics.get(track) }
+                            }
                             Box(
-                                Modifier.size(34.dp).focusSurface(CircleShape, Color.White.copy(alpha = 0.12f)) { menu = true },
+                                Modifier.size(34.dp).then(
+                                    if (LocalTv.current) Modifier.focusSurface(CircleShape, Color.White.copy(alpha = 0.12f)) { menu = true }
+                                    else Modifier.glass(CircleShape, clear = true).clickable(remember { MutableInteractionSource() }, null) { menu = true },
+                                ),
                                 contentAlignment = Alignment.Center,
                             ) { Icon(Icons.Rounded.MoreHoriz, stringResource(R.string.lyrics_options), tint = Color.White.copy(alpha = 0.85f)) }
-                            DropdownMenu(menu, onDismissRequest = { menu = false }, containerColor = Mono.Raised) {
+                            GlassMenu(menu, onDismissRequest = { menu = false }) {
                                 if (synced != null) {
                                     Text(
                                         stringResource(R.string.lyrics_sync_offset, String.format(LocalConfiguration.current.locales[0], "%+.1f", offset / 1000.0)),
                                         style = MaterialTheme.typography.labelMedium,
                                         color = Mono.Muted,
-                                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                                        modifier = Modifier.padding(horizontal = 28.dp, vertical = 8.dp),
                                     )
                                     MenuRow(Icons.Rounded.Remove, stringResource(R.string.lyrics_earlier)) { setOffset(offset - 500) }
                                     MenuRow(Icons.Rounded.Add, stringResource(R.string.lyrics_later)) { setOffset(offset + 500) }
                                     MenuRow(Icons.Rounded.Refresh, stringResource(R.string.lyrics_reset_offset), enabled = offset != 0L) { setOffset(0) }
-                                    HorizontalDivider(color = Color.White.copy(alpha = 0.08f))
+                                    GlassSplit()
                                 }
                                 if (japanese) {
-                                    DropdownMenuItem(
+                                    GlassItem(
                                         text = { Text(stringResource(R.string.lyrics_romaji)) },
-                                        leadingIcon = { Icon(Icons.Rounded.Translate, null, tint = Mono.Muted) },
+                                        leadingIcon = { Icon(Icons.Rounded.Translate, null) },
                                         trailingIcon = { Checkbox(romaji, onCheckedChange = null) },
                                         onClick = { romaji = !romaji; setPref("lyricsRomajiMode", romaji) },
                                     )
-                                    HorizontalDivider(color = Color.White.copy(alpha = 0.08f))
+                                    GlassSplit()
                                 }
                                 if (synced != null) {
-                                    MenuRow(Icons.Rounded.Share, stringResource(R.string.lyrics_share_lrc)) { menu = false; export(lrc = true, file = false) }
-                                    MenuRow(Icons.Rounded.Download, stringResource(R.string.lyrics_save_lrc)) { menu = false; export(lrc = true, file = true) }
+                                    MenuRow(Icons.Rounded.Share, stringResource(R.string.lyrics_share_ttml)) { menu = false; export(LyricsFormat.TTML, file = false) }
+                                    MenuRow(Icons.Rounded.Download, stringResource(R.string.lyrics_save_ttml)) { menu = false; export(LyricsFormat.TTML, file = true) }
+                                    MenuRow(Icons.Rounded.Share, stringResource(R.string.lyrics_share_lrc)) { menu = false; export(LyricsFormat.LRC, file = false) }
+                                    MenuRow(Icons.Rounded.Download, stringResource(R.string.lyrics_save_lrc)) { menu = false; export(LyricsFormat.LRC, file = true) }
                                 }
-                                MenuRow(Icons.Rounded.Share, stringResource(R.string.lyrics_share_text)) { menu = false; export(lrc = false, file = false) }
-                                MenuRow(Icons.Rounded.Download, stringResource(R.string.lyrics_save_text)) { menu = false; export(lrc = false, file = true) }
+                                MenuRow(Icons.Rounded.Share, stringResource(R.string.lyrics_share_text)) { menu = false; export(LyricsFormat.PLAIN, file = false) }
+                                MenuRow(Icons.Rounded.Download, stringResource(R.string.lyrics_save_text)) { menu = false; export(LyricsFormat.PLAIN, file = true) }
+                                GlassSplit()
+                                MenuRow(Icons.Rounded.SwapHoriz, stringResource(R.string.lyrics_switch)) { menu = false; sourcesOpen = true }
+                                MenuRow(Icons.Rounded.Tune, stringResource(R.string.lyrics_providers)) { menu = false; providersOpen = true }
                             }
                         }
                     }
@@ -247,6 +305,8 @@ fun LyricsPanel(track: Track, modifier: Modifier = Modifier) {
         }
     }
 }
+
+private fun TextStyle.themed(): TextStyle = copy(fontFamily = Appearance.bodyFont)
 
 private val PlainStyle = TextStyle(fontSize = 22.sp, lineHeight = 30.sp, fontWeight = FontWeight.Bold)
 private val SubStyle = TextStyle(fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium)
@@ -269,7 +329,10 @@ private fun display(lines: List<LyricLine>, romaji: Boolean): List<LyricLine> {
 @Composable
 private fun Chip(title: String, on: Boolean, onClick: () -> Unit) {
     Box(
-        Modifier.height(34.dp).focusSurface(CircleShape, if (on) Color.White else Color.White.copy(alpha = 0.12f), onClick = onClick).padding(horizontal = 12.dp),
+        Modifier.height(34.dp).then(
+            if (LocalTv.current) Modifier.focusSurface(CircleShape, if (on) Color.White else Color.White.copy(alpha = 0.12f), onClick = onClick)
+            else (if (on) Modifier.clip(CircleShape).background(Color.White) else Modifier.glass(CircleShape, clear = true)).clickable(remember { MutableInteractionSource() }, null, onClick = onClick),
+        ).padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(title, style = MaterialTheme.typography.labelLarge, color = if (on) Color.Black else Color.White.copy(alpha = 0.85f))
@@ -278,9 +341,9 @@ private fun Chip(title: String, on: Boolean, onClick: () -> Unit) {
 
 @Composable
 private fun MenuRow(icon: ImageVector, title: String, enabled: Boolean = true, onClick: () -> Unit) {
-    DropdownMenuItem(
+    GlassItem(
         text = { Text(title) },
-        leadingIcon = { Icon(icon, null, tint = Mono.Muted) },
+        leadingIcon = { Icon(icon, null) },
         enabled = enabled,
         onClick = onClick,
     )
@@ -290,19 +353,21 @@ private fun MenuRow(icon: ImageVector, title: String, enabled: Boolean = true, o
 private fun Sublines(line: LyricLine, romanize: Boolean, translate: Boolean, end: Boolean = false) {
     val align = if (end) TextAlign.End else TextAlign.Start
     val r = line.romanized
-    if (romanize && r != null && r != line.text) Text(r, style = SubStyle, color = Color.White.copy(alpha = 0.6f), textAlign = align, modifier = Modifier.padding(top = 4.dp))
+    if (romanize && r != null && r != line.text) Text(r, style = SubStyle.themed(), color = Color.White.copy(alpha = 0.6f), textAlign = align, modifier = Modifier.padding(top = 4.dp))
     val t = line.translation
-    if (translate && t != null && t != line.text) Text(t, style = SubStyle.copy(fontStyle = FontStyle.Italic), color = Color.White.copy(alpha = 0.5f), textAlign = align, modifier = Modifier.padding(top = 4.dp))
+    if (translate && t != null && t != line.text) Text(t, style = SubStyle.themed().copy(fontStyle = FontStyle.Italic), color = Color.White.copy(alpha = 0.5f), textAlign = align, modifier = Modifier.padding(top = 4.dp))
 }
 
 private fun buildEntries(lines: List<LyricLine>): List<Entry> {
     val out = ArrayList<Entry>()
     lines.firstOrNull()?.let { if (it.timeMs >= GAP_MS) out.add(Entry.Gap(0, it.timeMs)) }
+    var sung = 0L
     lines.forEachIndexed { i, line ->
         val next = lines.getOrNull(i + 1)?.timeMs ?: Long.MAX_VALUE
         val end = if (line.endMs > line.timeMs) line.endMs else next
         out.add(Entry.Line(i, line, line.timeMs, end))
-        if (line.endMs > 0 && next != Long.MAX_VALUE && next - line.endMs >= GAP_MS) out.add(Entry.Gap(line.endMs, next))
+        sung = maxOf(sung, line.endMs)
+        if (line.endMs > 0 && next != Long.MAX_VALUE && next - sung >= GAP_MS) out.add(Entry.Gap(sung, next))
     }
     return out
 }
@@ -327,20 +392,8 @@ internal fun SyncedLyrics(key: String, lines: List<LyricLine>, source: String, o
     val mono = LocalMono.current
     val entries = remember(lines) { buildEntries(lines) }
     val smooth = rememberSmoothPosition(offset)
-    val active by remember(entries) {
-        derivedStateOf {
-            val p = smooth.longValue + 120
-            var a = -1
-            for (i in entries.indices) {
-                val e = entries[i]
-                if (e.start <= p) {
-                    if (e is Entry.Gap && p >= e.end) continue
-                    a = i
-                } else break
-            }
-            a
-        }
-    }
+    val live by remember(entries) { derivedStateOf { liveAt(entries, smooth.longValue) } }
+    val focus = live.focus
     val tv = LocalTv.current
     val listState = rememberLazyListState()
     var browsing by remember(key) { mutableStateOf(false) }
@@ -360,20 +413,20 @@ internal fun SyncedLyrics(key: String, lines: List<LyricLine>, source: String, o
     val wordSynced = remember(lines) { lines.any { it.words.isNotEmpty() } }
 
     LaunchedEffect(dragged) { if (dragged) lastDrag = System.currentTimeMillis() }
-    LaunchedEffect(active, dragged, browsing) {
-        if (browsing || active < 0 || dragged || System.currentTimeMillis() - lastDrag < 3000) return@LaunchedEffect
+    LaunchedEffect(focus, dragged, browsing) {
+        if (browsing || focus < 0 || dragged || System.currentTimeMillis() - lastDrag < 3000) return@LaunchedEffect
         val anchor = (listState.layoutInfo.viewportSize.height * 0.24f).toInt()
-        val item = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == active }
+        val item = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == focus }
         when {
             !settled -> {
-                listState.scrollToItem(active, -anchor)
+                listState.scrollToItem(focus, -anchor)
                 settled = true
             }
             item != null -> listState.animateScrollBy(
                 (item.offset - anchor).toFloat(),
                 spring(dampingRatio = 1f, stiffness = 90f),
             )
-            else -> listState.animateScrollToItem(active, -anchor)
+            else -> listState.animateScrollToItem(focus, -anchor)
         }
     }
 
@@ -387,13 +440,13 @@ internal fun SyncedLyrics(key: String, lines: List<LyricLine>, source: String, o
         contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = if (tv) 4.dp else 56.dp, bottom = 360.dp),
     ) {
         itemsIndexed(entries, key = { i, e -> "$i-${e.start}" }) { i, entry ->
-            val distance = if (active < 0) i + 1 else abs(i - active)
             when (entry) {
-                is Entry.Gap -> GapDots(entry, i == active, smooth)
+                is Entry.Gap -> GapDots(entry, i == live.active, smooth)
                 is Entry.Line -> LineItem(
                     entry,
-                    isActive = i == active,
-                    distance = if (userScrolling) 0 else distance,
+                    isActive = i in live.lines,
+                    bgLive = i in live.background,
+                    distance = if (userScrolling) 0 else live.distance(i),
                     wordSynced = wordSynced,
                     smooth = smooth,
                     romanize = romanize,
@@ -420,6 +473,7 @@ private val BgStyle = TextStyle(fontSize = 20.sp, lineHeight = 26.sp, fontWeight
 private fun LineItem(
     entry: Entry.Line,
     isActive: Boolean,
+    bgLive: Boolean,
     distance: Int,
     wordSynced: Boolean,
     smooth: MutableLongState,
@@ -431,8 +485,11 @@ private fun LineItem(
     val scale = animateFloatAsState(if (isActive) 1f else 0.95f, spring(dampingRatio = 0.85f, stiffness = Spring.StiffnessLow), label = "s")
     val fade = animateFloatAsState(if (isActive || distance == 0) 1f else (0.75f - distance.coerceAtMost(4) * 0.1f), tween(450), label = "f")
     val lit = animateFloatAsState(if (isActive) 1f else 0f, tween(if (isActive) 120 else 600), label = "l")
+    val bgLit = animateFloatAsState(if (isActive || bgLive) 1f else 0f, tween(if (isActive || bgLive) 120 else 600), label = "b")
+    val showBg = isActive || bgLive || bgLit.value > 0f
     val align = if (line.alignEnd) Alignment.End else Alignment.Start
     val showLit = isActive || lit.value > 0f
+    val flipped = LocalLayoutDirection.current == LayoutDirection.Rtl
     Column(
         Modifier.fillMaxWidth()
             .graphicsLayer {
@@ -440,14 +497,14 @@ private fun LineItem(
                 scaleY = scale.value
                 alpha = fade.value
                 compositingStrategy = CompositingStrategy.ModulateAlpha
-                transformOrigin = TransformOrigin(if (line.alignEnd) 1f else 0f, 0.5f)
+                transformOrigin = TransformOrigin(if (line.alignEnd != flipped) 1f else 0f, 0.5f)
             }
             .clip(RoundedCornerShape(14.dp))
             .tvFocusOutline().clickable(remember { MutableInteractionSource() }, null, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         horizontalAlignment = align,
     ) {
-        val style = if (LocalTv.current) LineStyle.copy(fontSize = 34.sp, lineHeight = 42.sp) else LineStyle
+        val style = LineStyle.themed().let { if (LocalTv.current) it.copy(fontSize = 34.sp, lineHeight = 42.sp) else it }
         if (line.words.isNotEmpty()) {
             Words(line.words, style, line.alignEnd, showLit, { lit.value }, smooth)
         } else if (line.text.isNotBlank()) {
@@ -455,7 +512,7 @@ private fun LineItem(
             Text(line.text, style = style, color = color)
         }
         if (line.background.isNotEmpty()) {
-            Box(Modifier.padding(top = 6.dp)) { Words(line.background, BgStyle, line.alignEnd, showLit, { lit.value * 0.85f }, smooth) }
+            Box(Modifier.padding(top = 6.dp)) { Words(line.background, BgStyle.themed(), line.alignEnd, showBg, { bgLit.value * 0.85f }, smooth) }
         }
         Sublines(line, romanize, translate, line.alignEnd)
     }
@@ -475,13 +532,25 @@ private fun groups(words: List<LyricWord>): List<List<LyricWord>> {
     return out
 }
 
+private fun reading(words: List<LyricWord>, screen: LayoutDirection): LayoutDirection {
+    for (w in words) for (c in w.text) when (Character.getDirectionality(c)) {
+        Character.DIRECTIONALITY_LEFT_TO_RIGHT -> return LayoutDirection.Ltr
+        Character.DIRECTIONALITY_RIGHT_TO_LEFT, Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC -> return LayoutDirection.Rtl
+    }
+    return screen
+}
+
 @Composable
 private fun Words(words: List<LyricWord>, style: TextStyle, end: Boolean, showLit: Boolean, lit: () -> Float, smooth: MutableLongState) {
     val grouped = remember(words) { groups(words) }
-    FlowRow(horizontalArrangement = if (end) Arrangement.End else Arrangement.Start) {
-        grouped.forEach { group ->
-            Row {
-                group.forEach { w -> if (showLit) LitWord(w, style, lit, smooth) else Text(w.text, style = style, color = Dim) }
+    val screen = LocalLayoutDirection.current
+    val reading = remember(words, screen) { reading(words, screen) }
+    CompositionLocalProvider(LocalLayoutDirection provides reading) {
+        FlowRow(horizontalArrangement = if (end == (reading == screen)) Arrangement.End else Arrangement.Start) {
+            grouped.forEach { group ->
+                Row {
+                    group.forEach { w -> if (showLit) LitWord(w, style, lit, smooth) else Text(w.text, style = style, color = Dim) }
+                }
             }
         }
     }
@@ -514,7 +583,8 @@ private fun LitWord(word: LyricWord, style: TextStyle, lit: () -> Float, smooth:
                     drawContent()
                     val x = (size.width + edge) * p
                     drawRect(
-                        Brush.horizontalGradient(listOf(Color.Black, Color.Transparent), startX = x - edge, endX = x),
+                        if (layoutDirection == LayoutDirection.Rtl) Brush.horizontalGradient(listOf(Color.Transparent, Color.Black), startX = size.width - x, endX = size.width - x + edge)
+                        else Brush.horizontalGradient(listOf(Color.Black, Color.Transparent), startX = x - edge, endX = x),
                         blendMode = BlendMode.DstIn,
                     )
                 },

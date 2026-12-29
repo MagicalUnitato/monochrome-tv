@@ -114,7 +114,7 @@ struct QueuePanel: View {
             switch source {
             case .queue:
                 Button("Clear") { withAnimation { player.clearQueue() } }
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(ThemeLook.fixed(size: 14, weight: .semibold))
                     .foregroundStyle(.white.opacity(0.8))
                     .padding(.horizontal, 12)
                     .frame(height: 36)
@@ -143,11 +143,14 @@ private struct QueueRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Artwork(url: track.artwork, radius: 4, pixels: 160)
+            Artwork(url: track.cover, radius: 4, pixels: 160)
                 .frame(width: 46, height: 46)
             VStack(alignment: .leading, spacing: 2) {
                 Text(track.title).mono(.titleSmall).foregroundStyle(.white).lineLimit(1)
-                Text(track.artistLine).mono(.bodySmall).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
+                HStack(spacing: 0) {
+                    if track.explicit { ExplicitBadge() }
+                    Text(track.artistLine).mono(.bodySmall).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             if canDrag {

@@ -64,6 +64,9 @@ impl Catalog {
         if let Some(p) = self.albums.lock().unwrap().get(id) {
             return Ok(p.clone());
         }
+        if let Some(r) = crate::unreleased::unreleased_ref(id.to_string()) {
+            return crate::unreleased::album_page(&self.ctx, &r).await;
+        }
         if let Some(real) = self.legacy_album(id).await {
             let page = Box::pin(self.album_inner(&real)).await?;
             self.albums.lock().unwrap().insert(id.to_string(), page.clone());
@@ -121,7 +124,9 @@ impl Catalog {
         }
         if let Some(real) = self.legacy_artist(id).await {
             let page = Box::pin(self.artist_inner(&real)).await?;
-            self.artists.lock().unwrap().insert(id.to_string(), page.clone());
+            if !page.partial {
+                self.artists.lock().unwrap().insert(id.to_string(), page.clone());
+            }
             return Ok(page);
         }
         let root = self.get(&format!("/artists/{}", enc(id))).await?;
@@ -141,9 +146,12 @@ impl Catalog {
             albums: by_date(releases("albums")),
             singles: by_date(releases("singles")),
             compilations: releases("compilations"),
+            partial: root.get("partial").and_then(Value::as_bool).unwrap_or(false),
             artist,
         };
-        self.artists.lock().unwrap().insert(id.to_string(), page.clone());
+        if !page.partial {
+            self.artists.lock().unwrap().insert(id.to_string(), page.clone());
+        }
         Ok(page)
     }
 
@@ -229,6 +237,7 @@ pub fn parse_track(o: &Obj) -> Option<Track> {
         disc_number: long_of(o, "discNumber").map(|v| v as i32),
         playable: bool_opt(o, "playable").unwrap_or(true),
         isrc: str_of(o, "isrc"),
+        release_date: str_of(o, "releaseDate"),
     })
 }
 
@@ -297,6 +306,7 @@ mod tests {
             disc_number: None,
             playable: true,
             isrc: None,
+            release_date: None,
         };
         assert_eq!(serde_json::to_string(&t).unwrap(), r#"{"id":"1","title":"T","artists":[]}"#);
         let back: Track = serde_json::from_str(r#"{"id":"1","title":"T","artists":[],"durationMs":5,"extra":1}"#).unwrap();

@@ -121,7 +121,7 @@ struct SearchScreen: View {
         HStack(spacing: 10) {
             Image(systemName: "magnifyingglass").font(.system(size: 17, weight: .semibold)).foregroundStyle(Mono.muted)
             TextField("", text: $query, prompt: Text("Artists, songs or albums").foregroundStyle(Mono.faint))
-                .font(.system(size: 16))
+                .font(ThemeLook.fixed(size: 16))
                 .foregroundStyle(Mono.text)
                 .tint(Mono.text)
                 .focused($focused)
@@ -149,7 +149,8 @@ struct SearchScreen: View {
         switch state {
         case .idle:
             VStack(spacing: 0) {
-                PodcastsEntry().padding(.horizontal, 16).padding(.top, 16)
+                BrowseEntry(icon: "mic.fill", title: String(localized: "Podcasts"), subtitle: String(localized: "Top shows, genres and episodes"), route: .podcasts).padding(.horizontal, 16).padding(.top, 16)
+                BrowseEntry(icon: "waveform", title: String(localized: "Unreleased Music"), subtitle: "ArtistGrid", route: .unreleased).padding(.horizontal, 16).padding(.top, 12)
                 RecentSearches(pick: { query = $0 })
             }
         case .loading:
@@ -185,7 +186,7 @@ private struct RecentSearches: View {
                         Text("Recent searches").mono(.titleMedium).foregroundStyle(Mono.text)
                         Spacer()
                         Button("Clear") { withAnimation { library.clearSearches() } }
-                            .font(.system(size: 14, weight: .semibold))
+                            .font(ThemeLook.fixed(size: 14, weight: .semibold))
                             .foregroundStyle(Mono.muted)
                             .frame(height: 40)
                             .padding(.horizontal, 12)
@@ -267,7 +268,7 @@ private struct SearchResultsList: View {
                     more(.songs, count: list.count)
                 case .albums:
                     ForEach(albums ?? results.albums) { a in
-                        ListRow(artwork: a.artwork, title: a.title, subtitle: [a.typeLabel, a.artistLine, a.year].compactMap { $0 }.joined(separator: " · "), explicit: a.explicit) {
+                        ListRow(artwork: a.cover, title: a.title, subtitle: [a.typeLabel, a.artistLine, a.year].compactMap { $0 }.joined(separator: " · "), explicit: a.explicit) {
                             commit(); router.open(.album(a.id))
                         }
                     }
@@ -410,8 +411,8 @@ private struct TopResultCard: View {
     var body: some View {
         let (art, title, sub, circle, isTrack): (String?, String, String, Bool, Bool) = switch top {
         case let .artist(a): (a.avatar, a.name, String(localized: "Artist"), true, false)
-        case let .album(a): (a.artwork, a.title, [a.typeLabel, a.artistLine].joined(separator: " · "), false, false)
-        case let .track(t): (t.artwork, t.title, [String(localized: "Song"), t.artistLine].joined(separator: " · "), false, true)
+        case let .album(a): (a.cover, a.title, [a.typeLabel, a.artistLine].joined(separator: " · "), false, false)
+        case let .track(t): (t.cover, t.title, [String(localized: "Song"), t.artistLine].joined(separator: " · "), false, true)
         }
         VStack(alignment: .leading, spacing: 0) {
             Text("Top result").mono(.titleLarge).foregroundStyle(Mono.text).padding(.leading, 4).padding(.bottom, 12)

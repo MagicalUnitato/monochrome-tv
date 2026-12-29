@@ -1,6 +1,8 @@
 package st.monochrome.app.ui.player
 
+import android.content.Context
 import android.graphics.Bitmap
+import android.util.LruCache
 import android.graphics.RuntimeShader
 import android.os.Build
 import androidx.annotation.RequiresApi
@@ -36,6 +38,7 @@ import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.IntSize
+import kotlin.math.hypot
 import kotlin.math.roundToInt
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -109,11 +112,16 @@ fun AnimatedBackdrop(artwork: String?, accent: Color, playing: Boolean) {
 @Composable
 private fun rememberCoverBitmap(artwork: String?): androidx.compose.runtime.State<Bitmap?> {
     val context = LocalContext.current
-    return produceState<Bitmap?>(null, artwork) {
-        if (artwork == null) return@produceState
-        val req = ImageRequest.Builder(context).data(artwork).size(48).allowHardware(false).build()
-        value = runCatching { SingletonImageLoader.get(context).execute(req).image?.toBitmap() }.getOrNull()
-    }
+    val ready = remember(artwork) { artwork?.let { coverBitmaps[it] } }
+    return produceState(ready, artwork) { value = artwork?.let { coverBitmap(context, it) } }
+}
+
+private val coverBitmaps = LruCache<String, Bitmap>(8)
+
+/** The small cover behind the full player. The mini player asks for it first, so it is there when the player opens. */
+internal suspend fun coverBitmap(context: Context, artwork: String): Bitmap? = coverBitmaps[artwork] ?: run {
+    val req = ImageRequest.Builder(context).data(artwork).size(48).allowHardware(false).build()
+    runCatching { SingletonImageLoader.get(context).execute(req).image?.toBitmap() }.getOrNull()?.also { coverBitmaps.put(artwork, it) }
 }
 
 @Composable
@@ -173,7 +181,7 @@ private fun Gradient(accent: Color) {
 private fun DriftingFallback(artwork: String?, accent: Color, playing: Boolean) {
     val inf = rememberInfiniteTransition(label = "drift")
     val spin by inf.animateFloat(0f, 360f, infiniteRepeatable(tween(90_000, easing = LinearEasing)), label = "spin")
-    val breathe by inf.animateFloat(1.35f, 1.6f, infiniteRepeatable(tween(14_000), RepeatMode.Reverse), label = "breathe")
+    val breathe by inf.animateFloat(1.02f, 1.2f, infiniteRepeatable(tween(14_000), RepeatMode.Reverse), label = "breathe")
     Gradient(accent)
     if (Build.VERSION.SDK_INT >= 31 && artwork != null) {
         AsyncImage(
@@ -182,14 +190,11 @@ private fun DriftingFallback(artwork: String?, accent: Color, playing: Boolean) 
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()
                 .graphicsLayer {
-                    if (playing) {
-                        rotationZ = spin
-                        scaleX = breathe * 1.3f
-                        scaleY = breathe * 1.3f
-                    } else {
-                        scaleX = 1.8f
-                        scaleY = 1.8f
-                    }
+                    val cover = hypot(size.width, size.height) / size.minDimension.coerceAtLeast(1f)
+                    val zoom = if (playing) cover * breathe else 1.8f
+                    if (playing) rotationZ = spin
+                    scaleX = zoom
+                    scaleY = zoom
                 }
                 .blur(80.dp)
                 .alpha(0.6f),

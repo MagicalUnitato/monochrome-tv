@@ -1,7 +1,9 @@
 package st.monochrome.app.ui.album
 
+import st.monochrome.app.ui.components.EntityMenuButton
 import st.monochrome.app.ui.components.DetailActions
 import st.monochrome.app.ui.components.HeaderBackdrop
+import st.monochrome.app.data.cover
 import st.monochrome.app.ui.theme.monoShadow
 import st.monochrome.app.ui.theme.MonoStyle
 import androidx.compose.ui.platform.LocalConfiguration
@@ -28,6 +30,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import st.monochrome.app.ui.components.TrackListLayout
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AddCircleOutline
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -41,6 +44,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -120,7 +127,7 @@ internal fun AlbumContent(page: AlbumPage, contentPadding: PaddingValues) {
     val mono = LocalMono.current
     val untitled = stringResource(R.string.album_untitled_offline)
     val album = page.album.let { if (it.title.isBlank()) it.copy(title = untitled) else it }
-    val accent by rememberAccent(album.artwork)
+    val accent by rememberAccent(album.cover)
     val lib by mono.library.state.collectAsStateWithLifecycle()
     val player by mono.player.state.collectAsStateWithLifecycle()
     val tv = LocalTv.current
@@ -131,16 +138,16 @@ internal fun AlbumContent(page: AlbumPage, contentPadding: PaddingValues) {
     val more = rememberAlbumMore(album)
 
     CompositionLocalProvider(LocalAccent provides accent) {
-        DetailScaffold(album.title, listState, accent, threshold = 700, menu = EntityTarget.OfAlbum(album)) {
+        DetailScaffold(album.title, listState, threshold = 700, actions = { EntityMenuButton(EntityTarget.OfAlbum(album)) }) {
             TrackListLayout(listState, contentPadding, header = {
                 Box(Modifier.fillMaxWidth()) {
-                    HeaderBackdrop(album.artwork, accent)
+                    HeaderBackdrop(album.cover, accent)
                     Column(
                         Modifier.fillMaxWidth().statusBarsPadding().padding(top = if (tv) 16.dp else 64.dp, start = 24.dp, end = 24.dp, bottom = 8.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         Artwork(
-                            album.artwork,
+                            album.cover,
                             Modifier.fillMaxWidth(if (tv) 0.62f else 0.68f).aspectRatio(1f).monoShadow(24.dp, MonoStyle.artShape(8.dp), accent),
                             radius = 8.dp,
                         )

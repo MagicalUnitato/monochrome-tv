@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.player
 
+import st.monochrome.app.data.cover
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.Key
 import androidx.activity.compose.BackHandler
@@ -106,7 +107,7 @@ fun TvPlayer(open: Boolean, onCollapse: () -> Unit) {
             }
             .focusProperties { onExit = { if (open) cancelFocusChange() } }.focusGroup(),
     ) {
-        AnimatedBackdrop(track.artwork, LocalAccent.current, state.isPlaying)
+        AnimatedBackdrop(track.cover, LocalAccent.current, state.isPlaying)
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.35f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.55f))))
         Column(Modifier.fillMaxSize().padding(horizontal = 48.dp, vertical = 27.dp)) {
             Row(
@@ -159,7 +160,7 @@ fun TvPlayer(open: Boolean, onCollapse: () -> Unit) {
 @Composable
 private fun Cover(track: Track, modifier: Modifier) {
     AnimatedContent(track, modifier, { fadeIn(tween(500)) togetherWith fadeOut(tween(500)) }, contentKey = { it.id }, label = "cover") {
-        Artwork(it.artwork, Modifier.fillMaxSize(), shape = artShape)
+        Artwork(it.cover, Modifier.fillMaxSize(), shape = artShape)
     }
 }
 

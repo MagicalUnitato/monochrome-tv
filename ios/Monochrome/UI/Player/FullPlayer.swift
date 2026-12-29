@@ -61,7 +61,8 @@ struct FullPlayer: View {
     @Environment(Router.self) private var router
     @Environment(\.accent) private var accent
     @Namespace private var ns
-    @State private var dragY: CGFloat = 0
+    @State private var start: CGFloat = 0
+    private var morph: PlayerMorph { router.morph }
     @State private var axis: Axis?
     @State private var swipe = ArtSwipe()
     @State private var artScale: CGFloat = 1
@@ -71,16 +72,13 @@ struct FullPlayer: View {
             GeometryReader { geo in
                 ZStack {
                     Color.black
-                    AnimatedBackdrop(artwork: track.artwork, accent: accent, playing: player.isPlaying)
+                    AnimatedBackdrop(artwork: track.cover, accent: accent, playing: player.isPlaying)
                     VStack(spacing: 0) {
                         TopBar(track: track)
                         panels(track)
                             .frame(maxHeight: .infinity)
-                        if let remote = devices.remote {
-                            RemoteCard(remote: remote)
-                        } else {
-                            SeekBar()
-                        }
+                        if devices.remote == nil || devices.casting != nil { SeekBar() }
+                        if let remote = devices.remote { RemoteCard(remote: remote) }
                         Controls()
                         HStack {
                             ToggleIcon(icon: "quote.bubble", active: router.panel == .lyrics) { switchPanel(.lyrics) }
@@ -97,13 +95,19 @@ struct FullPlayer: View {
                     }
                     .padding(.top, geo.safeAreaInsets.top)
                     .padding(.bottom, max(geo.safeAreaInsets.bottom - 8, 8))
+                    .morphFade(morph, 0.2, 0.65)
+                    if morph.at < 1 || !router.playerExpanded { PillCopy() }
                     FloatingArt(track: track, swipe: swipe, ns: ns, compact: router.panel != .art)
                 }
-                .clipShape(RoundedRectangle(cornerRadius: dragY > 0 ? 28 : 0, style: .continuous))
-                .offset(y: dragY)
+                .coordinateSpace(.named("player"))
+                .morphWindow(morph)
+                .allowsHitTesting(router.playerExpanded)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { morph.height = $0 }
                 .gesture(dragGesture, including: router.panel == .art ? .all : .subviews)
                 .ignoresSafeArea()
             }
+            .onAppear { morph.onAppear() }
+            .onDisappear { morph.onDisappear() }
             .onChange(of: player.playWhenReady, initial: true) { _, on in
                 withAnimation(.spring(ratio: 0.6, stiffness: 220)) { artScale = on ? 1 : 0.86 }
             }
@@ -158,22 +162,26 @@ struct FullPlayer: View {
             .onChanged { v in
                 if axis == nil {
                     axis = abs(v.translation.width) > abs(v.translation.height) ? .horizontal : .vertical
+                    if axis == .vertical {
+                        morph.grab()
+                        start = morph.grabbed
+                    }
                 }
                 if axis == .horizontal {
                     swipe.drag(v.translation.width, hasPrev: player.previousTrack != nil, hasNext: player.nextTrack != nil)
                 } else {
-                    dragY = max(0, v.translation.height)
+                    morph.drag(v.translation.height, from: start)
                 }
             }
             .onEnded { v in
                 defer { axis = nil }
                 if axis == .horizontal {
                     swipe.end(velocity: v.velocity.width, player: player)
-                } else if dragY > 160 || v.velocity.height > 2200 {
-                    withAnimation(.easeIn(duration: 0.24)) { router.playerExpanded = false }
-                    Task { try? await Task.sleep(for: .milliseconds(300)); dragY = 0 }
                 } else {
-                    withAnimation(.spring(ratio: 1, stiffness: 500)) { dragY = 0 }
+                    let vy = v.velocity.height
+                    let close = vy > -600 && (morph.pulled > 160 || vy > 1600)
+                    morph.settle(!close, velocity: vy)
+                    router.playerExpanded = !close
                 }
             }
     }
@@ -185,26 +193,31 @@ extension EnvironmentValues {
 
 private struct TopBar: View {
     let track: Track
+    @Environment(PartyStore.self) private var party
     @Environment(PlayerEngine.self) private var player
     @Environment(Router.self) private var router
 
     var body: some View {
         HStack(spacing: 0) {
             IconButton(icon: "chevron.down", size: 22, color: .white, frame: 48, glass: true) {
-                withAnimation { router.playerExpanded = false }
+                router.playerExpanded = false
             }
             Button {
-                if let id = track.albumId { router.open(.album(id)) }
+                if party.state != nil { router.openParty() } else if let id = track.albumId { router.open(.album(id)) }
             } label: {
                 VStack(spacing: 1) {
-                    Text("PLAYING FROM").mono(.labelSmall).foregroundStyle(.white.opacity(0.6))
-                    Text(source).mono(.labelLarge).foregroundStyle(.white).lineLimit(1)
+                    if let s = party.state {
+                        Text("\(s.members.count) listening").mono(.labelSmall).foregroundStyle(.white.opacity(0.6))
+                    } else {
+                        Text("PLAYING FROM").mono(.labelSmall).foregroundStyle(.white.opacity(0.6))
+                    }
+                    Text(party.state?.name ?? source).mono(.labelLarge).foregroundStyle(.white).lineLimit(1)
                     if player.radioLoading { RadioLoadingLabel(size: .labelSmall) }
                 }
                 .frame(maxWidth: .infinity)
             }
             .buttonStyle(.plain)
-            .disabled(track.albumId == nil)
+            .disabled(track.albumId == nil && party.state == nil)
             IconButton(icon: "ellipsis", size: 20, color: .white, frame: 48, glass: true) { router.trackMenu = track }
         }
         .padding(.horizontal, 8)
@@ -254,6 +267,7 @@ private struct FloatingArt: View {
     let ns: Namespace.ID
     let compact: Bool
     @Environment(PlayerEngine.self) private var player
+    @Environment(Router.self) private var router
 
     var body: some View {
         let shown = swipe.pending ?? track
@@ -270,22 +284,23 @@ private struct FloatingArt: View {
                     }
                 }
                 ZStack {
-                    Artwork(url: shown.artwork, radius: radius, pixels: 1200)
+                    Artwork(url: shown.cover, radius: radius, pixels: 1200)
                         .id(shown.id)
                         .transition(swipe.swiped ? .identity : .opacity.animation(.easeInOut(duration: 0.3)))
                 }
-                .clipShape(ThemeLook.coverShape(circle: false, radius: radius))
+                .morphCorner(router.morph, width: g.size.width, radius: radius)
                 .themedShadow(color: .black.opacity(compact ? 0.25 : 0.45), radius: compact ? 8 : 28, y: compact ? 4 : 14)
                 .offset(x: swipe.offset)
             }
             .frame(width: g.size.width, height: g.size.height)
+            .morphArt(router.morph, frame: g.frame(in: .named("player")))
         }
         .matchedGeometryEffect(id: "art", in: ns, isSource: false)
         .allowsHitTesting(false)
     }
 
     private func neighbor(_ t: Track, radius: CGFloat) -> some View {
-        Artwork(url: t.artwork, radius: radius, pixels: 1200)
+        Artwork(url: t.cover, radius: radius, pixels: 1200)
             .themedShadow(color: .black.opacity(0.4), radius: 20, y: 10)
     }
 }
@@ -303,8 +318,11 @@ private struct CompactHeader: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(track.title).mono(.titleMedium).foregroundStyle(.white).lineLimit(1)
                     .matchedGeometryEffect(id: "title", in: ns)
-                Text(track.artistLine).mono(.bodyMedium).foregroundStyle(.white.opacity(0.65)).lineLimit(1)
-                    .matchedGeometryEffect(id: "artist", in: ns)
+                HStack(spacing: 0) {
+                    if track.explicit { ExplicitBadge() }
+                    Text(track.artistLine).mono(.bodyMedium).foregroundStyle(.white.opacity(0.65)).lineLimit(1)
+                }
+                .matchedGeometryEffect(id: "artist", in: ns)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             LikeButton(track: track)
@@ -320,20 +338,33 @@ private struct TitleRow: View {
     let ns: Namespace.ID
     @Environment(Router.self) private var router
 
+    private var artistLinks: AttributedString {
+        guard track.artists.contains(where: { !$0.id.isEmpty }) else { return AttributedString(track.artistLine) }
+        var out = AttributedString()
+        for (i, artist) in track.artists.enumerated() {
+            if i > 0 { out += AttributedString(", ") }
+            var name = AttributedString(artist.name)
+            if !artist.id.isEmpty { name.link = URL(string: "mono-artist:\(i)") }
+            out += name
+        }
+        return out
+    }
+
     var body: some View {
         HStack(spacing: 8) {
             VStack(alignment: .leading, spacing: 2) {
                 MarqueeText(text: track.title, style: .headlineSmall)
                     .matchedGeometryEffect(id: "title", in: ns)
-                Button {
-                    if let a = track.artists.first(where: { !$0.id.isEmpty }) { router.open(.artist(a.id)) }
-                } label: {
-                    HStack(spacing: 0) {
-                        DownloadMark(trackId: track.id, size: 14)
-                        Text(track.artistLine).mono(.bodyLarge).foregroundStyle(.white.opacity(0.65)).lineLimit(1)
-                    }
+                HStack(spacing: 0) {
+                    if track.explicit { ExplicitBadge() }
+                    DownloadMark(trackId: track.id, size: 14)
+                    Text(artistLinks).mono(.bodyLarge).foregroundStyle(.white.opacity(0.65)).tint(.white.opacity(0.65)).lineLimit(1)
                 }
-                .buttonStyle(.plain)
+                .environment(\.openURL, OpenURLAction { url in
+                    guard url.scheme == "mono-artist", let i = Int(url.absoluteString.dropFirst("mono-artist:".count)), let artist = track.artists[safe: i] else { return .systemAction }
+                    router.open(.artist(artist.id))
+                    return .handled
+                })
                 .matchedGeometryEffect(id: "artist", in: ns)
             }
             .frame(maxWidth: .infinity, alignment: .leading)

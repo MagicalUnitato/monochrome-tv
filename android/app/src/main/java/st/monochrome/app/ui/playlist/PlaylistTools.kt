@@ -3,6 +3,9 @@ package st.monochrome.app.ui.playlist
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.saveable.rememberSaveable
 import st.monochrome.app.ui.tvFocusOutline
+import st.monochrome.app.ui.components.Quiet
+import st.monochrome.app.ui.components.GlassItem
+import st.monochrome.app.ui.components.GlassMenu
 import st.monochrome.app.R
 import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -32,8 +35,6 @@ import androidx.compose.material.icons.rounded.RemoveCircleOutline
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.TableChart
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -47,7 +48,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -154,16 +154,18 @@ private fun PlaylistToolbar(tools: PlaylistTools, playlistId: String) {
         InlineSearchField(tools.query, { tools.query = it }, stringResource(R.string.playlist_search_hint), Modifier.weight(1f))
         Box {
             var open by remember { mutableStateOf(false) }
-            IconButton(onClick = { open = true }) {
-                Icon(
-                    Icons.AutoMirrored.Rounded.Sort,
-                    stringResource(R.string.playlist_sort_description, stringResource(tools.sort.labelRes)),
-                    tint = if (tools.sort == PlaylistSort.CUSTOM) Mono.Muted else Mono.Text,
-                )
+            Quiet {
+                IconButton(onClick = { open = true }) {
+                    Icon(
+                        Icons.AutoMirrored.Rounded.Sort,
+                        stringResource(R.string.playlist_sort_description, stringResource(tools.sort.labelRes)),
+                        tint = if (tools.sort == PlaylistSort.CUSTOM) Mono.Muted else Mono.Text,
+                    )
+                }
             }
-            DropdownMenu(open, onDismissRequest = { open = false }, containerColor = Mono.Raised) {
+            GlassMenu(open, onDismissRequest = { open = false }) {
                 PlaylistSort.entries.forEach { s ->
-                    DropdownMenuItem(
+                    GlassItem(
                         text = { Text(stringResource(s.labelRes)) },
                         trailingIcon = { if (s == tools.sort) Icon(Icons.Rounded.Check, null, tint = Mono.Text) },
                         onClick = {
@@ -190,8 +192,9 @@ fun LazyListScope.playlistTrackItems(tools: PlaylistTools, playlist: UserPlaylis
             PlaylistSlotProvider(if (editable) PlaylistSlot(playlist.id, i) else null) {
                 TrackRow(saved[i].track, onClick = { mono.player.play(list, pos, from = playlist.name) }, modifier = Modifier.weight(1f), initialFocus = pos == 0 && tools.query.isEmpty())
             }
+            if (editable) AddedBy(playlist, saved[i].track.id)
             if (editable) IconButton(onClick = {
-                mono.playlists.removeAt(playlist.id, i)
+                mono.playlists.removeTrack(playlist.id, saved[i].track.id, i)
                 mono.toast(mono.str(R.string.playlist_removed))
             }) { Icon(Icons.Rounded.RemoveCircleOutline, stringResource(R.string.playlist_remove_track), tint = Mono.Muted) }
         }
@@ -243,14 +246,13 @@ fun LazyListScope.playlistTrackItems(tools: PlaylistTools, playlist: UserPlaylis
 @Composable
 fun rememberPlaylistExport(playlist: UserPlaylist): (Boolean) -> Unit {
     val mono = LocalMono.current
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
+    val context = LocalContext.current.applicationContext
     val current by rememberUpdatedState(playlist)
     fun write(uri: android.net.Uri?, json: Boolean) {
         if (uri == null) return
         val p = current
         if (p.tracks.any { it.track.albumId != null }) mono.toast(mono.str(R.string.playlist_export_fetching))
-        scope.launch {
+        mono.container.scope.launch {
             try {
                 val content = mono.container.playlistIO.export(p, json)
                 withContext(Dispatchers.IO) {
@@ -273,14 +275,14 @@ fun rememberPlaylistExport(playlist: UserPlaylist): (Boolean) -> Unit {
 
 @Composable
 fun PlaylistExportItems(onExport: (Boolean) -> Unit) {
-    DropdownMenuItem(
+    GlassItem(
         text = { Text(stringResource(R.string.playlist_export_csv)) },
-        leadingIcon = { Icon(Icons.Rounded.TableChart, null, tint = Mono.Muted) },
+        leadingIcon = { Icon(Icons.Rounded.TableChart, null) },
         onClick = { onExport(false) },
     )
-    DropdownMenuItem(
+    GlassItem(
         text = { Text(stringResource(R.string.playlist_export_json)) },
-        leadingIcon = { Icon(Icons.Rounded.DataObject, null, tint = Mono.Muted) },
+        leadingIcon = { Icon(Icons.Rounded.DataObject, null) },
         onClick = { onExport(true) },
     )
 }

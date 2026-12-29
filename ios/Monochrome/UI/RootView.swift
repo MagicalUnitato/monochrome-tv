@@ -10,7 +10,7 @@ struct RootView: View {
     var body: some View {
         @Bindable var router = router
         Group {
-            if #available(iOS 26.1, *) {
+            if #available(iOS 26.1, *), ThemeLook.glass {
                 GlassRoot()
             } else {
                 legacy
@@ -23,9 +23,12 @@ struct RootView: View {
         .sheet(item: Binding(get: { router.addToPlaylist.map(TrackBatch.init) }, set: { router.addToPlaylist = $0?.tracks })) { batch in
             AddToPlaylistSheet(tracks: batch.tracks)
         }
+        .sheet(item: $router.invite) { JoinSheet(code: $0.id) }
+        .sheet(item: $router.partyInvite) { JoinPartySheet(id: $0.id) }
         .exportHost()
+        .onChange(of: router.playerExpanded, initial: true) { _, open in router.morph.sync(open) }
         .onChange(of: shown) { _, active in if !active { router.playerExpanded = false } }
-        .task(id: (devices.remoteTrack ?? player.currentTrack)?.artwork) { await model.updateAccent(for: (devices.remoteTrack ?? player.currentTrack)?.artwork) }
+        .task(id: (devices.remoteTrack ?? player.currentTrack)?.cover) { await model.updateAccent(for: (devices.remoteTrack ?? player.currentTrack)?.cover) }
 
     }
 
@@ -41,6 +44,7 @@ struct RootView: View {
                 }
 
                 VStack(spacing: 0) {
+                    UpdateBanner()
                     OfflineBanner()
                         .padding(.bottom, 10)
                         .animation(.spring(ratio: 0.9, stiffness: 300), value: model.downloads.offline)
@@ -69,14 +73,13 @@ struct RootView: View {
                 .frame(maxHeight: .infinity, alignment: .bottom)
                 .ignoresSafeArea(.keyboard)
 
-                if router.playerExpanded, shown {
+                if router.morph.mounted, shown {
                     FullPlayer()
-                        .transition(.asymmetric(
-                            insertion: .move(edge: .bottom).combined(with: .opacity).animation(.spring(ratio: 0.9, stiffness: 300)),
-                            removal: .move(edge: .bottom).animation(.easeIn(duration: 0.28))
-                        ))
+                        .transition(.identity)
                         .zIndex(2)
                 }
+
+                if shown { PlayerToast().zIndex(3) }
 
                 ChallengeHost()
                     .padding(.bottom, router.playerExpanded && shown ? 140 : 64 + (shown ? 76 : 24) + 8)
@@ -107,14 +110,13 @@ private struct GlassRoot: View {
             .tabViewBottomAccessory(isEnabled: shown) { AccessoryPlayer() }
             .environment(\.glassChrome, true)
 
-            if router.playerExpanded, shown {
+            if router.morph.mounted, shown {
                 FullPlayer()
-                    .transition(.asymmetric(
-                        insertion: .move(edge: .bottom).combined(with: .opacity).animation(.spring(ratio: 0.9, stiffness: 300)),
-                        removal: .move(edge: .bottom).animation(.easeIn(duration: 0.28))
-                    ))
+                    .transition(.identity)
                     .zIndex(2)
             }
+
+            if shown { PlayerToast().zIndex(3) }
 
             ChallengeHost()
                 .padding(.bottom, router.playerExpanded && shown ? 140 : (shown ? 120 : 64))
@@ -125,12 +127,31 @@ private struct GlassRoot: View {
     }
 }
 
+private struct PlayerToast: View {
+    @Environment(Router.self) private var router
+
+    var body: some View {
+        ZStack {
+            if router.playerExpanded, let toast = router.toast {
+                Toast(text: toast)
+                    .padding(.horizontal, 24)
+                    .padding(.top, 60)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+            }
+        }
+        .frame(maxHeight: .infinity, alignment: .top)
+        .allowsHitTesting(false)
+        .animation(.spring(ratio: 0.86, stiffness: 340), value: router.toast)
+    }
+}
+
 private struct BottomOverlays: View {
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
 
     var body: some View {
         VStack(spacing: 0) {
+            UpdateBanner()
             OfflineBanner()
                 .padding(.bottom, 10)
                 .animation(.spring(ratio: 0.9, stiffness: 300), value: model.downloads.offline)
@@ -196,6 +217,10 @@ struct TabStack: View {
         case .appearance: AppearanceScreen()
         case .podcasts: PodcastsScreen()
         case .podcast(let id): PodcastShowScreen(id: id)
+        case .unreleased: UnreleasedScreen()
+        case .party: PartyScreen()
+        case .unreleasedArtist(let id): UnreleasedArtistScreen(sheetId: id)
+        case .unreleasedProject(let id, let era): UnreleasedProjectScreen(sheetId: id, era: era)
         }
     }
 }
@@ -241,10 +266,11 @@ private struct BottomBarInset: ViewModifier {
     @Environment(DeviceConnect.self) private var devices
     private var shown: Bool { player.active || devices.remote != nil }
     @Environment(\.glassChrome) private var glass
+    @Environment(Router.self) private var router
 
     func body(content: Content) -> some View {
         content.safeAreaInset(edge: .bottom, spacing: 0) {
-            Color.clear.frame(height: glass ? 16 : 64 + (shown ? 76 : 24))
+            Color.clear.frame(height: router.typing ? 0 : glass ? 16 : 64 + (shown ? 76 : 24))
         }
     }
 }

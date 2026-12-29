@@ -4,6 +4,7 @@ import st.monochrome.app.ui.components.BackButton
 import android.content.Intent
 import android.net.Uri
 import android.text.format.DateUtils
+import st.monochrome.app.ui.components.GlassPage
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -19,7 +20,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -108,11 +108,8 @@ fun ProfileScreen(username: String, contentPadding: PaddingValues) {
 }
 
 @Composable
-private fun Placeholder(content: @Composable () -> Unit) {
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        content()
-        Box(Modifier.align(Alignment.TopStart).statusBarsPadding().padding(4.dp)) { BackButton() }
-    }
+private fun Placeholder(content: @Composable () -> Unit) = GlassPage {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { content() }
 }
 
 @Composable
@@ -143,7 +140,7 @@ private fun ProfileContent(page: PublicProfile, contentPadding: PaddingValues) {
         }
     }
 
-    DetailScaffold(name, listState, accent, threshold = 400) {
+    DetailScaffold(name, listState, threshold = 400) {
         LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = contentPadding) {
             item {
                 Box(Modifier.fillMaxWidth().height(200.dp).clipToBounds().background(Brush.verticalGradient(listOf(accent.darken(0.3f), Mono.Black)))) {

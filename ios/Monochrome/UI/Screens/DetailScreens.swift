@@ -1,3 +1,4 @@
+import func MonochromeCore.smartSupported
 import SwiftUI
 
 enum Loadable<T: Sendable>: Sendable {
@@ -122,7 +123,7 @@ private struct AlbumContent: View {
 
     init(page: AlbumPage) {
         self.page = page
-        _accent = State(initialValue: AccentExtractor.cached(page.album.artwork) ?? Mono.defaultAccent)
+        _accent = State(initialValue: AccentExtractor.cached(page.album.cover) ?? Mono.defaultAccent)
     }
 
     var body: some View {
@@ -178,7 +179,7 @@ private struct AlbumContent: View {
                 Color.clear.frame(height: 24)
             }
         }
-        .modifier(ExtractedAccent(url: album.artwork, accent: $accent))
+        .modifier(ExtractedAccent(url: album.cover, accent: $accent))
         .overlay(alignment: .topTrailing) { EntityMenuButton(target: .album(album)) }
         .trackSelectable("album:\(album.id)")
         .onAppear { library.recordRecent(.album, id: album.id, title: album.title, subtitle: album.artistLine, artwork: album.artwork) }
@@ -204,7 +205,7 @@ private struct AlbumHeader: View {
         VStack(spacing: 0) {
             GeometryReader { g in
                 let side = g.size.width * 0.68
-                Artwork(url: album.artwork, radius: 8, pixels: 900)
+                Artwork(url: album.cover, radius: 8, pixels: 900)
                     .frame(width: side, height: side)
                     .themedShadow(color: accent.opacity(0.45), radius: 24, y: 8)
                     .pullGrow(rest: top + 64)
@@ -231,7 +232,7 @@ private struct AlbumHeader: View {
         .frame(maxWidth: .infinity)
         .background {
             ZStack {
-                SoftCover(url: album.artwork).opacity(0.9)
+                SoftCover(url: album.cover).opacity(0.9)
                 LinearGradient(colors: [accent.opacity(0.55), Mono.black.opacity(0.7), Mono.black], startPoint: .top, endPoint: .bottom)
             }.stretchy()
         }
@@ -258,6 +259,11 @@ struct ArtistScreen: View {
             if case .ready = state { return }
             state = .loading
             do { state = .ready(try await model.data.artist(id)) } catch { state = .failed(String(localized: "Couldn't load this artist")) }
+            for _ in 0..<3 {
+                guard case .ready(let page) = state, page.partial else { return }
+                do { try await Task.sleep(for: .seconds(4)) } catch { return }
+                if let more = try? await model.data.artist(id) { state = .ready(more) }
+            }
         }
     }
 }
@@ -291,6 +297,7 @@ private struct ArtistContent: View {
                 AlbumSection(title: String(localized: "Albums"), albums: page.albums)
                 AlbumSection(title: String(localized: "Singles & EPs"), albums: page.singles)
                 AlbumSection(title: String(localized: "Compilations"), albums: page.compilations)
+                UnreleasedArtistLink(name: artist.name)
                 SimilarArtistsSection(artist: artist)
                 if !page.albums.isEmpty || !page.singles.isEmpty { DiscographyButton(artist: artist) }
                 Color.clear.frame(height: 24)
@@ -381,7 +388,7 @@ private struct CollectionBody: View {
                 if !tracks.isEmpty {
                     DetailActions(tracks: tracks, from: title, leading: AnyView(Group {
                         if !liked {
-                            Button("Clear") { library.clearHistory() }.foregroundStyle(Mono.muted).font(.system(size: 15, weight: .medium))
+                            Button("Clear") { library.clearHistory() }.foregroundStyle(Mono.muted).font(ThemeLook.fixed(size: 15, weight: .medium))
                         }
                     }), tint: Mono.text)
                     .padding(.top, 6)
@@ -459,7 +466,7 @@ struct PlaylistScreen: View {
 }
 
 private enum Ask: Identifiable {
-    case edit, delete, share, login
+    case edit, rules, delete, share, login, people
     var id: Self { self }
 }
 
@@ -479,7 +486,12 @@ private struct PlaylistContent: View {
     @State private var dragOffset: CGFloat = 0
     @State private var moved = 0
     @State private var sharing = false
+    @State private var checking = false
+    @State private var missing: [ImportEntry] = []
     private let rowHeight: CGFloat = 56
+    private var manual: Bool { editable && playlist.smart == nil }
+    private var mine: Bool { playlist.shared?.owner ?? true }
+    private var link: PlaylistLink? { manual && playlist.shared == nil ? playlist.link : nil }
 
     init(playlist: UserPlaylist, editable: Bool) {
         self.playlist = playlist
@@ -493,13 +505,13 @@ private struct PlaylistContent: View {
             LazyVStack(alignment: .leading, spacing: 0) {
                 header(tracks)
                 if tracks.isEmpty {
-                    MessageState(icon: "music.note.list", title: String(localized: "This playlist is empty"), message: editable ? String(localized: "Long-press any song and choose Add to playlist.") : nil)
+                    MessageState(icon: "music.note.list", title: editable && !manual ? String(localized: "No songs match yet") : String(localized: "This playlist is empty"), message: manual ? String(localized: "Long-press any song and choose Add to playlist.") : editable ? String(localized: "Songs from your library show up here once they fit the rules.") : nil)
                 }
-                if reorder && editable {
+                if reorder && manual {
                     ForEach(order) { r in
                         EditRow(item: r.item, onRemove: {
-                            withAnimation(.spring(ratio: 0.9, stiffness: 500)) { order.removeAll { $0.id == r.id } }
-                            commit()
+                            guard let i = order.firstIndex(where: { $0.id == r.id }) else { return }
+                            library.removeTrack(playlist.id, r.item.track.id, at: i)
                         }, handle: handle(r.id))
                         .frame(height: rowHeight)
                         .background(dragging == r.id ? Mono.elevated : .clear)
@@ -507,7 +519,7 @@ private struct PlaylistContent: View {
                         .zIndex(dragging == r.id ? 1 : 0)
                     }
                 } else {
-                    PlaylistTracks(playlist: playlist, editable: editable)
+                    PlaylistTracks(playlist: playlist, editable: manual, exportable: editable)
                 }
                 Color.clear.frame(height: 16)
             }
@@ -518,6 +530,11 @@ private struct PlaylistContent: View {
             order = keyed(playlist.tracks)
             library.recordRecent(.playlist, id: playlist.id, title: playlist.name, subtitle: nil, artwork: playlist.cover ?? playlist.images.first)
         }
+        .task(id: playlist.smart != nil) { if editable, playlist.smart != nil { await library.refreshSmart(playlist.id) } }
+        .task(id: link?.url) { if link != nil { check(manual: false) } }
+        .sheet(isPresented: Binding(get: { !missing.isEmpty }, set: { if !$0 { missing = [] } })) {
+            MissingSongsSheet(name: playlist.name, entries: missing)
+        }
         .onChange(of: playlist.tracks) { _, t in if dragging == nil { order = keyed(t) } }
         .sheet(isPresented: Binding(get: { ask == .edit }, set: { if !$0 { ask = nil } })) {
             PlaylistEditor(initial: playlist) { name, description, cover, isPublic in
@@ -525,15 +542,20 @@ private struct PlaylistContent: View {
                 ask = nil
             }
         }
-        .alert(alertTitle, isPresented: Binding(get: { ask != nil && ask != .edit }, set: { if !$0 { ask = nil } }), presenting: ask) { a in
+        .sheet(isPresented: Binding(get: { ask == .rules }, set: { if !$0 { ask = nil } })) {
+            SmartPlaylistEditor(initial: playlist) { name, rules in
+                ask = nil
+                Task { await library.editSmart(playlist.id, name: name, rules: rules) }
+            }
+        }
+        .sheet(isPresented: Binding(get: { ask == .people }, set: { if !$0, ask == .people { ask = nil } })) {
+            CollaborateSheet(playlist: playlist, onLeave: remove)
+        }
+        .alert(alertTitle, isPresented: Binding(get: { ask != nil && ask != .edit && ask != .rules && ask != .people }, set: { if !$0 { ask = nil } }), presenting: ask) { a in
             Button("Cancel", role: .cancel) {}
             switch a {
             case .delete:
-                Button("Delete", role: .destructive) {
-                    library.deletePlaylist(playlist.id)
-                    router.showToast(String(localized: "Playlist deleted"))
-                    router.back()
-                }
+                Button(mine ? String(localized: "Delete") : String(localized: "Leave", comment: "Confirmation dialog button. Short."), role: .destructive, action: remove)
             case .share:
                 Button("Make public") {
                     library.setPublic(playlist.id, true)
@@ -541,14 +563,17 @@ private struct PlaylistContent: View {
                 }
             case .login:
                 Button("Sign in") { router.open(.login) }
-            case .edit: EmptyView()
+            case .edit, .rules, .people: EmptyView()
             }
         } message: { a in
             switch a {
-            case .delete: Text("\"\(playlist.name)\" will be removed from all your devices.")
+            case .delete:
+                if playlist.shared == nil { Text("\"\(playlist.name)\" will be removed from all your devices.") }
+                else if mine { Text("\"\(playlist.name)\" will be deleted for everyone in it.") }
+                else { Text("\"\(playlist.name)\" disappears from your library. Songs you added stay for the others.") }
             case .share: Text("Only public playlists can be opened from a link. Anyone with the link will be able to view it.")
             case .login: Text("Playlists are shared from your Monochrome account. Sign in so the link works for others.")
-            case .edit: EmptyView()
+            case .edit, .rules, .people: EmptyView()
             }
         }
         .sheet(isPresented: $sharing) {
@@ -557,9 +582,35 @@ private struct PlaylistContent: View {
         }
     }
 
+    private func check(manual: Bool) {
+        guard !checking else { return }
+        checking = manual
+        Task {
+            do {
+                let r = try await library.checkLink(playlist.id, manual: manual)
+                if r.added > 0 {
+                    router.showToast(String(localized: "New songs added: \(r.added.formatted())"))
+                } else if manual, r.missing.isEmpty {
+                    router.showToast(String(localized: "No new songs"))
+                }
+                if manual { missing = r.missing }
+            } catch {
+                if manual { router.showToast(error.localizedDescription) }
+            }
+            if manual { checking = false }
+        }
+    }
+
+    private func remove() {
+        let toast = mine ? String(localized: "Playlist deleted") : String(localized: "You left the playlist", comment: "Toast after leaving a shared playlist.")
+        library.deletePlaylist(playlist.id)
+        router.showToast(toast)
+        router.back()
+    }
+
     private var alertTitle: String {
         switch ask {
-        case .delete: String(localized: "Delete playlist?")
+        case .delete: mine ? String(localized: "Delete playlist?") : String(localized: "Leave playlist?", comment: "Confirmation dialog title for leaving a shared playlist.")
         case .share: String(localized: "Make playlist public?")
         case .login: String(localized: "Sign in to share")
         default: ""
@@ -580,27 +631,55 @@ private struct PlaylistContent: View {
             }
             HStack(spacing: 5) {
                 if editable {
-                    Image(systemName: playlist.isPublic ? "globe" : "lock.fill").font(.system(size: 12)).foregroundStyle(Mono.muted)
+                    Image(systemName: playlist.shared != nil ? "person.2.fill" : playlist.isPublic ? "globe" : "lock.fill").font(.system(size: 12)).foregroundStyle(Mono.muted)
                 }
-                Text([editable ? (playlist.isPublic ? String(localized: "Public") : String(localized: "Private")) : nil, songCount(tracks.count), playlist.durationMs > 0 ? formatTotalDuration(playlist.durationMs) : nil].compactMap { $0 }.joined(separator: " · "))
+                Text([
+                    playlist.shared == nil ? nil : String(localized: "Shared playlist", comment: "Playlist subtitle: a playlist several people edit together."),
+                    playlist.shared.map { peopleCount($0.members.count) },
+                    editable && (playlist.shared == nil || playlist.isPublic) ? (playlist.isPublic ? String(localized: "Public") : String(localized: "Private")) : nil,
+                    songCount(tracks.count), playlist.durationMs > 0 ? formatTotalDuration(playlist.durationMs) : nil,
+                    link.map { String(localized: "From \($0.serviceName)") }].compactMap { $0 }.joined(separator: " · "))
                     .mono(.bodyMedium).foregroundStyle(Mono.muted)
             }
             .padding(.top, 8)
             HStack(spacing: 0) {
                 if editable {
                     IconButton(icon: pinned ? "pin.fill" : "pin", size: 19, color: pinned ? Mono.text : Mono.muted) { library.togglePin(playlist.id) }
-                    IconButton(icon: "pencil", size: 19, color: Mono.muted) { ask = .edit }
-                    if tracks.count > 1 {
+                    if manual {
+                        IconButton(icon: playlist.shared == nil ? "person.badge.plus" : "person.2", size: 19, color: Mono.muted) { ask = .people }
+                            .accessibilityLabel(playlist.shared == nil ? String(localized: "Collaborate", comment: "Button on your own playlist: turn it into a playlist other people can edit too. Short verb.") : String(localized: "People", comment: "Button on a shared playlist: opens the member list."))
+                    }
+                    if let smart = playlist.smart, smartSupported(rules: smart) {
+                        IconButton(icon: "slider.horizontal.3", size: 19, color: Mono.muted) { ask = .rules }
+                            .accessibilityLabel("Edit rules")
+                    }
+                    if manual, tracks.count > 1 {
                         IconButton(icon: "arrow.up.arrow.down", size: 19, color: reorder ? Mono.text : Mono.muted) {
                             order = keyed(playlist.tracks)
                             withAnimation(.spring(ratio: 0.9, stiffness: 400)) { reorder.toggle() }
                         }
+                        .accessibilityLabel(reorder ? String(localized: "Done") : String(localized: "Reorder", comment: "Button on a playlist: change the order of its songs. Short verb."))
                     }
                     IconButton(icon: "square.and.arrow.up", size: 19, color: Mono.muted) {
-                        if account.user == nil { ask = .login } else if !playlist.isPublic { ask = .share } else { sharing = true }
+                        if account.user == nil { ask = .login } else if !playlist.isPublic { ask = playlist.shared == nil ? .share : .people } else { sharing = true }
                     }
-                    IconButton(icon: "trash", size: 19, color: Mono.muted) { ask = .delete }
                     DownloadButton(tracks: tracks, size: 21, frame: 44, tint: accent)
+                    Menu {
+                        if mine { Button { ask = .edit } label: { Label("Edit playlist", systemImage: "pencil") } }
+                        if link != nil {
+                            Button { check(manual: true) } label: { Label("Check for new songs", systemImage: "arrow.clockwise") }.disabled(checking)
+                            Button {
+                                library.stopLink(playlist.id)
+                                router.showToast(String(localized: "New songs won't be added anymore"))
+                            } label: { Label("Stop adding new songs", systemImage: "xmark.circle") }
+                        }
+                        Button(role: .destructive) { ask = .delete } label: {
+                            if mine { Label("Delete", systemImage: "trash") } else { Label("Leave playlist", systemImage: "rectangle.portrait.and.arrow.right") }
+                        }
+                    } label: {
+                        Image(systemName: "ellipsis").font(.system(size: 19)).foregroundStyle(Mono.muted).frame(width: 44, height: 44).contentShape(Rectangle())
+                    }
+                    .accessibilityLabel("More options")
                 } else {
                     let saved = library.isSaved(ref: playlist.id)
                     Button {
@@ -627,7 +706,7 @@ private struct PlaylistContent: View {
                 Spacer()
                 if reorder {
                     Button("Done") { withAnimation(.spring(ratio: 0.9, stiffness: 400)) { reorder = false } }
-                        .font(.system(size: 15, weight: .semibold)).foregroundStyle(Mono.text).padding(.horizontal, 12)
+                        .font(ThemeLook.fixed(size: 15, weight: .semibold)).foregroundStyle(Mono.text).padding(.horizontal, 12)
                 } else if !tracks.isEmpty {
                     IconButton(icon: "shuffle", size: 22, color: Mono.muted, frame: 48) { player.play(tracks, shuffle: true, from: playlist.name) }
                         .padding(.trailing, 8)
@@ -691,7 +770,7 @@ private struct EditRow<G: Gesture>: View {
         let t = item.track
         HStack(spacing: 0) {
             IconButton(icon: "xmark", size: 16, color: Mono.muted, action: onRemove)
-            Artwork(url: t.artwork, radius: 4, pixels: 132).frame(width: 44, height: 44).padding(.trailing, 12)
+            Artwork(url: t.cover, radius: 4, pixels: 132).frame(width: 44, height: 44).padding(.trailing, 12)
             VStack(alignment: .leading, spacing: 2) {
                 Text(t.title).mono(.titleMedium).foregroundStyle(Mono.text).lineLimit(1)
                 Text(t.artistLine).mono(.bodyMedium).foregroundStyle(Mono.muted).lineLimit(1)

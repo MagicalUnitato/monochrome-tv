@@ -4,10 +4,14 @@ import android.app.Application
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
+import android.view.KeyEvent
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.ui.platform.createLifecycleAwareWindowRecomposer
+import androidx.compose.ui.platform.AndroidUiDispatcher
+import androidx.compose.runtime.MonotonicFrameClock
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.AndroidViewModel
@@ -17,6 +21,7 @@ import kotlinx.coroutines.launch
 import st.monochrome.app.data.ScrobbleHook
 import st.monochrome.app.playback.PlayerConnection
 import st.monochrome.app.ui.MonoRoot
+import st.monochrome.app.ui.components.SteadyClock
 import st.monochrome.app.ui.theme.MonoTheme
 
 class MainViewModel(app: Application) : AndroidViewModel(app) {
@@ -38,7 +43,8 @@ class MainActivity : AppCompatActivity() {
             navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
         )
         handle(intent)
-        setContent {
+        val clock = SteadyClock(AndroidUiDispatcher.CurrentThread[MonotonicFrameClock]!!, 34_000_000L)
+        setContent(window.decorView.createLifecycleAwareWindowRecomposer(clock, lifecycle)) {
             MonoTheme {
                 MonoRoot(vm.container, vm.player, vm.openPlayer)
             }
@@ -55,8 +61,30 @@ class MainActivity : AppCompatActivity() {
         super.onStart()
         vm.container.sync.refreshIfStale()
         vm.container.connect.reconnect()
+        vm.container.party.reconnect()
+        vm.container.connect.resumeCast()
+        vm.container.connect.setVisible(true)
+        vm.container.shared.setActive(true)
         vm.container.updater.onResume()
         vm.container.updater.checkIfDue()
+    }
+
+    override fun onStop() {
+        vm.container.shared.setActive(false)
+        vm.container.connect.setVisible(false)
+        super.onStop()
+    }
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        val step = when (keyCode) {
+            KeyEvent.KEYCODE_VOLUME_UP -> 0.05
+            KeyEvent.KEYCODE_VOLUME_DOWN -> -0.05
+            else -> return super.onKeyDown(keyCode, event)
+        }
+        val connect = vm.container.connect
+        val volume = connect.casting.value?.playback?.volume ?: return super.onKeyDown(keyCode, event)
+        connect.command("volume", (volume + step).coerceIn(0.0, 1.0))
+        return true
     }
 
     private fun handle(intent: Intent?) {

@@ -1,6 +1,9 @@
 package st.monochrome.app.ui.settings
 
-import st.monochrome.app.ui.components.TitleBar
+import st.monochrome.app.ui.components.GlassPage
+import st.monochrome.app.ui.components.GlassTop
+import st.monochrome.app.ui.components.glassButton
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -20,7 +23,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -56,13 +58,18 @@ fun BlockedContentScreen(contentPadding: PaddingValues) {
     val albums = content.albums.map { BlockedRow(it.id, it.title, it.artist, it.blockedAt) }
     val tracks = content.tracks.map { BlockedRow(it.id, it.title, it.artist, it.blockedAt) }
 
-    Column(Modifier.fillMaxSize()) {
-        TitleBar(stringResource(R.string.settings_blocked_title)) {
-            if (!blocked.isEmpty) TextButton(onClick = { clearing = true }) {
-                Text(stringResource(R.string.blocked_clear_all), color = MaterialTheme.colorScheme.error)
+    GlassPage(
+        stringResource(R.string.settings_blocked_title),
+        actions = if (blocked.isEmpty) null else {
+            {
+                Box(Modifier.height(44.dp).glassButton { clearing = true }.padding(horizontal = 18.dp), contentAlignment = Alignment.Center) {
+                    Text(stringResource(R.string.blocked_clear_all), color = MaterialTheme.colorScheme.error)
+                }
             }
-        }
+        },
+    ) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = contentPadding) {
+            item { GlassTop() }
             if (blocked.isEmpty) item {
                 Spacer(Modifier.height(40.dp))
                 MessageState(

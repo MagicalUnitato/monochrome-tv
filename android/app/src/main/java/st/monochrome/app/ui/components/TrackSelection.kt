@@ -133,6 +133,7 @@ fun SelectionBar() {
                 BarItem(Icons.Rounded.PlayArrow, stringResource(R.string.action_play)) { run { mono.player.play(tracks) } }
                 BarItem(Icons.AutoMirrored.Rounded.QueueMusic, stringResource(R.string.common_add_to_queue)) {
                     run {
+                        if (mono.container.party.blocked()) return@run
                         tracks.forEach(mono.player::addToQueue)
                         mono.toast(mono.plural(R.plurals.selection_added_to_queue, tracks.size, tracks.size))
                     }

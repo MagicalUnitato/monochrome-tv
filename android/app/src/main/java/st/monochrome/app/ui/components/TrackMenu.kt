@@ -1,5 +1,6 @@
 package st.monochrome.app.ui.components
 
+import androidx.compose.material.icons.rounded.Group
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -49,14 +50,19 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import st.monochrome.app.R
+import st.monochrome.app.data.CoverTarget
 import st.monochrome.app.data.Radio as RadioApi
 import st.monochrome.app.data.Track
 import st.monochrome.app.data.artistLine
+import st.monochrome.app.data.isUnreleased
 import st.monochrome.app.data.byId
+import st.monochrome.app.data.cover
 import st.monochrome.app.data.likedIds
+import st.monochrome.app.ui.CoverRows
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.mix.startRadio
 import st.monochrome.app.ui.theme.Mono
+import st.monochrome.core.CoverKind
 import st.monochrome.core.DownloadState
 
 @Composable
@@ -65,6 +71,7 @@ fun TrackMenuSheet(track: Track, onDismiss: () -> Unit) {
     val context = LocalContext.current
     val library by mono.library.state.collectAsStateWithLifecycle()
     val liked = track.id in library.likedIds
+    val party by mono.container.party.state.collectAsStateWithLifecycle()
     val downloads by mono.downloads.state.collectAsStateWithLifecycle()
     val download = downloads.byId[track.id]
     val scope = rememberCoroutineScope()
@@ -78,7 +85,7 @@ fun TrackMenuSheet(track: Track, onDismiss: () -> Unit) {
     MonoSheet(onDismiss) {
         Column(Modifier.navigationBarsPadding().verticalScroll(rememberScrollState()).padding(bottom = 8.dp)) {
             Row(Modifier.clickable { act { mono.openTrack(track.id) } }.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
-                Artwork(track.artwork, Modifier.size(52.dp), radius = 4.dp)
+                Artwork(track.cover, Modifier.size(52.dp), radius = 4.dp)
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
                     Text(track.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -122,25 +129,35 @@ fun TrackMenuSheet(track: Track, onDismiss: () -> Unit) {
             if (track.playable && download?.state == DownloadState.COMPLETED) MenuItem(Icons.Rounded.FileDownload, stringResource(R.string.common_export_to_folder)) {
                 act { mono.container.exporter.request(listOf(track.id), false) }
             }
-            MenuItem(Icons.AutoMirrored.Rounded.QueueMusic, stringResource(R.string.track_menu_play_next)) {
-                act { mono.player.playNext(track); mono.toast(mono.str(R.string.track_menu_playing_next)) }
+            if (party?.isHost != false) {
+                MenuItem(Icons.AutoMirrored.Rounded.QueueMusic, stringResource(R.string.track_menu_play_next)) {
+                    act { mono.player.playNext(track); mono.toast(mono.str(R.string.track_menu_playing_next)) }
+                }
+                MenuItem(Icons.AutoMirrored.Rounded.PlaylistAdd, stringResource(R.string.common_add_to_queue)) {
+                    act { mono.player.addToQueue(track); mono.toast(mono.str(R.string.track_menu_added_to_queue)) }
+                }
             }
-            MenuItem(Icons.AutoMirrored.Rounded.PlaylistAdd, stringResource(R.string.common_add_to_queue)) {
-                act { mono.player.addToQueue(track); mono.toast(mono.str(R.string.track_menu_added_to_queue)) }
+            if (party != null && track.playable) MenuItem(Icons.Rounded.Group, stringResource(R.string.party_request)) {
+                act { mono.toast(mono.str(if (mono.container.party.request(track)) R.string.party_requested else R.string.party_reconnecting)) }
             }
-            if (track.playable) MenuItem(Icons.Rounded.Radio, stringResource(R.string.action_start_radio)) { act { mono.startRadio(listOf(track), track.title, "track") } }
-            if (track.playable) MenuItem(Icons.Rounded.AutoAwesomeMotion, stringResource(R.string.track_menu_start_mix)) { act { mono.openMix(RadioApi.trackMix(track.id)) } }
+            if (party?.isHost != false && track.playable && !track.isUnreleased) MenuItem(Icons.Rounded.Radio, stringResource(R.string.action_start_radio)) { act { mono.startRadio(listOf(track), track.title, "track") } }
+            if (track.playable && !track.isUnreleased) MenuItem(Icons.Rounded.AutoAwesomeMotion, stringResource(R.string.track_menu_start_mix)) { act { mono.openMix(RadioApi.trackMix(track.id)) } }
             if (track.albumId != null) MenuItem(Icons.Rounded.Album, stringResource(R.string.track_menu_go_to_album)) { act { mono.openAlbumOf(track) } }
-            if (track.artists.any { it.id.isNotEmpty() }) MenuItem(Icons.Rounded.Person, stringResource(R.string.track_menu_go_to_artist)) { act { mono.openArtistOf(track) } }
+            val artists = track.linkedArtists
+            artists.forEach { artist ->
+                MenuItem(Icons.Rounded.Person, artistAction(stringResource(R.string.track_menu_go_to_artist), artist, artists)) { act { mono.openArtist(artist.id) } }
+            }
             MenuItem(Icons.Rounded.Share, stringResource(R.string.action_share)) {
                 act {
                     val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
                         type = "text/plain"
-                        putExtra(android.content.Intent.EXTRA_TEXT, "${track.title} — ${track.artistLine}\nhttps://monochrome.st/track/${track.id}")
+                        putExtra(android.content.Intent.EXTRA_TEXT, "${track.title} — ${track.artistLine}\nhttps://monochrome.st/track/${android.net.Uri.encode(track.id)}")
                     }
                     context.startActivity(android.content.Intent.createChooser(send, null))
                 }
             }
+            SourceRow(track, onDismiss)
+            CoverRows(CoverTarget(CoverKind.TRACK, track.id, track.artwork), onDismiss)
             TrackMenuExtras(track, onDismiss)
         }
     }

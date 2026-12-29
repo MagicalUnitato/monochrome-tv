@@ -21,6 +21,7 @@ import st.monochrome.app.playback.PlayerConnection
 @Serializable data class CollectionRoute(val kind: String)
 @Serializable object SettingsRoute
 @Serializable object DataRoute
+@Serializable object PartyRoute
 @Serializable object LoginRoute
 @Serializable object AccountRoute
 @Serializable data class PlaylistRoute(val id: String)
@@ -34,6 +35,9 @@ import st.monochrome.app.playback.PlayerConnection
 @Serializable object AppearanceRoute
 @Serializable object PodcastsRoute
 @Serializable data class PodcastShowRoute(val id: String)
+@Serializable object UnreleasedRoute
+@Serializable data class UnreleasedArtistRoute(val sheetId: String)
+@Serializable data class UnreleasedProjectRoute(val sheetId: String, val era: String)
 
 class MonoActions(
     val resources: Resources,
@@ -60,6 +64,7 @@ class MonoActions(
     val openMix: (String) -> Unit = {},
     val navigate: (Any) -> Unit = {},
     val openData: () -> Unit = {},
+    val openParty: () -> Unit = {},
 ) {
     val library get() = container.library
     val playlists get() = container.playlists
@@ -72,10 +77,6 @@ class MonoActions(
 
     fun open(album: Album) = openAlbum(album.id)
     fun open(artist: Artist) = openArtist(artist.id)
-
-    fun openArtistOf(track: Track) {
-        track.artists.firstOrNull { it.id.isNotEmpty() }?.let { openArtist(it.id) }
-    }
 
     fun openAlbumOf(track: Track) {
         track.albumId?.let(openAlbum)

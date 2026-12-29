@@ -1,11 +1,12 @@
 import AVFoundation
 import MediaPlayer
+import MonochromeCore
 import Observation
 import QuartzCore
 import UIKit
 
-enum QueueSource: String, Sendable { case context, queue, auto }
-enum RepeatMode: Sendable { case off, all, one }
+enum QueueSource: String, Codable, Sendable { case context, queue, auto }
+enum RepeatMode: String, Codable, Sendable { case off, all, one }
 
 struct QueueItem: Identifiable, Equatable, Sendable {
     let id = UUID()
@@ -38,6 +39,7 @@ final class PlayerEngine {
     private var anchorRate: Double = 0
 
     @ObservationIgnored private let data: MonoData
+    @ObservationIgnored private var heard: (UUID, Bool)?
     @ObservationIgnored private let library: LibraryStore
     @ObservationIgnored private let downloads: DownloadStore
     @ObservationIgnored private var player = AVQueuePlayer()
@@ -47,6 +49,7 @@ final class PlayerEngine {
     @ObservationIgnored private var loaders: [UUID: CoreAssetLoader] = [:]
     @ObservationIgnored private var timeObserver: Any?
     @ObservationIgnored private var prepareTask: Task<Void, Never>?
+    @ObservationIgnored private var pending: UUID?
     @ObservationIgnored private var preloadTask: Task<Void, Never>?
     @ObservationIgnored private var autoTask: Task<Void, Never>?
     @ObservationIgnored private var autoFailedFor: String?
@@ -57,9 +60,15 @@ final class PlayerEngine {
     @ObservationIgnored private var nextSeq = 1_000_000
     @ObservationIgnored private var nowPlayingArtworkURL: String?
     @ObservationIgnored private var nowPlayingArtwork: MPMediaItemArtwork?
+    @ObservationIgnored weak var caster: DeviceConnect?
+    @ObservationIgnored private var castAdded: [QueueItem] = []
     @ObservationIgnored var connectEvent: ((Bool) -> Void)?
     @ObservationIgnored var connectRoute: ((String) -> Bool)?
+    @ObservationIgnored var partyEvent: (() -> Void)?
+    @ObservationIgnored weak var party: PartyStore?
     @ObservationIgnored var connectVolume: Double = 1 { didSet { applyVolume() } }
+    @ObservationIgnored private var saveTask: Task<Void, Never>?
+    @ObservationIgnored private var savedAt: CFTimeInterval = 0
     let audio = PlaybackAudio()
 
     init(data: MonoData, library: LibraryStore, downloads: DownloadStore) {
@@ -71,6 +80,7 @@ final class PlayerEngine {
         observe()
         setupAudio()
         RemoteCommands.install(self)
+        restoreQueue()
     }
 
     var current: QueueItem? { items.indices.contains(index) ? items[index] : nil }
@@ -100,6 +110,30 @@ final class PlayerEngine {
         return min(max(0, p), Double(max(durationMs, 1)))
     }
 
+    var following: Bool { party?.following ?? false }
+    var blocked: Bool { party?.blocked() ?? false }
+    private var speed: Double { following ? 1 : audio.settings.speed }
+
+    private func changed(_ claim: Bool) {
+        connectEvent?(claim)
+        partyEvent?()
+    }
+
+    func followChanged() {
+        audioSettingsChanged()
+        guard following, let cur = current else { return topUp() }
+        finishCrossfade()
+        autoTask?.cancel()
+        autoTask = nil
+        radioLoading = false
+        radio = nil
+        shuffle = false
+        repeatMode = .off
+        items = [cur]
+        index = 0
+        queueChanged()
+    }
+
     private func setAnchor(_ ms: Double, rate: Double) {
         anchorMs = ms
         anchorTime = CACurrentMediaTime()
@@ -112,12 +146,29 @@ final class PlayerEngine {
     }
 
     func startRadio(_ seeds: [Track], name: String) {
+        if blocked { return }
         let playable = seeds.filter(downloads.canPlay)
-        guard !playable.isEmpty else { return }
-        play(Array(playable.prefix(5)), from: name, radio: RadioState(name: name, seeds: playable))
+        guard let first = playable.first else { return }
+        let state = RadioState(name: name, seeds: playable)
+        guard !casting, let cur = current, cur.track.id == first.id, error == nil else {
+            return play(Array(playable.prefix(5)), from: name, radio: state)
+        }
+        let queued = upcoming.map(\.item).filter { $0.source == .queue }
+        let rest = playable.prefix(5).dropFirst().map { QueueItem(track: $0, source: .context, from: name, seq: seq()) }
+        items = [cur] + queued + rest
+        index = 0
+        shuffle = false
+        autoFailedFor = nil
+        autoTask?.cancel()
+        autoTask = nil
+        radioLoading = false
+        radio = state
+        if !playWhenReady { toggle() }
+        queueChanged()
     }
 
     func play(_ tracks: [Track], start: Int = 0, shuffle: Bool = false, from: String? = nil, radio: RadioState? = nil) {
+        if blocked { return }
         let playable = tracks.filter(downloads.canPlay)
         guard !playable.isEmpty else { return }
         let startId = tracks.indices.contains(start) ? tracks[start].id : nil
@@ -144,13 +195,17 @@ final class PlayerEngine {
     }
 
     func playNext(_ track: Track) {
+        if blocked { return }
         guard active else { return play([track]) }
+        if casting { return castAdd(track, next: true) }
         items.insert(QueueItem(track: track, source: .queue, from: nil, seq: seq()), at: index + 1)
         queueChanged()
     }
 
     func addToQueue(_ track: Track) {
+        if blocked { return }
         guard active else { return play([track]) }
+        if casting { return castAdd(track, next: false) }
         var at = index + 1
         while at < items.count, items[at].source == .queue { at += 1 }
         items.insert(QueueItem(track: track, source: .queue, from: nil, seq: seq()), at: at)
@@ -158,6 +213,8 @@ final class PlayerEngine {
     }
 
     func clearQueue() {
+        if blocked { return }
+        if casting { return castDrop { $0.source == .queue } }
         let cur = current?.id
         items = items.enumerated().filter { $0.offset <= index || $0.element.source != .queue }.map(\.element)
         index = items.firstIndex { $0.id == cur } ?? 0
@@ -168,6 +225,7 @@ final class PlayerEngine {
         library.setAutoplay(on)
         autoFailedFor = nil
         if !on, radio == nil {
+            if casting { return castDrop { $0.source == .auto } }
             let cur = current?.id
             items = items.enumerated().filter { $0.offset <= index || $0.element.source != .auto }.map(\.element)
             index = items.firstIndex { $0.id == cur } ?? 0
@@ -180,6 +238,11 @@ final class PlayerEngine {
     func toggle() {
         if connectRoute?("toggle") == true { return }
         guard active else { return }
+        if following {
+            if playWhenReady { return pause() }
+            if party?.waiting() == true { return }
+            return error == nil ? resume() : startCurrent(at: positionMs(), play: true)
+        }
         if error != nil {
             error = nil
             startCurrent(at: positionMs(), play: true)
@@ -193,44 +256,56 @@ final class PlayerEngine {
 
     func resume() {
         guard active else { return }
+        if let caster, casting { return caster.castCommand("play") }
         ended = false
         playWhenReady = true
         Audio.activate()
-        if player.currentItem == nil { startCurrent(at: positionMs(), play: true) } else { player.play() }
+        if player.currentItem != nil {
+            player.play()
+        } else if pending != nil {
+            buffering = true
+        } else {
+            startCurrent(at: positionMs(), play: true)
+        }
         updateNowPlaying()
-        connectEvent?(true)
+        changed(true)
     }
 
     func pause() {
+        if let caster, casting { return caster.castCommand("pause") }
         finishCrossfade()
         playWhenReady = false
         player.pause()
         setAnchor(positionMs(), rate: 0)
         updateNowPlaying()
-        connectEvent?(false)
+        changed(false)
     }
 
     func next() {
+        if blocked { return }
         if connectRoute?("next") == true { return }
         guard let n = nextIndex else { return }
         jump(to: n)
     }
 
     func previous() {
+        if blocked { return }
         if connectRoute?("previous") == true { return }
         if positionMs() > 3000 || previousIndex == nil { seek(to: 0) } else { jump(to: previousIndex!) }
     }
 
-    func skipNextItem() { if let n = nextIndex { jump(to: n) } }
-    func skipPreviousItem() { if let p = previousIndex { jump(to: p) } }
+    func skipNextItem() { if !blocked, let n = nextIndex { jump(to: n) } }
+    func skipPreviousItem() { if !blocked, let p = previousIndex { jump(to: p) } }
 
     func skipTo(_ i: Int) {
+        if blocked { return }
         guard items.indices.contains(i) else { return }
         playWhenReady = true
         jump(to: i)
     }
 
     private func jump(to i: Int) {
+        if let caster, casting { return caster.castCommand("jump", Double(i)) }
         index = i
         ended = false
         startCurrent(at: 0, play: playWhenReady)
@@ -238,16 +313,25 @@ final class PlayerEngine {
     }
 
     func seek(to ms: Double) {
-        guard active else { return }
+        guard active, !blocked else { return }
         let target = min(max(0, ms), Double(durationMs))
+        if let caster, casting {
+            setAnchor(target, rate: anchorRate)
+            return caster.castCommand("seek", target / 1000)
+        }
         finishCrossfade()
         setAnchor(target, rate: anchorRate)
         ended = false
+        if let item = current, let info = stream, Self.needsCut(info),
+           player.currentItem.map({ target > 0 || offset(of: $0) > 0 }) ?? (pending != nil) {
+            reload(item, info, at: target)
+            return
+        }
         player.seek(to: CMTime(seconds: target / 1000, preferredTimescale: 1000), toleranceBefore: .zero, toleranceAfter: .zero) { [weak self] _ in
             Task { @MainActor in self?.syncTime() }
         }
         updateNowPlaying()
-        connectEvent?(false)
+        changed(false)
     }
 
     func load(_ tracks: [Track], at i: Int, ms: Double, play: Bool, shuffle: Bool, repeat r: RepeatMode) {
@@ -266,23 +350,30 @@ final class PlayerEngine {
     }
 
     func remove(_ i: Int) {
+        if blocked { return }
         guard items.indices.contains(i), i != index else { return }
         let cur = current?.id
         items.remove(at: i)
         index = items.firstIndex { $0.id == cur } ?? 0
+        if let caster, casting { return caster.castCommand("remove", Double(i)) }
         queueChanged()
     }
 
     func move(from: Int, to: Int) {
+        if blocked { return }
         guard items.indices.contains(from), from != index else { return }
         let cur = current?.id
         let item = items.remove(at: from)
-        items.insert(item, at: min(max(index + 1, to), items.count))
+        let at = min(max(index + 1, to), items.count)
+        items.insert(item, at: at)
         index = items.firstIndex { $0.id == cur } ?? 0
+        if let caster, casting { return caster.moveItem(from: from, to: at) }
         queueChanged()
     }
 
     func toggleShuffle() {
+        if blocked { return }
+        if let caster, casting { return caster.castCommand("shuffle") }
         shuffle.toggle()
         guard let cur = current else { return }
         let before = Array(items[..<index])
@@ -304,6 +395,8 @@ final class PlayerEngine {
     }
 
     func cycleRepeat() {
+        if blocked { return }
+        if let caster, casting { return caster.castCommand("repeat") }
         repeatMode = switch repeatMode {
         case .off: .all
         case .all: .one
@@ -320,13 +413,31 @@ final class PlayerEngine {
         startCurrent(at: positionMs(), play: playWhenReady)
     }
 
+    func setSource(_ track: Track, _ choice: SourceChoice) {
+        data.setSourceChoice(choice, for: track)
+        streams = streams.filter { !$0.key.hasPrefix(track.id + "|") }
+        retries[track.id] = nil
+        reported.remove(track.id)
+        guard active, data.localFile(trackId: track.id) == nil else { return }
+        if currentTrack?.id == track.id {
+            startCurrent(at: positionMs(), play: playWhenReady)
+        } else {
+            preloadNext()
+        }
+    }
+
+    private func streamKey(_ id: String) -> String { "\(id)|\(library.state.quality.rawValue)|\(data.sourceChoice(trackId: id).rawValue)" }
+
     private func queueChanged() {
+        scheduleSave()
         preloadNext()
         topUp()
     }
 
     private func startCurrent(at ms: Double, play: Bool) {
+        pending = nil
         guard let item = current else { return stop() }
+        if casting { return castCurrent(item, at: ms, play: play) }
         finishCrossfade()
         prepareTask?.cancel()
         preloadTask?.cancel()
@@ -346,21 +457,13 @@ final class PlayerEngine {
         library.recordPlay(item.track)
         updateNowPlaying()
         if play { Audio.activate() }
-        connectEvent?(play)
+        changed(play)
         prepareTask = Task { [weak self] in
             guard let self else { return }
             do {
                 let info = try await self.resolve(item.track)
                 guard !Task.isCancelled, self.current?.id == item.id else { return }
-                let avItem = self.makeItem(info, for: item)
-                self.player.insert(avItem, after: nil)
-                self.stream = info
-                self.refreshGain()
-                if ms > 500 {
-                    await avItem.seek(to: CMTime(seconds: ms / 1000, preferredTimescale: 1000), toleranceBefore: .zero, toleranceAfter: .zero)
-                }
-                if self.playWhenReady { self.player.play() }
-                self.preloadNext()
+                try await self.insert(info, for: item, at: ms > 500 ? ms : 0)
                 guard !info.isLocal else { return }
                 let probe = await self.data.probe(info, trackId: item.track.id)
                 if self.current?.id == item.id { self.probe = probe }
@@ -372,6 +475,53 @@ final class PlayerEngine {
         }
     }
 
+    private static func needsCut(_ info: StreamInfo) -> Bool {
+        !info.isLocal && info.format.localizedCaseInsensitiveContains("flac")
+    }
+
+    private func offset(of av: AVPlayerItem?) -> Double {
+        ((av?.asset as? AVURLAsset)?.resourceLoader.delegate as? CoreAssetLoader)?.base ?? 0
+    }
+
+    private func clock() -> Double {
+        player.currentTime().seconds + offset(of: player.currentItem)
+    }
+
+    private func insert(_ info: StreamInfo, for item: QueueItem, at ms: Double) async throws {
+        let token = pending ?? UUID()
+        pending = token
+        defer { if pending == token { pending = nil } }
+        stream = info
+        let cut = ms > 0 && Self.needsCut(info) ? try? await FlacCut.find(info.url, at: ms / 1000) : nil
+        try Task.checkCancellation()
+        guard current?.id == item.id else { return }
+        let av = makeItem(info, for: item, cut: cut)
+        player.insert(av, after: nil)
+        refreshGain()
+        if ms > 0, cut == nil {
+            await av.seek(to: CMTime(seconds: ms / 1000, preferredTimescale: 1000), toleranceBefore: .zero, toleranceAfter: .zero)
+            try Task.checkCancellation()
+        }
+        if playWhenReady { player.play() }
+        preloadNext()
+    }
+
+    private func reload(_ item: QueueItem, _ info: StreamInfo, at ms: Double) {
+        prepareTask?.cancel()
+        preloadTask?.cancel()
+        player.removeAllItems()
+        loaded.removeAll()
+        itemObservations.removeAll()
+        loaders.removeAll()
+        pending = UUID()
+        bufferedMs = 0
+        buffering = playWhenReady
+        setAnchor(ms, rate: 0)
+        updateNowPlaying()
+        changed(false)
+        prepareTask = Task { [weak self] in try? await self?.insert(info, for: item, at: ms) }
+    }
+
     private func stop() {
         finishCrossfade()
         player.removeAllItems()
@@ -379,6 +529,7 @@ final class PlayerEngine {
         isPlaying = false
         buffering = false
         MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
+        countPlay()
     }
 
     private func resolve(_ track: Track) async throws -> StreamInfo {
@@ -387,21 +538,21 @@ final class PlayerEngine {
         }
         if downloads.offline { throw MonoError.offline }
         let q = library.state.quality
-        let key = "\(track.id)|\(q.rawValue)"
+        let key = streamKey(track.id)
         if let s = streams[key] { return s }
         let info = try await data.resolveStream(trackId: track.id, quality: q)
         streams[key] = info
         return info
     }
 
-    private func makeItem(_ info: StreamInfo, for item: QueueItem) -> AVPlayerItem {
+    private func makeItem(_ info: StreamInfo, for item: QueueItem, cut: FlacCut? = nil) -> AVPlayerItem {
         let asset: AVURLAsset
-        if Net.fallback, let loader = CoreAssetLoader(source: info.url) {
+        if cut != nil || Net.fallback, let loader = CoreAssetLoader(source: info.url, cut: cut) {
             asset = AVURLAsset(url: loader.assetURL)
             asset.resourceLoader.setDelegate(loader, queue: loader.queue)
             loaders[item.id] = loader
         } else {
-            asset = AVURLAsset(url: info.url)
+            asset = AVURLAsset(url: info.url, options: info.isLocal ? [AVURLAssetPreferPreciseDurationAndTimingKey: true] : nil)
         }
         let av = AVPlayerItem(asset: asset)
         av.preferredForwardBufferDuration = 30
@@ -423,7 +574,7 @@ final class PlayerEngine {
                 let end = obj.loadedTimeRanges.last.map { CMTimeRangeGetEnd($0.timeRangeValue).seconds } ?? 0
                 Task { @MainActor in
                     guard let self, self.current?.id == id else { return }
-                    self.bufferedMs = Int64(end * 1000)
+                    self.bufferedMs = Int64((end + (cut?.seconds ?? 0)) * 1000)
                 }
             },
         ]
@@ -452,7 +603,7 @@ final class PlayerEngine {
             return
         }
         if current?.id == id {
-            if duration.isFinite, duration > 0 { durationMs = Int64(duration * 1000) }
+            if duration.isFinite, duration > 0 { durationMs = Int64((duration + offset(of: loaded[id])) * 1000) }
             retries[item.track.id] = nil
             if reported.insert(item.track.id).inserted {
                 let tid = item.track.id
@@ -533,8 +684,7 @@ final class PlayerEngine {
         observations.append(player.observe(\.timeControlStatus, options: [.new]) { [weak self] p, _ in
             let status = p.timeControlStatus
             let rate = Double(p.rate)
-            let secs = p.currentTime().seconds
-            Task { @MainActor in self?.statusChanged(status, rate: rate, seconds: secs) }
+            Task { @MainActor in self?.statusChanged(status, rate: rate) }
         })
         observations.append(player.observe(\.currentItem, options: [.new]) { [weak self] p, _ in
             let item = p.currentItem.map(ObjectIdentifier.init)
@@ -544,6 +694,7 @@ final class PlayerEngine {
             MainActor.assumeIsolated {
                 self?.syncTime()
                 self?.crossfadeTick()
+                self?.saveTick()
             }
         }
     }
@@ -566,29 +717,37 @@ final class PlayerEngine {
             let opts = (note.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt).map(AVAudioSession.InterruptionOptions.init)
             MainActor.assumeIsolated {
                 guard let self else { return }
-                if type == .began, self.playWhenReady { self.pause(); self.resumeAfterInterruption = true }
+                if type == .began, self.playWhenReady, !self.casting { self.pause(); self.resumeAfterInterruption = true }
                 if type == .ended, opts?.contains(.shouldResume) == true, self.resumeAfterInterruption { self.resume() }
                 if type == .ended { self.resumeAfterInterruption = false }
             }
         }
         nc.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] note in
             let reason = (note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt).flatMap(AVAudioSession.RouteChangeReason.init)
-            MainActor.assumeIsolated { if reason == .oldDeviceUnavailable { self?.pause() } }
+            MainActor.assumeIsolated { if reason == .oldDeviceUnavailable, self?.casting == false { self?.pause() } }
         }
     }
 
     @ObservationIgnored private var resumeAfterInterruption = false
 
-    private func statusChanged(_ status: AVPlayer.TimeControlStatus, rate: Double, seconds: Double) {
+    private func statusChanged(_ status: AVPlayer.TimeControlStatus, rate: Double) {
+        guard !casting else { return }
         isPlaying = status == .playing
         buffering = playWhenReady && (status == .waitingToPlayAtSpecifiedRate || player.currentItem == nil) && error == nil
-        if seconds.isFinite, player.currentItem != nil { setAnchor(seconds * 1000, rate: status == .playing ? rate : 0) }
+        if let item = player.currentItem {
+            let seconds = clock()
+            if item.status != .readyToPlay {
+                setAnchor(positionMs(), rate: 0)
+            } else if seconds.isFinite {
+                setAnchor(seconds * 1000, rate: status == .playing ? rate : 0)
+            }
+        }
         updateNowPlaying()
     }
 
     private func syncTime() {
-        guard player.currentItem != nil else { return }
-        let secs = player.currentTime().seconds
+        guard player.currentItem?.status == .readyToPlay else { return }
+        let secs = clock()
         guard secs.isFinite else { return }
         setAnchor(secs * 1000, rate: player.timeControlStatus == .playing ? Double(player.rate) : 0)
     }
@@ -597,9 +756,10 @@ final class PlayerEngine {
         guard let id, let uid = loaded.first(where: { ObjectIdentifier($0.value) == id })?.key,
               uid != current?.id, let i = items.firstIndex(where: { $0.id == uid })
         else { return }
+        data.playbackEnded()
         index = i
         let item = items[i]
-        stream = itemStreams[uid] ?? streams["\(item.track.id)|\(library.state.quality.rawValue)"]
+        stream = itemStreams[uid] ?? streams[streamKey(item.track.id)]
         probe = nil
         durationMs = item.track.durationMs
         bufferedMs = 0
@@ -609,7 +769,7 @@ final class PlayerEngine {
         library.recordPlay(item.track)
         refreshGain()
         updateNowPlaying()
-        connectEvent?(false)
+        changed(false)
         if let info = stream, !info.isLocal {
             Task {
                 let p = await data.probe(info, trackId: item.track.id)
@@ -622,8 +782,12 @@ final class PlayerEngine {
 
     private func itemEnded(_ id: ObjectIdentifier?) {
         guard let id, let cur = current, let av = loaded[cur.id], ObjectIdentifier(av) == id else { return }
+        data.playbackEnded()
         if consumeSleepAtEnd() { return }
         if repeatMode == .one {
+            heard = nil
+            countPlay()
+            if offset(of: av) > 0 { return seek(to: 0) }
             av.seek(to: .zero, completionHandler: nil)
             player.play()
             return
@@ -639,6 +803,7 @@ final class PlayerEngine {
             player.pause()
             setAnchor(Double(durationMs), rate: 0)
             updateNowPlaying()
+            partyEvent?()
         }
     }
 
@@ -650,6 +815,7 @@ final class PlayerEngine {
     private func remaining() -> Int { min(5, max(0, items.count - index - 1)) }
 
     func topUp() {
+        guard !casting, !following else { return }
         if let radio { return radioTopUp(radio) }
         guard library.state.autoplay, !downloads.offline, !items.isEmpty, repeatMode == .off, autoTask == nil, remaining() <= 4,
               let cur = current?.track, autoFailedFor != cur.id
@@ -682,31 +848,79 @@ final class PlayerEngine {
         }
     }
 
+    private func countPlay() {
+        guard let cur = current else {
+            if heard != nil { data.playback(nil, session: "", playing: false) }
+            heard = nil
+            return
+        }
+        if let heard, heard.0 == cur.id, heard.1 == isPlaying { return }
+        heard = (cur.id, isPlaying)
+        data.playback(cur.track, session: cur.id.uuidString, playing: isPlaying)
+    }
+
+    private func restoreQueue() {
+        guard let saved = SavedQueue.load() else { return }
+        items = saved.items.map { QueueItem(track: $0.track, source: $0.source, from: $0.from, seq: $0.seq) }
+        index = saved.index
+        shuffle = saved.shuffle
+        repeatMode = saved.repeatMode
+        durationMs = items[index].track.durationMs
+        nextSeq = max(nextSeq, items.map(\.seq).max() ?? 0)
+        setAnchor(saved.positionMs, rate: 0)
+    }
+
+    private func scheduleSave() {
+        guard saveTask == nil else { return }
+        saveTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(1))
+            self?.saveQueue()
+        }
+    }
+
+    private func saveTick() {
+        if isPlaying, CACurrentMediaTime() - savedAt > 10 { saveQueue() }
+    }
+
+    func saveQueue() {
+        saveTask?.cancel()
+        saveTask = nil
+        guard !casting, active else { return }
+        savedAt = CACurrentMediaTime()
+        SavedQueue(items: items, index: index, positionMs: ended ? 0 : positionMs(), shuffle: shuffle, repeatMode: repeatMode).save()
+    }
+
     func updateNowPlaying() {
-        ScrobbleHook.shared.update(current, playing: isPlaying)
+        scheduleSave()
+        if !casting {
+            countPlay()
+            ScrobbleHook.shared.update(current, playing: isPlaying)
+        }
         guard let t = currentTrack else {
             MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
             return
         }
+        let cover = t.cover
         var info: [String: Any] = [
             MPMediaItemPropertyTitle: t.title,
             MPMediaItemPropertyArtist: t.artistLine,
             MPMediaItemPropertyPlaybackDuration: Double(durationMs) / 1000,
             MPNowPlayingInfoPropertyElapsedPlaybackTime: positionMs() / 1000,
-            MPNowPlayingInfoPropertyPlaybackRate: isPlaying ? audio.settings.speed : 0.0,
+            MPNowPlayingInfoPropertyPlaybackRate: isPlaying ? speed : 0.0,
             MPNowPlayingInfoPropertyDefaultPlaybackRate: 1.0,
             MPNowPlayingInfoPropertyMediaType: MPNowPlayingInfoMediaType.audio.rawValue,
+            MPMediaItemPropertyIsExplicit: t.explicit,
         ]
         if let a = t.albumTitle { info[MPMediaItemPropertyAlbumTitle] = a }
-        if t.artwork == nowPlayingArtworkURL, let art = nowPlayingArtwork { info[MPMediaItemPropertyArtwork] = art }
+        if cover == nowPlayingArtworkURL, let art = nowPlayingArtwork { info[MPMediaItemPropertyArtwork] = art }
         MPNowPlayingInfoCenter.default().nowPlayingInfo = info
         MPNowPlayingInfoCenter.default().playbackState = playWhenReady ? .playing : .paused
         RemoteCommands.refresh(self)
-        if let url = t.artwork, url != nowPlayingArtworkURL {
+        if let url = cover, url != nowPlayingArtworkURL {
             nowPlayingArtworkURL = url
             nowPlayingArtwork = nil
             Task {
-                guard let img = await ImagePipeline.shared.image(url, pixels: 640), self.currentTrack?.artwork == url else { return }
+                guard let img = await ImagePipeline.shared.image(url, pixels: 640), self.currentTrack?.cover == url else { return }
                 self.nowPlayingArtwork = .make(img)
                 self.updateNowPlaying()
             }
@@ -721,10 +935,107 @@ extension PlayerEngine {
     }
 
     func clearAll() {
-        guard let cur = current else { return }
+        guard !blocked, let cur = current else { return }
+        if casting { return castDrop { _ in true } }
         items = [cur]
         index = 0
         queueChanged()
+    }
+
+    var casting: Bool { caster?.casting != nil }
+
+    func enterCast() {
+        finishCrossfade()
+        prepareTask?.cancel()
+        preloadTask?.cancel()
+        autoTask?.cancel()
+        autoTask = nil
+        radioLoading = false
+        pending = nil
+        resumeAfterInterruption = false
+        player.pause()
+        player.removeAllItems()
+        loaded.removeAll()
+        itemObservations.removeAll()
+        loaders.removeAll()
+        stream = nil
+        probe = nil
+        bufferedMs = 0
+        error = nil
+        ended = false
+        if heard != nil { data.playback(nil, session: "", playing: false) }
+        heard = nil
+    }
+
+    func mirror(_ s: CastStatus) {
+        let p = s.playback
+        let waiting = s.connecting || s.buffering
+        adopt(p.queue.isEmpty ? p.track.map { [$0] } ?? [] : p.queue)
+        index = min(Int(p.index), max(0, items.count - 1))
+        shuffle = p.shuffle
+        repeatMode = switch p.repeat {
+        case 1: .all
+        case 2: .one
+        default: .off
+        }
+        durationMs = p.duration > 0 ? Int64(p.duration * 1000) : currentTrack?.durationMs ?? 0
+        playWhenReady = p.playing
+        isPlaying = p.playing && !waiting
+        buffering = p.playing && waiting
+        let elapsed = isPlaying ? max(0, Date.now.timeIntervalSince1970 * 1000 - Double(s.atMs)) : 0
+        setAnchor(p.position * 1000 + elapsed, rate: isPlaying ? 1 : 0)
+        updateNowPlaying()
+    }
+
+    func leaveCast(at ms: Double, play: Bool) {
+        castAdded.removeAll()
+        playWhenReady = false
+        isPlaying = false
+        buffering = false
+        setAnchor(ms, rate: 0)
+        ended = durationMs > 0 && ms >= Double(durationMs) - 500
+        if play {
+            if ended { setAnchor(0, rate: 0) }
+            resume()
+        } else {
+            updateNowPlaying()
+        }
+    }
+
+    private func adopt(_ queue: [MonochromeCore.Track]) {
+        guard !queue.elementsEqual(items, by: { $0.id == $1.track.id }) else { return }
+        var pool = Dictionary(grouping: items + castAdded, by: \.track.id)
+        let kept: [QueueItem?] = queue.map { t in
+            guard let first = pool[t.id]?.first else { return nil }
+            pool[t.id]?.removeFirst()
+            return first
+        }
+        let last = kept.lastIndex { $0 != nil } ?? queue.count
+        items = zip(queue, kept).enumerated().map { i, pair in
+            pair.1 ?? QueueItem(track: Track(pair.0), source: i > last ? .auto : .context, from: i > last ? "Autoplay" : nil, seq: seq())
+        }
+        let ids = Set(items.map(\.id))
+        castAdded.removeAll { ids.contains($0.id) }
+    }
+
+    private func castAdd(_ track: Track, next: Bool) {
+        castAdded.append(QueueItem(track: track, source: .queue, from: nil, seq: seq()))
+        caster?.enqueue(track, next: next)
+    }
+
+    private func castDrop(_ match: (QueueItem) -> Bool) {
+        for (i, item) in upcoming.reversed() where match(item) { remove(i) }
+    }
+
+    private func castCurrent(_ item: QueueItem, at ms: Double, play: Bool) {
+        durationMs = item.track.durationMs
+        playWhenReady = play
+        isPlaying = false
+        buffering = play
+        setAnchor(ms, rate: 0)
+        library.recordPlay(item.track)
+        updateNowPlaying()
+        caster?.loadCast()
     }
 
     private func setupAudio() {
@@ -737,13 +1048,13 @@ extension PlayerEngine {
     private func configure(_ p: AVQueuePlayer) {
         p.automaticallyWaitsToMinimizeStalling = true
         p.actionAtItemEnd = audio.sleep.atTrackEnd ? .pause : .advance
-        p.defaultRate = Float(audio.settings.speed)
+        p.defaultRate = Float(speed)
     }
 
     private func audioSettingsChanged() {
         let s = audio.settings
-        player.defaultRate = Float(s.speed)
-        if player.rate != 0 { player.rate = Float(s.speed) }
+        player.defaultRate = Float(speed)
+        if player.rate != 0 { player.rate = Float(speed) }
         loaded.values.forEach { $0.audioTimePitchAlgorithm = s.pitchAlgorithm }
         if !s.crossfade { finishCrossfade() }
         refreshGain()
@@ -774,6 +1085,7 @@ extension PlayerEngine {
             player.pause()
             setAnchor(Double(durationMs), rate: 0)
             updateNowPlaying()
+            partyEvent?()
         }
         return true
     }

@@ -42,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -177,7 +178,7 @@ private fun MixContent(id: String, page: MixPage, contentPadding: PaddingValues)
     }
 
     CompositionLocalProvider(LocalAccent provides accent) {
-        DetailScaffold(title, listState, accent, threshold = 700) {
+        DetailScaffold(title, listState, threshold = 700) {
             TrackListLayout(listState, contentPadding, header = {
                 Box(Modifier.fillMaxWidth()) {
                     HeaderBackdrop(mix.cover, accent, Color.Black)

@@ -1,5 +1,22 @@
 package st.monochrome.app.ui.playlist
 
+import st.monochrome.app.ui.components.Quiet
+import st.monochrome.app.ui.components.GlassItem
+import st.monochrome.app.ui.components.GlassMenu
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Group
+import androidx.compose.material.icons.rounded.GroupAdd
+import androidx.compose.material.icons.rounded.LinkOff
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
+import java.text.NumberFormat
+import st.monochrome.core.smartSupported
+import st.monochrome.app.data.ImportEntry
+import st.monochrome.app.data.cover
+import st.monochrome.app.data.serviceName
 import st.monochrome.app.ui.components.DetailActions
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.ui.res.pluralStringResource
@@ -93,7 +110,7 @@ import st.monochrome.app.ui.theme.LocalAccent
 import st.monochrome.app.ui.theme.Mono
 import st.monochrome.app.ui.theme.rememberAccent
 
-private enum class Ask { None, Edit, Delete, Share, Login }
+private enum class Ask { None, Edit, Rules, Delete, Share, Login, People }
 
 @Composable
 fun PlaylistScreen(id: String, contentPadding: PaddingValues) {
@@ -168,8 +185,40 @@ internal fun PlaylistContent(playlist: UserPlaylist, editable: Boolean, pinned: 
     var dragging by remember { mutableStateOf<String?>(null) }
     var dragOffset by remember { mutableFloatStateOf(0f) }
     val tv = LocalTv.current
-    val tools = rememberPlaylistTools(playlist, editable)
+    val smart = playlist.smart
+    val manual = editable && smart == null
+    val shared = playlist.shared
+    val mine = shared == null || shared.owner
+    val scope = rememberCoroutineScope()
+    val tools = rememberPlaylistTools(playlist, manual)
     val export = rememberPlaylistExport(playlist)
+    val link = playlist.link?.takeIf { manual && shared == null }
+    var checking by remember(playlist.id) { mutableStateOf(false) }
+    var missing by remember(playlist.id) { mutableStateOf<List<ImportEntry>>(emptyList()) }
+
+    fun check(asked: Boolean) {
+        if (checking) return
+        checking = asked
+        mono.container.scope.launch {
+            try {
+                val r = mono.container.playlistIO.checkLink(playlist.id, asked)
+                val added = r.added.toInt()
+                if (added > 0) mono.toast(mono.str(R.string.playlist_link_added, NumberFormat.getInstance().format(added)))
+                else if (asked && r.missing.isEmpty()) mono.toast(mono.str(R.string.playlist_link_up_to_date))
+                if (asked) missing = r.missing
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                if (asked) mono.toast(e.message?.let(mono::core) ?: mono.str(R.string.playlist_link_failed))
+            } finally {
+                if (asked) checking = false
+            }
+        }
+    }
+
+    LaunchedEffect(playlist.id, link?.url) { if (link != null) check(false) }
+
+    LaunchedEffect(playlist.id, editable, smart != null) { if (editable && smart != null) mono.playlists.refreshSmart(playlist.id) }
 
     LaunchedEffect(playlist.tracks) {
         if (dragging == null) {
@@ -188,7 +237,7 @@ internal fun PlaylistContent(playlist: UserPlaylist, editable: Boolean, pinned: 
         context.startActivity(Intent.createChooser(send, null))
     }
 
-    DetailScaffold(playlist.name, listState, tint, threshold = 520) {
+    DetailScaffold(playlist.name, listState, threshold = 520, tvTint = tint) {
         TrackListLayout(listState, contentPadding, header = {
             Column(
                 Modifier.fillMaxWidth()
@@ -223,7 +272,7 @@ internal fun PlaylistContent(playlist: UserPlaylist, editable: Boolean, pinned: 
                 Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (editable) {
                         Icon(
-                            if (playlist.isPublic) Icons.Rounded.Public else Icons.Rounded.Lock,
+                            if (shared != null) Icons.Rounded.Group else if (playlist.isPublic) Icons.Rounded.Public else Icons.Rounded.Lock,
                             null,
                             tint = Mono.Muted,
                             modifier = Modifier.size(14.dp),
@@ -232,9 +281,14 @@ internal fun PlaylistContent(playlist: UserPlaylist, editable: Boolean, pinned: 
                     }
                     Text(
                         buildList {
-                            if (editable) add(if (playlist.isPublic) stringResource(R.string.playlist_public) else stringResource(R.string.playlist_private))
+                            if (shared != null) {
+                                add(stringResource(R.string.collab_label))
+                                add(pluralStringResource(R.plurals.collab_people, shared.members.size, shared.members.size))
+                            }
+                            if (editable && (shared == null || playlist.isPublic)) add(if (playlist.isPublic) stringResource(R.string.playlist_public) else stringResource(R.string.playlist_private))
                             add(pluralStringResource(R.plurals.common_song_count, tracks.size, tracks.size))
                             if (playlist.durationMs > 0) add(formatLongDuration(playlist.durationMs))
+                            if (link != null) add(stringResource(R.string.playlist_link_from, link.serviceName))
                         }.joinToString(" · "),
                         style = MaterialTheme.typography.bodyMedium,
                         color = Mono.Muted,
@@ -260,33 +314,56 @@ internal fun PlaylistContent(playlist: UserPlaylist, editable: Boolean, pinned: 
                     IconButton(onClick = {
                         ask = when {
                             account == null -> Ask.Login
-                            !playlist.isPublic -> Ask.Share
+                            !playlist.isPublic -> if (shared == null) Ask.Share else Ask.People
                             else -> Ask.None.also { share() }
                         }
                     }) { Icon(Icons.Rounded.Share, stringResource(R.string.action_share), tint = Mono.Muted) }
+                    if (link != null && !reorder) IconButton(onClick = { check(true) }, enabled = !checking) {
+                        if (checking) CircularProgressIndicator(Modifier.size(18.dp), color = Mono.Muted, strokeWidth = 2.dp)
+                        else Icon(Icons.Rounded.Refresh, stringResource(R.string.playlist_link_check), tint = Mono.Muted)
+                    }
                     if (!reorder) Box {
                         var more by remember { mutableStateOf(false) }
-                        IconButton(onClick = { more = true }) { Icon(Icons.Rounded.MoreVert, stringResource(R.string.action_more), tint = Mono.Muted) }
-                        DropdownMenu(more, onDismissRequest = { more = false }, containerColor = Mono.Raised) {
-                            DropdownMenuItem(
+                        Quiet { IconButton(onClick = { more = true }) { Icon(Icons.Rounded.MoreVert, stringResource(R.string.action_more), tint = Mono.Muted) } }
+                        GlassMenu(more, onDismissRequest = { more = false }) {
+                            if (manual) GlassItem(
+                                text = { Text(stringResource(if (shared == null) R.string.collab_action else if (mine) R.string.collab_people_and_link else R.string.collab_people_only)) },
+                                leadingIcon = { Icon(Icons.Rounded.GroupAdd, null) },
+                                onClick = { more = false; ask = Ask.People },
+                            )
+                            if (mine) GlassItem(
                                 text = { Text(stringResource(R.string.playlist_edit_details)) },
-                                leadingIcon = { Icon(Icons.Rounded.Edit, null, tint = Mono.Muted) },
+                                leadingIcon = { Icon(Icons.Rounded.Edit, null) },
                                 onClick = { more = false; ask = Ask.Edit },
                             )
-                            if (tracks.isNotEmpty()) DropdownMenuItem(
+                            if (smart != null && smartSupported(smart)) GlassItem(
+                                text = { Text(stringResource(R.string.smart_edit_rules)) },
+                                leadingIcon = { Icon(Icons.Rounded.AutoAwesome, null) },
+                                onClick = { more = false; ask = Ask.Rules },
+                            )
+                            if (tracks.isNotEmpty()) GlassItem(
                                 text = { Text(stringResource(R.string.action_start_radio)) },
-                                leadingIcon = { Icon(Icons.Rounded.Radio, null, tint = Mono.Muted) },
+                                leadingIcon = { Icon(Icons.Rounded.Radio, null) },
                                 onClick = { more = false; mono.startRadio(tracks, playlist.name, "playlist") },
                             )
-                            if (tracks.size > 1) DropdownMenuItem(
+                            if (manual && tracks.size > 1) GlassItem(
                                 text = { Text(stringResource(R.string.playlist_reorder)) },
-                                leadingIcon = { Icon(Icons.Rounded.SwapVert, null, tint = Mono.Muted) },
+                                leadingIcon = { Icon(Icons.Rounded.SwapVert, null) },
                                 onClick = { more = false; reorder = true },
                             )
+                            if (link != null) GlassItem(
+                                text = { Text(stringResource(R.string.playlist_link_stop)) },
+                                leadingIcon = { Icon(Icons.Rounded.LinkOff, null) },
+                                onClick = {
+                                    more = false
+                                    mono.container.playlistIO.stopLink(playlist.id)
+                                    mono.toast(mono.str(R.string.playlist_link_stopped))
+                                },
+                            )
                             if (tracks.isNotEmpty()) PlaylistExportItems { more = false; export(it) }
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.playlist_delete)) },
-                                leadingIcon = { Icon(Icons.Rounded.Delete, null, tint = Mono.Muted) },
+                            GlassItem(
+                                text = { Text(stringResource(if (mine) R.string.playlist_delete else R.string.collab_leave)) },
+                                leadingIcon = { Icon(Icons.Rounded.Delete, null) },
                                 onClick = { more = false; ask = Ask.Delete },
                             )
                         }
@@ -316,12 +393,12 @@ internal fun PlaylistContent(playlist: UserPlaylist, editable: Boolean, pinned: 
         }) {
             if (tracks.isEmpty()) item(key = "empty") {
                 MessageState(
-                    stringResource(R.string.playlist_empty_title),
-                    if (editable) stringResource(R.string.playlist_empty_body) else null,
+                    stringResource(if (editable && !manual) R.string.smart_empty_title else R.string.playlist_empty_title),
+                    if (manual) stringResource(R.string.playlist_empty_body) else if (editable) stringResource(R.string.smart_empty_body) else null,
                     icon = Icons.AutoMirrored.Rounded.QueueMusic,
                 )
             }
-            if (reorder && editable) {
+            if (reorder && manual) {
                 itemsIndexed(order, key = { _, r -> r.key }) { index, r ->
                     val isDragging = dragging == r.key
                     EditRow(
@@ -351,31 +428,40 @@ internal fun PlaylistContent(playlist: UserPlaylist, editable: Boolean, pinned: 
                             )
                         },
                         onRemove = {
-                            order.removeAll { it.key == r.key }
-                            commit()
+                            mono.playlists.removeTrack(playlist.id, r.item.track.id, rows.indexOfFirst { it.key == r.key })
                         },
                     )
                 }
             } else {
-                playlistTrackItems(tools, playlist, editable, mono)
+                playlistTrackItems(tools, playlist, manual, mono)
             }
             item(key = "end") { Spacer(Modifier.height(16.dp)) }
         }
     }
+
+    if (missing.isNotEmpty()) MissingSongsDialog(playlist.name, missing) { missing = emptyList() }
 
     when (ask) {
         Ask.Edit -> PlaylistEditorDialog(playlist, onDismiss = { ask = Ask.None }) { name, description, cover, isPublic ->
             mono.playlists.update(playlist.id, name, description, cover, isPublic)
             ask = Ask.None
         }
+        Ask.Rules -> SmartPlaylistDialog(playlist, onDismiss = { ask = Ask.None }) { name, rules ->
+            ask = Ask.None
+            scope.launch { mono.playlists.editSmart(playlist.id, name, rules) }
+        }
         Ask.Delete -> ConfirmDialog(
-            stringResource(R.string.playlist_delete_title),
-            stringResource(R.string.playlist_delete_body, playlist.name),
-            stringResource(R.string.action_delete),
+            stringResource(if (mine) R.string.playlist_delete_title else R.string.collab_leave_title),
+            when {
+                shared == null -> stringResource(R.string.playlist_delete_body, playlist.name)
+                mine -> stringResource(R.string.collab_delete_body, playlist.name)
+                else -> stringResource(R.string.collab_leave_body, playlist.name)
+            },
+            stringResource(if (mine) R.string.action_delete else R.string.collab_leave_confirm),
             onConfirm = {
                 ask = Ask.None
                 mono.playlists.delete(playlist.id)
-                mono.toast(mono.str(R.string.playlist_deleted))
+                mono.toast(mono.str(if (mine) R.string.playlist_deleted else R.string.collab_left))
                 mono.back()
             },
             onDismiss = { ask = Ask.None },
@@ -402,6 +488,7 @@ internal fun PlaylistContent(playlist: UserPlaylist, editable: Boolean, pinned: 
             },
             onDismiss = { ask = Ask.None },
         )
+        Ask.People -> CollaborateSheet(playlist, onLeave = { ask = Ask.Delete }, onDismiss = { ask = Ask.None })
         Ask.None -> {}
     }
 }
@@ -450,7 +537,7 @@ private fun EditRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(onClick = onRemove) { Icon(Icons.Rounded.Close, stringResource(R.string.action_remove), tint = Mono.Muted) }
-        Artwork(t.artwork, Modifier.size(44.dp), radius = 4.dp)
+        Artwork(t.cover, Modifier.size(44.dp), radius = 4.dp)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(t.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)

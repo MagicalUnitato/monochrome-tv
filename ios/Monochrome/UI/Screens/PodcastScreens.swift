@@ -83,7 +83,7 @@ struct PodcastsScreen: View {
         HStack(spacing: 10) {
             Image(systemName: "magnifyingglass").font(.system(size: 17, weight: .semibold)).foregroundStyle(Mono.muted)
             TextField("", text: $query, prompt: Text("Search podcasts and episodes").foregroundStyle(Mono.faint))
-                .font(.system(size: 16))
+                .font(ThemeLook.fixed(size: 16))
                 .foregroundStyle(Mono.text)
                 .tint(Mono.text)
                 .focused($focused)
@@ -146,7 +146,7 @@ struct PodcastsScreen: View {
             if !r.shows.isEmpty {
                 SectionHeader(title: String(localized: "Shows"))
                 ForEach(r.shows) { s in
-                    ListRow(artwork: s.image, title: s.title, subtitle: s.author ?? String(localized: "Podcast"), explicit: s.explicit) { open(s) }
+                    ListRow(artwork: s.cover, title: s.title, subtitle: s.author ?? String(localized: "Podcast"), explicit: s.explicit) { open(s) }
                 }
             }
             if !r.episodes.isEmpty {
@@ -167,11 +167,6 @@ struct PodcastsScreen: View {
     }
 }
 
-private func unique<T: Identifiable>(_ items: [T]) -> [T] {
-    var seen = Set<T.ID>()
-    return items.filter { seen.insert($0.id).inserted }
-}
-
 private struct PodcastCard: View {
     let show: PodcastShow
 
@@ -179,7 +174,7 @@ private struct PodcastCard: View {
         VStack(alignment: .leading, spacing: 0) {
             Color.clear
                 .aspectRatio(1, contentMode: .fit)
-                .overlay { Artwork(url: show.image, radius: 6, pixels: 480) }
+                .overlay { Artwork(url: show.cover, radius: 6, pixels: 480) }
             Text(show.title)
                 .mono(.titleSmall)
                 .foregroundStyle(Mono.text)
@@ -210,7 +205,7 @@ struct EpisodeRow: View {
     var body: some View {
         let current = player.currentTrack?.id == episode.track.id
         HStack(spacing: 0) {
-            Artwork(url: episode.image, radius: 4, pixels: 168).frame(width: 56, height: 56).padding(.trailing, 14)
+            Artwork(url: CoverStore.shared.display(episode.image, track: episode.track.id, album: episode.track.albumId), radius: 4, pixels: 168).frame(width: 56, height: 56).padding(.trailing, 14)
             VStack(alignment: .leading, spacing: 3) {
                 Text(episode.title)
                     .mono(.titleSmall)
@@ -258,20 +253,24 @@ struct EpisodeRow: View {
     }
 }
 
-struct PodcastsEntry: View {
+struct BrowseEntry: View {
+    let icon: String
+    let title: String
+    let subtitle: String
+    let route: Route
     @Environment(Router.self) private var router
 
     var body: some View {
-        Button { router.open(.podcasts) } label: {
+        Button { router.open(route) } label: {
             HStack(spacing: 14) {
-                Image(systemName: "mic.fill")
+                Image(systemName: icon)
                     .font(.system(size: 19, weight: .semibold))
                     .foregroundStyle(Mono.text)
                     .frame(width: 44, height: 44)
                     .background(Mono.elevated, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Podcasts").mono(.titleMedium).foregroundStyle(Mono.text)
-                    Text("Top shows, genres and episodes").mono(.bodyMedium).foregroundStyle(Mono.muted).lineLimit(1)
+                    Text(title).mono(.titleMedium).foregroundStyle(Mono.text)
+                    Text(subtitle).mono(.bodyMedium).foregroundStyle(Mono.muted).lineLimit(1)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Image(systemName: "chevron.forward")
@@ -380,7 +379,7 @@ private struct PodcastShowContent: View {
         self.loadingMore = loadingMore
         self.toggleSort = toggleSort
         self.loadMore = loadMore
-        _accent = State(initialValue: AccentExtractor.cached(page.show.image) ?? Mono.defaultAccent)
+        _accent = State(initialValue: AccentExtractor.cached(page.show.cover) ?? Mono.defaultAccent)
     }
 
     var body: some View {
@@ -454,7 +453,8 @@ private struct PodcastShowContent: View {
                 Color.clear.frame(height: 24)
             }
         }
-        .modifier(ExtractedAccent(url: show.image, accent: $accent))
+        .modifier(ExtractedAccent(url: show.cover, accent: $accent))
+        .overlay(alignment: .topTrailing) { PodcastMenuButton(show: show) }
     }
 }
 
@@ -468,7 +468,7 @@ private struct PodcastHeader: View {
         VStack(spacing: 0) {
             GeometryReader { g in
                 let side = g.size.width * 0.6
-                Artwork(url: show.image, radius: 8, pixels: 900)
+                Artwork(url: show.cover, radius: 8, pixels: 900)
                     .frame(width: side, height: side)
                     .themedShadow(color: accent.opacity(0.45), radius: 24, y: 8)
                     .pullGrow(rest: top + 64)
@@ -491,7 +491,7 @@ private struct PodcastHeader: View {
         .frame(maxWidth: .infinity)
         .background {
             ZStack {
-                SoftCover(url: show.image).opacity(0.9)
+                SoftCover(url: show.cover).opacity(0.9)
                 LinearGradient(colors: [accent.opacity(0.55), Mono.black.opacity(0.7), Mono.black], startPoint: .top, endPoint: .bottom)
             }.stretchy()
         }

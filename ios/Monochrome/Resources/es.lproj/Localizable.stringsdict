@@ -555,5 +555,77 @@
 			<string>Se cambió tras fallar %lld de fuentes</string>
 		</dict>
 	</dict>
+	<key>%lld unreleased projects</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld proyecto inédito</string>
+			<key>many</key>
+			<string>%lld de proyectos inéditos</string>
+			<key>other</key>
+			<string>%lld proyectos inéditos</string>
+		</dict>
+	</dict>
+	<key>%lld available</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld disponible</string>
+			<key>many</key>
+			<string>%lld disponibles</string>
+			<key>other</key>
+			<string>%lld disponibles</string>
+		</dict>
+	</dict>
+	<key>%lld listening</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld oyente</string>
+			<key>many</key>
+			<string>%lld de oyentes</string>
+			<key>other</key>
+			<string>%lld oyentes</string>
+		</dict>
+	</dict>
+	<key>%@ and %lld others are typing…</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%2$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$@ y %2$lld persona más están escribiendo…</string>
+			<key>many</key>
+			<string>%1$@ y %2$lld de personas más están escribiendo…</string>
+			<key>other</key>
+			<string>%1$@ y %2$lld personas más están escribiendo…</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

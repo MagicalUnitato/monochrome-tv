@@ -1,6 +1,11 @@
 package st.monochrome.app.ui.player
 
-import st.monochrome.app.ui.components.MonoSheet
+import st.monochrome.app.ui.components.Quiet
+import st.monochrome.app.ui.components.GlassItem
+import st.monochrome.app.ui.components.GlassSheet
+import st.monochrome.app.ui.components.GlassMenu
+import st.monochrome.app.ui.components.GlassSplit
+import androidx.compose.material.icons.outlined.Bedtime
 import android.content.res.Resources
 import android.os.SystemClock
 import androidx.compose.ui.platform.LocalResources
@@ -34,14 +39,14 @@ import androidx.compose.material.icons.rounded.BedtimeOff
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Timer
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -120,34 +125,36 @@ fun PlaybackQuickControls() {
     var speedMenu by remember { mutableStateOf(false) }
     var sleepSheet by remember { mutableStateOf(false) }
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Box {
-            Indicator(c.speed != 1f, Modifier.clickable { speedMenu = true }) {
-                Text(speedLabel(c.speed, res), style = MaterialTheme.typography.labelLarge, color = tint(c.speed != 1f))
-            }
-            DropdownMenu(expanded = speedMenu, onDismissRequest = { speedMenu = false }, containerColor = Mono.Raised) {
-                SPEEDS.forEach { s ->
-                    DropdownMenuItem(
-                        text = { Text(speedLabel(s, res), color = Mono.Text) },
-                        trailingIcon = { if (s == c.speed) Icon(Icons.Rounded.Check, null, tint = Mono.Text) },
-                        onClick = {
-                            speedMenu = false
-                            settings.update { it.copy(speed = s) }
+        Quiet {
+            Box {
+                Indicator(c.speed != 1f, Modifier.clickable { speedMenu = true }) {
+                    Text(speedLabel(c.speed, res), style = MaterialTheme.typography.labelLarge, color = tint(c.speed != 1f))
+                }
+                GlassMenu(expanded = speedMenu, onDismissRequest = { speedMenu = false }) {
+                    SPEEDS.forEach { s ->
+                        GlassItem(
+                            text = { Text(speedLabel(s, res), color = Mono.Text) },
+                            trailingIcon = { if (s == c.speed) Icon(Icons.Rounded.Check, null, tint = Mono.Text) },
+                            onClick = {
+                                speedMenu = false
+                                settings.update { it.copy(speed = s) }
+                            },
+                        )
+                    }
+                    GlassSplit()
+                    GlassItem(
+                        text = { Text(stringResource(R.string.player_preserve_pitch), color = Mono.Text) },
+                        trailingIcon = {
+                            Switch(c.preservePitch, { on -> settings.update { it.copy(preservePitch = on) } }, colors = monoSwitchColors())
                         },
+                        onClick = { settings.update { it.copy(preservePitch = !it.preservePitch) } },
                     )
                 }
-                HorizontalDivider(color = Mono.Divider)
-                DropdownMenuItem(
-                    text = { Text(stringResource(R.string.player_preserve_pitch), color = Mono.Text) },
-                    trailingIcon = {
-                        Switch(c.preservePitch, { on -> settings.update { it.copy(preservePitch = on) } }, colors = monoSwitchColors())
-                    },
-                    onClick = { settings.update { it.copy(preservePitch = !it.preservePitch) } },
-                )
             }
         }
         Indicator(sleep.active, Modifier.clickable { sleepSheet = true }) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.Bedtime, stringResource(R.string.player_sleep_timer), tint = tint(sleep.active), modifier = Modifier.size(22.dp))
+                Icon(if (sleep.active) Icons.Rounded.Bedtime else Icons.Outlined.Bedtime, stringResource(R.string.player_sleep_timer), tint = tint(sleep.active), modifier = Modifier.size(22.dp))
                 (if (sleep.atTrackEnd) stringResource(R.string.player_sleep_end_badge) else sleepRemaining(sleep, now))?.let {
                     Spacer(Modifier.width(5.dp))
                     Text(it, style = MaterialTheme.typography.labelMedium, color = tint(true))
@@ -165,15 +172,17 @@ private fun Indicator(active: Boolean, modifier: Modifier, content: @Composable 
     Box(modifier.clip(CircleShape).heightIn(min = 48.dp).widthIn(min = 48.dp).padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
         content()
         if (active) Box(
-            Modifier.align(Alignment.BottomCenter).offset(y = (-2).dp).size(4.dp).clip(CircleShape).background(Color.White),
+            Modifier.align(Alignment.BottomCenter).offset(y = (-5).dp).size(4.dp).clip(CircleShape).background(Color.White),
         )
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SleepTimerSheet(onDismiss: () -> Unit) {
     val mono = LocalMono.current
     val (sleep, now) = sleepClock()
+    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val res = LocalResources.current
     var custom by remember { mutableStateOf("") }
     val minutes = custom.trim().toIntOrNull()?.takeIf { it in 1..720 }
@@ -188,7 +197,7 @@ fun SleepTimerSheet(onDismiss: () -> Unit) {
         done(res.getString(R.string.player_sleep_set_for, sleepMinutesLabel(m, res)))
     }
 
-    MonoSheet(onDismiss) {
+    GlassSheet(onDismissRequest = onDismiss, sheetState = sheet) {
         Column(Modifier.navigationBarsPadding().verticalScroll(rememberScrollState()).padding(bottom = 8.dp)) {
             Column(Modifier.padding(20.dp)) {
                 Text(stringResource(R.string.player_sleep_timer), style = MaterialTheme.typography.titleMedium)

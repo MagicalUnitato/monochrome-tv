@@ -20,6 +20,7 @@ import st.monochrome.app.data.Account
 import st.monochrome.app.data.CatalogApi
 import st.monochrome.app.data.CloudSync
 import st.monochrome.app.data.CoreBridge
+import st.monochrome.app.data.Covers
 import st.monochrome.app.data.DownloadFolder
 import st.monochrome.app.data.Downloads
 import st.monochrome.app.data.Exporter
@@ -34,13 +35,16 @@ import st.monochrome.app.data.PlaybackSession
 import st.monochrome.app.data.PlaylistIO
 import st.monochrome.app.data.Playlists
 import st.monochrome.app.data.PodcastsApi
+import st.monochrome.app.data.UnreleasedApi
 import st.monochrome.app.data.Radio
 import st.monochrome.app.data.Profiles
 import st.monochrome.app.data.Recommendations
 import st.monochrome.app.data.StreamResolver
+import st.monochrome.app.data.StreamingQuality
 import st.monochrome.app.data.Updater
 import st.monochrome.app.data.createCore
 import st.monochrome.app.playback.DeviceConnect
+import st.monochrome.app.playback.PartyMode
 import st.monochrome.app.playback.DownloadService
 
 class AppContainer(private val context: Context) {
@@ -58,20 +62,28 @@ class AppContainer(private val context: Context) {
     val core = createCore(context, USER_AGENT, bridge)
 
     val apiRoot: StateFlow<String> = bridge.apiRoot
+    private val saved = core.downloads()
     val catalog = CatalogApi(core.catalog())
     val podcasts = PodcastsApi(core.podcasts())
+    val unreleased = UnreleasedApi(core.unreleased())
     val session = PlaybackSession(core.session(), bridge.challenge)
-    val resolver = StreamResolver(core.streams())
+    val resolver = StreamResolver(core.streams(), bridge.sources, bridge.sourceMessages)
     val lyrics = LyricsApi(core.lyrics())
     val library = Library(core.library(), bridge.library.flow)
+    val streaming = StreamingQuality(context, library)
     val recommendations = Recommendations(core.recommendations())
     val radio = Radio(core)
     val account = Account(core.account(), bridge.user, bridge.profile, bridge.messages, bridge.authEvents)
     val profiles = Profiles(core.account(), core)
-    val playlists = Playlists(core.playlists(), bridge.playlists.flow)
+    val playlists = Playlists(core.playlists(), core.smart(), bridge.playlists.flow)
+    val shared = core.shared()
     val sync = CloudSync(core.sync(), bridge.sync)
     val home = HomeFeed(core.home(), bridge)
     val downloads = Downloads(context, core.downloads(), bridge.downloads.flow, bridge.progress)
+
+    fun offlineArtwork(url: String): File? = saved.artworkPath(url)?.let(::File)
+
+    val covers = Covers(context, core.customCovers(), bridge.customCovers)
     val menu = Menu(core)
     val pages = Pages(core)
     val homePrefs = HomePrefs(context)
@@ -79,11 +91,14 @@ class AppContainer(private val context: Context) {
     val offline = Offline(context, downloads)
     val exporter = Exporter(context, core)
     val downloadFolder = DownloadFolder(context, core, downloads)
-    val connect = DeviceConnect(context, core.connect())
+    val connect = DeviceConnect(context, core.connect(), core.cast()) { streaming.now.name.lowercase() }
+    val party = PartyMode(core.party())
     val updater = Updater(context, http)
 
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+
     init {
-        CoroutineScope(SupervisorJob() + Dispatchers.Main).launch {
+        scope.launch {
             downloads.state.map { it.pending > 0 }.distinctUntilChanged().collect { if (it) DownloadService.start(context) }
         }
     }

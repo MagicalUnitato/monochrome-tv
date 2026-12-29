@@ -52,6 +52,9 @@ pub struct Track {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[uniffi(default = None)]
     pub isrc: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[uniffi(default = None)]
+    pub release_date: Option<String>,
 }
 
 impl Track {
@@ -141,6 +144,7 @@ pub struct ArtistPage {
     pub albums: Vec<Album>,
     pub singles: Vec<Album>,
     pub compilations: Vec<Album>,
+    pub partial: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, uniffi::Enum)]

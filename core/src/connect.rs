@@ -270,10 +270,10 @@ impl Connect {
     }
 }
 
-type Socket = tokio_tungstenite::WebSocketStream<tokio_tungstenite::MaybeTlsStream<tokio::net::TcpStream>>;
+pub(crate) type Socket = tokio_tungstenite::WebSocketStream<tokio_tungstenite::MaybeTlsStream<tokio::net::TcpStream>>;
 
 #[allow(deprecated)]
-async fn open_socket(url: &str) -> Option<Socket> {
+pub(crate) async fn open_socket(url: &str) -> Option<Socket> {
     let mut roots = rustls::RootCertStore::empty();
     roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
     let cfg = rustls::ClientConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
@@ -287,11 +287,11 @@ async fn open_socket(url: &str) -> Option<Socket> {
     Some(ws)
 }
 
-fn track_json(t: &Track) -> Value {
+pub(crate) fn track_json(t: &Track) -> Value {
     Value::Object(min_track(t, 0))
 }
 
-fn parse_one(v: &Value) -> Option<Track> {
+pub(crate) fn parse_one(v: &Value) -> Option<Track> {
     let o = v.as_object()?;
     let mut t = parse_track(o, None)?;
     if t.artwork.is_none() {
@@ -301,7 +301,7 @@ fn parse_one(v: &Value) -> Option<Track> {
     Some(t)
 }
 
-fn num(o: &Obj, k: &str) -> f64 {
+pub(crate) fn num(o: &Obj, k: &str) -> f64 {
     o.get(k).and_then(Value::as_f64).filter(|n| n.is_finite()).unwrap_or(0.0)
 }
 
@@ -432,7 +432,11 @@ impl Connect {
                         r.playing = action == "play";
                     }
                     "seek" => r.position = value.unwrap_or(r.position),
-                    _ => {}
+                    "volume" => {
+                        r.position += elapsed;
+                        r.volume = value.unwrap_or(r.volume).clamp(0.0, 1.0);
+                    }
+                    _ => r.position += elapsed,
                 }
                 s.remote_at = now_ms();
             }
@@ -519,7 +523,7 @@ mod tests {
 
     #[test]
     fn windows_long_queue() {
-        let mk = |i: usize| Track { id: i.to_string(), title: format!("t{i}"), artists: vec![], album_id: None, album_title: None, artwork: None, duration_ms: 0, explicit: false, track_number: None, disc_number: None, playable: true, isrc: None };
+        let mk = |i: usize| Track { id: i.to_string(), title: format!("t{i}"), artists: vec![], album_id: None, album_title: None, artwork: None, duration_ms: 0, explicit: false, track_number: None, disc_number: None, playable: true, isrc: None, release_date: None };
         let queue: Vec<Track> = (0..300).map(mk).collect();
         let p = ConnectPlayback { track: Some(mk(200)), queue, index: 200, position: 0.0, duration: 0.0, playing: true, volume: 1.0, shuffle: false, repeat: 0 };
         let v = playback_json(&p);

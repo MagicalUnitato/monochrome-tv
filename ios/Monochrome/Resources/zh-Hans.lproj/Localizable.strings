@@ -529,7 +529,6 @@
 "Name" = "名称";
 "Description" = "描述";
 "Anyone with the link can view it." = "任何拥有链接的人都可以查看。";
-"Import tracks from a file" = "从文件导入歌曲";
 "Strict album matching" = "严格匹配专辑";
 "Only match tracks from the same album." = "仅匹配同一专辑中的歌曲。";
 "Choose file" = "选择文件";
@@ -852,3 +851,267 @@
 /* Crossfeed strength option. Short. */
 "crossfeed.high" = "高";
 
+/* Title of the unreleased music screen and its entry points (noun). Short. Used in UnreleasedScreens. */
+"Unreleased Music" = "未发行音乐";
+
+/* Credit shown on the unreleased music screen. ArtistGrid is a brand name. Used in UnreleasedScreens. */
+"Unreleased songs and info provided by ArtistGrid. Consider donating to them." = "未发行歌曲及相关信息由 ArtistGrid 提供。欢迎考虑向他们捐助。";
+
+/* Placeholder in the artist search field on the unreleased music screen. Used in UnreleasedScreens. */
+"Search artists" = "搜索艺人";
+
+/* Placeholder in the song search field on an unreleased artist screen. Used in UnreleasedScreens. */
+"Search all unreleased songs" = "搜索所有未发行歌曲";
+
+/* Shown when unreleased music could not be loaded. Used in UnreleasedScreens. */
+"Could not load unreleased music" = "无法加载未发行音乐";
+
+/* Shown when an unreleased artist search returned nothing. Used in UnreleasedScreens. */
+"No artists found matching your search." = "未找到与搜索匹配的艺人。";
+
+/* Shown when an unreleased song search returned nothing. Used in UnreleasedScreens. */
+"No songs found." = "未找到歌曲。";
+
+/* Shown when an unreleased project has no songs. Used in UnreleasedScreens. */
+"No tracks in this project." = "此项目中没有歌曲。";
+
+/* Section title: unreleased projects of an artist. Used in UnreleasedScreens. */
+"Projects" = "项目";
+
+/* Section title: other unreleased projects of the artist. The placeholder is the artist name. Used in UnreleasedScreens. */
+"More unreleased from %@" = "%@ 的更多未发行作品";
+
+/* Label above the link and file format chips. */
+"Import from a link or file" = "从链接或文件导入";
+
+/* Chip next to CSV, XML etc.: import from a pasted link (noun). Short. */
+"Link" = "链接";
+
+/* Label of the text field for the playlist link. */
+"Paste a playlist link" = "粘贴歌单链接";
+
+/* Hint below the playlist link field. */
+"Works with public playlists on Spotify, Apple Music, YouTube Music, Deezer and Tidal. Tidal only shows us the first 50 songs." = "支持 Spotify、Apple Music、YouTube Music、Deezer 和 Tidal 的公开歌单。Tidal 只能读取前 50 首歌曲。";
+
+/* Second hint below the playlist link field. */
+"New songs are added whenever you open the playlist. Nothing is ever removed." = "每次打开歌单时都会添加新歌曲，不会移除任何内容。";
+
+/* Shown while the linked playlist is being loaded. */
+"Reading the playlist..." = "正在读取歌单…";
+
+/* Toast after importing part of a playlist. First placeholder: number of songs, second: service name. */
+"Only the first %@ songs could be read from %@." = "只能从 %2$@ 读取前 %1$@ 首歌曲。";
+
+/* Button on a playlist made from a link. */
+"Check for new songs" = "检查新歌曲";
+
+/* Playlist subtitle: the service the playlist was imported from. The placeholder is the service name. */
+"From %@" = "来自 %@";
+
+/* Toast after new songs were added. The placeholder is the number of songs. */
+"New songs added: %@" = "已添加新歌曲：%@";
+
+/* Toast when the linked playlist has nothing new. */
+"No new songs" = "没有新歌曲";
+
+/* Toast when checking the linked playlist failed. */
+"Could not check for new songs" = "无法检查新歌曲";
+
+/* Menu item: stop adding songs from the linked playlist. */
+"Stop adding new songs" = "停止添加新歌曲";
+
+/* Toast after choosing to stop adding new songs. */
+"New songs won't be added anymore" = "不再添加新歌曲";
+
+/* Error when the pasted text is not a supported playlist link. */
+"That isn't a playlist link we can read." = "这不是我们能读取的歌单链接。";
+
+/* Error when the linked playlist is missing or private. */
+"That playlist wasn't found. Make sure it's public." = "找不到该歌单，请确认它是公开的。";
+
+/* Error when too many links were read in a short time. */
+"Too many links in a short time. Try again in a few minutes." = "短时间内链接过多，请几分钟后再试。";
+
+/* Error when the linked playlist could not be loaded. */
+"Couldn't read that playlist right now. Try again later." = "暂时无法读取该歌单，请稍后再试。";
+
+/* Error when the linked playlist has no songs. */
+"That playlist has no songs in it." = "该歌单中没有歌曲。";
+
+/* The typeface the app uses. Title in AppearanceScreen. */
+"Font" = "字体";
+
+/* Subtitle under Font in AppearanceScreen. */
+"Use your own TTF or OTF files for the whole app" = "在整个应用中使用你自己的 TTF 或 OTF 文件";
+
+/* Button that opens the file picker. Short. AppearanceScreen. */
+"Add Font" = "添加字体";
+
+/* Error when the chosen font file cannot be used. AppearanceScreen. */
+"Couldn't add that font. Choose a TTF or OTF file." = "无法添加该字体。请选择 TTF 或 OTF 文件。";
+
+/* Title of the listening party page. PartyScreen. */
+"Listening Parties" = "一起听";
+
+/* Short name of the listening parties page. Library button. PartyScreen. */
+"Parties" = "一起听";
+
+/* Intro on the listening party page. PartyScreen. */
+"Listen to music together with your friends in real time. Host controls the music, everyone enjoys it." = "与好友实时一起听音乐。房主控制播放，大家一起享受。";
+
+/* Title when the party server is down. PartyScreen. */
+"Temporarily unavailable" = "暂时不可用";
+
+/* Body when the party server is down. PartyScreen. */
+"Listening parties could not connect to the realtime server. Try again in a moment." = "一起听无法连接到实时服务器，请稍后再试。";
+
+/* Hint for signed-out people who start a party. PartyScreen. */
+"Hosting as a guest works. Sign in to use your profile name and avatar in chat." = "以访客身份也能创建派对。登录后即可在聊天中使用你的个人主页名称和头像。";
+
+/* Button that opens sign in. PartyScreen. */
+"Sign In" = "登录";
+
+/* Shown when the user can go back to a party. PartyScreen. */
+"You are already in a listening party." = "你已在一个一起听派对中。";
+
+/* Button that goes back to the current party. PartyScreen. */
+"Return to Party" = "返回派对";
+
+/* Text field label. PartyScreen. */
+"Party name" = "派对名称";
+
+/* Button that starts a party. PartyScreen. */
+"Create Listening Party" = "创建一起听派对";
+
+/* Error toast. PartyScreen. */
+"Could not create party" = "无法创建派对";
+
+/* Sheet title and button: join a party. PartyScreen. */
+"Join Party" = "加入派对";
+
+/* Sheet text before joining a party. PartyScreen. */
+"You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?" = "你即将加入一个一起听派对。派对中的所有人都能看到你的个人主页。准备好一起听了吗？";
+
+/* Button: join with a nickname. PartyScreen. */
+"Join as Guest" = "以访客身份加入";
+
+/* Sheet text above the nickname field. PartyScreen. */
+"Enter a nickname to join the party!" = "输入昵称即可加入派对！";
+
+/* Text field label. PartyScreen. */
+"Your nickname" = "你的昵称";
+
+/* Error when joining fails. PartyScreen. */
+"Failed to join the party. It may have ended." = "无法加入派对，派对可能已结束。";
+
+/* Title when the party is over. PartyScreen. */
+"Party ended" = "派对已结束";
+
+/* Body when the host ended the party. PartyScreen. */
+"The host has ended the listening party." = "房主已结束此一起听派对。";
+
+/* Heading above the people in the party. PartyScreen. */
+"Listeners" = "听众";
+
+/* Tag next to the party's host. PartyScreen. */
+"Host" = "房主";
+
+/* Tag next to the user in the list. PartyScreen. */
+"You" = "你";
+
+/* Shown when the party has no song yet. PartyScreen. */
+"Nothing playing" = "未在播放";
+
+/* Hint for the host when nothing plays. PartyScreen. */
+"Play something to start the party" = "播放点什么来开始派对吧";
+
+/* Hint for guests when nothing plays. PartyScreen. */
+"Waiting for the host to play something" = "正在等待房主播放";
+
+/* Label above the party's song. PartyScreen. */
+"Now playing" = "正在播放";
+
+/* Label above the party's song while paused. PartyScreen. */
+"Paused" = "已暂停";
+
+/* Button: leave the party. PartyScreen. */
+"Leave" = "离开";
+
+/* Dialog title when the host leaves. PartyScreen. */
+"End Party?" = "结束派对？";
+
+/* Dialog body when the host leaves. PartyScreen. */
+"Leaving will end the party for everyone. Are you sure?" = "离开将为所有人结束此派对。确定要离开吗？";
+
+/* Dialog button: end the party for everyone. PartyScreen. */
+"End Party" = "结束派对";
+
+/* Heading above songs people asked for. PartyScreen. */
+"Requests" = "点歌";
+
+/* Button: add the requested song to the queue. Short. PartyScreen. */
+"Queue" = "加入队列";
+
+/* Toast; the song's title. PartyScreen. */
+"Added \"%@\" to queue" = "已将“%@”添加到播放队列";
+
+/* Heading of the party chat. PartyScreen. */
+"Chat" = "聊天";
+
+/* Shown when nobody has written yet. PartyScreen. */
+"No messages yet. Say hi!" = "还没有消息，打个招呼吧！";
+
+/* Placeholder of the chat field. Short. PartyScreen. */
+"Message" = "发送消息";
+
+/* Button: send the chat message. PartyScreen. */
+"Send" = "发送";
+
+/* One person is typing. PartyScreen. */
+"%@ is typing…" = "%@ 正在输入…";
+
+/* Two people are typing. PartyScreen. */
+"%@ and %@ are typing…" = "%1$@ 和 %2$@ 正在输入…";
+
+/* Song menu item: ask the party's host to play this song. PartyScreen. */
+"Request in party" = "在派对中点歌";
+
+/* Default party name; the user's name. PartyScreen. */
+"%@'s Party" = "%@ 的派对";
+
+/* Default party name without a user name. PartyScreen. */
+"Listening Party" = "一起听派对";
+
+/* Section title: join with a party code. PartyScreen. */
+"Join with a code" = "使用代码加入";
+
+/* Text field label. PartyScreen. */
+"Party code or link" = "派对代码或链接";
+
+/* Error under the code field. PartyScreen. */
+"That isn't a party code or link" = "这不是派对代码或链接";
+
+/* The party's code, to tell someone else. PartyScreen. */
+"Party code: %@" = "派对代码：%@";
+
+/* Shown when nobody asked for a song; the song menu item's name. PartyScreen. */
+"No requests yet. Open a song's menu and choose “%@”." = "还没有点歌。打开歌曲菜单并选择“%@”。";
+
+/* Shown while the party connection is being restored. PartyScreen. */
+"Reconnecting…" = "正在重新连接…";
+
+/* Toast when a guest tries to change the music. PartyScreen. */
+"The host controls the music. You can request songs instead." = "音乐由房主控制，但你可以点歌。";
+
+/* Toast when a guest presses play while the host is paused. PartyScreen. */
+"The host paused the music" = "房主暂停了音乐";
+
+/* Shown to a guest who paused the party's music. PartyScreen. */
+"You paused. Press play to catch up with the party." = "你已暂停。按播放即可跟上派对。";
+
+/* Toast after asking for a song. PartyScreen. */
+"Sent to the party" = "已发送到派对";
+
+/* Under the party name; the host's name. PartyScreen. */
+"Hosted by %@" = "房主：%@";
+"Show image" = "显示图片";

@@ -29,6 +29,7 @@ struct BlockedContentScreen: View {
                     Button("Clear all", role: .destructive) { clearing = true }
                         .foregroundStyle(Mono.error)
                 }
+                .solidWithoutGlass()
             }
         }
         .alert("Clear all blocked content?", isPresented: $clearing) {
@@ -65,7 +66,7 @@ struct BlockedContentScreen: View {
                         withAnimation(.easeOut(duration: 0.2)) { unblock(item) }
                         router.showToast(String(localized: "Unblocked \(item.title)"))
                     }
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(ThemeLook.fixed(size: 14, weight: .semibold))
                     .foregroundStyle(Mono.text)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 7)

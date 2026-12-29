@@ -1,5 +1,8 @@
 package st.monochrome.app.ui.components
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ExperimentalMaterial3Api
 import st.monochrome.app.ui.tvShelf
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -35,7 +38,6 @@ import androidx.compose.material.icons.rounded.RemoveCircleOutline
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -48,7 +50,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -64,13 +65,19 @@ import st.monochrome.app.data.Album
 import st.monochrome.app.data.AlbumPage
 import st.monochrome.app.data.Artist
 import st.monochrome.app.data.ArtistRef
+import st.monochrome.app.data.CoverArt
+import st.monochrome.app.data.CoverTarget
 import st.monochrome.app.data.Menu
+import st.monochrome.app.data.PodcastShow
 import st.monochrome.app.data.Track
 import st.monochrome.app.data.artistLine
+import st.monochrome.app.data.cover
 import st.monochrome.app.data.label
 import st.monochrome.app.data.labelRes
+import st.monochrome.app.ui.CoverRows
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.theme.Mono
+import st.monochrome.core.CoverKind
 import st.monochrome.core.PinnedItem
 
 @Composable
@@ -114,9 +121,9 @@ fun TrackMenuExtras(track: Track, onDismiss: () -> Unit) {
         onDismiss()
     }
     MenuRow(Icons.Rounded.Info, stringResource(R.string.menu_track_info)) { info = true }
-    if (slot != null && playlists.playlists.firstOrNull { it.id == slot.id }?.tracks?.getOrNull(slot.index)?.track?.id == track.id) {
+    if (slot != null && playlists.playlists.firstOrNull { it.id == slot.id }?.tracks?.any { it.track.id == track.id } == true) {
         MenuRow(Icons.Rounded.RemoveCircleOutline, stringResource(R.string.menu_remove_from_playlist)) {
-            mono.playlists.removeAt(slot.id, slot.index)
+            mono.playlists.removeTrack(slot.id, track.id, slot.index)
             mono.toast(mono.str(R.string.menu_removed_from_playlist))
             onDismiss()
         }
@@ -131,14 +138,21 @@ fun TrackMenuExtras(track: Track, onDismiss: () -> Unit) {
             onDismiss()
         }
     }
-    track.artists.firstOrNull { it.id.isNotEmpty() }?.let { artist ->
-        MenuRow(Icons.Rounded.Block, stringResource(if (artist.id in blocked.artistIds) R.string.menu_unblock_artist else R.string.menu_block_artist)) {
+    val artists = track.linkedArtists
+    artists.forEach { artist ->
+        val label = stringResource(if (artist.id in blocked.artistIds) R.string.menu_unblock_artist else R.string.menu_block_artist)
+        MenuRow(Icons.Rounded.Block, artistAction(label, artist, artists)) {
             mono.toast(mono.text(menu.toggleBlock(artist)))
             onDismiss()
         }
     }
     if (info) TrackInfoSheet(track) { info = false }
 }
+
+internal val Track.linkedArtists: List<ArtistRef> get() = artists.filter { it.id.isNotEmpty() }.distinctBy { it.id }
+
+internal fun artistAction(label: String, artist: ArtistRef, all: List<ArtistRef>): String =
+    if (all.size > 1 && artist.name.isNotBlank()) "$label · ${artist.name}" else label
 
 private fun albumOf(track: Track, id: String, unknown: String): Album = Album(
     id = id,
@@ -160,7 +174,7 @@ fun TrackInfoSheet(track: Track, onDismiss: () -> Unit) {
     }
     val album = page?.album
     val full = page?.tracks?.firstOrNull { it.id == track.id } ?: track
-    val quality = mono.container.resolver.info(track.id)?.label ?: stringResource(mono.library.quality.labelRes)
+    val quality = mono.container.resolver.info(track.id)?.label ?: stringResource(mono.container.streaming.now.labelRes)
     MonoSheet(onDismiss, handle = true) {
         SelectionContainer {
             Column(Modifier.navigationBarsPadding().verticalScroll(rememberScrollState()).padding(bottom = 16.dp)) {
@@ -216,14 +230,38 @@ sealed interface EntityTarget {
 }
 
 @Composable
-fun EntityMenuButton(target: EntityTarget, tint: Color, modifier: Modifier = Modifier) {
+fun EntityMenuButton(target: EntityTarget, tint: Color? = null) {
     var open by remember { mutableStateOf(false) }
-    IconButton(onClick = { open = true }) {
-        Box(modifier, contentAlignment = Alignment.Center) {
-            Icon(Icons.Rounded.MoreHoriz, stringResource(R.string.menu_more_options), tint = tint)
+    if (tint == null) MoreButton { open = true }
+    else IconButton(onClick = { open = true }) { Icon(Icons.Rounded.MoreHoriz, stringResource(R.string.menu_more_options), tint = tint) }
+    if (open) EntityMenuSheet(target) { open = false }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun PodcastMenuButton(show: PodcastShow) {
+    var open by remember { mutableStateOf(false) }
+    MoreButton { open = true }
+    if (open) GlassSheet(onDismissRequest = { open = false }) {
+        Column(Modifier.navigationBarsPadding().padding(bottom = 8.dp)) {
+            Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
+                Artwork(CoverArt.of(show.image, album = show.id), Modifier.size(52.dp), radius = 4.dp)
+                Spacer(Modifier.width(14.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(show.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.podcast_kind), style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
+                }
+            }
+            HorizontalDivider(color = Mono.Divider)
+            Spacer(Modifier.height(6.dp))
+            CoverRows(CoverTarget(CoverKind.ALBUM, show.id, show.image)) { open = false }
         }
     }
-    if (open) EntityMenuSheet(target) { open = false }
+}
+
+@Composable
+private fun MoreButton(onClick: () -> Unit) {
+    GlassButton(Icons.Rounded.MoreHoriz, stringResource(R.string.menu_more_options), onClick)
 }
 
 @Composable
@@ -246,7 +284,7 @@ fun EntityMenuSheet(target: EntityTarget, onDismiss: () -> Unit) {
     MonoSheet(onDismiss) {
         Column(Modifier.navigationBarsPadding().verticalScroll(rememberScrollState()).padding(bottom = 8.dp)) {
             Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
-                Artwork(target.cover, Modifier.size(52.dp), radius = 4.dp, circle = target.kind == "artist")
+                Artwork((target as? EntityTarget.OfAlbum)?.album?.cover ?: target.cover, Modifier.size(52.dp), radius = 4.dp, circle = target.kind == "artist")
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
                     Text(target.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -268,6 +306,7 @@ fun EntityMenuSheet(target: EntityTarget, onDismiss: () -> Unit) {
                     mono.toast(mono.str(if (on) R.string.menu_pinned_to_library else R.string.menu_unpinned_from_library))
                 }
             }
+            if (target is EntityTarget.OfAlbum) CoverRows(CoverTarget(CoverKind.ALBUM, target.id, target.cover), onDismiss)
             MenuRow(
                 Icons.Rounded.Block,
                 stringResource(
@@ -327,7 +366,7 @@ private fun PinChip(pin: PinnedItem) {
             .padding(start = 6.dp, end = 14.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Artwork(pin.cover, Modifier.size(36.dp), radius = 4.dp, circle = pin.kind == "artist")
+        Artwork(CoverArt.of(pin.cover, album = pin.id.takeIf { pin.kind == "album" }), Modifier.size(36.dp), radius = 4.dp, circle = pin.kind == "artist")
         Spacer(Modifier.width(10.dp))
         Text(pin.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }

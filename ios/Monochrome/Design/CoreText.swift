@@ -60,6 +60,22 @@ func coreText(_ text: String) -> String {
         return String(localized: "Download failed (\(Int(code)))", comment: "Download error. %lld is the HTTP status code.")
     case .downloadUnsupported:
         return String(localized: "This stream can't be downloaded", comment: "Download error when the song's stream format cannot be saved.")
+    case .sharedSignIn:
+        return String(localized: "Sign in to use shared playlists", comment: "Error when changing a shared playlist without being signed in.")
+    case .sharedOwnerOnly:
+        return String(localized: "Only the owner can do that", comment: "Error when a member tries something only the playlist owner may do.")
+    case .sharedOffline:
+        return String(localized: "You need to be online to change a shared playlist", comment: "Error when a shared playlist can't be changed without internet.")
+    case .linkInvalid:
+        return String(localized: "That isn't a playlist link we can read.", comment: "Error when the pasted text is not a supported playlist link.")
+    case .linkNotFound:
+        return String(localized: "That playlist wasn't found. Make sure it's public.", comment: "Error when the linked playlist is missing or private.")
+    case .linkBusy:
+        return String(localized: "Too many links in a short time. Try again in a few minutes.", comment: "Error when too many links were read in a short time.")
+    case .linkFailed:
+        return String(localized: "Couldn't read that playlist right now. Try again later.", comment: "Error when the linked playlist could not be loaded.")
+    case .linkEmpty:
+        return String(localized: "That playlist has no songs in it.", comment: "Error when the linked playlist has no songs.")
     case .usernameEmpty:
         return String(localized: "Username cannot be empty", comment: "Profile editor error when the username field is empty.")
     case .libraryImportFailed:
@@ -140,6 +156,17 @@ func formatSpeed(_ speed: Double) -> String {
     return String(localized: "\(n)x", comment: "Playback speed, e.g. \"1.25x\". %@ is a localized number. Short.")
 }
 
+extension SourceChoice {
+    var label: String {
+        switch self {
+        case .automatic: String(localized: "Automatic")
+        case .source1: String(localized: "Source 1")
+        case .source2: String(localized: "Source 2")
+        case .source3: String(localized: "Source 3")
+        }
+    }
+}
+
 extension AudioProbe {
     private var isFlac: Bool { codec == "flac" || lossless }
 
@@ -164,8 +191,8 @@ extension AudioProbe {
         return bitrate.map { "\(codecName) \($0)" } ?? codecName
     }
 
-    func details(excluded: Int) -> [(String, String)] {
-        var out: [(String, String)] = [(String(localized: "Source"), String(localized: "Auto"))]
+    func details(excluded: Int, choice: SourceChoice?) -> [(String, String)] {
+        var out: [(String, String)] = [(String(localized: "Source"), choice?.label ?? String(localized: "Auto"))]
         if isFlac {
             out.append((String(localized: "Format"), String(localized: "FLAC (lossless)", comment: "Value in the audio quality popup for lossless FLAC audio. FLAC is a format name; do not translate.")))
             if let d = bitDepth { out.append((String(localized: "Bit depth", comment: "Row label in the audio quality popup. Short."), String(localized: "\(d)-bit", comment: "Bit depth value, e.g. \"24-bit\". %lld is the number of bits. Short."))) }

@@ -74,7 +74,7 @@ struct SelectionBar: View {
                     Text("\(tracks.count) selected").mono(.titleMedium).foregroundStyle(Mono.text)
                     Spacer()
                     Button("Clear") { selection.clear() }
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(ThemeLook.fixed(size: 14, weight: .semibold))
                         .foregroundStyle(Mono.muted)
                 }
                 HStack(spacing: 0) {
@@ -82,6 +82,7 @@ struct SelectionBar: View {
                         player.play(tracks)
                     }
                     item("text.badge.plus", "Add to queue") {
+                        if player.blocked { return }
                         tracks.forEach(player.addToQueue)
                         router.showToast(String(localized: "Added \(tracks.count) tracks to queue"))
                     }

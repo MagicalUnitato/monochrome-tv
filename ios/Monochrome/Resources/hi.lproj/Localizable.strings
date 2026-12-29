@@ -1588,9 +1588,6 @@
 /* Description of the Public toggle. Used in PlaylistImport. */
 "Anyone with the link can view it." = "लिंक वाला कोई भी इसे देख सकता है।";
 
-/* Section heading. Used in PlaylistImport. */
-"Import tracks from a file" = "फ़ाइल से ट्रैक इंपोर्ट करें";
-
 /* Toggle title. Used in PlaylistImport. */
 "Strict album matching" = "सख़्त एल्बम मैचिंग";
 
@@ -2536,3 +2533,267 @@
 /* Crossfeed strength option. Short. */
 "crossfeed.high" = "हाई";
 
+/* Title of the unreleased music screen and its entry points (noun). Short. Used in UnreleasedScreens. */
+"Unreleased Music" = "अप्रकाशित संगीत";
+
+/* Credit shown on the unreleased music screen. ArtistGrid is a brand name. Used in UnreleasedScreens. */
+"Unreleased songs and info provided by ArtistGrid. Consider donating to them." = "अप्रकाशित गाने और जानकारी ArtistGrid की ओर से। उन्हें दान देने के बारे में सोचें।";
+
+/* Placeholder in the artist search field on the unreleased music screen. Used in UnreleasedScreens. */
+"Search artists" = "कलाकार खोजें";
+
+/* Placeholder in the song search field on an unreleased artist screen. Used in UnreleasedScreens. */
+"Search all unreleased songs" = "सभी अप्रकाशित गाने खोजें";
+
+/* Shown when unreleased music could not be loaded. Used in UnreleasedScreens. */
+"Could not load unreleased music" = "अप्रकाशित संगीत लोड नहीं हो सका";
+
+/* Shown when an unreleased artist search returned nothing. Used in UnreleasedScreens. */
+"No artists found matching your search." = "आपकी खोज से मेल खाता कोई कलाकार नहीं मिला।";
+
+/* Shown when an unreleased song search returned nothing. Used in UnreleasedScreens. */
+"No songs found." = "कोई गाना नहीं मिला।";
+
+/* Shown when an unreleased project has no songs. Used in UnreleasedScreens. */
+"No tracks in this project." = "इस प्रोजेक्ट में कोई ट्रैक नहीं है।";
+
+/* Section title: unreleased projects of an artist. Used in UnreleasedScreens. */
+"Projects" = "प्रोजेक्ट";
+
+/* Section title: other unreleased projects of the artist. The placeholder is the artist name. Used in UnreleasedScreens. */
+"More unreleased from %@" = "%@ का और अप्रकाशित संगीत";
+
+/* Label above the link and file format chips. */
+"Import from a link or file" = "लिंक या फ़ाइल से इंपोर्ट करें";
+
+/* Chip next to CSV, XML etc.: import from a pasted link (noun). Short. */
+"Link" = "लिंक";
+
+/* Label of the text field for the playlist link. */
+"Paste a playlist link" = "प्लेलिस्ट का लिंक पेस्ट करें";
+
+/* Hint below the playlist link field. */
+"Works with public playlists on Spotify, Apple Music, YouTube Music, Deezer and Tidal. Tidal only shows us the first 50 songs." = "Spotify, Apple Music, YouTube Music, Deezer और Tidal की सार्वजनिक प्लेलिस्ट के साथ काम करता है। Tidal हमें सिर्फ़ पहले 50 गाने दिखाता है।";
+
+/* Second hint below the playlist link field. */
+"New songs are added whenever you open the playlist. Nothing is ever removed." = "प्लेलिस्ट खोलने पर नए गाने जुड़ जाते हैं। कुछ भी कभी हटाया नहीं जाता।";
+
+/* Shown while the linked playlist is being loaded. */
+"Reading the playlist..." = "प्लेलिस्ट पढ़ी जा रही है…";
+
+/* Toast after importing part of a playlist. First placeholder: number of songs, second: service name. */
+"Only the first %@ songs could be read from %@." = "%2$@ से सिर्फ़ पहले %1$@ गाने पढ़े जा सके।";
+
+/* Button on a playlist made from a link. */
+"Check for new songs" = "नए गाने खोजें";
+
+/* Playlist subtitle: the service the playlist was imported from. The placeholder is the service name. */
+"From %@" = "%@ से";
+
+/* Toast after new songs were added. The placeholder is the number of songs. */
+"New songs added: %@" = "नए गाने जोड़े गए: %@";
+
+/* Toast when the linked playlist has nothing new. */
+"No new songs" = "कोई नया गाना नहीं";
+
+/* Toast when checking the linked playlist failed. */
+"Could not check for new songs" = "नए गाने नहीं खोजे जा सके";
+
+/* Menu item: stop adding songs from the linked playlist. */
+"Stop adding new songs" = "नए गाने जोड़ना बंद करें";
+
+/* Toast after choosing to stop adding new songs. */
+"New songs won't be added anymore" = "अब नए गाने नहीं जोड़े जाएँगे";
+
+/* Error when the pasted text is not a supported playlist link. */
+"That isn't a playlist link we can read." = "यह ऐसा प्लेलिस्ट लिंक नहीं है जिसे हम पढ़ सकें।";
+
+/* Error when the linked playlist is missing or private. */
+"That playlist wasn't found. Make sure it's public." = "प्लेलिस्ट नहीं मिली। देखें कि वह सार्वजनिक है।";
+
+/* Error when too many links were read in a short time. */
+"Too many links in a short time. Try again in a few minutes." = "कम समय में बहुत ज़्यादा लिंक। कुछ मिनट बाद फिर कोशिश करें।";
+
+/* Error when the linked playlist could not be loaded. */
+"Couldn't read that playlist right now. Try again later." = "अभी यह प्लेलिस्ट नहीं पढ़ी जा सकी। बाद में फिर कोशिश करें।";
+
+/* Error when the linked playlist has no songs. */
+"That playlist has no songs in it." = "इस प्लेलिस्ट में कोई गाना नहीं है।";
+
+/* The typeface the app uses. Title in AppearanceScreen. */
+"Font" = "फ़ॉन्ट";
+
+/* Subtitle under Font in AppearanceScreen. */
+"Use your own TTF or OTF files for the whole app" = "पूरे ऐप के लिए अपनी TTF या OTF फ़ाइलें इस्तेमाल करें";
+
+/* Button that opens the file picker. Short. AppearanceScreen. */
+"Add Font" = "फ़ॉन्ट जोड़ें";
+
+/* Error when the chosen font file cannot be used. AppearanceScreen. */
+"Couldn't add that font. Choose a TTF or OTF file." = "यह फ़ॉन्ट नहीं जोड़ा जा सका। TTF या OTF फ़ाइल चुनें।";
+
+/* Title of the listening party page. PartyScreen. */
+"Listening Parties" = "लिसनिंग पार्टियाँ";
+
+/* Short name of the listening parties page. Library button. PartyScreen. */
+"Parties" = "पार्टियाँ";
+
+/* Intro on the listening party page. PartyScreen. */
+"Listen to music together with your friends in real time. Host controls the music, everyone enjoys it." = "अपने दोस्तों के साथ रियल टाइम में संगीत सुनें। होस्ट संगीत चलाता है, सब मिलकर मज़ा लेते हैं।";
+
+/* Title when the party server is down. PartyScreen. */
+"Temporarily unavailable" = "अस्थायी रूप से उपलब्ध नहीं";
+
+/* Body when the party server is down. PartyScreen. */
+"Listening parties could not connect to the realtime server. Try again in a moment." = "लिसनिंग पार्टियाँ रियलटाइम सर्वर से कनेक्ट नहीं हो सकीं। थोड़ी देर में फिर से कोशिश करें।";
+
+/* Hint for signed-out people who start a party. PartyScreen. */
+"Hosting as a guest works. Sign in to use your profile name and avatar in chat." = "मेहमान के रूप में भी होस्ट कर सकते हैं। चैट में अपनी प्रोफ़ाइल का नाम और अवतार इस्तेमाल करने के लिए साइन इन करें।";
+
+/* Button that opens sign in. PartyScreen. */
+"Sign In" = "साइन इन करें";
+
+/* Shown when the user can go back to a party. PartyScreen. */
+"You are already in a listening party." = "आप पहले से एक लिसनिंग पार्टी में हैं।";
+
+/* Button that goes back to the current party. PartyScreen. */
+"Return to Party" = "पार्टी में वापस जाएँ";
+
+/* Text field label. PartyScreen. */
+"Party name" = "पार्टी का नाम";
+
+/* Button that starts a party. PartyScreen. */
+"Create Listening Party" = "लिसनिंग पार्टी बनाएँ";
+
+/* Error toast. PartyScreen. */
+"Could not create party" = "पार्टी नहीं बन सकी";
+
+/* Sheet title and button: join a party. PartyScreen. */
+"Join Party" = "पार्टी में शामिल हों";
+
+/* Sheet text before joining a party. PartyScreen. */
+"You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?" = "आप एक लिसनिंग पार्टी में शामिल होने वाले हैं। पार्टी में सभी लोग आपकी प्रोफ़ाइल देख पाएँगे। क्या आप साथ सुनने के लिए तैयार हैं?";
+
+/* Button: join with a nickname. PartyScreen. */
+"Join as Guest" = "मेहमान के रूप में शामिल हों";
+
+/* Sheet text above the nickname field. PartyScreen. */
+"Enter a nickname to join the party!" = "पार्टी में शामिल होने के लिए निकनेम डालें!";
+
+/* Text field label. PartyScreen. */
+"Your nickname" = "आपका निकनेम";
+
+/* Error when joining fails. PartyScreen. */
+"Failed to join the party. It may have ended." = "पार्टी में शामिल नहीं हो सके। हो सकता है वह खत्म हो गई हो।";
+
+/* Title when the party is over. PartyScreen. */
+"Party ended" = "पार्टी खत्म हो गई";
+
+/* Body when the host ended the party. PartyScreen. */
+"The host has ended the listening party." = "होस्ट ने लिसनिंग पार्टी खत्म कर दी है।";
+
+/* Heading above the people in the party. PartyScreen. */
+"Listeners" = "श्रोता";
+
+/* Tag next to the party's host. PartyScreen. */
+"Host" = "होस्ट";
+
+/* Tag next to the user in the list. PartyScreen. */
+"You" = "आप";
+
+/* Shown when the party has no song yet. PartyScreen. */
+"Nothing playing" = "कुछ नहीं चल रहा";
+
+/* Hint for the host when nothing plays. PartyScreen. */
+"Play something to start the party" = "पार्टी शुरू करने के लिए कुछ चलाएँ";
+
+/* Hint for guests when nothing plays. PartyScreen. */
+"Waiting for the host to play something" = "होस्ट के कुछ चलाने का इंतज़ार है";
+
+/* Label above the party's song. PartyScreen. */
+"Now playing" = "अभी चल रहा है";
+
+/* Label above the party's song while paused. PartyScreen. */
+"Paused" = "रुका हुआ";
+
+/* Button: leave the party. PartyScreen. */
+"Leave" = "छोड़ें";
+
+/* Dialog title when the host leaves. PartyScreen. */
+"End Party?" = "पार्टी खत्म करें?";
+
+/* Dialog body when the host leaves. PartyScreen. */
+"Leaving will end the party for everyone. Are you sure?" = "छोड़ने पर पार्टी सभी के लिए खत्म हो जाएगी। क्या आप पक्का ऐसा करना चाहते हैं?";
+
+/* Dialog button: end the party for everyone. PartyScreen. */
+"End Party" = "पार्टी खत्म करें";
+
+/* Heading above songs people asked for. PartyScreen. */
+"Requests" = "अनुरोध";
+
+/* Button: add the requested song to the queue. Short. PartyScreen. */
+"Queue" = "कतार में जोड़ें";
+
+/* Toast; the song's title. PartyScreen. */
+"Added \"%@\" to queue" = "“%@” कतार में जोड़ा गया";
+
+/* Heading of the party chat. PartyScreen. */
+"Chat" = "चैट";
+
+/* Shown when nobody has written yet. PartyScreen. */
+"No messages yet. Say hi!" = "अभी कोई मैसेज नहीं। हाय बोलिए!";
+
+/* Placeholder of the chat field. Short. PartyScreen. */
+"Message" = "मैसेज";
+
+/* Button: send the chat message. PartyScreen. */
+"Send" = "भेजें";
+
+/* One person is typing. PartyScreen. */
+"%@ is typing…" = "%@ टाइप कर रहे हैं…";
+
+/* Two people are typing. PartyScreen. */
+"%@ and %@ are typing…" = "%1$@ और %2$@ टाइप कर रहे हैं…";
+
+/* Song menu item: ask the party's host to play this song. PartyScreen. */
+"Request in party" = "पार्टी में अनुरोध करें";
+
+/* Default party name; the user's name. PartyScreen. */
+"%@'s Party" = "%@ की पार्टी";
+
+/* Default party name without a user name. PartyScreen. */
+"Listening Party" = "लिसनिंग पार्टी";
+
+/* Section title: join with a party code. PartyScreen. */
+"Join with a code" = "कोड से जुड़ें";
+
+/* Text field label. PartyScreen. */
+"Party code or link" = "पार्टी का कोड या लिंक";
+
+/* Error under the code field. PartyScreen. */
+"That isn't a party code or link" = "यह पार्टी का कोड या लिंक नहीं है";
+
+/* The party's code, to tell someone else. PartyScreen. */
+"Party code: %@" = "पार्टी कोड: %@";
+
+/* Shown when nobody asked for a song; the song menu item's name. PartyScreen. */
+"No requests yet. Open a song's menu and choose “%@”." = "अभी कोई अनुरोध नहीं। किसी गाने का मेन्यू खोलकर “%@” चुनें।";
+
+/* Shown while the party connection is being restored. PartyScreen. */
+"Reconnecting…" = "फिर से कनेक्ट हो रहा है…";
+
+/* Toast when a guest tries to change the music. PartyScreen. */
+"The host controls the music. You can request songs instead." = "संगीत होस्ट के नियंत्रण में है। आप गानों का अनुरोध कर सकते हैं।";
+
+/* Toast when a guest presses play while the host is paused. PartyScreen. */
+"The host paused the music" = "होस्ट ने संगीत रोक दिया है";
+
+/* Shown to a guest who paused the party's music. PartyScreen. */
+"You paused. Press play to catch up with the party." = "आपने संगीत रोका है। पार्टी के साथ आने के लिए प्ले दबाएँ।";
+
+/* Toast after asking for a song. PartyScreen. */
+"Sent to the party" = "पार्टी को भेजा गया";
+
+/* Under the party name; the host's name. PartyScreen. */
+"Hosted by %@" = "होस्ट: %@";
+"Show image" = "छवि दिखाएँ";

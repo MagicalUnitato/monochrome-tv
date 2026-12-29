@@ -1,5 +1,19 @@
 package st.monochrome.app.ui.library
 
+import androidx.compose.material.icons.rounded.Group
+import st.monochrome.app.ui.components.GlassShelf
+import st.monochrome.app.ui.components.GlassActions
+import st.monochrome.app.ui.components.GlassAction
+import st.monochrome.app.ui.components.GlassTabs
+import androidx.compose.foundation.layout.height
+import androidx.compose.material.icons.rounded.AutoAwesome
+import st.monochrome.app.ui.playlist.SmartPlaylistDialog
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.delay
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.LaunchedEffect
+import st.monochrome.app.data.albumFolders
+import st.monochrome.app.data.playlistFolders
 import st.monochrome.app.ui.playlist.playlistSubtitle
 import st.monochrome.app.ui.playlist.PlaylistCover
 import st.monochrome.app.ui.components.MediaCard
@@ -114,7 +128,13 @@ fun LibraryScreen(contentPadding: PaddingValues) {
     var folderId by rememberSaveable { mutableStateOf<String?>(null) }
     val pager = rememberPagerState { Tabs.size }
     val scope = rememberCoroutineScope()
-    val accent = LocalAccent.current
+    LaunchedEffect(pager) {
+        snapshotFlow { !pager.isScrollInProgress && pager.currentPageOffsetFraction != 0f }.collectLatest { stuck ->
+            if (!stuck) return@collectLatest
+            delay(120)
+            scope.launch { pager.animateScrollToPage(pager.currentPage) }
+        }
+    }
 
     // Keeps the scroll position and the focused item while a folder is open.
     rememberSaveableStateHolder().SaveableStateProvider(folderId ?: "") {
@@ -124,41 +144,42 @@ fun LibraryScreen(contentPadding: PaddingValues) {
                 BackHandler { folderId = null }
                 FolderView(id, contentPadding) { folderId = null }
             } else if (LocalTv.current) TvLibrary(contentPadding) { folderId = it }
-            else Column(Modifier.fillMaxSize()) {
-                Row(
-                    Modifier.statusBarsPadding().fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 16.dp, bottom = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(headingCase(stringResource(R.string.library_title)), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.weight(1f))
-                    IconButton(onClick = { mono.openCollection("history") }) { Icon(Icons.Rounded.History, stringResource(R.string.collection_history_title), tint = Mono.Text) }
-                    IconButton(onClick = mono.openSettings) { Icon(Icons.Rounded.Settings, stringResource(R.string.library_settings), tint = Mono.Text) }
-                }
-                PinnedRow()
-                SecondaryScrollableTabRow(
-                    selectedTabIndex = pager.currentPage,
-                    containerColor = Color.Transparent,
-                    contentColor = Mono.Text,
-                    edgePadding = 12.dp,
-                    minTabWidth = 0.dp,
-                    indicator = {
-                        TabRowDefaults.SecondaryIndicator(
-                            Modifier.tabIndicatorOffset(pager.currentPage, matchContentSize = true),
-                            color = if (accent == Mono.DefaultAccent) Mono.Text else accent,
-                        )
-                    },
-                    divider = { HorizontalDivider(color = Mono.Divider) },
-                ) {
-                    Tabs.forEachIndexed { i, title ->
-                        Tab(
-                            selected = pager.currentPage == i,
-                            onClick = { scope.launch { pager.animateScrollToPage(i) } },
-                            selectedContentColor = Mono.Text,
-                            unselectedContentColor = Mono.Muted,
-                            text = { Text(stringResource(title), style = MaterialTheme.typography.titleSmall, maxLines = 1) },
+            else GlassShelf(
+                reset = pager.currentPage,
+                top = {
+                    Row(
+                        Modifier.fillMaxWidth().padding(start = 20.dp, end = 12.dp, bottom = 4.dp).height(56.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(headingCase(stringResource(R.string.library_title)), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.weight(1f))
+                        GlassActions(
+                            GlassAction(Icons.Rounded.Group, stringResource(R.string.party_nav), mono.openParty),
+                            GlassAction(Icons.Rounded.History, stringResource(R.string.collection_history_title)) { mono.openCollection("history") },
+                            GlassAction(Icons.Rounded.Settings, stringResource(R.string.library_settings), mono.openSettings),
                         )
                     }
-                }
-                HorizontalPager(pager, Modifier.weight(1f).fillMaxWidth(), key = { it }) { Page(it, contentPadding) { id -> folderId = id } }
+                    PinnedRow()
+                },
+                bar = {
+                    GlassTabs(
+                        Tabs.size,
+                        pager.targetPage,
+                        { scope.launch { pager.animateScrollToPage(it) } },
+                        Modifier.padding(horizontal = 12.dp, vertical = 4.dp).fillMaxWidth().height(48.dp),
+                        scroll = rememberScrollState(),
+                    ) { i ->
+                        Text(
+                            stringResource(Tabs[i]),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = if (pager.targetPage == i) Mono.Text else Mono.Muted,
+                            maxLines = 1,
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                        )
+                    }
+                },
+            ) { room ->
+                val inner = PaddingValues(top = room.calculateTopPadding(), bottom = contentPadding.calculateBottomPadding())
+                HorizontalPager(pager, Modifier.fillMaxSize(), key = { it }) { Page(it, inner) { id -> folderId = id } }
             }
         }
     }
@@ -182,7 +203,7 @@ private fun TvLibrary(contentPadding: PaddingValues, openFolder: (String) -> Uni
 @Composable
 private fun Page(tab: Int, contentPadding: PaddingValues, openFolder: (String) -> Unit) = when (tab) {
     0 -> LikedTracksPage(contentPadding)
-    1 -> AlbumsPage(contentPadding)
+    1 -> AlbumsPage(contentPadding, openFolder)
     2 -> ArtistsPage(contentPadding)
     3 -> PlaylistsPage(contentPadding, openFolder)
     else -> DownloadsPage(contentPadding)
@@ -193,7 +214,7 @@ private fun CardGrid(card: Dp, contentPadding: PaddingValues, content: LazyGridS
     LazyVerticalGrid(
         GridCells.Adaptive(MonoStyle.card(card)),
         Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = contentPadding.calculateBottomPadding() + 16.dp),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = contentPadding.calculateTopPadding() + 16.dp, bottom = contentPadding.calculateBottomPadding() + 16.dp),
         horizontalArrangement = Arrangement.spacedBy(if (LocalTv.current) 22.dp else 14.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
         content = content,
@@ -204,24 +225,43 @@ private fun CardGrid(card: Dp, contentPadding: PaddingValues, content: LazyGridS
 private fun LikedTracksPage(contentPadding: PaddingValues) {
     val mono = LocalMono.current
     val lib by mono.library.state.collectAsStateWithLifecycle()
-    val tracks = remember(lib.liked) { lib.liked.map { it.track } }
-    LikedTracksList(tracks, contentPadding)
+    LikedTracksList(lib.liked, contentPadding)
 }
 
 @Composable
-private fun AlbumsPage(contentPadding: PaddingValues) {
+private fun AlbumsPage(contentPadding: PaddingValues, openFolder: (String) -> Unit) {
     val mono = LocalMono.current
     val lib by mono.library.state.collectAsStateWithLifecycle()
-    if (lib.albums.isEmpty()) {
+    val state by mono.playlists.state.collectAsStateWithLifecycle()
+    var creating by remember { mutableStateOf(false) }
+    val folders = remember(state.folders) { state.albumFolders.sortedByDescending { it.createdAt } }
+    val albums = remember(lib.albums, folders) {
+        val hidden = folders.flatMapTo(HashSet()) { it.albums }
+        lib.albums.filter { it.album.id !in hidden }
+    }
+    if (lib.albums.isEmpty() && folders.isEmpty()) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = contentPadding) {
             item(key = "empty") { MessageState(stringResource(R.string.library_albums_empty_title), stringResource(R.string.library_albums_empty_body), icon = Icons.Rounded.Album) }
         }
         return
     }
+    val tv = LocalTv.current
     CardGrid(150.dp, contentPadding) {
-        items(lib.albums, key = { it.album.id }) { s ->
+        item(key = "actions", span = { GridItemSpan(maxLineSpan) }) {
+            Row { PillButton(stringResource(R.string.library_new_folder), icon = Icons.Rounded.CreateNewFolder) { creating = true } }
+        }
+        items(folders, key = { "f:" + it.id }) { f ->
+            if (tv) MediaCard(f.name, folderSubtitle(f), f.cover, { openFolder(f.id) }, Modifier.fillMaxWidth()) { FolderCover(f, it) }
+            else FolderCard(f, { openFolder(f.id) }, Modifier.fillMaxWidth())
+        }
+        items(albums, key = { it.album.id }) { s ->
             AlbumCard(s.album, onClick = { mono.open(s.album) }, modifier = Modifier.fillMaxWidth())
         }
+    }
+    if (creating) FolderDialog(null, onDismiss = { creating = false }) { name, cover ->
+        val f = mono.playlists.createAlbumFolder(name, cover)
+        creating = false
+        openFolder(f.id)
     }
 }
 
@@ -248,9 +288,11 @@ private fun PlaylistsPage(contentPadding: PaddingValues, openFolder: (String) ->
     val state by mono.playlists.state.collectAsStateWithLifecycle()
     val lib by mono.library.state.collectAsStateWithLifecycle()
     var creating by remember { mutableStateOf(false) }
+    var creatingSmart by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
     var creatingFolder by remember { mutableStateOf(false) }
     var menu by remember { mutableStateOf<String?>(null) }
-    val folders = remember(state.folders) { state.folders.sortedByDescending { it.createdAt } }
+    val folders = remember(state.folders) { state.playlistFolders.sortedByDescending { it.createdAt } }
     val pinned = remember(state.pinned, state.playlists) { state.pinned.mapNotNull(state::byId) }
     val others = remember(state.playlists, state.pinned, state.folders) {
         val hidden = state.inFolders
@@ -262,6 +304,7 @@ private fun PlaylistsPage(contentPadding: PaddingValues, openFolder: (String) ->
     val actions: @Composable (Modifier) -> Unit = { m ->
         Row(m.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             PillButton(stringResource(R.string.library_new_playlist), icon = Icons.Rounded.Add) { creating = true }
+            PillButton(stringResource(R.string.smart_new), icon = Icons.Rounded.AutoAwesome) { creatingSmart = true }
             PillButton(stringResource(R.string.library_new_folder), icon = Icons.Rounded.CreateNewFolder) { creatingFolder = true }
             ImportPlaylistButton()
         }
@@ -315,6 +358,10 @@ private fun PlaylistsPage(contentPadding: PaddingValues, openFolder: (String) ->
         val p = mono.playlists.create(name, emptyList(), description, cover, isPublic)
         creating = false
         mono.openPlaylist(p.id)
+    }
+    if (creatingSmart) SmartPlaylistDialog(null, onDismiss = { creatingSmart = false }) { name, rules ->
+        creatingSmart = false
+        scope.launch { mono.openPlaylist(mono.playlists.createSmart(name, rules).id) }
     }
     if (creatingFolder) FolderDialog(null, onDismiss = { creatingFolder = false }) { name, cover ->
         mono.playlists.createFolder(name, cover)

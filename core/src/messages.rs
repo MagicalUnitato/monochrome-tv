@@ -37,6 +37,14 @@ pub enum CoreMessage {
     InvalidTargetCurve,
     ScrobbleAuthIncomplete,
     InvalidListenBrainzToken,
+    SharedSignIn,
+    SharedOwnerOnly,
+    SharedOffline,
+    LinkInvalid,
+    LinkNotFound,
+    LinkBusy,
+    LinkFailed,
+    LinkEmpty,
 }
 
 const FIXED: &[CoreMessage] = &[
@@ -68,6 +76,14 @@ const FIXED: &[CoreMessage] = &[
     CoreMessage::InvalidTargetCurve,
     CoreMessage::ScrobbleAuthIncomplete,
     CoreMessage::InvalidListenBrainzToken,
+    CoreMessage::SharedSignIn,
+    CoreMessage::SharedOwnerOnly,
+    CoreMessage::SharedOffline,
+    CoreMessage::LinkInvalid,
+    CoreMessage::LinkNotFound,
+    CoreMessage::LinkBusy,
+    CoreMessage::LinkFailed,
+    CoreMessage::LinkEmpty,
 ];
 
 impl CoreMessage {
@@ -111,6 +127,14 @@ impl CoreMessage {
             InvalidTargetCurve => "Invalid target curve".into(),
             ScrobbleAuthIncomplete => "Authorization was not completed".into(),
             InvalidListenBrainzToken => "Invalid ListenBrainz token".into(),
+            SharedSignIn => "Sign in to use shared playlists".into(),
+            SharedOwnerOnly => "Only the owner can do that".into(),
+            SharedOffline => "You need to be online to change a shared playlist".into(),
+            LinkInvalid => "That isn't a playlist link we can read.".into(),
+            LinkNotFound => "That playlist wasn't found. Make sure it's public.".into(),
+            LinkBusy => "Too many links in a short time. Try again in a few minutes.".into(),
+            LinkFailed => "Couldn't read that playlist right now. Try again later.".into(),
+            LinkEmpty => "That playlist has no songs in it.".into(),
         }
     }
 

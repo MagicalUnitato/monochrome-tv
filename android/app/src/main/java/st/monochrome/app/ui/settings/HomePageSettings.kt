@@ -1,6 +1,7 @@
 package st.monochrome.app.ui.settings
 
-import st.monochrome.app.ui.components.TitleBar
+import st.monochrome.app.ui.components.GlassPage
+import st.monochrome.app.ui.components.GlassTop
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -32,16 +33,18 @@ import st.monochrome.app.R
 @Composable
 fun HomePageSettingsScreen(contentPadding: PaddingValues) {
     val mono = LocalMono.current
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(contentPadding)) {
-        TitleBar(stringResource(R.string.settings_home_page_title))
-        Spacer(Modifier.height(12.dp))
-        HomeToggle(HomePrefs.SONGS, R.string.home_settings_songs_title, R.string.home_settings_songs_detail)
-        HomeToggle(HomePrefs.ALBUMS, R.string.home_settings_albums_title, R.string.home_settings_albums_detail)
-        HomeToggle(HomePrefs.ARTISTS, R.string.home_settings_artists_title, R.string.home_settings_artists_detail)
-        HomeToggle(HomePrefs.JUMP, R.string.home_settings_jump_title, R.string.home_settings_jump_detail)
-        HomeToggle(HomePrefs.PICKS, R.string.home_settings_picks_title, R.string.home_settings_picks_detail)
-        HomeToggle(HomePrefs.SHUFFLE, R.string.home_settings_shuffle_title, R.string.home_settings_shuffle_detail)
-        Spacer(Modifier.height(24.dp))
+    GlassPage(stringResource(R.string.settings_home_page_title)) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(contentPadding)) {
+            GlassTop()
+            Spacer(Modifier.height(12.dp))
+            HomeToggle(HomePrefs.SONGS, R.string.home_settings_songs_title, R.string.home_settings_songs_detail)
+            HomeToggle(HomePrefs.ALBUMS, R.string.home_settings_albums_title, R.string.home_settings_albums_detail)
+            HomeToggle(HomePrefs.ARTISTS, R.string.home_settings_artists_title, R.string.home_settings_artists_detail)
+            HomeToggle(HomePrefs.JUMP, R.string.home_settings_jump_title, R.string.home_settings_jump_detail)
+            HomeToggle(HomePrefs.PICKS, R.string.home_settings_picks_title, R.string.home_settings_picks_detail)
+            HomeToggle(HomePrefs.SHUFFLE, R.string.home_settings_shuffle_title, R.string.home_settings_shuffle_detail)
+            Spacer(Modifier.height(24.dp))
+        }
     }
 }
 
