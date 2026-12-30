@@ -52,6 +52,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import st.monochrome.app.R
 import st.monochrome.app.ui.GenreRoute
 import st.monochrome.app.ui.LocalMono
+import st.monochrome.app.ui.UnreleasedRoute
 import st.monochrome.app.ui.components.FilterChip
 import st.monochrome.app.ui.focusSurface
 import st.monochrome.app.ui.theme.Mono
@@ -135,18 +136,21 @@ internal fun TvBrowse(searches: List<String>, contentPadding: PaddingValues, onP
                 }
             }
         }
-        if (genres.isNotEmpty()) item(key = "genres", span = { GridItemSpan(maxLineSpan) }) {
+        item(key = "genres", span = { GridItemSpan(maxLineSpan) }) {
             Text(stringResource(R.string.home_tab_explore), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 4.dp))
         }
+        // Unreleased has no rail entry: it sits with the things to browse, as on the phone's search page.
+        item(key = "unreleased") { BrowseTile(stringResource(R.string.unreleased_title), Color.hsl(0f, 0f, 0.34f)) { mono.navigate(UnreleasedRoute) } }
         items(genres, key = { it.id }) { g ->
-            Box(
-                // The golden angle keeps neighbouring tiles apart in hue whatever ids the catalog uses.
-                Modifier.fillMaxWidth().height(84.dp)
-                    .focusSurface(RoundedCornerShape(10.dp), Color.hsl((g.id * 137.5f).mod(360f), 0.45f, 0.34f)) { mono.navigate(GenreRoute(g.id, g.name)) }
-                    .padding(14.dp),
-            ) {
-                Text(g.name, style = MaterialTheme.typography.titleMedium, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            }
+            // The golden angle keeps neighbouring tiles apart in hue whatever ids the catalog uses.
+            BrowseTile(g.name, Color.hsl((g.id * 137.5f).mod(360f), 0.45f, 0.34f)) { mono.navigate(GenreRoute(g.id, g.name)) }
         }
+    }
+}
+
+@Composable
+private fun BrowseTile(name: String, color: Color, onClick: () -> Unit) {
+    Box(Modifier.fillMaxWidth().height(84.dp).focusSurface(RoundedCornerShape(10.dp), color, onClick = onClick).padding(14.dp)) {
+        Text(name, style = MaterialTheme.typography.titleMedium, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }

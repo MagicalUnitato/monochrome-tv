@@ -61,6 +61,7 @@ import st.monochrome.app.data.UnreleasedProject
 import st.monochrome.app.data.albumId
 import st.monochrome.app.data.artistLine
 import st.monochrome.app.ui.LocalMono
+import st.monochrome.app.ui.LocalTv
 import st.monochrome.app.ui.UnreleasedArtistRoute
 import st.monochrome.app.ui.components.Artwork
 import st.monochrome.app.ui.components.DetailScaffold
@@ -74,6 +75,7 @@ import st.monochrome.app.ui.theme.LocalAccent
 import st.monochrome.app.ui.theme.Mono
 import st.monochrome.app.ui.theme.contrasting
 import st.monochrome.app.ui.theme.rememberAccent
+import st.monochrome.app.ui.tvAnchor
 
 class UnreleasedProjectViewModel(private val api: UnreleasedApi, private val sheetId: String, private val era: String) : ViewModel() {
     private val _state = MutableStateFlow<Loadable<UnreleasedProject>>(Loadable.Loading)
@@ -118,6 +120,7 @@ private fun UnreleasedProjectContent(page: UnreleasedProject, contentPadding: Pa
     val playingHere = queue.any { it.id == player.current?.id }
     val listState = rememberLazyListState()
     var expanded by rememberSaveable { mutableStateOf(false) }
+    val tv = LocalTv.current
 
     CompositionLocalProvider(LocalAccent provides accent) {
         DetailScaffold(era.name, listState, threshold = 700) {
@@ -128,7 +131,7 @@ private fun UnreleasedProjectContent(page: UnreleasedProject, contentPadding: Pa
                             Modifier.fillMaxWidth().statusBarsPadding().padding(top = 64.dp, start = 24.dp, end = 24.dp, bottom = 8.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
-                            Artwork(cover, Modifier.fillMaxWidth(0.68f).aspectRatio(1f), radius = 8.dp, fallback = artist.image)
+                            Artwork(cover, Modifier.fillMaxWidth(if (tv) 0.2f else 0.68f).aspectRatio(1f), radius = 8.dp, fallback = artist.image)
                             Spacer(Modifier.height(24.dp))
                             Text(era.name, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
                             Spacer(Modifier.height(6.dp))
@@ -167,7 +170,7 @@ private fun UnreleasedProjectContent(page: UnreleasedProject, contentPadding: Pa
                         }
                         Spacer(Modifier.width(8.dp))
                         Box(
-                            Modifier.size(56.dp).clip(CircleShape).background(accent).clickable {
+                            Modifier.size(56.dp).tvAnchor().clip(CircleShape).background(accent).clickable {
                                 if (playingHere) mono.player.toggle() else mono.player.play(queue, from = era.name)
                             },
                             contentAlignment = Alignment.Center,
@@ -209,7 +212,7 @@ private fun UnreleasedProjectContent(page: UnreleasedProject, contentPadding: Pa
                 }
                 if (page.others.isNotEmpty()) {
                     item(key = "more") { SectionHeader(stringResource(R.string.unreleased_more_from, artist.name)) }
-                    eraGrid(artist, page.others, mono)
+                    eraGrid(artist, page.others, mono, if (tv) 5 else 2)
                 }
                 item(key = "end") { Spacer(Modifier.height(24.dp)) }
             }

@@ -92,9 +92,12 @@ import st.monochrome.app.R
 import st.monochrome.app.data.artistLine
 import st.monochrome.app.data.cover
 import st.monochrome.app.ui.LocalMono
+import st.monochrome.app.ui.LocalTv
+import st.monochrome.app.ui.TvPage
 import st.monochrome.app.ui.components.Artwork
 import st.monochrome.app.ui.components.ConfirmDialog
 import st.monochrome.app.ui.components.EqualizerBars
+import st.monochrome.app.ui.components.FilterChip
 import st.monochrome.app.ui.components.GlassAction
 import st.monochrome.app.ui.components.GlassActions
 import st.monochrome.app.ui.components.GlassPage
@@ -107,6 +110,8 @@ import st.monochrome.app.ui.components.copyLink
 import st.monochrome.app.ui.components.shareLink
 import st.monochrome.app.ui.theme.Mono
 import st.monochrome.app.ui.theme.headingCase
+import st.monochrome.app.ui.tvAnchor
+import st.monochrome.app.ui.tvFocusOutline
 import st.monochrome.core.PartyChatPart
 import st.monochrome.core.PartyMember
 import st.monochrome.core.PartyMessage
@@ -123,9 +128,10 @@ private const val CHAT_MAX = 500
 fun PartyScreen(contentPadding: PaddingValues) {
     val mono = LocalMono.current
     val state by mono.container.party.state.collectAsStateWithLifecycle()
+    // A page each on TV, so the remote lands in the room, or back on the form, when a party starts or ends.
     when (val s = state) {
-        null -> Landing(contentPadding)
-        else -> Room(s, contentPadding)
+        null -> TvPage { Landing(contentPadding) }
+        else -> TvPage { Room(s, contentPadding) }
     }
 }
 
@@ -134,7 +140,7 @@ private fun MainButton(text: String, busy: Boolean = false, enabled: Boolean = t
     Button(
         onClick = onClick,
         enabled = enabled && !busy,
-        modifier = Modifier.fillMaxWidth().height(48.dp),
+        modifier = Modifier.fillMaxWidth().height(48.dp).tvAnchor(),
         colors = ButtonDefaults.buttonColors(
             containerColor = Mono.Text,
             contentColor = Mono.OnText,
@@ -203,7 +209,7 @@ private fun Landing(contentPadding: PaddingValues) {
             Modifier.fillMaxSize().imePadding().verticalScroll(scroll).padding(horizontal = 20.dp).padding(bottom = contentPadding.calculateBottomPadding()),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            GlassTop()
+            GlassTop(tvTitle = false)
             Text(headingCase(stringResource(R.string.party_title)), style = MaterialTheme.typography.headlineLarge)
             Hint(stringResource(R.string.party_lede))
             if (!available) {
@@ -338,7 +344,9 @@ private fun Room(state: PartyState, contentPadding: PaddingValues) {
                         Section.Requests -> state.requests.size
                         Section.Listeners -> state.members.size
                     }
-                    Row(
+                    // The plain focus ring is the same white as the selected tab.
+                    if (LocalTv.current) FilterChip(stringResource(s.label) + if (count > 0) " $count" else "", on) { section = s }
+                    else Row(
                         Modifier.clip(CircleShape).background(if (on) Mono.Text else Mono.Elevated)
                             .selectable(on, role = Role.Tab) { section = s }.padding(horizontal = 16.dp, vertical = 9.dp),
                     ) {
@@ -526,7 +534,7 @@ private fun Chat(state: PartyState, bottom: Dp, modifier: Modifier) {
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
         )
         Row(
-            Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(Mono.Elevated).padding(start = 18.dp, end = 4.dp),
+            Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(Mono.Elevated).tvFocusOutline(24.dp).padding(start = 18.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(Modifier.weight(1f).padding(vertical = 10.dp)) {

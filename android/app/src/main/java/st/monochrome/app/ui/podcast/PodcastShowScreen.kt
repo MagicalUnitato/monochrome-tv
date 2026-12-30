@@ -156,7 +156,7 @@ fun PodcastShowScreen(id: String, contentPadding: PaddingValues) {
 }
 
 @Composable
-private fun ShowContent(page: PodcastShowPage, loadingMore: Boolean, oldest: Boolean, contentPadding: PaddingValues, toggleSort: () -> Unit, loadMore: () -> Unit) {
+internal fun ShowContent(page: PodcastShowPage, loadingMore: Boolean, oldest: Boolean, contentPadding: PaddingValues, toggleSort: () -> Unit, loadMore: () -> Unit) {
     val mono = LocalMono.current
     val show = page.show
     val image = CoverArt.of(show.image, album = show.id)
@@ -214,6 +214,8 @@ private fun ShowContent(page: PodcastShowPage, loadingMore: Boolean, oldest: Boo
                         Spacer(Modifier.width(6.dp))
                         Text(sortLabel, style = MaterialTheme.typography.labelLarge, color = Mono.Muted)
                     }
+                    // The TV page has no top bar for DetailScaffold's actions, so the menu sits with the other buttons.
+                    if (LocalTv.current) PodcastMenuButton(show)
                 }
             }) {
                 show.description?.let { d ->
