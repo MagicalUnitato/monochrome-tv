@@ -32,6 +32,7 @@ import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.AnimatedVisibility
 import st.monochrome.app.ui.tvFocusOutline
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
@@ -51,13 +52,7 @@ import st.monochrome.app.ui.theme.Mono
 @Composable
 fun MonoSheet(onDismiss: () -> Unit, handle: Boolean = false, tvWidth: Dp = 380.dp, content: @Composable ColumnScope.() -> Unit) {
     if (!LocalTv.current) {
-        ModalBottomSheet(
-            onDismissRequest = onDismiss,
-            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-            containerColor = Mono.Raised,
-            dragHandle = if (handle) { { BottomSheetDefaults.DragHandle() } } else null,
-            content = content,
-        )
+        GlassSheet(onDismiss, handle = handle, content = content)
         return
     }
     Dialog(onDismiss, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
@@ -120,6 +115,7 @@ fun MonoTextField(
     modifier: Modifier = Modifier,
     singleLine: Boolean = true,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
     visualTransformation: VisualTransformation = VisualTransformation.None,
     isError: Boolean = false,
     supportingText: String? = null,
@@ -132,6 +128,7 @@ fun MonoTextField(
         modifier = modifier.tvFocusOutline(),
         singleLine = singleLine,
         keyboardOptions = keyboardOptions,
+        keyboardActions = keyboardActions,
         visualTransformation = visualTransformation,
         isError = isError,
         enabled = enabled,

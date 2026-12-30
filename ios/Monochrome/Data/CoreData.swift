@@ -20,6 +20,8 @@ final class CoreData: MonoData, @unchecked Sendable {
             let r = try await c.fetch(url: url.absoluteString, range: range)
             return NetResponse(status: Int(r.status), contentType: r.contentType, contentRange: r.contentRange, contentLength: r.contentLength.map(Int64.init), body: r.body)
         }
+        let saved = core.downloads()
+        ImagePipeline.offlineCopy.withLock { $0 = { saved.artworkPath(url: $0) } }
         if let probe = URL(string: core.apiRoot() + "/") {
             Task.detached(priority: .utility) { await Net.probe(probe) }
         }
@@ -92,13 +94,14 @@ final class CoreData: MonoData, @unchecked Sendable {
             pl.updatePlaylist(id: id, name: name, description: description, cover: cover, isPublic: isPublic)
         case .setPublic(let id, let on): pl.setPublic(id: id, isPublic: on)
         case .deletePlaylist(let id): pl.delete(id: id)
-        case .removeAt(let id, let i): pl.removeAt(id: id, index: Int32(i))
+        case .removeTrack(let id, let track, let i): pl.removeTrack(id: id, trackId: track, index: Int32(i))
         case .setOrder(let id, let tracks): pl.setOrder(id: id, tracks: tracks.map(MonochromeCore.SavedTrack.init))
         case .togglePin(let id): pl.togglePin(id: id)
         case let .updateFolder(id, name, cover): pl.updateFolder(id: id, name: name, cover: cover)
         case .deleteFolder(let id): pl.deleteFolder(id: id)
         case .moveToFolder(let p, let f): pl.moveToFolder(playlistId: p, folderId: f)
         case .addToFolder(let f, let ids): pl.addToFolder(folderId: f, playlistIds: ids)
+        case .setFolderAlbums(let f, let ids): pl.setFolderAlbums(folderId: f, albumIds: ids)
         }
     }
 
@@ -106,13 +109,48 @@ final class CoreData: MonoData, @unchecked Sendable {
         UserPlaylist(core.playlists().create(name: name, tracks: tracks.map(MonochromeCore.Track.init), description: description, cover: cover, isPublic: isPublic))
     }
 
-    func createFolder(name: String, cover: String?) -> UserFolder {
-        UserFolder(core.playlists().createFolder(name: name, cover: cover))
+    func createPlaylists(_ lists: [ImportedList], description: String, isPublic: Bool) -> [UserPlaylist] {
+        core.playlists().createMany(
+            playlists: lists.map { ImportedPlaylist(name: $0.name, tracks: $0.tracks.map(MonochromeCore.Track.init)) },
+            description: description, isPublic: isPublic
+        ).map(UserPlaylist.init)
+    }
+
+    func createFolder(name: String, cover: String?, albums: Bool) -> UserFolder {
+        UserFolder(albums ? core.playlists().createAlbumFolder(name: name, cover: cover) : core.playlists().createFolder(name: name, cover: cover))
     }
 
     func addTracks(_ tracks: [Track], to playlistId: String) -> Int {
         Int(core.playlists().addTracks(id: playlistId, tracks: tracks.map(MonochromeCore.Track.init)))
     }
+
+    var shared: SharedPlaylists { core.shared() }
+
+    func smartCount(_ rules: SmartRules) async -> Int? {
+        let smart = core.smart()
+        return await Task.detached { smart.count(rules: rules).map(Int.init) }.value
+    }
+
+    func createSmart(name: String, rules: SmartRules) async -> UserPlaylist {
+        let smart = core.smart()
+        return await Task.detached { UserPlaylist(smart.create(name: name, rules: rules)) }.value
+    }
+
+    func editSmart(_ id: String, name: String, rules: SmartRules) async {
+        let smart = core.smart()
+        await Task.detached { smart.edit(id: id, name: name, rules: rules) }.value
+    }
+
+    func refreshSmart(_ id: String) async {
+        let smart = core.smart()
+        await Task.detached { smart.refresh(id: id) }.value
+    }
+
+    func playback(_ track: Track?, session: String, playing: Bool) {
+        core.smart().playback(track: track.map(MonochromeCore.Track.init), session: session, playing: playing)
+    }
+
+    func playbackEnded() { core.smart().ended() }
 
     func search(_ query: String) async throws -> SearchResults {
         let r = try await mapped { try await self.core.catalog().search(query: query) }
@@ -128,7 +166,7 @@ final class CoreData: MonoData, @unchecked Sendable {
         let p = try await mapped { try await self.core.catalog().artist(id: id) }
         return ArtistPage(
             artist: Artist(p.artist), banner: p.banner, topTracks: p.topTracks.map(Track.init),
-            albums: p.albums.map(Album.init), singles: p.singles.map(Album.init), compilations: p.compilations.map(Album.init)
+            albums: p.albums.map(Album.init), singles: p.singles.map(Album.init), compilations: p.compilations.map(Album.init), partial: p.partial
         )
     }
 
@@ -165,6 +203,19 @@ final class CoreData: MonoData, @unchecked Sendable {
 
     func reportStream(trackId: String, ok: Bool) {
         core.streams().report(trackId: trackId, ok: ok)
+    }
+
+    func canChooseSource(trackId: String) -> Bool { core.streams().canChooseSource(trackId: trackId) }
+
+    func sourceChoice(trackId: String) -> SourceChoice { SourceChoice(core.streams().sourceChoice(trackId: trackId)) }
+
+    func setSourceChoice(_ choice: SourceChoice, for track: Track) {
+        core.streams().setSourceChoice(trackId: track.id, title: track.title, choice: .init(choice))
+    }
+
+    func sourceOptions(trackId: String, quality: StreamQuality) -> [SourceOption] {
+        core.streams().sourceOptions(trackId: trackId, quality: qualityInfo(quality: .init(quality)).param)
+            .map { SourceOption(choice: SourceChoice($0.choice), detail: $0.detail, unavailable: $0.unavailable) }
     }
 
     var challengeURL: URL { URL(string: core.session().challengeUrl()) ?? URL(string: "https://monochrome.st/challenge")! }
@@ -294,6 +345,8 @@ private final class CoreBridge: ChallengeHandler, CoreListener, @unchecked Senda
     func onSyncStatus(status: MonochromeCore.SyncStatus) { emit(.sync(SyncStatus(status))) }
     func onApiRoot(root: String) { emit(.apiRoot(root == defaultApiRoot() ? nil : root)) }
     func onHome(state: HomeState) { emit(.home(HomeContent(state))) }
+    func onCustomCovers(state: CustomCoversState) { emit(.customCovers(CustomCoverMap(state))) }
+    func onSourceUnavailable(title: String, source: MonochromeCore.SourceChoice) { emit(.sourceUnavailable(title, SourceChoice(source))) }
 }
 
 private final class KeychainStorage: SecureStorage, @unchecked Sendable {
@@ -317,7 +370,7 @@ extension Track {
         self.init(
             id: t.id, title: t.title, artists: t.artists.map(ArtistRef.init), albumId: t.albumId, albumTitle: t.albumTitle,
             artwork: t.artwork, durationMs: t.durationMs, explicit: t.explicit, trackNumber: t.trackNumber.map(Int.init),
-            discNumber: t.discNumber.map(Int.init), playable: t.playable, isrc: t.isrc
+            discNumber: t.discNumber.map(Int.init), playable: t.playable, isrc: t.isrc, releaseDate: t.releaseDate
         )
     }
 }
@@ -327,7 +380,7 @@ extension MonochromeCore.Track {
         self.init(
             id: t.id, title: t.title, artists: t.artists.map(MonochromeCore.ArtistRef.init), albumId: t.albumId, albumTitle: t.albumTitle,
             artwork: t.artwork, durationMs: t.durationMs, explicit: t.explicit, trackNumber: t.trackNumber.map(Int32.init),
-            discNumber: t.discNumber.map(Int32.init), playable: t.playable, isrc: t.isrc
+            discNumber: t.discNumber.map(Int32.init), playable: t.playable, isrc: t.isrc, releaseDate: t.releaseDate
         )
     }
 }
@@ -422,14 +475,14 @@ extension UserPlaylist {
     init(_ p: MonochromeCore.UserPlaylist) {
         self.init(
             id: p.id, name: p.name, tracks: p.tracks.map(SavedTrack.init), cover: p.cover, description: p.description,
-            createdAt: date(p.createdAt), updatedAt: date(p.updatedAt), isPublic: p.isPublic
+            createdAt: date(p.createdAt), updatedAt: date(p.updatedAt), isPublic: p.isPublic, smart: p.smart, shared: p.shared, link: p.link
         )
     }
 }
 
 extension UserFolder {
     init(_ f: MonochromeCore.UserFolder) {
-        self.init(id: f.id, name: f.name, playlists: f.playlists, cover: f.cover, createdAt: date(f.createdAt), updatedAt: date(f.updatedAt))
+        self.init(id: f.id, name: f.name, playlists: f.playlists, cover: f.cover, createdAt: date(f.createdAt), updatedAt: date(f.updatedAt), kind: f.kind, albums: f.albums)
     }
 }
 
@@ -533,13 +586,35 @@ extension ChallengeStatus {
     }
 }
 
+extension SourceChoice {
+    init(_ c: MonochromeCore.SourceChoice) {
+        self = switch c {
+        case .automatic: .automatic
+        case .source1: .source1
+        case .source2: .source2
+        case .source3: .source3
+        }
+    }
+}
+
+extension MonochromeCore.SourceChoice {
+    init(_ c: SourceChoice) {
+        self = switch c {
+        case .automatic: .automatic
+        case .source1: .source1
+        case .source2: .source2
+        case .source3: .source3
+        }
+    }
+}
+
 extension StreamInfo {
     init?(_ s: MonochromeCore.StreamInfo) {
         guard let url = URL(string: s.url) else { return nil }
         let q = qualityFromParam(param: s.quality).map(StreamQuality.init) ?? .lossless
         self.init(
             url: url, format: s.format, source: s.source, lossless: s.lossless, bitrate: s.bitrate.map(Int.init),
-            quality: q, excluded: Int(s.excluded), resolvedAt: s.resolvedAt
+            quality: q, excluded: Int(s.excluded), choice: s.choice.map(SourceChoice.init), resolvedAt: s.resolvedAt
         )
     }
 }
@@ -548,7 +623,7 @@ extension MonochromeCore.StreamInfo {
     init(_ s: StreamInfo) {
         self.init(
             url: s.url.absoluteString, format: s.format, source: s.source, lossless: s.lossless, bitrate: s.bitrate.map(Int32.init),
-            quality: qualityInfo(quality: .init(s.quality)).param, excluded: Int32(s.excluded), resolvedAt: s.resolvedAt
+            quality: qualityInfo(quality: .init(s.quality)).param, excluded: Int32(s.excluded), resolvedAt: s.resolvedAt, choice: s.choice.map(MonochromeCore.SourceChoice.init)
         )
     }
 }

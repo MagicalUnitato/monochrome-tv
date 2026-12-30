@@ -1588,9 +1588,6 @@
 /* Description of the Public toggle. Used in PlaylistImport. */
 "Anyone with the link can view it." = "כל מי שיש לו את הקישור יכול לצפות בו.";
 
-/* Section heading. Used in PlaylistImport. */
-"Import tracks from a file" = "ייבוא שירים מקובץ";
-
 /* Toggle title. Used in PlaylistImport. */
 "Strict album matching" = "התאמת אלבום מחמירה";
 
@@ -2536,3 +2533,267 @@
 /* Crossfeed strength option. Short. */
 "crossfeed.high" = "גבוהה";
 
+/* Title of the unreleased music screen and its entry points (noun). Short. Used in UnreleasedScreens. */
+"Unreleased Music" = "מוזיקה גנוזה";
+
+/* Credit shown on the unreleased music screen. ArtistGrid is a brand name. Used in UnreleasedScreens. */
+"Unreleased songs and info provided by ArtistGrid. Consider donating to them." = "השירים הגנוזים והמידע עליהם מסופקים על ידי ArtistGrid. כדאי לשקול לתרום להם.";
+
+/* Placeholder in the artist search field on the unreleased music screen. Used in UnreleasedScreens. */
+"Search artists" = "חיפוש אמנים";
+
+/* Placeholder in the song search field on an unreleased artist screen. Used in UnreleasedScreens. */
+"Search all unreleased songs" = "חיפוש בכל השירים הגנוזים";
+
+/* Shown when unreleased music could not be loaded. Used in UnreleasedScreens. */
+"Could not load unreleased music" = "לא ניתן לטעון את המוזיקה הגנוזה";
+
+/* Shown when an unreleased artist search returned nothing. Used in UnreleasedScreens. */
+"No artists found matching your search." = "לא נמצאו אמנים שתואמים לחיפוש.";
+
+/* Shown when an unreleased song search returned nothing. Used in UnreleasedScreens. */
+"No songs found." = "לא נמצאו שירים.";
+
+/* Shown when an unreleased project has no songs. Used in UnreleasedScreens. */
+"No tracks in this project." = "אין שירים בפרויקט הזה.";
+
+/* Section title: unreleased projects of an artist. Used in UnreleasedScreens. */
+"Projects" = "פרויקטים";
+
+/* Section title: other unreleased projects of the artist. The placeholder is the artist name. Used in UnreleasedScreens. */
+"More unreleased from %@" = "עוד חומרים גנוזים של %@";
+
+/* Label above the link and file format chips. */
+"Import from a link or file" = "ייבוא מקישור או מקובץ";
+
+/* Chip next to CSV, XML etc.: import from a pasted link (noun). Short. */
+"Link" = "קישור";
+
+/* Label of the text field for the playlist link. */
+"Paste a playlist link" = "הדבקת קישור לפלייליסט";
+
+/* Hint below the playlist link field. */
+"Works with public playlists on Spotify, Apple Music, YouTube Music, Deezer and Tidal. Tidal only shows us the first 50 songs." = "עובד עם פלייליסטים ציבוריים ב־Spotify, Apple Music, YouTube Music, Deezer ו־Tidal. ‏Tidal מציג לנו רק את 50 השירים הראשונים.";
+
+/* Second hint below the playlist link field. */
+"New songs are added whenever you open the playlist. Nothing is ever removed." = "שירים חדשים נוספים בכל פתיחה של הפלייליסט. שום דבר לא מוסר.";
+
+/* Shown while the linked playlist is being loaded. */
+"Reading the playlist..." = "קוראים את הפלייליסט…";
+
+/* Toast after importing part of a playlist. First placeholder: number of songs, second: service name. */
+"Only the first %@ songs could be read from %@." = "אפשר היה לקרוא רק את %1$@ השירים הראשונים מ־%2$@.";
+
+/* Button on a playlist made from a link. */
+"Check for new songs" = "חיפוש שירים חדשים";
+
+/* Playlist subtitle: the service the playlist was imported from. The placeholder is the service name. */
+"From %@" = "מתוך %@";
+
+/* Toast after new songs were added. The placeholder is the number of songs. */
+"New songs added: %@" = "שירים חדשים שנוספו: %@";
+
+/* Toast when the linked playlist has nothing new. */
+"No new songs" = "אין שירים חדשים";
+
+/* Toast when checking the linked playlist failed. */
+"Could not check for new songs" = "חיפוש השירים החדשים נכשל";
+
+/* Menu item: stop adding songs from the linked playlist. */
+"Stop adding new songs" = "הפסקת הוספה של שירים חדשים";
+
+/* Toast after choosing to stop adding new songs. */
+"New songs won't be added anymore" = "שירים חדשים לא יתווספו יותר";
+
+/* Error when the pasted text is not a supported playlist link. */
+"That isn't a playlist link we can read." = "זה לא קישור לפלייליסט שאפשר לקרוא.";
+
+/* Error when the linked playlist is missing or private. */
+"That playlist wasn't found. Make sure it's public." = "הפלייליסט לא נמצא. כדאי לוודא שהוא ציבורי.";
+
+/* Error when too many links were read in a short time. */
+"Too many links in a short time. Try again in a few minutes." = "יותר מדי קישורים בזמן קצר. אפשר לנסות שוב בעוד כמה דקות.";
+
+/* Error when the linked playlist could not be loaded. */
+"Couldn't read that playlist right now. Try again later." = "אי אפשר לקרוא את הפלייליסט כרגע. אפשר לנסות שוב מאוחר יותר.";
+
+/* Error when the linked playlist has no songs. */
+"That playlist has no songs in it." = "אין שירים בפלייליסט הזה.";
+
+/* The typeface the app uses. Title in AppearanceScreen. */
+"Font" = "גופן";
+
+/* Subtitle under Font in AppearanceScreen. */
+"Use your own TTF or OTF files for the whole app" = "שימוש בקובצי TTF או OTF משלך בכל האפליקציה";
+
+/* Button that opens the file picker. Short. AppearanceScreen. */
+"Add Font" = "הוספת גופן";
+
+/* Error when the chosen font file cannot be used. AppearanceScreen. */
+"Couldn't add that font. Choose a TTF or OTF file." = "לא ניתן להוסיף את הגופן הזה. יש לבחור קובץ TTF או OTF.";
+
+/* Title of the listening party page. PartyScreen. */
+"Listening Parties" = "מסיבות האזנה";
+
+/* Short name of the listening parties page. Library button. PartyScreen. */
+"Parties" = "מסיבות";
+
+/* Intro on the listening party page. PartyScreen. */
+"Listen to music together with your friends in real time. Host controls the music, everyone enjoys it." = "האזנה למוזיקה ביחד עם חברים בזמן אמת. המארח שולט במוזיקה, וכולם נהנים.";
+
+/* Title when the party server is down. PartyScreen. */
+"Temporarily unavailable" = "לא זמין באופן זמני";
+
+/* Body when the party server is down. PartyScreen. */
+"Listening parties could not connect to the realtime server. Try again in a moment." = "מסיבות ההאזנה לא הצליחו להתחבר לשרת הסנכרון בזמן אמת. כדאי לנסות שוב בעוד רגע.";
+
+/* Hint for signed-out people who start a party. PartyScreen. */
+"Hosting as a guest works. Sign in to use your profile name and avatar in chat." = "אפשר לארח גם כאורח. התחברות מאפשרת להשתמש בשם ובתמונת הפרופיל שלך בצ׳אט.";
+
+/* Button that opens sign in. PartyScreen. */
+"Sign In" = "התחברות";
+
+/* Shown when the user can go back to a party. PartyScreen. */
+"You are already in a listening party." = "כבר הצטרפת למסיבת האזנה.";
+
+/* Button that goes back to the current party. PartyScreen. */
+"Return to Party" = "חזרה למסיבה";
+
+/* Text field label. PartyScreen. */
+"Party name" = "שם המסיבה";
+
+/* Button that starts a party. PartyScreen. */
+"Create Listening Party" = "יצירת מסיבת האזנה";
+
+/* Error toast. PartyScreen. */
+"Could not create party" = "לא ניתן ליצור את המסיבה";
+
+/* Sheet title and button: join a party. PartyScreen. */
+"Join Party" = "הצטרפות למסיבה";
+
+/* Sheet text before joining a party. PartyScreen. */
+"You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?" = "עוד רגע מצטרפים למסיבת האזנה. כל המשתתפים במסיבה יראו את הפרופיל שלך. מוכנים להאזין ביחד?";
+
+/* Button: join with a nickname. PartyScreen. */
+"Join as Guest" = "הצטרפות כאורח";
+
+/* Sheet text above the nickname field. PartyScreen. */
+"Enter a nickname to join the party!" = "יש להזין כינוי כדי להצטרף למסיבה!";
+
+/* Text field label. PartyScreen. */
+"Your nickname" = "הכינוי שלך";
+
+/* Error when joining fails. PartyScreen. */
+"Failed to join the party. It may have ended." = "ההצטרפות למסיבה נכשלה. ייתכן שהיא הסתיימה.";
+
+/* Title when the party is over. PartyScreen. */
+"Party ended" = "המסיבה הסתיימה";
+
+/* Body when the host ended the party. PartyScreen. */
+"The host has ended the listening party." = "המארח סיים את מסיבת ההאזנה.";
+
+/* Heading above the people in the party. PartyScreen. */
+"Listeners" = "מאזינים";
+
+/* Tag next to the party's host. PartyScreen. */
+"Host" = "מארח";
+
+/* Tag next to the user in the list. PartyScreen. */
+"You" = "אני";
+
+/* Shown when the party has no song yet. PartyScreen. */
+"Nothing playing" = "שום דבר לא מתנגן";
+
+/* Hint for the host when nothing plays. PartyScreen. */
+"Play something to start the party" = "אפשר לנגן משהו כדי להתחיל את המסיבה";
+
+/* Hint for guests when nothing plays. PartyScreen. */
+"Waiting for the host to play something" = "ממתינים שהמארח ינגן משהו";
+
+/* Label above the party's song. PartyScreen. */
+"Now playing" = "מתנגן עכשיו";
+
+/* Label above the party's song while paused. PartyScreen. */
+"Paused" = "מושהה";
+
+/* Button: leave the party. PartyScreen. */
+"Leave" = "יציאה";
+
+/* Dialog title when the host leaves. PartyScreen. */
+"End Party?" = "לסיים את המסיבה?";
+
+/* Dialog body when the host leaves. PartyScreen. */
+"Leaving will end the party for everyone. Are you sure?" = "היציאה תסיים את המסיבה לכולם. להמשיך?";
+
+/* Dialog button: end the party for everyone. PartyScreen. */
+"End Party" = "סיום המסיבה";
+
+/* Heading above songs people asked for. PartyScreen. */
+"Requests" = "בקשות";
+
+/* Button: add the requested song to the queue. Short. PartyScreen. */
+"Queue" = "לתור";
+
+/* Toast; the song's title. PartyScreen. */
+"Added \"%@\" to queue" = "״%@״ נוסף לתור";
+
+/* Heading of the party chat. PartyScreen. */
+"Chat" = "צ׳אט";
+
+/* Shown when nobody has written yet. PartyScreen. */
+"No messages yet. Say hi!" = "אין עדיין הודעות. זה הזמן להגיד שלום!";
+
+/* Placeholder of the chat field. Short. PartyScreen. */
+"Message" = "הודעה";
+
+/* Button: send the chat message. PartyScreen. */
+"Send" = "שליחה";
+
+/* One person is typing. PartyScreen. */
+"%@ is typing…" = "%@ מקליד/ה…";
+
+/* Two people are typing. PartyScreen. */
+"%@ and %@ are typing…" = "%1$@ ו%2$@ מקלידים…";
+
+/* Song menu item: ask the party's host to play this song. PartyScreen. */
+"Request in party" = "בקשה במסיבה";
+
+/* Default party name; the user's name. PartyScreen. */
+"%@'s Party" = "המסיבה של %@";
+
+/* Default party name without a user name. PartyScreen. */
+"Listening Party" = "מסיבת האזנה";
+
+/* Section title: join with a party code. PartyScreen. */
+"Join with a code" = "הצטרפות עם קוד";
+
+/* Text field label. PartyScreen. */
+"Party code or link" = "קוד או קישור למסיבה";
+
+/* Error under the code field. PartyScreen. */
+"That isn't a party code or link" = "זה לא קוד או קישור למסיבה";
+
+/* The party's code, to tell someone else. PartyScreen. */
+"Party code: %@" = "קוד המסיבה: %@";
+
+/* Shown when nobody asked for a song; the song menu item's name. PartyScreen. */
+"No requests yet. Open a song's menu and choose “%@”." = "אין עדיין בקשות. אפשר לפתוח תפריט של שיר ולבחור ״%@״.";
+
+/* Shown while the party connection is being restored. PartyScreen. */
+"Reconnecting…" = "מתחבר מחדש…";
+
+/* Toast when a guest tries to change the music. PartyScreen. */
+"The host controls the music. You can request songs instead." = "המארח שולט במוזיקה. אפשר לבקש שירים במקום.";
+
+/* Toast when a guest presses play while the host is paused. PartyScreen. */
+"The host paused the music" = "המארח השהה את המוזיקה";
+
+/* Shown to a guest who paused the party's music. PartyScreen. */
+"You paused. Press play to catch up with the party." = "השהית את הניגון. לחיצה על ניגון תחזיר אותך למסיבה.";
+
+/* Toast after asking for a song. PartyScreen. */
+"Sent to the party" = "הבקשה נשלחה למסיבה";
+
+/* Under the party name; the host's name. PartyScreen. */
+"Hosted by %@" = "מארח: %@";
+"Show image" = "הצגת התמונה";

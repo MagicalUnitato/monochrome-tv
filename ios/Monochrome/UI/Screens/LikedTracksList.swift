@@ -5,6 +5,8 @@ struct LikedTracksList: View {
     @Environment(PlayerEngine.self) private var player
     @Environment(DownloadStore.self) private var downloads
     @Environment(Router.self) private var router
+    @Environment(AppModel.self) private var model
+    @Environment(LibraryStore.self) private var library
     @AppStorage("library.likedCards") private var cards = false
     @State private var query = ""
 
@@ -15,7 +17,7 @@ struct LikedTracksList: View {
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass").font(.system(size: 14, weight: .semibold)).foregroundStyle(Mono.muted)
                 TextField("", text: $query, prompt: Text("Search liked songs").foregroundStyle(Mono.faint))
-                    .font(.system(size: 15))
+                    .font(ThemeLook.fixed(size: 15))
                     .foregroundStyle(Mono.text)
                     .tint(Mono.text)
                     .autocorrectionDisabled()
@@ -43,7 +45,7 @@ struct LikedTracksList: View {
             AdaptiveCardGrid(minWidth: 150) { width in
                 ForEach(Array(shown.enumerated()), id: \.element.id) { i, t in
                     Button { player.play(shown, start: i, from: String(localized: "Liked Tracks")) } label: {
-                        MediaCard(artwork: t.artwork, title: t.title, subtitle: t.artistLine, width: width)
+                        MediaCard(artwork: t.cover, title: t.title, subtitle: t.artistLine, width: width)
                     }
                     .buttonStyle(PressStyle())
                     .simultaneousGesture(LongPressGesture().onEnded { _ in router.trackMenu = t })
@@ -54,6 +56,14 @@ struct LikedTracksList: View {
                 TrackRow(track: t) { player.play(shown, start: i, from: String(localized: "Liked Tracks")) }
             }
         }
+    }
+
+    private var exported: UserPlaylist {
+        UserPlaylist(
+            id: "liked", name: String(localized: "Liked Tracks"),
+            tracks: library.state.liked.map { SavedTrack(track: $0.value, addedAt: $0.at) },
+            createdAt: .now, updatedAt: .now
+        )
     }
 
     @ViewBuilder private var downloadAll: some View {
@@ -71,6 +81,11 @@ struct LikedTracksList: View {
                 }
             }
             Spacer()
+            IconButton(icon: "dot.radiowaves.left.and.right", size: 18, color: Mono.muted, frame: 38) {
+                model.startRadio(tracks.shuffled(), title: String(localized: "Liked Tracks"), type: "playlist")
+            }
+            .accessibilityLabel("Start radio")
+            PlaylistExportButton(playlist: exported)
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 6)

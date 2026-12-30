@@ -18,6 +18,8 @@ pub enum LinkTarget {
     UserPlaylist { id: String },
     Mix { id: String },
     User { name: String },
+    Join { code: String },
+    Party { id: String },
 }
 
 #[derive(Debug, Clone, PartialEq, uniffi::Record)]
@@ -82,6 +84,8 @@ pub fn parse(input: &str) -> Option<LinkTarget> {
         "playlist" => LinkTarget::Playlist { id },
         "userplaylist" => LinkTarget::UserPlaylist { id },
         "mix" => LinkTarget::Mix { id },
+        "join" => LinkTarget::Join { code: id },
+        "party" => LinkTarget::Party { id: id.trim().to_ascii_lowercase() },
         "user" => {
             let name = id.trim_start_matches('@').to_string();
             if name.is_empty() {
@@ -153,6 +157,9 @@ mod tests {
         assert_eq!(parse("monochrome:///userplaylist/abc/"), Some(LinkTarget::UserPlaylist { id: "abc".into() }));
         assert_eq!(parse("https://monochrome.st/user/%40bob"), Some(LinkTarget::User { name: "bob".into() }));
         assert_eq!(parse("https://monochrome.st/mix/m1#x"), Some(LinkTarget::Mix { id: "m1".into() }));
+        assert_eq!(parse("https://monochrome.st/join/aB3?x"), Some(LinkTarget::Join { code: "aB3".into() }));
+        assert_eq!(parse("https://monochrome.st/party/abc123def456ghi"), Some(LinkTarget::Party { id: "abc123def456ghi".into() }));
+        assert_eq!(parse("monochrome://party/abc"), Some(LinkTarget::Party { id: "abc".into() }));
         assert_eq!(parse("https://example.com/album/1"), None);
         assert_eq!(parse("monochrome://auth-callback?code=1"), None);
         assert_eq!(parse("hello world"), None);

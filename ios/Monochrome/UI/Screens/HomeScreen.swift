@@ -29,6 +29,7 @@ struct HomeScreen: View {
                         Chip(text: String(localized: "Explore"), selected: tab == 1) { tab = 1 }
                         if showPicks { Chip(text: String(localized: "Editor's picks"), selected: tab == 2) { tab = 2 } }
                         Chip(text: String(localized: "Podcasts"), selected: false) { router.open(.podcasts) }
+                        Chip(text: String(localized: "Unreleased Music"), selected: false) { router.open(.unreleased) }
                     }
                     .padding(.horizontal, 16)
                 }
@@ -142,7 +143,7 @@ struct HomeScreen: View {
         var seen = Set<String>()
         let recent = s.history.map(\.value).filter { t in t.albumId.map { seen.insert($0).inserted } ?? false }
         for t in recent.prefix(s.liked.isEmpty ? 6 : 5) {
-            out.append(Shortcut(id: "a" + (t.albumId ?? t.id), title: t.albumTitle ?? t.title, artwork: t.artwork, liked: false) {
+            out.append(Shortcut(id: "a" + (t.albumId ?? t.id), title: t.albumTitle ?? t.title, artwork: CoverStore.shared.display(t.artwork, album: t.albumId), liked: false) {
                 if let id = t.albumId { router.open(.album(id)) }
             })
         }
@@ -161,7 +162,7 @@ struct HomeScreen: View {
             }
             return JumpItem(
                 id: "\(r.kind.rawValue):\(r.id)", title: own?.name ?? (r.kind == .mix ? savedMixTitle(id: r.id, title: r.title) : r.title), subtitle: subtitle,
-                artwork: own.map { $0.cover ?? $0.images.first } ?? r.artwork, circle: r.kind == .artist
+                artwork: own.map { $0.cover ?? $0.images.first } ?? CoverStore.shared.display(r.artwork, album: r.kind == .album ? r.id : nil), circle: r.kind == .artist
             ) {
                 switch r.kind {
                 case .album: router.open(.album(r.id))
@@ -412,7 +413,7 @@ private struct Welcome: View {
 
 private struct WelcomeSearchLabel: View {
     var body: some View {
-        if #available(iOS 26, *) {
+        if #available(iOS 26, *), ThemeLook.glass {
             row(icon: Mono.text, text: Mono.muted)
                 .glassEffect(.regular, in: .capsule)
         } else {

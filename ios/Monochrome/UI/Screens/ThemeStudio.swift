@@ -230,7 +230,7 @@ struct ThemeStudioScreen: View {
     }
 
     private func refreshAccent() {
-        let art = player.currentTrack?.artwork
+        let art = player.currentTrack?.cover
         Task { await model.updateAccent(for: art) }
     }
 
@@ -254,7 +254,7 @@ struct ThemeSectionTitle: View {
 
     var body: some View {
         Text(text)
-            .font(.system(size: 11, weight: .bold))
+            .font(ThemeLook.fixed(size: 11, weight: .bold))
             .tracking(0.8)
             .textCase(.uppercase)
             .foregroundStyle(Mono.muted)
@@ -354,7 +354,7 @@ private struct CommunitySection: View {
                     .submitLabel(.search)
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
-                    .font(.system(size: 15))
+                    .font(ThemeLook.fixed(size: 15))
                     .foregroundStyle(Mono.text)
                 if !model.query.isEmpty {
                     Button { model.query = "" } label: {
@@ -491,7 +491,7 @@ private struct ThemeEditor: View {
             picker("Headings", value: spec.layout.headings, options: [("normal", "Normal"), ("upper", "Upper"), ("lower", "Lower")]) { v in store.edit { $0.layout.headings = v } }
 
             ThemeSectionTitle(text: "Effects")
-            toggle("Blur", "Translucent glass bars and controls", isOn: spec.effects.blur) { v in store.edit { $0.effects.blur = v } }
+            toggle("Liquid Glass", "See-through bars, buttons and menus", isOn: spec.effects.glass) { v in store.edit { $0.effects.glass = v } }
             toggle("Shadows", "Drop shadows under covers and popups", isOn: spec.effects.shadows) { v in store.edit { $0.effects.shadows = v } }
             toggle("Borders", "Outlines and dividers", isOn: spec.effects.borders) { v in store.edit { $0.effects.borders = v } }
             slider("Glow", value: spec.effects.glow, range: 0...1, step: 0.05) { v in store.edit { $0.effects.glow = v } }
@@ -592,7 +592,7 @@ private struct EditorTextField: View {
                 .focused($focused)
                 .submitLabel(.done)
                 .autocorrectionDisabled()
-                .font(.system(size: 15))
+                .font(ThemeLook.fixed(size: 15))
                 .foregroundStyle(Mono.text)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 10)

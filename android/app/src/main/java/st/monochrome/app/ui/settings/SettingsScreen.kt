@@ -1,7 +1,8 @@
 package st.monochrome.app.ui.settings
 
 import st.monochrome.app.ui.focusSurface
-import st.monochrome.app.ui.components.TitleBar
+import st.monochrome.app.ui.components.GlassPage
+import st.monochrome.app.ui.components.GlassTop
 import st.monochrome.app.ui.theme.headingCase
 import st.monochrome.app.ui.tvFocusGroup
 import st.monochrome.app.ui.LocalTv
@@ -148,6 +149,24 @@ fun SettingsScreen(contentPadding: PaddingValues) {
                     )
                 }
             }
+            Group(stringResource(R.string.settings_group_mobile_quality))
+            val mobileQuality by mono.container.streaming.mobile.collectAsStateWithLifecycle()
+            (listOf<StreamQuality?>(null) + StreamQuality.entries).forEach { q ->
+                Row(
+                    Modifier.fillMaxWidth().clickable { mono.player.setMobileQuality(q) }.padding(horizontal = 20.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(q?.labelRes ?: R.string.settings_mobile_quality_same), style = MaterialTheme.typography.titleMedium)
+                        Text(q?.let { stringResource(it.detailRes) } ?: stringResource(R.string.settings_download_quality_current, stringResource(lib.quality.labelRes)), style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
+                    }
+                    RadioButton(
+                        selected = mobileQuality == q,
+                        onClick = { mono.player.setMobileQuality(q) },
+                        colors = RadioButtonDefaults.colors(selectedColor = Mono.Text, unselectedColor = Mono.Faint),
+                    )
+                }
+            }
             Text(
                 stringResource(R.string.settings_quality_applies_note),
                 style = MaterialTheme.typography.bodySmall,
@@ -196,6 +215,17 @@ fun SettingsScreen(contentPadding: PaddingValues) {
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.settings_playback_more_title), style = MaterialTheme.typography.titleMedium)
                     Text(stringResource(R.string.settings_playback_more_detail), style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
+                }
+            }
+            var lyricsProviders by remember { mutableStateOf(false) }
+            if (lyricsProviders) st.monochrome.app.ui.player.LyricsProvidersSheet { lyricsProviders = false }
+            Row(
+                Modifier.fillMaxWidth().clickable { lyricsProviders = true }.padding(horizontal = 20.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.lyrics_providers), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.lyrics_providers_detail), style = MaterialTheme.typography.bodyMedium, color = Mono.Muted)
                 }
             }
             Row(
@@ -330,10 +360,12 @@ fun SettingsScreen(contentPadding: PaddingValues) {
         }
     }
     if (!LocalTv.current) {
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(contentPadding)) {
-            TitleBar(stringResource(R.string.settings_title))
-            sections(null)
-            Spacer(Modifier.height(24.dp))
+        GlassPage(stringResource(R.string.settings_title)) {
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(contentPadding)) {
+                GlassTop()
+                sections(null)
+                Spacer(Modifier.height(24.dp))
+            }
         }
         return
     }

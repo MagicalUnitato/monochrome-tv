@@ -573,6 +573,22 @@ fileprivate struct FfiConverterInt64: FfiConverterPrimitive {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterFloat: FfiConverterPrimitive {
+    typealias FfiType = Float
+    typealias SwiftType = Float
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> Float {
+        return try lift(readFloat(&buf))
+    }
+
+    public static func write(_ value: Float, into buf: inout [UInt8]) {
+        writeFloat(&buf, lower(value))
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterDouble: FfiConverterPrimitive {
     typealias FfiType = Double
     typealias SwiftType = Double
@@ -1083,6 +1099,561 @@ public func FfiConverterTypeAccount_lift(_ handle: UInt64) throws -> Account {
 
 
 
+public protocol AutomixAnalyzerProtocol: AnyObject, Sendable {
+    
+    func finish()  -> Data?
+    
+    func push(pcm: Data) 
+    
+}
+open class AutomixAnalyzer: AutomixAnalyzerProtocol, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_mono_core_fn_clone_automixanalyzer(self.handle, $0) }
+    }
+public convenience init(sampleRate: UInt32, channels: UInt32) {
+    let handle =
+        try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_constructor_automixanalyzer_new(
+        FfiConverterUInt32.lower(sampleRate),
+        FfiConverterUInt32.lower(channels),uniffiCallStatus
+    )
+}
+    self.init(unsafeFromHandle: handle)
+}
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_mono_core_fn_free_automixanalyzer(handle, $0) }
+    }
+
+    
+
+    
+open func finish() -> Data?  {
+    return try!  FfiConverterOptionData.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_automixanalyzer_finish(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func push(pcm: Data)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_automixanalyzer_push(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(pcm),uniffiCallStatus
+    )
+}
+}
+    
+
+    
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeAutomixAnalyzer: FfiConverter {
+    typealias FfiType = UInt64
+    typealias SwiftType = AutomixAnalyzer
+
+    public static func lift(_ handle: UInt64) throws -> AutomixAnalyzer {
+        return AutomixAnalyzer(unsafeFromHandle: handle)
+    }
+
+    public static func lower(_ value: AutomixAnalyzer) -> UInt64 {
+        return value.uniffiCloneHandle()
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> AutomixAnalyzer {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: AutomixAnalyzer, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeAutomixAnalyzer_lift(_ handle: UInt64) throws -> AutomixAnalyzer {
+    return try FfiConverterTypeAutomixAnalyzer.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeAutomixAnalyzer_lower(_ value: AutomixAnalyzer) -> UInt64 {
+    return FfiConverterTypeAutomixAnalyzer.lower(value)
+}
+
+
+
+
+
+
+public protocol AutomixCacheProtocol: AnyObject, Sendable {
+    
+    func get(track: String)  -> Data?
+    
+    func put(track: String, analysis: Data) 
+    
+}
+open class AutomixCache: AutomixCacheProtocol, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_mono_core_fn_clone_automixcache(self.handle, $0) }
+    }
+public convenience init(dir: String) {
+    let handle =
+        try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_constructor_automixcache_new(
+        FfiConverterString.lower(dir),uniffiCallStatus
+    )
+}
+    self.init(unsafeFromHandle: handle)
+}
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_mono_core_fn_free_automixcache(handle, $0) }
+    }
+
+    
+
+    
+open func get(track: String) -> Data?  {
+    return try!  FfiConverterOptionData.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_automixcache_get(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(track),uniffiCallStatus
+    )
+})
+}
+    
+open func put(track: String, analysis: Data)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_automixcache_put(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(track),
+        FfiConverterData.lower(analysis),uniffiCallStatus
+    )
+}
+}
+    
+
+    
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeAutomixCache: FfiConverter {
+    typealias FfiType = UInt64
+    typealias SwiftType = AutomixCache
+
+    public static func lift(_ handle: UInt64) throws -> AutomixCache {
+        return AutomixCache(unsafeFromHandle: handle)
+    }
+
+    public static func lower(_ value: AutomixCache) -> UInt64 {
+        return value.uniffiCloneHandle()
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> AutomixCache {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: AutomixCache, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeAutomixCache_lift(_ handle: UInt64) throws -> AutomixCache {
+    return try FfiConverterTypeAutomixCache.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeAutomixCache_lower(_ value: AutomixCache) -> UInt64 {
+    return FfiConverterTypeAutomixCache.lower(value)
+}
+
+
+
+
+
+
+public protocol AutomixSessionProtocol: AnyObject, Sendable {
+    
+    func arm()  -> Bool
+    
+    func bridge(frames: UInt32)  -> Data
+    
+    func cancel() 
+    
+    func handover()  -> Double?
+    
+    func handoverDue()  -> Bool
+    
+    func idle()  -> Bool
+    
+    func livePosition()  -> Double
+    
+    func process(pcm: Data, position: Int64)  -> Data
+    
+    func pushLive(pcm: Data, position: Int64) 
+    
+    func queued()  -> UInt32
+    
+    func reserve(deck: UInt32, window: AutomixDeck) 
+    
+    func setGains(a: Float, b: Float) 
+    
+    func state()  -> AutomixState
+    
+    func wantsLive()  -> Bool
+    
+    func write(deck: UInt32, offset: UInt64, pcm: Data) 
+    
+}
+open class AutomixSession: AutomixSessionProtocol, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_mono_core_fn_clone_automixsession(self.handle, $0) }
+    }
+    // No primary constructor declared for this class.
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_mono_core_fn_free_automixsession(handle, $0) }
+    }
+
+    
+
+    
+open func arm() -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_automixsession_arm(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func bridge(frames: UInt32) -> Data  {
+    return try!  FfiConverterData.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_automixsession_bridge(
+            self.uniffiCloneHandle(),
+        FfiConverterUInt32.lower(frames),uniffiCallStatus
+    )
+})
+}
+    
+open func cancel()  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_automixsession_cancel(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+    
+open func handover() -> Double?  {
+    return try!  FfiConverterOptionDouble.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_automixsession_handover(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func handoverDue() -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_automixsession_handover_due(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func idle() -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_automixsession_idle(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func livePosition() -> Double  {
+    return try!  FfiConverterDouble.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_automixsession_live_position(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func process(pcm: Data, position: Int64) -> Data  {
+    return try!  FfiConverterData.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_automixsession_process(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(pcm),
+        FfiConverterInt64.lower(position),uniffiCallStatus
+    )
+})
+}
+    
+open func pushLive(pcm: Data, position: Int64)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_automixsession_push_live(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(pcm),
+        FfiConverterInt64.lower(position),uniffiCallStatus
+    )
+}
+}
+    
+open func queued() -> UInt32  {
+    return try!  FfiConverterUInt32.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_automixsession_queued(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func reserve(deck: UInt32, window: AutomixDeck)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_automixsession_reserve(
+            self.uniffiCloneHandle(),
+        FfiConverterUInt32.lower(deck),
+        FfiConverterTypeAutomixDeck_lower(window),uniffiCallStatus
+    )
+}
+}
+    
+open func setGains(a: Float, b: Float)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_automixsession_set_gains(
+            self.uniffiCloneHandle(),
+        FfiConverterFloat.lower(a),
+        FfiConverterFloat.lower(b),uniffiCallStatus
+    )
+}
+}
+    
+open func state() -> AutomixState  {
+    return try!  FfiConverterTypeAutomixState_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_automixsession_state(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func wantsLive() -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_automixsession_wants_live(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func write(deck: UInt32, offset: UInt64, pcm: Data)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_automixsession_write(
+            self.uniffiCloneHandle(),
+        FfiConverterUInt32.lower(deck),
+        FfiConverterUInt64.lower(offset),
+        FfiConverterData.lower(pcm),uniffiCallStatus
+    )
+}
+}
+    
+
+    
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeAutomixSession: FfiConverter {
+    typealias FfiType = UInt64
+    typealias SwiftType = AutomixSession
+
+    public static func lift(_ handle: UInt64) throws -> AutomixSession {
+        return AutomixSession(unsafeFromHandle: handle)
+    }
+
+    public static func lower(_ value: AutomixSession) -> UInt64 {
+        return value.uniffiCloneHandle()
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> AutomixSession {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: AutomixSession, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeAutomixSession_lift(_ handle: UInt64) throws -> AutomixSession {
+    return try FfiConverterTypeAutomixSession.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeAutomixSession_lower(_ value: AutomixSession) -> UInt64 {
+    return FfiConverterTypeAutomixSession.lower(value)
+}
+
+
+
+
+
+
 public protocol BlockingProtocol: AnyObject, Sendable {
     
     func blockAlbum(album: Album) 
@@ -1305,6 +1876,456 @@ public func FfiConverterTypeBlocking_lift(_ handle: UInt64) throws -> Blocking {
 #endif
 @Sendable public func FfiConverterTypeBlocking_lower(_ value: Blocking) -> UInt64 {
     return FfiConverterTypeBlocking.lower(value)
+}
+
+
+
+
+
+
+public protocol CastProtocol: AnyObject, Sendable {
+    
+    func active()  -> Bool
+    
+    func command(action: String, value: Double?) 
+    
+    func enqueue(tracks: [Track], next: Bool) 
+    
+    func load(playback: ConnectPlayback, quality: String) 
+    
+    func moveItem(from: UInt32, to: UInt32) 
+    
+    func refresh() 
+    
+    func setListener(listener: CastListener?) 
+    
+    func start(device: CastDevice, playback: ConnectPlayback, quality: String) 
+    
+    func stop() 
+    
+}
+open class Cast: CastProtocol, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_mono_core_fn_clone_cast(self.handle, $0) }
+    }
+    // No primary constructor declared for this class.
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_mono_core_fn_free_cast(handle, $0) }
+    }
+
+    
+
+    
+open func active() -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_cast_active(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func command(action: String, value: Double?)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_cast_command(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(action),
+        FfiConverterOptionDouble.lower(value),uniffiCallStatus
+    )
+}
+}
+    
+open func enqueue(tracks: [Track], next: Bool)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_cast_enqueue(
+            self.uniffiCloneHandle(),
+        FfiConverterSequenceTypeTrack.lower(tracks),
+        FfiConverterBool.lower(next),uniffiCallStatus
+    )
+}
+}
+    
+open func load(playback: ConnectPlayback, quality: String)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_cast_load(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeConnectPlayback_lower(playback),
+        FfiConverterString.lower(quality),uniffiCallStatus
+    )
+}
+}
+    
+open func moveItem(from: UInt32, to: UInt32)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_cast_move_item(
+            self.uniffiCloneHandle(),
+        FfiConverterUInt32.lower(from),
+        FfiConverterUInt32.lower(to),uniffiCallStatus
+    )
+}
+}
+    
+open func refresh()  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_cast_refresh(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+    
+open func setListener(listener: CastListener?)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_cast_set_listener(
+            self.uniffiCloneHandle(),
+        FfiConverterOptionTypeCastListener.lower(listener),uniffiCallStatus
+    )
+}
+}
+    
+open func start(device: CastDevice, playback: ConnectPlayback, quality: String)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_cast_start(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeCastDevice_lower(device),
+        FfiConverterTypeConnectPlayback_lower(playback),
+        FfiConverterString.lower(quality),uniffiCallStatus
+    )
+}
+}
+    
+open func stop()  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_cast_stop(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+    
+
+    
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeCast: FfiConverter {
+    typealias FfiType = UInt64
+    typealias SwiftType = Cast
+
+    public static func lift(_ handle: UInt64) throws -> Cast {
+        return Cast(unsafeFromHandle: handle)
+    }
+
+    public static func lower(_ value: Cast) -> UInt64 {
+        return value.uniffiCloneHandle()
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> Cast {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: Cast, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeCast_lift(_ handle: UInt64) throws -> Cast {
+    return try FfiConverterTypeCast.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeCast_lower(_ value: Cast) -> UInt64 {
+    return FfiConverterTypeCast.lower(value)
+}
+
+
+
+
+
+
+public protocol CastListener: AnyObject, Sendable {
+    
+    func onStatus(status: CastStatus) 
+    
+    func onEnd(status: CastStatus, reason: CastEnd) 
+    
+}
+open class CastListenerImpl: CastListener, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_mono_core_fn_clone_castlistener(self.handle, $0) }
+    }
+    // No primary constructor declared for this class.
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_mono_core_fn_free_castlistener(handle, $0) }
+    }
+
+    
+
+    
+open func onStatus(status: CastStatus)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_castlistener_on_status(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeCastStatus_lower(status),uniffiCallStatus
+    )
+}
+}
+    
+open func onEnd(status: CastStatus, reason: CastEnd)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_castlistener_on_end(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeCastStatus_lower(status),
+        FfiConverterTypeCastEnd_lower(reason),uniffiCallStatus
+    )
+}
+}
+    
+
+    
+}
+
+
+
+// Put the implementation in a struct so we don't pollute the top-level namespace
+fileprivate struct UniffiCallbackInterfaceCastListener {
+
+    // Create the VTable using a series of closures.
+    // Swift automatically converts these into C callback functions.
+    //
+    // Store the vtable directly.
+    static let vtable: UniffiVTableCallbackInterfaceCastListener = UniffiVTableCallbackInterfaceCastListener(
+        uniffiFree: { (uniffiHandle: UInt64) -> () in
+            do {
+                try FfiConverterTypeCastListener.handleMap.remove(handle: uniffiHandle)
+            } catch {
+                print("Uniffi callback interface CastListener: handle missing in uniffiFree")
+            }
+        },
+        uniffiClone: { (uniffiHandle: UInt64) -> UInt64 in
+            do {
+                return try FfiConverterTypeCastListener.handleMap.clone(handle: uniffiHandle)
+            } catch {
+                fatalError("Uniffi callback interface CastListener: handle missing in uniffiClone")
+            }
+        },
+        onStatus: { (
+            uniffiHandle: UInt64,
+            status: RustBuffer,
+            uniffiOutReturn: UnsafeMutableRawPointer,
+            uniffiCallStatus: UnsafeMutablePointer<RustCallStatus>
+        ) in
+            nonisolated(unsafe) let status = status
+
+            let makeCall: @Sendable () throws -> () = {
+                () throws -> () in
+                guard let uniffiObj = try? FfiConverterTypeCastListener.handleMap.get(handle: uniffiHandle) else {
+                    throw UniffiInternalError.unexpectedStaleHandle
+                }
+                return uniffiObj.onStatus(
+                     status: try FfiConverterTypeCastStatus_lift(status)
+                )
+            }
+
+            
+            let writeReturn = { () }
+            uniffiTraitInterfaceCall(
+                callStatus: uniffiCallStatus,
+                makeCall: makeCall,
+                writeReturn: writeReturn
+            )
+        },
+        onEnd: { (
+            uniffiHandle: UInt64,
+            status: RustBuffer,
+            reason: RustBuffer,
+            uniffiOutReturn: UnsafeMutableRawPointer,
+            uniffiCallStatus: UnsafeMutablePointer<RustCallStatus>
+        ) in
+            nonisolated(unsafe) let status = status
+            nonisolated(unsafe) let reason = reason
+
+            let makeCall: @Sendable () throws -> () = {
+                () throws -> () in
+                guard let uniffiObj = try? FfiConverterTypeCastListener.handleMap.get(handle: uniffiHandle) else {
+                    throw UniffiInternalError.unexpectedStaleHandle
+                }
+                return uniffiObj.onEnd(
+                     status: try FfiConverterTypeCastStatus_lift(status),
+                     reason: try FfiConverterTypeCastEnd_lift(reason)
+                )
+            }
+
+            
+            let writeReturn = { () }
+            uniffiTraitInterfaceCall(
+                callStatus: uniffiCallStatus,
+                makeCall: makeCall,
+                writeReturn: writeReturn
+            )
+        }
+    )
+
+    // Rust stores this pointer for future callback invocations, so it must live
+    // for the process lifetime (not just for the init function call).
+    //
+    // `nonisolated(unsafe)` is needed under Swift 6 strict concurrency.
+    // This is safe because the pointee is initialized once during static init
+    // and never mutated by either side of the FFI.  Its fields are C function pointers.
+    nonisolated(unsafe) static let vtablePtr: UnsafePointer<UniffiVTableCallbackInterfaceCastListener> = {
+        let ptr = UnsafeMutablePointer<UniffiVTableCallbackInterfaceCastListener>.allocate(capacity: 1)
+        ptr.initialize(to: vtable)
+        return UnsafePointer(ptr)
+    }()
+}
+
+private func uniffiCallbackInitCastListener() {
+    uniffi_mono_core_fn_init_callback_vtable_castlistener(UniffiCallbackInterfaceCastListener.vtablePtr)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeCastListener: FfiConverter {
+    fileprivate static let handleMap = UniffiHandleMap<CastListener>()
+
+    typealias FfiType = UInt64
+    typealias SwiftType = CastListener
+
+    public static func lift(_ handle: UInt64) throws -> CastListener {
+        if ((handle & 1) == 0) {
+            // Rust-generated handle, construct a new class that uses the handle to implement the
+            // interface
+            return CastListenerImpl(unsafeFromHandle: handle)
+        } else {
+            // Swift-generated handle, get the object from the handle map
+            return try handleMap.remove(handle: handle)
+        }
+    }
+
+    public static func lower(_ value: CastListener) -> UInt64 {
+         if let rustImpl = value as? CastListenerImpl {
+             // Rust-implemented object.  Clone the handle and return it
+            return rustImpl.uniffiCloneHandle()
+         } else {
+            // Swift object, generate a new vtable handle and return that.
+            return handleMap.insert(obj: value)
+         }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> CastListener {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: CastListener, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeCastListener_lift(_ handle: UInt64) throws -> CastListener {
+    return try FfiConverterTypeCastListener.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeCastListener_lower(_ value: CastListener) -> UInt64 {
+    return FfiConverterTypeCastListener.lower(value)
 }
 
 
@@ -2415,6 +3436,10 @@ public protocol CoreListener: AnyObject, Sendable {
     
     func onDownloadProgress(progress: DownloadProgress) 
     
+    func onCustomCovers(state: CustomCoversState) 
+    
+    func onSourceUnavailable(title: String, source: SourceChoice) 
+    
 }
 open class CoreListenerImpl: CoreListener, @unchecked Sendable {
     fileprivate let handle: UInt64
@@ -2558,6 +3583,25 @@ open func onDownloadProgress(progress: DownloadProgress)  {try! rustCall() {
     uniffi_mono_core_fn_method_corelistener_on_download_progress(
             self.uniffiCloneHandle(),
         FfiConverterTypeDownloadProgress_lower(progress),uniffiCallStatus
+    )
+}
+}
+    
+open func onCustomCovers(state: CustomCoversState)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_corelistener_on_custom_covers(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeCustomCoversState_lower(state),uniffiCallStatus
+    )
+}
+}
+    
+open func onSourceUnavailable(title: String, source: SourceChoice)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_corelistener_on_source_unavailable(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(title),
+        FfiConverterTypeSourceChoice_lower(source),uniffiCallStatus
     )
 }
 }
@@ -2855,6 +3899,61 @@ fileprivate struct UniffiCallbackInterfaceCoreListener {
                 makeCall: makeCall,
                 writeReturn: writeReturn
             )
+        },
+        onCustomCovers: { (
+            uniffiHandle: UInt64,
+            state: RustBuffer,
+            uniffiOutReturn: UnsafeMutableRawPointer,
+            uniffiCallStatus: UnsafeMutablePointer<RustCallStatus>
+        ) in
+            nonisolated(unsafe) let state = state
+
+            let makeCall: @Sendable () throws -> () = {
+                () throws -> () in
+                guard let uniffiObj = try? FfiConverterTypeCoreListener.handleMap.get(handle: uniffiHandle) else {
+                    throw UniffiInternalError.unexpectedStaleHandle
+                }
+                return uniffiObj.onCustomCovers(
+                     state: try FfiConverterTypeCustomCoversState_lift(state)
+                )
+            }
+
+            
+            let writeReturn = { () }
+            uniffiTraitInterfaceCall(
+                callStatus: uniffiCallStatus,
+                makeCall: makeCall,
+                writeReturn: writeReturn
+            )
+        },
+        onSourceUnavailable: { (
+            uniffiHandle: UInt64,
+            title: RustBuffer,
+            source: RustBuffer,
+            uniffiOutReturn: UnsafeMutableRawPointer,
+            uniffiCallStatus: UnsafeMutablePointer<RustCallStatus>
+        ) in
+            nonisolated(unsafe) let title = title
+            nonisolated(unsafe) let source = source
+
+            let makeCall: @Sendable () throws -> () = {
+                () throws -> () in
+                guard let uniffiObj = try? FfiConverterTypeCoreListener.handleMap.get(handle: uniffiHandle) else {
+                    throw UniffiInternalError.unexpectedStaleHandle
+                }
+                return uniffiObj.onSourceUnavailable(
+                     title: try FfiConverterString.lift(title),
+                     source: try FfiConverterTypeSourceChoice_lift(source)
+                )
+            }
+
+            
+            let writeReturn = { () }
+            uniffiTraitInterfaceCall(
+                callStatus: uniffiCallStatus,
+                makeCall: makeCall,
+                writeReturn: writeReturn
+            )
         }
     )
 
@@ -2935,7 +4034,153 @@ public func FfiConverterTypeCoreListener_lift(_ handle: UInt64) throws -> CoreLi
 
 
 
+public protocol CustomCoversProtocol: AnyObject, Sendable {
+    
+    func reset(kind: CoverKind, id: String)  -> Bool
+    
+    func set(kind: CoverKind, id: String, original: String?, image: Data) throws 
+    
+    func state()  -> CustomCoversState
+    
+}
+open class CustomCovers: CustomCoversProtocol, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_mono_core_fn_clone_customcovers(self.handle, $0) }
+    }
+    // No primary constructor declared for this class.
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_mono_core_fn_free_customcovers(handle, $0) }
+    }
+
+    
+
+    
+open func reset(kind: CoverKind, id: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_customcovers_reset(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeCoverKind_lower(kind),
+        FfiConverterString.lower(id),uniffiCallStatus
+    )
+})
+}
+    
+open func set(kind: CoverKind, id: String, original: String?, image: Data)throws   {try rustCallWithError(FfiConverterTypeCoreError_lift) {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_customcovers_set(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeCoverKind_lower(kind),
+        FfiConverterString.lower(id),
+        FfiConverterOptionString.lower(original),
+        FfiConverterData.lower(image),uniffiCallStatus
+    )
+}
+}
+    
+open func state() -> CustomCoversState  {
+    return try!  FfiConverterTypeCustomCoversState_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_customcovers_state(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+
+    
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeCustomCovers: FfiConverter {
+    typealias FfiType = UInt64
+    typealias SwiftType = CustomCovers
+
+    public static func lift(_ handle: UInt64) throws -> CustomCovers {
+        return CustomCovers(unsafeFromHandle: handle)
+    }
+
+    public static func lower(_ value: CustomCovers) -> UInt64 {
+        return value.uniffiCloneHandle()
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> CustomCovers {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: CustomCovers, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeCustomCovers_lift(_ handle: UInt64) throws -> CustomCovers {
+    return try FfiConverterTypeCustomCovers.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeCustomCovers_lower(_ value: CustomCovers) -> UInt64 {
+    return FfiConverterTypeCustomCovers.lower(value)
+}
+
+
+
+
+
+
 public protocol DownloadsProtocol: AnyObject, Sendable {
+    
+    func artworkPath(url: String)  -> String?
     
     func cancel(trackIds: [String]) 
     
@@ -2952,6 +4197,8 @@ public protocol DownloadsProtocol: AnyObject, Sendable {
     func remove(trackIds: [String]) 
     
     func removeAll() 
+    
+    func replaceFile(trackId: String, original: String, path: String, format: String, bitrate: Int32?)  -> Bool
     
     func retryFailed() 
     
@@ -3022,6 +4269,16 @@ open class Downloads: DownloadsProtocol, @unchecked Sendable {
 
     
 
+    
+open func artworkPath(url: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_downloads_artwork_path(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(url),uniffiCallStatus
+    )
+})
+}
     
 open func cancel(trackIds: [String])  {try! rustCall() {
         uniffiCallStatus in
@@ -3097,6 +4354,20 @@ open func removeAll()  {try! rustCall() {
             self.uniffiCloneHandle(),uniffiCallStatus
     )
 }
+}
+    
+open func replaceFile(trackId: String, original: String, path: String, format: String, bitrate: Int32?) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_downloads_replace_file(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(trackId),
+        FfiConverterString.lower(original),
+        FfiConverterString.lower(path),
+        FfiConverterString.lower(format),
+        FfiConverterOptionInt32.lower(bitrate),uniffiCallStatus
+    )
+})
 }
     
 open func retryFailed()  {try! rustCall() {
@@ -4281,11 +5552,19 @@ public protocol LyricsApiProtocol: AnyObject, Sendable {
     
     func peek(track: Track)  -> Lyrics?
     
+    func providers()  -> [LyricsProvider]
+    
     func romanize(track: Track) async  -> Lyrics
     
     func setOffset(trackId: String, offsetMs: Int64) 
     
+    func setProviders(providers: [LyricsProvider]) 
+    
+    func sources(track: Track) async  -> [LyricsSource]
+    
     func translate(track: Track) async  -> Lyrics
+    
+    func useSource(trackId: String, index: UInt32)  -> Lyrics?
     
 }
 open class LyricsApi: LyricsApiProtocol, @unchecked Sendable {
@@ -4389,6 +5668,15 @@ open func peek(track: Track) -> Lyrics?  {
 })
 }
     
+open func providers() -> [LyricsProvider]  {
+    return try!  FfiConverterSequenceTypeLyricsProvider.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_lyricsapi_providers(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
 open func romanize(track: Track)async  -> Lyrics  {
     return
         try!  await uniffiRustCallAsync(
@@ -4416,6 +5704,32 @@ open func setOffset(trackId: String, offsetMs: Int64)  {try! rustCall() {
 }
 }
     
+open func setProviders(providers: [LyricsProvider])  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_lyricsapi_set_providers(
+            self.uniffiCloneHandle(),
+        FfiConverterSequenceTypeLyricsProvider.lower(providers),uniffiCallStatus
+    )
+}
+}
+    
+open func sources(track: Track)async  -> [LyricsSource]  {
+    return
+        try!  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_lyricsapi_sources(
+                        self.uniffiCloneHandle(),FfiConverterTypeTrack_lower(track)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_rust_buffer,
+            completeFunc: ffi_mono_core_rust_future_complete_rust_buffer,
+            freeFunc: ffi_mono_core_rust_future_free_rust_buffer,
+            liftFunc: FfiConverterSequenceTypeLyricsSource.lift,
+            errorHandler: nil
+            
+        )
+}
+    
 open func translate(track: Track)async  -> Lyrics  {
     return
         try!  await uniffiRustCallAsync(
@@ -4431,6 +5745,17 @@ open func translate(track: Track)async  -> Lyrics  {
             errorHandler: nil
             
         )
+}
+    
+open func useSource(trackId: String, index: UInt32) -> Lyrics?  {
+    return try!  FfiConverterOptionTypeLyrics.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_lyricsapi_use_source(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(trackId),
+        FfiConverterUInt32.lower(index),uniffiCallStatus
+    )
+})
 }
     
 
@@ -4489,9 +5814,13 @@ public protocol MonoCoreProtocol: AnyObject, Sendable {
     
     func apiRoot()  -> String
     
+    func cast()  -> Cast
+    
     func catalog()  -> Catalog
     
     func connect()  -> Connect
+    
+    func customCovers()  -> CustomCovers
     
     func downloads()  -> Downloads
     
@@ -4509,6 +5838,8 @@ public protocol MonoCoreProtocol: AnyObject, Sendable {
     
     func needsLegacyImport()  -> Bool
     
+    func party()  -> Party
+    
     func playlists()  -> Playlists
     
     func podcasts()  -> Podcasts
@@ -4519,15 +5850,25 @@ public protocol MonoCoreProtocol: AnyObject, Sendable {
     
     func setApiRoot(root: String?) 
     
+    func shared()  -> SharedPlaylists
+    
+    func smart()  -> SmartPlaylists
+    
     func streams()  -> Streams
     
     func sync()  -> CloudSync
     
     func themeFonts()  -> ThemeFontsLoader
     
+    func unreleased()  -> Unreleased
+    
     func blocking()  -> Blocking
     
+    func convertDownloads()  -> Bool
+    
     func dataSettings()  -> DataSettings
+    
+    func downloadsToConvert()  -> [DownloadItem]
     
     func exportLibraryJson()  -> String
     
@@ -4539,11 +5880,21 @@ public protocol MonoCoreProtocol: AnyObject, Sendable {
     
     func resetLocalData() async 
     
+    func setConvertDownloads(on: Bool) 
+    
     func setCoverSize(size: Int32) 
     
     func setDownloadFormat(format: DownloadFormat) 
     
-    func exportPlan(trackIds: [String], folders: Bool, supported: [DownloadFormat])  -> [ExportFile]
+    func setFilenameTemplate(template: String) 
+    
+    func setFolderTemplate(template: String) 
+    
+    func exportExample()  -> String
+    
+    func exportPlan(trackIds: [String], folders: Bool, supported: [DownloadFormat]) async  -> [ExportFile]
+    
+    func tagConverted(path: String, trackId: String) async throws  -> Bool
     
     func tagExport(path: String, trackId: String) async throws  -> Bool
     
@@ -4590,6 +5941,14 @@ public protocol MonoCoreProtocol: AnyObject, Sendable {
     func playlistSort(id: String)  -> PlaylistSort
     
     func setPlaylistSort(id: String, sort: PlaylistSort) 
+    
+    func checkPlaylistLink(id: String, manual: Bool) async throws  -> LinkCheck
+    
+    func createLinkedPlaylist(name: String, tracks: [Track], description: String, isPublic: Bool, link: PlaylistLink)  -> UserPlaylist
+    
+    func importPlaylistLink(url: String, listener: ImportProgressListener?) async throws  -> LinkImport
+    
+    func stopPlaylistLink(id: String) 
     
     func lastfmStats(username: String) async  -> LastfmStats
     
@@ -4683,6 +6042,15 @@ open func apiRoot() -> String  {
 })
 }
     
+open func cast() -> Cast  {
+    return try!  FfiConverterTypeCast_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_monocore_cast(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
 open func catalog() -> Catalog  {
     return try!  FfiConverterTypeCatalog_lift(try! rustCall() {
         uniffiCallStatus in
@@ -4696,6 +6064,15 @@ open func connect() -> Connect  {
     return try!  FfiConverterTypeConnect_lift(try! rustCall() {
         uniffiCallStatus in
     uniffi_mono_core_fn_method_monocore_connect(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func customCovers() -> CustomCovers  {
+    return try!  FfiConverterTypeCustomCovers_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_monocore_custom_covers(
             self.uniffiCloneHandle(),uniffiCallStatus
     )
 })
@@ -4780,6 +6157,15 @@ open func needsLegacyImport() -> Bool  {
 })
 }
     
+open func party() -> Party  {
+    return try!  FfiConverterTypeParty_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_monocore_party(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
 open func playlists() -> Playlists  {
     return try!  FfiConverterTypePlaylists_lift(try! rustCall() {
         uniffiCallStatus in
@@ -4825,6 +6211,24 @@ open func setApiRoot(root: String?)  {try! rustCall() {
 }
 }
     
+open func shared() -> SharedPlaylists  {
+    return try!  FfiConverterTypeSharedPlaylists_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_monocore_shared(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func smart() -> SmartPlaylists  {
+    return try!  FfiConverterTypeSmartPlaylists_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_monocore_smart(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
 open func streams() -> Streams  {
     return try!  FfiConverterTypeStreams_lift(try! rustCall() {
         uniffiCallStatus in
@@ -4852,6 +6256,15 @@ open func themeFonts() -> ThemeFontsLoader  {
 })
 }
     
+open func unreleased() -> Unreleased  {
+    return try!  FfiConverterTypeUnreleased_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_monocore_unreleased(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
 open func blocking() -> Blocking  {
     return try!  FfiConverterTypeBlocking_lift(try! rustCall() {
         uniffiCallStatus in
@@ -4861,10 +6274,28 @@ open func blocking() -> Blocking  {
 })
 }
     
+open func convertDownloads() -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_monocore_convert_downloads(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
 open func dataSettings() -> DataSettings  {
     return try!  FfiConverterTypeDataSettings_lift(try! rustCall() {
         uniffiCallStatus in
     uniffi_mono_core_fn_method_monocore_data_settings(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func downloadsToConvert() -> [DownloadItem]  {
+    return try!  FfiConverterSequenceTypeDownloadItem.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_monocore_downloads_to_convert(
             self.uniffiCloneHandle(),uniffiCallStatus
     )
 })
@@ -4925,6 +6356,15 @@ open func resetLocalData()async   {
         )
 }
     
+open func setConvertDownloads(on: Bool)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_monocore_set_convert_downloads(
+            self.uniffiCloneHandle(),
+        FfiConverterBool.lower(on),uniffiCallStatus
+    )
+}
+}
+    
 open func setCoverSize(size: Int32)  {try! rustCall() {
         uniffiCallStatus in
     uniffi_mono_core_fn_method_monocore_set_cover_size(
@@ -4943,16 +6383,64 @@ open func setDownloadFormat(format: DownloadFormat)  {try! rustCall() {
 }
 }
     
-open func exportPlan(trackIds: [String], folders: Bool, supported: [DownloadFormat]) -> [ExportFile]  {
-    return try!  FfiConverterSequenceTypeExportFile.lift(try! rustCall() {
+open func setFilenameTemplate(template: String)  {try! rustCall() {
         uniffiCallStatus in
-    uniffi_mono_core_fn_method_monocore_export_plan(
+    uniffi_mono_core_fn_method_monocore_set_filename_template(
             self.uniffiCloneHandle(),
-        FfiConverterSequenceString.lower(trackIds),
-        FfiConverterBool.lower(folders),
-        FfiConverterSequenceTypeDownloadFormat.lower(supported),uniffiCallStatus
+        FfiConverterString.lower(template),uniffiCallStatus
+    )
+}
+}
+    
+open func setFolderTemplate(template: String)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_monocore_set_folder_template(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(template),uniffiCallStatus
+    )
+}
+}
+    
+open func exportExample() -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_monocore_export_example(
+            self.uniffiCloneHandle(),uniffiCallStatus
     )
 })
+}
+    
+open func exportPlan(trackIds: [String], folders: Bool, supported: [DownloadFormat])async  -> [ExportFile]  {
+    return
+        try!  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_monocore_export_plan(
+                        self.uniffiCloneHandle(),FfiConverterSequenceString.lower(trackIds),FfiConverterBool.lower(folders),FfiConverterSequenceTypeDownloadFormat.lower(supported)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_rust_buffer,
+            completeFunc: ffi_mono_core_rust_future_complete_rust_buffer,
+            freeFunc: ffi_mono_core_rust_future_free_rust_buffer,
+            liftFunc: FfiConverterSequenceTypeExportFile.lift,
+            errorHandler: nil
+            
+        )
+}
+    
+open func tagConverted(path: String, trackId: String)async throws  -> Bool  {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_monocore_tag_converted(
+                        self.uniffiCloneHandle(),FfiConverterString.lower(path),FfiConverterString.lower(trackId)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_i8,
+            completeFunc: ffi_mono_core_rust_future_complete_i8,
+            freeFunc: ffi_mono_core_rust_future_free_i8,
+            liftFunc: FfiConverterBool.lift,
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
 }
     
 open func tagExport(path: String, trackId: String)async throws  -> Bool  {
@@ -5310,6 +6798,61 @@ open func setPlaylistSort(id: String, sort: PlaylistSort)  {try! rustCall() {
 }
 }
     
+open func checkPlaylistLink(id: String, manual: Bool)async throws  -> LinkCheck  {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_monocore_check_playlist_link(
+                        self.uniffiCloneHandle(),FfiConverterString.lower(id),FfiConverterBool.lower(manual)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_rust_buffer,
+            completeFunc: ffi_mono_core_rust_future_complete_rust_buffer,
+            freeFunc: ffi_mono_core_rust_future_free_rust_buffer,
+            liftFunc: FfiConverterTypeLinkCheck_lift,
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+open func createLinkedPlaylist(name: String, tracks: [Track], description: String, isPublic: Bool, link: PlaylistLink) -> UserPlaylist  {
+    return try!  FfiConverterTypeUserPlaylist_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_monocore_create_linked_playlist(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(name),
+        FfiConverterSequenceTypeTrack.lower(tracks),
+        FfiConverterString.lower(description),
+        FfiConverterBool.lower(isPublic),
+        FfiConverterTypePlaylistLink_lower(link),uniffiCallStatus
+    )
+})
+}
+    
+open func importPlaylistLink(url: String, listener: ImportProgressListener?)async throws  -> LinkImport  {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_monocore_import_playlist_link(
+                        self.uniffiCloneHandle(),FfiConverterString.lower(url),FfiConverterOptionTypeImportProgressListener.lower(listener)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_rust_buffer,
+            completeFunc: ffi_mono_core_rust_future_complete_rust_buffer,
+            freeFunc: ffi_mono_core_rust_future_free_rust_buffer,
+            liftFunc: FfiConverterTypeLinkImport_lift,
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+open func stopPlaylistLink(id: String)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_monocore_stop_playlist_link(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),uniffiCallStatus
+    )
+}
+}
+    
 open func lastfmStats(username: String)async  -> LastfmStats  {
     return
         try!  await uniffiRustCallAsync(
@@ -5419,6 +6962,560 @@ public func FfiConverterTypeMonoCore_lift(_ handle: UInt64) throws -> MonoCore {
 #endif
 @Sendable public func FfiConverterTypeMonoCore_lower(_ value: MonoCore) -> UInt64 {
     return FfiConverterTypeMonoCore.lower(value)
+}
+
+
+
+
+
+
+public protocol PartyProtocol: AnyObject, Sendable {
+    
+    func accept(requestId: String)  -> Track?
+    
+    func available() async  -> Bool
+    
+    func chat(text: String)  -> Bool
+    
+    func create(name: String, playback: PartyPlayback) async throws  -> String
+    
+    func join(id: String, nickname: String?) async throws  -> String
+    
+    func leave() 
+    
+    func ownerName()  -> String?
+    
+    func prompt(id: String)  -> PartyPrompt
+    
+    func reconnect() 
+    
+    func request(track: Track)  -> Bool
+    
+    func returnable()  -> String?
+    
+    func setListener(listener: PartyListener) 
+    
+    func step(playback: PartyPlayback)  -> [PartyAction]
+    
+    func typing(active: Bool) 
+    
+}
+open class Party: PartyProtocol, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_mono_core_fn_clone_party(self.handle, $0) }
+    }
+    // No primary constructor declared for this class.
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_mono_core_fn_free_party(handle, $0) }
+    }
+
+    
+
+    
+open func accept(requestId: String) -> Track?  {
+    return try!  FfiConverterOptionTypeTrack.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_party_accept(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(requestId),uniffiCallStatus
+    )
+})
+}
+    
+open func available()async  -> Bool  {
+    return
+        try!  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_party_available(
+                        self.uniffiCloneHandle()
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_i8,
+            completeFunc: ffi_mono_core_rust_future_complete_i8,
+            freeFunc: ffi_mono_core_rust_future_free_i8,
+            liftFunc: FfiConverterBool.lift,
+            errorHandler: nil
+            
+        )
+}
+    
+open func chat(text: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_party_chat(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(text),uniffiCallStatus
+    )
+})
+}
+    
+open func create(name: String, playback: PartyPlayback)async throws  -> String  {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_party_create(
+                        self.uniffiCloneHandle(),FfiConverterString.lower(name),FfiConverterTypePartyPlayback_lower(playback)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_rust_buffer,
+            completeFunc: ffi_mono_core_rust_future_complete_rust_buffer,
+            freeFunc: ffi_mono_core_rust_future_free_rust_buffer,
+            liftFunc: FfiConverterString.lift,
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+open func join(id: String, nickname: String?)async throws  -> String  {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_party_join(
+                        self.uniffiCloneHandle(),FfiConverterString.lower(id),FfiConverterOptionString.lower(nickname)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_rust_buffer,
+            completeFunc: ffi_mono_core_rust_future_complete_rust_buffer,
+            freeFunc: ffi_mono_core_rust_future_free_rust_buffer,
+            liftFunc: FfiConverterString.lift,
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+open func leave()  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_party_leave(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+    
+open func ownerName() -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_party_owner_name(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func prompt(id: String) -> PartyPrompt  {
+    return try!  FfiConverterTypePartyPrompt_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_party_prompt(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),uniffiCallStatus
+    )
+})
+}
+    
+open func reconnect()  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_party_reconnect(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+    
+open func request(track: Track) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_party_request(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeTrack_lower(track),uniffiCallStatus
+    )
+})
+}
+    
+open func returnable() -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_party_returnable(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func setListener(listener: PartyListener)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_party_set_listener(
+            self.uniffiCloneHandle(),
+        FfiConverterTypePartyListener_lower(listener),uniffiCallStatus
+    )
+}
+}
+    
+open func step(playback: PartyPlayback) -> [PartyAction]  {
+    return try!  FfiConverterSequenceTypePartyAction.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_party_step(
+            self.uniffiCloneHandle(),
+        FfiConverterTypePartyPlayback_lower(playback),uniffiCallStatus
+    )
+})
+}
+    
+open func typing(active: Bool)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_party_typing(
+            self.uniffiCloneHandle(),
+        FfiConverterBool.lower(active),uniffiCallStatus
+    )
+}
+}
+    
+
+    
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeParty: FfiConverter {
+    typealias FfiType = UInt64
+    typealias SwiftType = Party
+
+    public static func lift(_ handle: UInt64) throws -> Party {
+        return Party(unsafeFromHandle: handle)
+    }
+
+    public static func lower(_ value: Party) -> UInt64 {
+        return value.uniffiCloneHandle()
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> Party {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: Party, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeParty_lift(_ handle: UInt64) throws -> Party {
+    return try FfiConverterTypeParty.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeParty_lower(_ value: Party) -> UInt64 {
+    return FfiConverterTypeParty.lower(value)
+}
+
+
+
+
+
+
+public protocol PartyListener: AnyObject, Sendable {
+    
+    func onParty(state: PartyState?, revision: UInt64) 
+    
+    func onPartyEnded() 
+    
+    func onPartySync() 
+    
+}
+open class PartyListenerImpl: PartyListener, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_mono_core_fn_clone_partylistener(self.handle, $0) }
+    }
+    // No primary constructor declared for this class.
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_mono_core_fn_free_partylistener(handle, $0) }
+    }
+
+    
+
+    
+open func onParty(state: PartyState?, revision: UInt64)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_partylistener_on_party(
+            self.uniffiCloneHandle(),
+        FfiConverterOptionTypePartyState.lower(state),
+        FfiConverterUInt64.lower(revision),uniffiCallStatus
+    )
+}
+}
+    
+open func onPartyEnded()  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_partylistener_on_party_ended(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+    
+open func onPartySync()  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_partylistener_on_party_sync(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+    
+
+    
+}
+
+
+
+// Put the implementation in a struct so we don't pollute the top-level namespace
+fileprivate struct UniffiCallbackInterfacePartyListener {
+
+    // Create the VTable using a series of closures.
+    // Swift automatically converts these into C callback functions.
+    //
+    // Store the vtable directly.
+    static let vtable: UniffiVTableCallbackInterfacePartyListener = UniffiVTableCallbackInterfacePartyListener(
+        uniffiFree: { (uniffiHandle: UInt64) -> () in
+            do {
+                try FfiConverterTypePartyListener.handleMap.remove(handle: uniffiHandle)
+            } catch {
+                print("Uniffi callback interface PartyListener: handle missing in uniffiFree")
+            }
+        },
+        uniffiClone: { (uniffiHandle: UInt64) -> UInt64 in
+            do {
+                return try FfiConverterTypePartyListener.handleMap.clone(handle: uniffiHandle)
+            } catch {
+                fatalError("Uniffi callback interface PartyListener: handle missing in uniffiClone")
+            }
+        },
+        onParty: { (
+            uniffiHandle: UInt64,
+            state: RustBuffer,
+            revision: UInt64,
+            uniffiOutReturn: UnsafeMutableRawPointer,
+            uniffiCallStatus: UnsafeMutablePointer<RustCallStatus>
+        ) in
+            nonisolated(unsafe) let state = state
+
+            let makeCall: @Sendable () throws -> () = {
+                () throws -> () in
+                guard let uniffiObj = try? FfiConverterTypePartyListener.handleMap.get(handle: uniffiHandle) else {
+                    throw UniffiInternalError.unexpectedStaleHandle
+                }
+                return uniffiObj.onParty(
+                     state: try FfiConverterOptionTypePartyState.lift(state),
+                     revision: try FfiConverterUInt64.lift(revision)
+                )
+            }
+
+            
+            let writeReturn = { () }
+            uniffiTraitInterfaceCall(
+                callStatus: uniffiCallStatus,
+                makeCall: makeCall,
+                writeReturn: writeReturn
+            )
+        },
+        onPartyEnded: { (
+            uniffiHandle: UInt64,
+            uniffiOutReturn: UnsafeMutableRawPointer,
+            uniffiCallStatus: UnsafeMutablePointer<RustCallStatus>
+        ) in
+
+            let makeCall: @Sendable () throws -> () = {
+                () throws -> () in
+                guard let uniffiObj = try? FfiConverterTypePartyListener.handleMap.get(handle: uniffiHandle) else {
+                    throw UniffiInternalError.unexpectedStaleHandle
+                }
+                return uniffiObj.onPartyEnded(
+                )
+            }
+
+            
+            let writeReturn = { () }
+            uniffiTraitInterfaceCall(
+                callStatus: uniffiCallStatus,
+                makeCall: makeCall,
+                writeReturn: writeReturn
+            )
+        },
+        onPartySync: { (
+            uniffiHandle: UInt64,
+            uniffiOutReturn: UnsafeMutableRawPointer,
+            uniffiCallStatus: UnsafeMutablePointer<RustCallStatus>
+        ) in
+
+            let makeCall: @Sendable () throws -> () = {
+                () throws -> () in
+                guard let uniffiObj = try? FfiConverterTypePartyListener.handleMap.get(handle: uniffiHandle) else {
+                    throw UniffiInternalError.unexpectedStaleHandle
+                }
+                return uniffiObj.onPartySync(
+                )
+            }
+
+            
+            let writeReturn = { () }
+            uniffiTraitInterfaceCall(
+                callStatus: uniffiCallStatus,
+                makeCall: makeCall,
+                writeReturn: writeReturn
+            )
+        }
+    )
+
+    // Rust stores this pointer for future callback invocations, so it must live
+    // for the process lifetime (not just for the init function call).
+    //
+    // `nonisolated(unsafe)` is needed under Swift 6 strict concurrency.
+    // This is safe because the pointee is initialized once during static init
+    // and never mutated by either side of the FFI.  Its fields are C function pointers.
+    nonisolated(unsafe) static let vtablePtr: UnsafePointer<UniffiVTableCallbackInterfacePartyListener> = {
+        let ptr = UnsafeMutablePointer<UniffiVTableCallbackInterfacePartyListener>.allocate(capacity: 1)
+        ptr.initialize(to: vtable)
+        return UnsafePointer(ptr)
+    }()
+}
+
+private func uniffiCallbackInitPartyListener() {
+    uniffi_mono_core_fn_init_callback_vtable_partylistener(UniffiCallbackInterfacePartyListener.vtablePtr)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePartyListener: FfiConverter {
+    fileprivate static let handleMap = UniffiHandleMap<PartyListener>()
+
+    typealias FfiType = UInt64
+    typealias SwiftType = PartyListener
+
+    public static func lift(_ handle: UInt64) throws -> PartyListener {
+        if ((handle & 1) == 0) {
+            // Rust-generated handle, construct a new class that uses the handle to implement the
+            // interface
+            return PartyListenerImpl(unsafeFromHandle: handle)
+        } else {
+            // Swift-generated handle, get the object from the handle map
+            return try handleMap.remove(handle: handle)
+        }
+    }
+
+    public static func lower(_ value: PartyListener) -> UInt64 {
+         if let rustImpl = value as? PartyListenerImpl {
+             // Rust-implemented object.  Clone the handle and return it
+            return rustImpl.uniffiCloneHandle()
+         } else {
+            // Swift object, generate a new vtable handle and return that.
+            return handleMap.insert(obj: value)
+         }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> PartyListener {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: PartyListener, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePartyListener_lift(_ handle: UInt64) throws -> PartyListener {
+    return try FfiConverterTypePartyListener.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePartyListener_lower(_ value: PartyListener) -> UInt64 {
+    return FfiConverterTypePartyListener.lower(value)
 }
 
 
@@ -5578,7 +7675,11 @@ public protocol PlaylistsProtocol: AnyObject, Sendable {
     
     func create(name: String, tracks: [Track], description: String, cover: String?, isPublic: Bool)  -> UserPlaylist
     
+    func createAlbumFolder(name: String, cover: String?)  -> UserFolder
+    
     func createFolder(name: String, cover: String?)  -> UserFolder
+    
+    func createMany(playlists: [ImportedPlaylist], description: String, isPublic: Bool)  -> [UserPlaylist]
     
     func delete(id: String) 
     
@@ -5586,9 +7687,11 @@ public protocol PlaylistsProtocol: AnyObject, Sendable {
     
     func moveToFolder(playlistId: String, folderId: String?) 
     
-    func removeAt(id: String, index: Int32) 
+    func removeTrack(id: String, trackId: String, index: Int32) 
     
     func revision()  -> UInt64
+    
+    func setFolderAlbums(folderId: String, albumIds: [String]) 
     
     func setOrder(id: String, tracks: [SavedTrack]) 
     
@@ -5699,6 +7802,17 @@ open func create(name: String, tracks: [Track], description: String, cover: Stri
 })
 }
     
+open func createAlbumFolder(name: String, cover: String?) -> UserFolder  {
+    return try!  FfiConverterTypeUserFolder_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_playlists_create_album_folder(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(name),
+        FfiConverterOptionString.lower(cover),uniffiCallStatus
+    )
+})
+}
+    
 open func createFolder(name: String, cover: String?) -> UserFolder  {
     return try!  FfiConverterTypeUserFolder_lift(try! rustCall() {
         uniffiCallStatus in
@@ -5706,6 +7820,18 @@ open func createFolder(name: String, cover: String?) -> UserFolder  {
             self.uniffiCloneHandle(),
         FfiConverterString.lower(name),
         FfiConverterOptionString.lower(cover),uniffiCallStatus
+    )
+})
+}
+    
+open func createMany(playlists: [ImportedPlaylist], description: String, isPublic: Bool) -> [UserPlaylist]  {
+    return try!  FfiConverterSequenceTypeUserPlaylist.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_playlists_create_many(
+            self.uniffiCloneHandle(),
+        FfiConverterSequenceTypeImportedPlaylist.lower(playlists),
+        FfiConverterString.lower(description),
+        FfiConverterBool.lower(isPublic),uniffiCallStatus
     )
 })
 }
@@ -5738,11 +7864,12 @@ open func moveToFolder(playlistId: String, folderId: String?)  {try! rustCall() 
 }
 }
     
-open func removeAt(id: String, index: Int32)  {try! rustCall() {
+open func removeTrack(id: String, trackId: String, index: Int32)  {try! rustCall() {
         uniffiCallStatus in
-    uniffi_mono_core_fn_method_playlists_remove_at(
+    uniffi_mono_core_fn_method_playlists_remove_track(
             self.uniffiCloneHandle(),
         FfiConverterString.lower(id),
+        FfiConverterString.lower(trackId),
         FfiConverterInt32.lower(index),uniffiCallStatus
     )
 }
@@ -5755,6 +7882,16 @@ open func revision() -> UInt64  {
             self.uniffiCloneHandle(),uniffiCallStatus
     )
 })
+}
+    
+open func setFolderAlbums(folderId: String, albumIds: [String])  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_playlists_set_folder_albums(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(folderId),
+        FfiConverterSequenceString.lower(albumIds),uniffiCallStatus
+    )
+}
 }
     
 open func setOrder(id: String, tracks: [SavedTrack])  {try! rustCall() {
@@ -6991,7 +9128,412 @@ public func FfiConverterTypeSession_lift(_ handle: UInt64) throws -> Session {
 
 
 
+public protocol SharedPlaylistsProtocol: AnyObject, Sendable {
+    
+    func create(id: String, displayName: String?) async throws 
+    
+    func join(code: String, displayName: String?) async throws  -> String
+    
+    func needsName() async throws  -> Bool
+    
+    func preview(code: String) async throws  -> InvitePreview?
+    
+    func removeMember(id: String, member: String) async throws 
+    
+    func setActive(active: Bool) 
+    
+    func setInvite(id: String, on: Bool) async throws 
+    
+}
+open class SharedPlaylists: SharedPlaylistsProtocol, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_mono_core_fn_clone_sharedplaylists(self.handle, $0) }
+    }
+    // No primary constructor declared for this class.
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_mono_core_fn_free_sharedplaylists(handle, $0) }
+    }
+
+    
+
+    
+open func create(id: String, displayName: String?)async throws   {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_sharedplaylists_create(
+                        self.uniffiCloneHandle(),FfiConverterString.lower(id),FfiConverterOptionString.lower(displayName)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_void,
+            completeFunc: ffi_mono_core_rust_future_complete_void,
+            freeFunc: ffi_mono_core_rust_future_free_void,
+            liftFunc: { $0 },
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+open func join(code: String, displayName: String?)async throws  -> String  {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_sharedplaylists_join(
+                        self.uniffiCloneHandle(),FfiConverterString.lower(code),FfiConverterOptionString.lower(displayName)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_rust_buffer,
+            completeFunc: ffi_mono_core_rust_future_complete_rust_buffer,
+            freeFunc: ffi_mono_core_rust_future_free_rust_buffer,
+            liftFunc: FfiConverterString.lift,
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+open func needsName()async throws  -> Bool  {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_sharedplaylists_needs_name(
+                        self.uniffiCloneHandle()
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_i8,
+            completeFunc: ffi_mono_core_rust_future_complete_i8,
+            freeFunc: ffi_mono_core_rust_future_free_i8,
+            liftFunc: FfiConverterBool.lift,
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+open func preview(code: String)async throws  -> InvitePreview?  {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_sharedplaylists_preview(
+                        self.uniffiCloneHandle(),FfiConverterString.lower(code)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_rust_buffer,
+            completeFunc: ffi_mono_core_rust_future_complete_rust_buffer,
+            freeFunc: ffi_mono_core_rust_future_free_rust_buffer,
+            liftFunc: FfiConverterOptionTypeInvitePreview.lift,
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+open func removeMember(id: String, member: String)async throws   {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_sharedplaylists_remove_member(
+                        self.uniffiCloneHandle(),FfiConverterString.lower(id),FfiConverterString.lower(member)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_void,
+            completeFunc: ffi_mono_core_rust_future_complete_void,
+            freeFunc: ffi_mono_core_rust_future_free_void,
+            liftFunc: { $0 },
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+open func setActive(active: Bool)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_sharedplaylists_set_active(
+            self.uniffiCloneHandle(),
+        FfiConverterBool.lower(active),uniffiCallStatus
+    )
+}
+}
+    
+open func setInvite(id: String, on: Bool)async throws   {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_sharedplaylists_set_invite(
+                        self.uniffiCloneHandle(),FfiConverterString.lower(id),FfiConverterBool.lower(on)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_void,
+            completeFunc: ffi_mono_core_rust_future_complete_void,
+            freeFunc: ffi_mono_core_rust_future_free_void,
+            liftFunc: { $0 },
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+
+    
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeSharedPlaylists: FfiConverter {
+    typealias FfiType = UInt64
+    typealias SwiftType = SharedPlaylists
+
+    public static func lift(_ handle: UInt64) throws -> SharedPlaylists {
+        return SharedPlaylists(unsafeFromHandle: handle)
+    }
+
+    public static func lower(_ value: SharedPlaylists) -> UInt64 {
+        return value.uniffiCloneHandle()
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SharedPlaylists {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: SharedPlaylists, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeSharedPlaylists_lift(_ handle: UInt64) throws -> SharedPlaylists {
+    return try FfiConverterTypeSharedPlaylists.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeSharedPlaylists_lower(_ value: SharedPlaylists) -> UInt64 {
+    return FfiConverterTypeSharedPlaylists.lower(value)
+}
+
+
+
+
+
+
+public protocol SmartPlaylistsProtocol: AnyObject, Sendable {
+    
+    func count(rules: SmartRules)  -> UInt32?
+    
+    func create(name: String, rules: SmartRules)  -> UserPlaylist
+    
+    func edit(id: String, name: String, rules: SmartRules) 
+    
+    func ended() 
+    
+    func playback(track: Track?, session: String, playing: Bool) 
+    
+    func refresh(id: String) 
+    
+}
+open class SmartPlaylists: SmartPlaylistsProtocol, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_mono_core_fn_clone_smartplaylists(self.handle, $0) }
+    }
+    // No primary constructor declared for this class.
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_mono_core_fn_free_smartplaylists(handle, $0) }
+    }
+
+    
+
+    
+open func count(rules: SmartRules) -> UInt32?  {
+    return try!  FfiConverterOptionUInt32.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_smartplaylists_count(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeSmartRules_lower(rules),uniffiCallStatus
+    )
+})
+}
+    
+open func create(name: String, rules: SmartRules) -> UserPlaylist  {
+    return try!  FfiConverterTypeUserPlaylist_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_smartplaylists_create(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(name),
+        FfiConverterTypeSmartRules_lower(rules),uniffiCallStatus
+    )
+})
+}
+    
+open func edit(id: String, name: String, rules: SmartRules)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_smartplaylists_edit(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(name),
+        FfiConverterTypeSmartRules_lower(rules),uniffiCallStatus
+    )
+}
+}
+    
+open func ended()  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_smartplaylists_ended(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+    
+open func playback(track: Track?, session: String, playing: Bool)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_smartplaylists_playback(
+            self.uniffiCloneHandle(),
+        FfiConverterOptionTypeTrack.lower(track),
+        FfiConverterString.lower(session),
+        FfiConverterBool.lower(playing),uniffiCallStatus
+    )
+}
+}
+    
+open func refresh(id: String)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_smartplaylists_refresh(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),uniffiCallStatus
+    )
+}
+}
+    
+
+    
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeSmartPlaylists: FfiConverter {
+    typealias FfiType = UInt64
+    typealias SwiftType = SmartPlaylists
+
+    public static func lift(_ handle: UInt64) throws -> SmartPlaylists {
+        return SmartPlaylists(unsafeFromHandle: handle)
+    }
+
+    public static func lower(_ value: SmartPlaylists) -> UInt64 {
+        return value.uniffiCloneHandle()
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SmartPlaylists {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: SmartPlaylists, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeSmartPlaylists_lift(_ handle: UInt64) throws -> SmartPlaylists {
+    return try FfiConverterTypeSmartPlaylists.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeSmartPlaylists_lower(_ value: SmartPlaylists) -> UInt64 {
+    return FfiConverterTypeSmartPlaylists.lower(value)
+}
+
+
+
+
+
+
 public protocol StreamsProtocol: AnyObject, Sendable {
+    
+    func canChooseSource(trackId: String)  -> Bool
     
     func clearCache() 
     
@@ -7012,6 +9554,12 @@ public protocol StreamsProtocol: AnyObject, Sendable {
     func save(trackId: String, quality: String, probe: StreamProbe) 
     
     func saved(trackId: String, quality: String)  -> StreamProbe?
+    
+    func setSourceChoice(trackId: String, title: String, choice: SourceChoice) 
+    
+    func sourceChoice(trackId: String)  -> SourceChoice
+    
+    func sourceOptions(trackId: String, quality: String)  -> [SourceOption]
     
 }
 open class Streams: StreamsProtocol, @unchecked Sendable {
@@ -7066,6 +9614,16 @@ open class Streams: StreamsProtocol, @unchecked Sendable {
 
     
 
+    
+open func canChooseSource(trackId: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_streams_can_choose_source(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(trackId),uniffiCallStatus
+    )
+})
+}
     
 open func clearCache()  {try! rustCall() {
         uniffiCallStatus in
@@ -7173,6 +9731,38 @@ open func saved(trackId: String, quality: String) -> StreamProbe?  {
     return try!  FfiConverterOptionTypeStreamProbe.lift(try! rustCall() {
         uniffiCallStatus in
     uniffi_mono_core_fn_method_streams_saved(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(trackId),
+        FfiConverterString.lower(quality),uniffiCallStatus
+    )
+})
+}
+    
+open func setSourceChoice(trackId: String, title: String, choice: SourceChoice)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_streams_set_source_choice(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(trackId),
+        FfiConverterString.lower(title),
+        FfiConverterTypeSourceChoice_lower(choice),uniffiCallStatus
+    )
+}
+}
+    
+open func sourceChoice(trackId: String) -> SourceChoice  {
+    return try!  FfiConverterTypeSourceChoice_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_streams_source_choice(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(trackId),uniffiCallStatus
+    )
+})
+}
+    
+open func sourceOptions(trackId: String, quality: String) -> [SourceOption]  {
+    return try!  FfiConverterSequenceTypeSourceOption.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_method_streams_source_options(
             self.uniffiCloneHandle(),
         FfiConverterString.lower(trackId),
         FfiConverterString.lower(quality),uniffiCallStatus
@@ -7548,6 +10138,220 @@ public func FfiConverterTypeTrackBatchListener_lift(_ handle: UInt64) throws -> 
 #endif
 @Sendable public func FfiConverterTypeTrackBatchListener_lower(_ value: TrackBatchListener) -> UInt64 {
     return FfiConverterTypeTrackBatchListener.lower(value)
+}
+
+
+
+
+
+
+public protocol UnreleasedProtocol: AnyObject, Sendable {
+    
+    func artist(sheetId: String) async throws  -> UnreleasedArtistPage
+    
+    func artists() async throws  -> [UnreleasedArtist]
+    
+    func findArtist(name: String) async throws  -> UnreleasedArtist?
+    
+    func project(sheetId: String, era: String) async throws  -> UnreleasedProject
+    
+    func search(sheetId: String, query: String) async throws  -> [Track]
+    
+    func shuffle(sheetId: String) async throws  -> [Track]
+    
+}
+open class Unreleased: UnreleasedProtocol, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_mono_core_fn_clone_unreleased(self.handle, $0) }
+    }
+    // No primary constructor declared for this class.
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_mono_core_fn_free_unreleased(handle, $0) }
+    }
+
+    
+
+    
+open func artist(sheetId: String)async throws  -> UnreleasedArtistPage  {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_unreleased_artist(
+                        self.uniffiCloneHandle(),FfiConverterString.lower(sheetId)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_rust_buffer,
+            completeFunc: ffi_mono_core_rust_future_complete_rust_buffer,
+            freeFunc: ffi_mono_core_rust_future_free_rust_buffer,
+            liftFunc: FfiConverterTypeUnreleasedArtistPage_lift,
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+open func artists()async throws  -> [UnreleasedArtist]  {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_unreleased_artists(
+                        self.uniffiCloneHandle()
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_rust_buffer,
+            completeFunc: ffi_mono_core_rust_future_complete_rust_buffer,
+            freeFunc: ffi_mono_core_rust_future_free_rust_buffer,
+            liftFunc: FfiConverterSequenceTypeUnreleasedArtist.lift,
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+open func findArtist(name: String)async throws  -> UnreleasedArtist?  {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_unreleased_find_artist(
+                        self.uniffiCloneHandle(),FfiConverterString.lower(name)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_rust_buffer,
+            completeFunc: ffi_mono_core_rust_future_complete_rust_buffer,
+            freeFunc: ffi_mono_core_rust_future_free_rust_buffer,
+            liftFunc: FfiConverterOptionTypeUnreleasedArtist.lift,
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+open func project(sheetId: String, era: String)async throws  -> UnreleasedProject  {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_unreleased_project(
+                        self.uniffiCloneHandle(),FfiConverterString.lower(sheetId),FfiConverterString.lower(era)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_rust_buffer,
+            completeFunc: ffi_mono_core_rust_future_complete_rust_buffer,
+            freeFunc: ffi_mono_core_rust_future_free_rust_buffer,
+            liftFunc: FfiConverterTypeUnreleasedProject_lift,
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+open func search(sheetId: String, query: String)async throws  -> [Track]  {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_unreleased_search(
+                        self.uniffiCloneHandle(),FfiConverterString.lower(sheetId),FfiConverterString.lower(query)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_rust_buffer,
+            completeFunc: ffi_mono_core_rust_future_complete_rust_buffer,
+            freeFunc: ffi_mono_core_rust_future_free_rust_buffer,
+            liftFunc: FfiConverterSequenceTypeTrack.lift,
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+open func shuffle(sheetId: String)async throws  -> [Track]  {
+    return
+        try  await uniffiRustCallAsync(
+            rustFutureFunc: {
+                uniffi_mono_core_fn_method_unreleased_shuffle(
+                        self.uniffiCloneHandle(),FfiConverterString.lower(sheetId)
+                )
+            },
+            pollFunc: ffi_mono_core_rust_future_poll_rust_buffer,
+            completeFunc: ffi_mono_core_rust_future_complete_rust_buffer,
+            freeFunc: ffi_mono_core_rust_future_free_rust_buffer,
+            liftFunc: FfiConverterSequenceTypeTrack.lift,
+            errorHandler: FfiConverterTypeCoreError_lift
+        )
+}
+    
+
+    
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeUnreleased: FfiConverter {
+    typealias FfiType = UInt64
+    typealias SwiftType = Unreleased
+
+    public static func lift(_ handle: UInt64) throws -> Unreleased {
+        return Unreleased(unsafeFromHandle: handle)
+    }
+
+    public static func lower(_ value: Unreleased) -> UInt64 {
+        return value.uniffiCloneHandle()
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> Unreleased {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: Unreleased, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeUnreleased_lift(_ handle: UInt64) throws -> Unreleased {
+    return try FfiConverterTypeUnreleased.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeUnreleased_lower(_ value: Unreleased) -> UInt64 {
+    return FfiConverterTypeUnreleased.lower(value)
 }
 
 
@@ -8118,16 +10922,18 @@ public struct ArtistPage: Equatable, Hashable {
     public var albums: [Album]
     public var singles: [Album]
     public var compilations: [Album]
+    public var partial: Bool
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
-    public init(artist: Artist, banner: String?, topTracks: [Track], albums: [Album], singles: [Album], compilations: [Album]) {
+    public init(artist: Artist, banner: String?, topTracks: [Track], albums: [Album], singles: [Album], compilations: [Album], partial: Bool) {
         self.artist = artist
         self.banner = banner
         self.topTracks = topTracks
         self.albums = albums
         self.singles = singles
         self.compilations = compilations
+        self.partial = partial
     }
 
     
@@ -8151,7 +10957,8 @@ public struct FfiConverterTypeArtistPage: FfiConverterRustBuffer {
                 topTracks: FfiConverterSequenceTypeTrack.read(from: &buf), 
                 albums: FfiConverterSequenceTypeAlbum.read(from: &buf), 
                 singles: FfiConverterSequenceTypeAlbum.read(from: &buf), 
-                compilations: FfiConverterSequenceTypeAlbum.read(from: &buf)
+                compilations: FfiConverterSequenceTypeAlbum.read(from: &buf), 
+                partial: FfiConverterBool.read(from: &buf)
         )
     }
 
@@ -8162,6 +10969,7 @@ public struct FfiConverterTypeArtistPage: FfiConverterRustBuffer {
         FfiConverterSequenceTypeAlbum.write(value.albums, into: &buf)
         FfiConverterSequenceTypeAlbum.write(value.singles, into: &buf)
         FfiConverterSequenceTypeAlbum.write(value.compilations, into: &buf)
+        FfiConverterBool.write(value.partial, into: &buf)
     }
 }
 
@@ -8517,6 +11325,302 @@ public func FfiConverterTypeAutoEqTarget_lift(_ buf: RustBuffer) throws -> AutoE
 }
 
 
+public struct AutomixDeck: Equatable, Hashable {
+    public var start: Int64
+    public var frames: Int64
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(start: Int64, frames: Int64) {
+        self.start = start
+        self.frames = frames
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension AutomixDeck: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeAutomixDeck: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> AutomixDeck {
+        return
+            try AutomixDeck(
+                start: FfiConverterInt64.read(from: &buf), 
+                frames: FfiConverterInt64.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: AutomixDeck, into buf: inout [UInt8]) {
+        FfiConverterInt64.write(value.start, into: &buf)
+        FfiConverterInt64.write(value.frames, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeAutomixDeck_lift(_ buf: RustBuffer) throws -> AutomixDeck {
+    return try FfiConverterTypeAutomixDeck.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeAutomixDeck_lower(_ value: AutomixDeck) -> RustBuffer {
+    return FfiConverterTypeAutomixDeck.lower(value)
+}
+
+
+public struct AutomixMoment: Equatable, Hashable {
+    public var trackId: String
+    public var nextId: String?
+    public var eligible: Bool
+    public var nextEligible: Bool
+    public var playing: Bool
+    public var crossfading: Bool
+    public var sleepAtTrackEnd: Bool
+    public var speed: Float
+    public var position: Double
+    public var duration: Double
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(trackId: String, nextId: String?, eligible: Bool, nextEligible: Bool, playing: Bool, crossfading: Bool, sleepAtTrackEnd: Bool, speed: Float, position: Double, duration: Double) {
+        self.trackId = trackId
+        self.nextId = nextId
+        self.eligible = eligible
+        self.nextEligible = nextEligible
+        self.playing = playing
+        self.crossfading = crossfading
+        self.sleepAtTrackEnd = sleepAtTrackEnd
+        self.speed = speed
+        self.position = position
+        self.duration = duration
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension AutomixMoment: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeAutomixMoment: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> AutomixMoment {
+        return
+            try AutomixMoment(
+                trackId: FfiConverterString.read(from: &buf), 
+                nextId: FfiConverterOptionString.read(from: &buf), 
+                eligible: FfiConverterBool.read(from: &buf), 
+                nextEligible: FfiConverterBool.read(from: &buf), 
+                playing: FfiConverterBool.read(from: &buf), 
+                crossfading: FfiConverterBool.read(from: &buf), 
+                sleepAtTrackEnd: FfiConverterBool.read(from: &buf), 
+                speed: FfiConverterFloat.read(from: &buf), 
+                position: FfiConverterDouble.read(from: &buf), 
+                duration: FfiConverterDouble.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: AutomixMoment, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.trackId, into: &buf)
+        FfiConverterOptionString.write(value.nextId, into: &buf)
+        FfiConverterBool.write(value.eligible, into: &buf)
+        FfiConverterBool.write(value.nextEligible, into: &buf)
+        FfiConverterBool.write(value.playing, into: &buf)
+        FfiConverterBool.write(value.crossfading, into: &buf)
+        FfiConverterBool.write(value.sleepAtTrackEnd, into: &buf)
+        FfiConverterFloat.write(value.speed, into: &buf)
+        FfiConverterDouble.write(value.position, into: &buf)
+        FfiConverterDouble.write(value.duration, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeAutomixMoment_lift(_ buf: RustBuffer) throws -> AutomixMoment {
+    return try FfiConverterTypeAutomixMoment.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeAutomixMoment_lower(_ value: AutomixMoment) -> RustBuffer {
+    return FfiConverterTypeAutomixMoment.lower(value)
+}
+
+
+public struct AutomixOptions: Equatable, Hashable {
+    public var style: AutomixStyle
+    public var tempoMatch: Bool
+    public var crossfadeSeconds: Double
+    public var position: Double
+    public var gainA: Float
+    public var gainB: Float
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(style: AutomixStyle, tempoMatch: Bool, crossfadeSeconds: Double, position: Double, gainA: Float, gainB: Float) {
+        self.style = style
+        self.tempoMatch = tempoMatch
+        self.crossfadeSeconds = crossfadeSeconds
+        self.position = position
+        self.gainA = gainA
+        self.gainB = gainB
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension AutomixOptions: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeAutomixOptions: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> AutomixOptions {
+        return
+            try AutomixOptions(
+                style: FfiConverterTypeAutomixStyle.read(from: &buf), 
+                tempoMatch: FfiConverterBool.read(from: &buf), 
+                crossfadeSeconds: FfiConverterDouble.read(from: &buf), 
+                position: FfiConverterDouble.read(from: &buf), 
+                gainA: FfiConverterFloat.read(from: &buf), 
+                gainB: FfiConverterFloat.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: AutomixOptions, into buf: inout [UInt8]) {
+        FfiConverterTypeAutomixStyle.write(value.style, into: &buf)
+        FfiConverterBool.write(value.tempoMatch, into: &buf)
+        FfiConverterDouble.write(value.crossfadeSeconds, into: &buf)
+        FfiConverterDouble.write(value.position, into: &buf)
+        FfiConverterFloat.write(value.gainA, into: &buf)
+        FfiConverterFloat.write(value.gainB, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeAutomixOptions_lift(_ buf: RustBuffer) throws -> AutomixOptions {
+    return try FfiConverterTypeAutomixOptions.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeAutomixOptions_lower(_ value: AutomixOptions) -> RustBuffer {
+    return FfiConverterTypeAutomixOptions.lower(value)
+}
+
+
+public struct AutomixPlan: Equatable, Hashable {
+    public var technique: String
+    public var beatmatched: Bool
+    public var bars: UInt16
+    public var duration: Double
+    public var aStart: Double
+    public var bStart: Double
+    public var handoverB: Double
+    public var deckA: AutomixDeck
+    public var deckB: AutomixDeck
+    public var bytes: Data
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(technique: String, beatmatched: Bool, bars: UInt16, duration: Double, aStart: Double, bStart: Double, handoverB: Double, deckA: AutomixDeck, deckB: AutomixDeck, bytes: Data) {
+        self.technique = technique
+        self.beatmatched = beatmatched
+        self.bars = bars
+        self.duration = duration
+        self.aStart = aStart
+        self.bStart = bStart
+        self.handoverB = handoverB
+        self.deckA = deckA
+        self.deckB = deckB
+        self.bytes = bytes
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension AutomixPlan: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeAutomixPlan: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> AutomixPlan {
+        return
+            try AutomixPlan(
+                technique: FfiConverterString.read(from: &buf), 
+                beatmatched: FfiConverterBool.read(from: &buf), 
+                bars: FfiConverterUInt16.read(from: &buf), 
+                duration: FfiConverterDouble.read(from: &buf), 
+                aStart: FfiConverterDouble.read(from: &buf), 
+                bStart: FfiConverterDouble.read(from: &buf), 
+                handoverB: FfiConverterDouble.read(from: &buf), 
+                deckA: FfiConverterTypeAutomixDeck.read(from: &buf), 
+                deckB: FfiConverterTypeAutomixDeck.read(from: &buf), 
+                bytes: FfiConverterData.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: AutomixPlan, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.technique, into: &buf)
+        FfiConverterBool.write(value.beatmatched, into: &buf)
+        FfiConverterUInt16.write(value.bars, into: &buf)
+        FfiConverterDouble.write(value.duration, into: &buf)
+        FfiConverterDouble.write(value.aStart, into: &buf)
+        FfiConverterDouble.write(value.bStart, into: &buf)
+        FfiConverterDouble.write(value.handoverB, into: &buf)
+        FfiConverterTypeAutomixDeck.write(value.deckA, into: &buf)
+        FfiConverterTypeAutomixDeck.write(value.deckB, into: &buf)
+        FfiConverterData.write(value.bytes, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeAutomixPlan_lift(_ buf: RustBuffer) throws -> AutomixPlan {
+    return try FfiConverterTypeAutomixPlan.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeAutomixPlan_lower(_ value: AutomixPlan) -> RustBuffer {
+    return FfiConverterTypeAutomixPlan.lower(value)
+}
+
+
 public struct BlockedArtist: Equatable, Hashable {
     public var id: String
     public var name: String
@@ -8692,6 +11796,142 @@ public func FfiConverterTypeBlockedEntry_lift(_ buf: RustBuffer) throws -> Block
 #endif
 @Sendable public func FfiConverterTypeBlockedEntry_lower(_ value: BlockedEntry) -> RustBuffer {
     return FfiConverterTypeBlockedEntry.lower(value)
+}
+
+
+public struct CastDevice: Equatable, Hashable {
+    public var id: String
+    public var name: String
+    public var kind: String
+    public var host: String
+    public var port: UInt16
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, name: String, kind: String, host: String, port: UInt16) {
+        self.id = id
+        self.name = name
+        self.kind = kind
+        self.host = host
+        self.port = port
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension CastDevice: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeCastDevice: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> CastDevice {
+        return
+            try CastDevice(
+                id: FfiConverterString.read(from: &buf), 
+                name: FfiConverterString.read(from: &buf), 
+                kind: FfiConverterString.read(from: &buf), 
+                host: FfiConverterString.read(from: &buf), 
+                port: FfiConverterUInt16.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: CastDevice, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterString.write(value.kind, into: &buf)
+        FfiConverterString.write(value.host, into: &buf)
+        FfiConverterUInt16.write(value.port, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeCastDevice_lift(_ buf: RustBuffer) throws -> CastDevice {
+    return try FfiConverterTypeCastDevice.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeCastDevice_lower(_ value: CastDevice) -> RustBuffer {
+    return FfiConverterTypeCastDevice.lower(value)
+}
+
+
+public struct CastStatus: Equatable, Hashable {
+    public var device: CastDevice
+    public var connecting: Bool
+    public var buffering: Bool
+    public var playback: ConnectPlayback
+    public var session: String
+    public var atMs: Int64
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(device: CastDevice, connecting: Bool, buffering: Bool, playback: ConnectPlayback, session: String, atMs: Int64) {
+        self.device = device
+        self.connecting = connecting
+        self.buffering = buffering
+        self.playback = playback
+        self.session = session
+        self.atMs = atMs
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension CastStatus: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeCastStatus: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> CastStatus {
+        return
+            try CastStatus(
+                device: FfiConverterTypeCastDevice.read(from: &buf), 
+                connecting: FfiConverterBool.read(from: &buf), 
+                buffering: FfiConverterBool.read(from: &buf), 
+                playback: FfiConverterTypeConnectPlayback.read(from: &buf), 
+                session: FfiConverterString.read(from: &buf), 
+                atMs: FfiConverterInt64.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: CastStatus, into buf: inout [UInt8]) {
+        FfiConverterTypeCastDevice.write(value.device, into: &buf)
+        FfiConverterBool.write(value.connecting, into: &buf)
+        FfiConverterBool.write(value.buffering, into: &buf)
+        FfiConverterTypeConnectPlayback.write(value.playback, into: &buf)
+        FfiConverterString.write(value.session, into: &buf)
+        FfiConverterInt64.write(value.atMs, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeCastStatus_lift(_ buf: RustBuffer) throws -> CastStatus {
+    return try FfiConverterTypeCastStatus.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeCastStatus_lower(_ value: CastStatus) -> RustBuffer {
+    return FfiConverterTypeCastStatus.lower(value)
 }
 
 
@@ -9165,15 +12405,77 @@ public func FfiConverterTypeCoreConfig_lift(_ buf: RustBuffer) throws -> CoreCon
 }
 
 
-public struct DataSettings: Equatable, Hashable {
-    public var format: DownloadFormat
-    public var coverSize: Int32
+public struct CustomCoversState: Equatable, Hashable {
+    public var tracks: [String: String]
+    public var albums: [String: String]
+    public var urls: [String: String]
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
-    public init(format: DownloadFormat, coverSize: Int32) {
+    public init(tracks: [String: String], albums: [String: String], urls: [String: String]) {
+        self.tracks = tracks
+        self.albums = albums
+        self.urls = urls
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension CustomCoversState: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeCustomCoversState: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> CustomCoversState {
+        return
+            try CustomCoversState(
+                tracks: FfiConverterDictionaryStringString.read(from: &buf), 
+                albums: FfiConverterDictionaryStringString.read(from: &buf), 
+                urls: FfiConverterDictionaryStringString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: CustomCoversState, into buf: inout [UInt8]) {
+        FfiConverterDictionaryStringString.write(value.tracks, into: &buf)
+        FfiConverterDictionaryStringString.write(value.albums, into: &buf)
+        FfiConverterDictionaryStringString.write(value.urls, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeCustomCoversState_lift(_ buf: RustBuffer) throws -> CustomCoversState {
+    return try FfiConverterTypeCustomCoversState.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeCustomCoversState_lower(_ value: CustomCoversState) -> RustBuffer {
+    return FfiConverterTypeCustomCoversState.lower(value)
+}
+
+
+public struct DataSettings: Equatable, Hashable {
+    public var format: DownloadFormat
+    public var coverSize: Int32
+    public var folderTemplate: String
+    public var filenameTemplate: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(format: DownloadFormat, coverSize: Int32, folderTemplate: String, filenameTemplate: String) {
         self.format = format
         self.coverSize = coverSize
+        self.folderTemplate = folderTemplate
+        self.filenameTemplate = filenameTemplate
     }
 
     
@@ -9193,13 +12495,17 @@ public struct FfiConverterTypeDataSettings: FfiConverterRustBuffer {
         return
             try DataSettings(
                 format: FfiConverterTypeDownloadFormat.read(from: &buf), 
-                coverSize: FfiConverterInt32.read(from: &buf)
+                coverSize: FfiConverterInt32.read(from: &buf), 
+                folderTemplate: FfiConverterString.read(from: &buf), 
+                filenameTemplate: FfiConverterString.read(from: &buf)
         )
     }
 
     public static func write(_ value: DataSettings, into buf: inout [UInt8]) {
         FfiConverterTypeDownloadFormat.write(value.format, into: &buf)
         FfiConverterInt32.write(value.coverSize, into: &buf)
+        FfiConverterString.write(value.folderTemplate, into: &buf)
+        FfiConverterString.write(value.filenameTemplate, into: &buf)
     }
 }
 
@@ -10556,14 +13862,18 @@ public struct ImportEntry: Equatable, Hashable {
     public var artist: String
     public var album: String
     public var isrc: String
+    public var explicit: Bool?
+    public var playlist: String
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
-    public init(title: String, artist: String, album: String, isrc: String) {
+    public init(title: String, artist: String, album: String, isrc: String, explicit: Bool?, playlist: String) {
         self.title = title
         self.artist = artist
         self.album = album
         self.isrc = isrc
+        self.explicit = explicit
+        self.playlist = playlist
     }
 
     
@@ -10585,7 +13895,9 @@ public struct FfiConverterTypeImportEntry: FfiConverterRustBuffer {
                 title: FfiConverterString.read(from: &buf), 
                 artist: FfiConverterString.read(from: &buf), 
                 album: FfiConverterString.read(from: &buf), 
-                isrc: FfiConverterString.read(from: &buf)
+                isrc: FfiConverterString.read(from: &buf), 
+                explicit: FfiConverterOptionBool.read(from: &buf), 
+                playlist: FfiConverterString.read(from: &buf)
         )
     }
 
@@ -10594,6 +13906,8 @@ public struct FfiConverterTypeImportEntry: FfiConverterRustBuffer {
         FfiConverterString.write(value.artist, into: &buf)
         FfiConverterString.write(value.album, into: &buf)
         FfiConverterString.write(value.isrc, into: &buf)
+        FfiConverterOptionBool.write(value.explicit, into: &buf)
+        FfiConverterString.write(value.playlist, into: &buf)
     }
 }
 
@@ -10615,12 +13929,14 @@ public func FfiConverterTypeImportEntry_lift(_ buf: RustBuffer) throws -> Import
 
 public struct ImportResult: Equatable, Hashable {
     public var tracks: [Track]
+    public var playlists: [ImportedPlaylist]
     public var missing: [ImportEntry]
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
-    public init(tracks: [Track], missing: [ImportEntry]) {
+    public init(tracks: [Track], playlists: [ImportedPlaylist], missing: [ImportEntry]) {
         self.tracks = tracks
+        self.playlists = playlists
         self.missing = missing
     }
 
@@ -10641,12 +13957,14 @@ public struct FfiConverterTypeImportResult: FfiConverterRustBuffer {
         return
             try ImportResult(
                 tracks: FfiConverterSequenceTypeTrack.read(from: &buf), 
+                playlists: FfiConverterSequenceTypeImportedPlaylist.read(from: &buf), 
                 missing: FfiConverterSequenceTypeImportEntry.read(from: &buf)
         )
     }
 
     public static func write(_ value: ImportResult, into buf: inout [UInt8]) {
         FfiConverterSequenceTypeTrack.write(value.tracks, into: &buf)
+        FfiConverterSequenceTypeImportedPlaylist.write(value.playlists, into: &buf)
         FfiConverterSequenceTypeImportEntry.write(value.missing, into: &buf)
     }
 }
@@ -10664,6 +13982,138 @@ public func FfiConverterTypeImportResult_lift(_ buf: RustBuffer) throws -> Impor
 #endif
 @Sendable public func FfiConverterTypeImportResult_lower(_ value: ImportResult) -> RustBuffer {
     return FfiConverterTypeImportResult.lower(value)
+}
+
+
+public struct ImportedPlaylist: Equatable, Hashable {
+    public var name: String
+    public var tracks: [Track]
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(name: String, tracks: [Track]) {
+        self.name = name
+        self.tracks = tracks
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension ImportedPlaylist: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeImportedPlaylist: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ImportedPlaylist {
+        return
+            try ImportedPlaylist(
+                name: FfiConverterString.read(from: &buf), 
+                tracks: FfiConverterSequenceTypeTrack.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ImportedPlaylist, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterSequenceTypeTrack.write(value.tracks, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeImportedPlaylist_lift(_ buf: RustBuffer) throws -> ImportedPlaylist {
+    return try FfiConverterTypeImportedPlaylist.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeImportedPlaylist_lower(_ value: ImportedPlaylist) -> RustBuffer {
+    return FfiConverterTypeImportedPlaylist.lower(value)
+}
+
+
+public struct InvitePreview: Equatable, Hashable {
+    public var id: String?
+    public var name: String
+    public var description: String
+    public var cover: String?
+    public var ownerName: String?
+    public var needsName: Bool
+    public var trackCount: Int32
+    public var memberCount: Int32
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String?, name: String, description: String, cover: String?, ownerName: String?, needsName: Bool, trackCount: Int32, memberCount: Int32) {
+        self.id = id
+        self.name = name
+        self.description = description
+        self.cover = cover
+        self.ownerName = ownerName
+        self.needsName = needsName
+        self.trackCount = trackCount
+        self.memberCount = memberCount
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension InvitePreview: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeInvitePreview: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> InvitePreview {
+        return
+            try InvitePreview(
+                id: FfiConverterOptionString.read(from: &buf), 
+                name: FfiConverterString.read(from: &buf), 
+                description: FfiConverterString.read(from: &buf), 
+                cover: FfiConverterOptionString.read(from: &buf), 
+                ownerName: FfiConverterOptionString.read(from: &buf), 
+                needsName: FfiConverterBool.read(from: &buf), 
+                trackCount: FfiConverterInt32.read(from: &buf), 
+                memberCount: FfiConverterInt32.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: InvitePreview, into buf: inout [UInt8]) {
+        FfiConverterOptionString.write(value.id, into: &buf)
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterString.write(value.description, into: &buf)
+        FfiConverterOptionString.write(value.cover, into: &buf)
+        FfiConverterOptionString.write(value.ownerName, into: &buf)
+        FfiConverterBool.write(value.needsName, into: &buf)
+        FfiConverterInt32.write(value.trackCount, into: &buf)
+        FfiConverterInt32.write(value.memberCount, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeInvitePreview_lift(_ buf: RustBuffer) throws -> InvitePreview {
+    return try FfiConverterTypeInvitePreview.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeInvitePreview_lower(_ value: InvitePreview) -> RustBuffer {
+    return FfiConverterTypeInvitePreview.lower(value)
 }
 
 
@@ -11087,6 +14537,126 @@ public func FfiConverterTypeLibraryState_lift(_ buf: RustBuffer) throws -> Libra
 }
 
 
+public struct LinkCheck: Equatable, Hashable {
+    public var added: UInt32
+    public var missing: [ImportEntry]
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(added: UInt32, missing: [ImportEntry]) {
+        self.added = added
+        self.missing = missing
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension LinkCheck: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeLinkCheck: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> LinkCheck {
+        return
+            try LinkCheck(
+                added: FfiConverterUInt32.read(from: &buf), 
+                missing: FfiConverterSequenceTypeImportEntry.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: LinkCheck, into buf: inout [UInt8]) {
+        FfiConverterUInt32.write(value.added, into: &buf)
+        FfiConverterSequenceTypeImportEntry.write(value.missing, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeLinkCheck_lift(_ buf: RustBuffer) throws -> LinkCheck {
+    return try FfiConverterTypeLinkCheck.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeLinkCheck_lower(_ value: LinkCheck) -> RustBuffer {
+    return FfiConverterTypeLinkCheck.lower(value)
+}
+
+
+public struct LinkImport: Equatable, Hashable {
+    public var title: String
+    public var tracks: [Track]
+    public var missing: [ImportEntry]
+    public var link: PlaylistLink
+    public var partial: UInt32?
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(title: String, tracks: [Track], missing: [ImportEntry], link: PlaylistLink, partial: UInt32?) {
+        self.title = title
+        self.tracks = tracks
+        self.missing = missing
+        self.link = link
+        self.partial = partial
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension LinkImport: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeLinkImport: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> LinkImport {
+        return
+            try LinkImport(
+                title: FfiConverterString.read(from: &buf), 
+                tracks: FfiConverterSequenceTypeTrack.read(from: &buf), 
+                missing: FfiConverterSequenceTypeImportEntry.read(from: &buf), 
+                link: FfiConverterTypePlaylistLink.read(from: &buf), 
+                partial: FfiConverterOptionUInt32.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: LinkImport, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.title, into: &buf)
+        FfiConverterSequenceTypeTrack.write(value.tracks, into: &buf)
+        FfiConverterSequenceTypeImportEntry.write(value.missing, into: &buf)
+        FfiConverterTypePlaylistLink.write(value.link, into: &buf)
+        FfiConverterOptionUInt32.write(value.partial, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeLinkImport_lift(_ buf: RustBuffer) throws -> LinkImport {
+    return try FfiConverterTypeLinkImport.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeLinkImport_lower(_ value: LinkImport) -> RustBuffer {
+    return FfiConverterTypeLinkImport.lower(value)
+}
+
+
 public struct LyricLine: Equatable, Hashable {
     public var timeMs: Int64
     public var text: String
@@ -11347,6 +14917,126 @@ public func FfiConverterTypeLyricsExport_lift(_ buf: RustBuffer) throws -> Lyric
 }
 
 
+public struct LyricsProvider: Equatable, Hashable {
+    public var id: String
+    public var name: String
+    public var enabled: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, name: String, enabled: Bool) {
+        self.id = id
+        self.name = name
+        self.enabled = enabled
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension LyricsProvider: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeLyricsProvider: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> LyricsProvider {
+        return
+            try LyricsProvider(
+                id: FfiConverterString.read(from: &buf), 
+                name: FfiConverterString.read(from: &buf), 
+                enabled: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: LyricsProvider, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterBool.write(value.enabled, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeLyricsProvider_lift(_ buf: RustBuffer) throws -> LyricsProvider {
+    return try FfiConverterTypeLyricsProvider.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeLyricsProvider_lower(_ value: LyricsProvider) -> RustBuffer {
+    return FfiConverterTypeLyricsProvider.lower(value)
+}
+
+
+public struct LyricsSource: Equatable, Hashable {
+    public var index: UInt32
+    public var name: String
+    public var sync: LyricsSync
+    public var current: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(index: UInt32, name: String, sync: LyricsSync, current: Bool) {
+        self.index = index
+        self.name = name
+        self.sync = sync
+        self.current = current
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension LyricsSource: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeLyricsSource: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> LyricsSource {
+        return
+            try LyricsSource(
+                index: FfiConverterUInt32.read(from: &buf), 
+                name: FfiConverterString.read(from: &buf), 
+                sync: FfiConverterTypeLyricsSync.read(from: &buf), 
+                current: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: LyricsSource, into buf: inout [UInt8]) {
+        FfiConverterUInt32.write(value.index, into: &buf)
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterTypeLyricsSync.write(value.sync, into: &buf)
+        FfiConverterBool.write(value.current, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeLyricsSource_lift(_ buf: RustBuffer) throws -> LyricsSource {
+    return try FfiConverterTypeLyricsSource.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeLyricsSource_lower(_ value: LyricsSource) -> RustBuffer {
+    return FfiConverterTypeLyricsSource.lower(value)
+}
+
+
 public struct Mix: Equatable, Hashable {
     public var id: String
     public var title: String
@@ -11545,6 +15235,376 @@ public func FfiConverterTypeParsedPlaylist_lift(_ buf: RustBuffer) throws -> Par
 }
 
 
+public struct PartyMember: Equatable, Hashable {
+    public var id: String
+    public var name: String
+    public var avatarUrl: String?
+    public var isHost: Bool
+    public var isSelf: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, name: String, avatarUrl: String?, isHost: Bool, isSelf: Bool) {
+        self.id = id
+        self.name = name
+        self.avatarUrl = avatarUrl
+        self.isHost = isHost
+        self.isSelf = isSelf
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension PartyMember: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePartyMember: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> PartyMember {
+        return
+            try PartyMember(
+                id: FfiConverterString.read(from: &buf), 
+                name: FfiConverterString.read(from: &buf), 
+                avatarUrl: FfiConverterOptionString.read(from: &buf), 
+                isHost: FfiConverterBool.read(from: &buf), 
+                isSelf: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: PartyMember, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterOptionString.write(value.avatarUrl, into: &buf)
+        FfiConverterBool.write(value.isHost, into: &buf)
+        FfiConverterBool.write(value.isSelf, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePartyMember_lift(_ buf: RustBuffer) throws -> PartyMember {
+    return try FfiConverterTypePartyMember.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePartyMember_lower(_ value: PartyMember) -> RustBuffer {
+    return FfiConverterTypePartyMember.lower(value)
+}
+
+
+public struct PartyMessage: Equatable, Hashable {
+    public var id: String
+    public var sender: String
+    public var avatarUrl: String?
+    public var parts: [PartyChatPart]
+    public var mine: Bool
+    public var continued: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, sender: String, avatarUrl: String?, parts: [PartyChatPart], mine: Bool, continued: Bool) {
+        self.id = id
+        self.sender = sender
+        self.avatarUrl = avatarUrl
+        self.parts = parts
+        self.mine = mine
+        self.continued = continued
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension PartyMessage: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePartyMessage: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> PartyMessage {
+        return
+            try PartyMessage(
+                id: FfiConverterString.read(from: &buf), 
+                sender: FfiConverterString.read(from: &buf), 
+                avatarUrl: FfiConverterOptionString.read(from: &buf), 
+                parts: FfiConverterSequenceTypePartyChatPart.read(from: &buf), 
+                mine: FfiConverterBool.read(from: &buf), 
+                continued: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: PartyMessage, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterString.write(value.sender, into: &buf)
+        FfiConverterOptionString.write(value.avatarUrl, into: &buf)
+        FfiConverterSequenceTypePartyChatPart.write(value.parts, into: &buf)
+        FfiConverterBool.write(value.mine, into: &buf)
+        FfiConverterBool.write(value.continued, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePartyMessage_lift(_ buf: RustBuffer) throws -> PartyMessage {
+    return try FfiConverterTypePartyMessage.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePartyMessage_lower(_ value: PartyMessage) -> RustBuffer {
+    return FfiConverterTypePartyMessage.lower(value)
+}
+
+
+public struct PartyPlayback: Equatable, Hashable {
+    public var track: Track?
+    public var queue: [Track]
+    public var index: UInt32
+    public var position: Double
+    public var duration: Double
+    public var playing: Bool
+    public var buffering: Bool
+    public var failed: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(track: Track?, queue: [Track], index: UInt32, position: Double, duration: Double, playing: Bool, buffering: Bool, failed: Bool) {
+        self.track = track
+        self.queue = queue
+        self.index = index
+        self.position = position
+        self.duration = duration
+        self.playing = playing
+        self.buffering = buffering
+        self.failed = failed
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension PartyPlayback: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePartyPlayback: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> PartyPlayback {
+        return
+            try PartyPlayback(
+                track: FfiConverterOptionTypeTrack.read(from: &buf), 
+                queue: FfiConverterSequenceTypeTrack.read(from: &buf), 
+                index: FfiConverterUInt32.read(from: &buf), 
+                position: FfiConverterDouble.read(from: &buf), 
+                duration: FfiConverterDouble.read(from: &buf), 
+                playing: FfiConverterBool.read(from: &buf), 
+                buffering: FfiConverterBool.read(from: &buf), 
+                failed: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: PartyPlayback, into buf: inout [UInt8]) {
+        FfiConverterOptionTypeTrack.write(value.track, into: &buf)
+        FfiConverterSequenceTypeTrack.write(value.queue, into: &buf)
+        FfiConverterUInt32.write(value.index, into: &buf)
+        FfiConverterDouble.write(value.position, into: &buf)
+        FfiConverterDouble.write(value.duration, into: &buf)
+        FfiConverterBool.write(value.playing, into: &buf)
+        FfiConverterBool.write(value.buffering, into: &buf)
+        FfiConverterBool.write(value.failed, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePartyPlayback_lift(_ buf: RustBuffer) throws -> PartyPlayback {
+    return try FfiConverterTypePartyPlayback.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePartyPlayback_lower(_ value: PartyPlayback) -> RustBuffer {
+    return FfiConverterTypePartyPlayback.lower(value)
+}
+
+
+public struct PartyRequest: Equatable, Hashable {
+    public var id: String
+    public var track: Track
+    public var requestedBy: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, track: Track, requestedBy: String) {
+        self.id = id
+        self.track = track
+        self.requestedBy = requestedBy
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension PartyRequest: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePartyRequest: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> PartyRequest {
+        return
+            try PartyRequest(
+                id: FfiConverterString.read(from: &buf), 
+                track: FfiConverterTypeTrack.read(from: &buf), 
+                requestedBy: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: PartyRequest, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterTypeTrack.write(value.track, into: &buf)
+        FfiConverterString.write(value.requestedBy, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePartyRequest_lift(_ buf: RustBuffer) throws -> PartyRequest {
+    return try FfiConverterTypePartyRequest.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePartyRequest_lower(_ value: PartyRequest) -> RustBuffer {
+    return FfiConverterTypePartyRequest.lower(value)
+}
+
+
+public struct PartyState: Equatable, Hashable {
+    public var id: String
+    public var name: String
+    public var link: String
+    public var isHost: Bool
+    public var connected: Bool
+    public var hostName: String?
+    public var track: Track?
+    public var playing: Bool
+    public var held: Bool
+    public var members: [PartyMember]
+    public var messages: [PartyMessage]
+    public var requests: [PartyRequest]
+    public var typing: [String]
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, name: String, link: String, isHost: Bool, connected: Bool, hostName: String?, track: Track?, playing: Bool, held: Bool, members: [PartyMember], messages: [PartyMessage], requests: [PartyRequest], typing: [String]) {
+        self.id = id
+        self.name = name
+        self.link = link
+        self.isHost = isHost
+        self.connected = connected
+        self.hostName = hostName
+        self.track = track
+        self.playing = playing
+        self.held = held
+        self.members = members
+        self.messages = messages
+        self.requests = requests
+        self.typing = typing
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension PartyState: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePartyState: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> PartyState {
+        return
+            try PartyState(
+                id: FfiConverterString.read(from: &buf), 
+                name: FfiConverterString.read(from: &buf), 
+                link: FfiConverterString.read(from: &buf), 
+                isHost: FfiConverterBool.read(from: &buf), 
+                connected: FfiConverterBool.read(from: &buf), 
+                hostName: FfiConverterOptionString.read(from: &buf), 
+                track: FfiConverterOptionTypeTrack.read(from: &buf), 
+                playing: FfiConverterBool.read(from: &buf), 
+                held: FfiConverterBool.read(from: &buf), 
+                members: FfiConverterSequenceTypePartyMember.read(from: &buf), 
+                messages: FfiConverterSequenceTypePartyMessage.read(from: &buf), 
+                requests: FfiConverterSequenceTypePartyRequest.read(from: &buf), 
+                typing: FfiConverterSequenceString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: PartyState, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterString.write(value.link, into: &buf)
+        FfiConverterBool.write(value.isHost, into: &buf)
+        FfiConverterBool.write(value.connected, into: &buf)
+        FfiConverterOptionString.write(value.hostName, into: &buf)
+        FfiConverterOptionTypeTrack.write(value.track, into: &buf)
+        FfiConverterBool.write(value.playing, into: &buf)
+        FfiConverterBool.write(value.held, into: &buf)
+        FfiConverterSequenceTypePartyMember.write(value.members, into: &buf)
+        FfiConverterSequenceTypePartyMessage.write(value.messages, into: &buf)
+        FfiConverterSequenceTypePartyRequest.write(value.requests, into: &buf)
+        FfiConverterSequenceString.write(value.typing, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePartyState_lift(_ buf: RustBuffer) throws -> PartyState {
+    return try FfiConverterTypePartyState.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePartyState_lower(_ value: PartyState) -> RustBuffer {
+    return FfiConverterTypePartyState.lower(value)
+}
+
+
 public struct PinnedItem: Equatable, Hashable {
     public var id: String
     public var kind: String
@@ -11612,6 +15672,134 @@ public func FfiConverterTypePinnedItem_lift(_ buf: RustBuffer) throws -> PinnedI
 #endif
 @Sendable public func FfiConverterTypePinnedItem_lower(_ value: PinnedItem) -> RustBuffer {
     return FfiConverterTypePinnedItem.lower(value)
+}
+
+
+public struct PlaylistLink: Equatable, Hashable {
+    public var url: String
+    public var service: String
+    public var seen: String
+    public var missed: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(url: String, service: String, seen: String, missed: String) {
+        self.url = url
+        self.service = service
+        self.seen = seen
+        self.missed = missed
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension PlaylistLink: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePlaylistLink: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> PlaylistLink {
+        return
+            try PlaylistLink(
+                url: FfiConverterString.read(from: &buf), 
+                service: FfiConverterString.read(from: &buf), 
+                seen: FfiConverterString.read(from: &buf), 
+                missed: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: PlaylistLink, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.url, into: &buf)
+        FfiConverterString.write(value.service, into: &buf)
+        FfiConverterString.write(value.seen, into: &buf)
+        FfiConverterString.write(value.missed, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePlaylistLink_lift(_ buf: RustBuffer) throws -> PlaylistLink {
+    return try FfiConverterTypePlaylistLink.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePlaylistLink_lower(_ value: PlaylistLink) -> RustBuffer {
+    return FfiConverterTypePlaylistLink.lower(value)
+}
+
+
+public struct PlaylistMember: Equatable, Hashable {
+    public var id: String
+    public var owner: Bool
+    public var you: Bool
+    public var name: String?
+    public var avatar: String?
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, owner: Bool, you: Bool, name: String?, avatar: String?) {
+        self.id = id
+        self.owner = owner
+        self.you = you
+        self.name = name
+        self.avatar = avatar
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension PlaylistMember: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePlaylistMember: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> PlaylistMember {
+        return
+            try PlaylistMember(
+                id: FfiConverterString.read(from: &buf), 
+                owner: FfiConverterBool.read(from: &buf), 
+                you: FfiConverterBool.read(from: &buf), 
+                name: FfiConverterOptionString.read(from: &buf), 
+                avatar: FfiConverterOptionString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: PlaylistMember, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterBool.write(value.owner, into: &buf)
+        FfiConverterBool.write(value.you, into: &buf)
+        FfiConverterOptionString.write(value.name, into: &buf)
+        FfiConverterOptionString.write(value.avatar, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePlaylistMember_lift(_ buf: RustBuffer) throws -> PlaylistMember {
+    return try FfiConverterTypePlaylistMember.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePlaylistMember_lower(_ value: PlaylistMember) -> RustBuffer {
+    return FfiConverterTypePlaylistMember.lower(value)
 }
 
 
@@ -12889,6 +17077,196 @@ public func FfiConverterTypeSearchResults_lift(_ buf: RustBuffer) throws -> Sear
 }
 
 
+public struct SharedInfo: Equatable, Hashable {
+    public var account: String
+    public var owner: Bool
+    public var rev: Int64
+    public var invite: String?
+    public var members: [PlaylistMember]
+    public var addedBy: [String: String]
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(account: String, owner: Bool, rev: Int64, invite: String?, members: [PlaylistMember], addedBy: [String: String]) {
+        self.account = account
+        self.owner = owner
+        self.rev = rev
+        self.invite = invite
+        self.members = members
+        self.addedBy = addedBy
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension SharedInfo: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeSharedInfo: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SharedInfo {
+        return
+            try SharedInfo(
+                account: FfiConverterString.read(from: &buf), 
+                owner: FfiConverterBool.read(from: &buf), 
+                rev: FfiConverterInt64.read(from: &buf), 
+                invite: FfiConverterOptionString.read(from: &buf), 
+                members: FfiConverterSequenceTypePlaylistMember.read(from: &buf), 
+                addedBy: FfiConverterDictionaryStringString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: SharedInfo, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.account, into: &buf)
+        FfiConverterBool.write(value.owner, into: &buf)
+        FfiConverterInt64.write(value.rev, into: &buf)
+        FfiConverterOptionString.write(value.invite, into: &buf)
+        FfiConverterSequenceTypePlaylistMember.write(value.members, into: &buf)
+        FfiConverterDictionaryStringString.write(value.addedBy, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeSharedInfo_lift(_ buf: RustBuffer) throws -> SharedInfo {
+    return try FfiConverterTypeSharedInfo.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeSharedInfo_lower(_ value: SharedInfo) -> RustBuffer {
+    return FfiConverterTypeSharedInfo.lower(value)
+}
+
+
+public struct SmartRule: Equatable, Hashable {
+    public var field: String
+    public var op: String
+    public var value: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(field: String, op: String, value: String) {
+        self.field = field
+        self.op = op
+        self.value = value
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension SmartRule: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeSmartRule: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SmartRule {
+        return
+            try SmartRule(
+                field: FfiConverterString.read(from: &buf), 
+                op: FfiConverterString.read(from: &buf), 
+                value: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: SmartRule, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.field, into: &buf)
+        FfiConverterString.write(value.op, into: &buf)
+        FfiConverterString.write(value.value, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeSmartRule_lift(_ buf: RustBuffer) throws -> SmartRule {
+    return try FfiConverterTypeSmartRule.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeSmartRule_lower(_ value: SmartRule) -> RustBuffer {
+    return FfiConverterTypeSmartRule.lower(value)
+}
+
+
+public struct SmartRules: Equatable, Hashable {
+    public var mode: String
+    public var rules: [SmartRule]
+    public var sort: String
+    public var limit: UInt32?
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(mode: String, rules: [SmartRule], sort: String, limit: UInt32? = nil) {
+        self.mode = mode
+        self.rules = rules
+        self.sort = sort
+        self.limit = limit
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension SmartRules: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeSmartRules: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SmartRules {
+        return
+            try SmartRules(
+                mode: FfiConverterString.read(from: &buf), 
+                rules: FfiConverterSequenceTypeSmartRule.read(from: &buf), 
+                sort: FfiConverterString.read(from: &buf), 
+                limit: FfiConverterOptionUInt32.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: SmartRules, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.mode, into: &buf)
+        FfiConverterSequenceTypeSmartRule.write(value.rules, into: &buf)
+        FfiConverterString.write(value.sort, into: &buf)
+        FfiConverterOptionUInt32.write(value.limit, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeSmartRules_lift(_ buf: RustBuffer) throws -> SmartRules {
+    return try FfiConverterTypeSmartRules.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeSmartRules_lower(_ value: SmartRules) -> RustBuffer {
+    return FfiConverterTypeSmartRules.lower(value)
+}
+
+
 public struct SocialLink: Equatable, Hashable {
     public var service: String
     public var label: String
@@ -12955,6 +17333,64 @@ public func FfiConverterTypeSocialLink_lift(_ buf: RustBuffer) throws -> SocialL
 }
 
 
+public struct SourceOption: Equatable, Hashable {
+    public var choice: SourceChoice
+    public var detail: String?
+    public var unavailable: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(choice: SourceChoice, detail: String?, unavailable: Bool) {
+        self.choice = choice
+        self.detail = detail
+        self.unavailable = unavailable
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension SourceOption: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeSourceOption: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SourceOption {
+        return
+            try SourceOption(
+                choice: FfiConverterTypeSourceChoice.read(from: &buf), 
+                detail: FfiConverterOptionString.read(from: &buf), 
+                unavailable: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: SourceOption, into buf: inout [UInt8]) {
+        FfiConverterTypeSourceChoice.write(value.choice, into: &buf)
+        FfiConverterOptionString.write(value.detail, into: &buf)
+        FfiConverterBool.write(value.unavailable, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeSourceOption_lift(_ buf: RustBuffer) throws -> SourceOption {
+    return try FfiConverterTypeSourceOption.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeSourceOption_lower(_ value: SourceOption) -> RustBuffer {
+    return FfiConverterTypeSourceOption.lower(value)
+}
+
+
 public struct StreamInfo: Equatable, Hashable {
     public var url: String
     public var format: String
@@ -12964,10 +17400,11 @@ public struct StreamInfo: Equatable, Hashable {
     public var quality: String
     public var excluded: Int32
     public var resolvedAt: Int64
+    public var choice: SourceChoice?
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
-    public init(url: String, format: String, source: String, lossless: Bool, bitrate: Int32?, quality: String, excluded: Int32, resolvedAt: Int64) {
+    public init(url: String, format: String, source: String, lossless: Bool, bitrate: Int32?, quality: String, excluded: Int32, resolvedAt: Int64, choice: SourceChoice? = nil) {
         self.url = url
         self.format = format
         self.source = source
@@ -12976,6 +17413,7 @@ public struct StreamInfo: Equatable, Hashable {
         self.quality = quality
         self.excluded = excluded
         self.resolvedAt = resolvedAt
+        self.choice = choice
     }
 
     
@@ -13001,7 +17439,8 @@ public struct FfiConverterTypeStreamInfo: FfiConverterRustBuffer {
                 bitrate: FfiConverterOptionInt32.read(from: &buf), 
                 quality: FfiConverterString.read(from: &buf), 
                 excluded: FfiConverterInt32.read(from: &buf), 
-                resolvedAt: FfiConverterInt64.read(from: &buf)
+                resolvedAt: FfiConverterInt64.read(from: &buf), 
+                choice: FfiConverterOptionTypeSourceChoice.read(from: &buf)
         )
     }
 
@@ -13014,6 +17453,7 @@ public struct FfiConverterTypeStreamInfo: FfiConverterRustBuffer {
         FfiConverterString.write(value.quality, into: &buf)
         FfiConverterInt32.write(value.excluded, into: &buf)
         FfiConverterInt64.write(value.resolvedAt, into: &buf)
+        FfiConverterOptionTypeSourceChoice.write(value.choice, into: &buf)
     }
 }
 
@@ -13249,14 +17689,16 @@ public func FfiConverterTypeThemeColors_lift(_ buf: RustBuffer) throws -> ThemeC
 
 public struct ThemeEffects: Equatable, Hashable {
     public var blur: Bool
+    public var glass: Bool
     public var shadows: Bool
     public var glow: Double
     public var borders: Bool
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
-    public init(blur: Bool, shadows: Bool, glow: Double, borders: Bool) {
+    public init(blur: Bool, glass: Bool, shadows: Bool, glow: Double, borders: Bool) {
         self.blur = blur
+        self.glass = glass
         self.shadows = shadows
         self.glow = glow
         self.borders = borders
@@ -13279,6 +17721,7 @@ public struct FfiConverterTypeThemeEffects: FfiConverterRustBuffer {
         return
             try ThemeEffects(
                 blur: FfiConverterBool.read(from: &buf), 
+                glass: FfiConverterBool.read(from: &buf), 
                 shadows: FfiConverterBool.read(from: &buf), 
                 glow: FfiConverterDouble.read(from: &buf), 
                 borders: FfiConverterBool.read(from: &buf)
@@ -13287,6 +17730,7 @@ public struct FfiConverterTypeThemeEffects: FfiConverterRustBuffer {
 
     public static func write(_ value: ThemeEffects, into buf: inout [UInt8]) {
         FfiConverterBool.write(value.blur, into: &buf)
+        FfiConverterBool.write(value.glass, into: &buf)
         FfiConverterBool.write(value.shadows, into: &buf)
         FfiConverterDouble.write(value.glow, into: &buf)
         FfiConverterBool.write(value.borders, into: &buf)
@@ -13746,10 +18190,11 @@ public struct Track: Equatable, Hashable {
     public var discNumber: Int32?
     public var playable: Bool
     public var isrc: String?
+    public var releaseDate: String?
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
-    public init(id: String, title: String, artists: [ArtistRef], albumId: String? = nil, albumTitle: String? = nil, artwork: String? = nil, durationMs: Int64 = Int64(0), explicit: Bool = false, trackNumber: Int32? = nil, discNumber: Int32? = nil, playable: Bool = true, isrc: String? = nil) {
+    public init(id: String, title: String, artists: [ArtistRef], albumId: String? = nil, albumTitle: String? = nil, artwork: String? = nil, durationMs: Int64 = Int64(0), explicit: Bool = false, trackNumber: Int32? = nil, discNumber: Int32? = nil, playable: Bool = true, isrc: String? = nil, releaseDate: String? = nil) {
         self.id = id
         self.title = title
         self.artists = artists
@@ -13762,6 +18207,7 @@ public struct Track: Equatable, Hashable {
         self.discNumber = discNumber
         self.playable = playable
         self.isrc = isrc
+        self.releaseDate = releaseDate
     }
 
     
@@ -13791,7 +18237,8 @@ public struct FfiConverterTypeTrack: FfiConverterRustBuffer {
                 trackNumber: FfiConverterOptionInt32.read(from: &buf), 
                 discNumber: FfiConverterOptionInt32.read(from: &buf), 
                 playable: FfiConverterBool.read(from: &buf), 
-                isrc: FfiConverterOptionString.read(from: &buf)
+                isrc: FfiConverterOptionString.read(from: &buf), 
+                releaseDate: FfiConverterOptionString.read(from: &buf)
         )
     }
 
@@ -13808,6 +18255,7 @@ public struct FfiConverterTypeTrack: FfiConverterRustBuffer {
         FfiConverterOptionInt32.write(value.discNumber, into: &buf)
         FfiConverterBool.write(value.playable, into: &buf)
         FfiConverterOptionString.write(value.isrc, into: &buf)
+        FfiConverterOptionString.write(value.releaseDate, into: &buf)
     }
 }
 
@@ -13943,6 +18391,304 @@ public func FfiConverterTypeTrackShelf_lift(_ buf: RustBuffer) throws -> TrackSh
 }
 
 
+public struct UnreleasedArtist: Equatable, Hashable {
+    public var sheetId: String
+    public var name: String
+    public var image: String?
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(sheetId: String, name: String, image: String?) {
+        self.sheetId = sheetId
+        self.name = name
+        self.image = image
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension UnreleasedArtist: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeUnreleasedArtist: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> UnreleasedArtist {
+        return
+            try UnreleasedArtist(
+                sheetId: FfiConverterString.read(from: &buf), 
+                name: FfiConverterString.read(from: &buf), 
+                image: FfiConverterOptionString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: UnreleasedArtist, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.sheetId, into: &buf)
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterOptionString.write(value.image, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeUnreleasedArtist_lift(_ buf: RustBuffer) throws -> UnreleasedArtist {
+    return try FfiConverterTypeUnreleasedArtist.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeUnreleasedArtist_lower(_ value: UnreleasedArtist) -> RustBuffer {
+    return FfiConverterTypeUnreleasedArtist.lower(value)
+}
+
+
+public struct UnreleasedArtistPage: Equatable, Hashable {
+    public var artist: UnreleasedArtist
+    public var eras: [UnreleasedEra]
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(artist: UnreleasedArtist, eras: [UnreleasedEra]) {
+        self.artist = artist
+        self.eras = eras
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension UnreleasedArtistPage: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeUnreleasedArtistPage: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> UnreleasedArtistPage {
+        return
+            try UnreleasedArtistPage(
+                artist: FfiConverterTypeUnreleasedArtist.read(from: &buf), 
+                eras: FfiConverterSequenceTypeUnreleasedEra.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: UnreleasedArtistPage, into buf: inout [UInt8]) {
+        FfiConverterTypeUnreleasedArtist.write(value.artist, into: &buf)
+        FfiConverterSequenceTypeUnreleasedEra.write(value.eras, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeUnreleasedArtistPage_lift(_ buf: RustBuffer) throws -> UnreleasedArtistPage {
+    return try FfiConverterTypeUnreleasedArtistPage.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeUnreleasedArtistPage_lower(_ value: UnreleasedArtistPage) -> RustBuffer {
+    return FfiConverterTypeUnreleasedArtistPage.lower(value)
+}
+
+
+public struct UnreleasedEra: Equatable, Hashable {
+    public var name: String
+    public var timeline: String?
+    public var description: String?
+    public var cover: String?
+    public var trackCount: UInt32
+    public var availableCount: UInt32
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(name: String, timeline: String?, description: String?, cover: String?, trackCount: UInt32, availableCount: UInt32) {
+        self.name = name
+        self.timeline = timeline
+        self.description = description
+        self.cover = cover
+        self.trackCount = trackCount
+        self.availableCount = availableCount
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension UnreleasedEra: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeUnreleasedEra: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> UnreleasedEra {
+        return
+            try UnreleasedEra(
+                name: FfiConverterString.read(from: &buf), 
+                timeline: FfiConverterOptionString.read(from: &buf), 
+                description: FfiConverterOptionString.read(from: &buf), 
+                cover: FfiConverterOptionString.read(from: &buf), 
+                trackCount: FfiConverterUInt32.read(from: &buf), 
+                availableCount: FfiConverterUInt32.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: UnreleasedEra, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterOptionString.write(value.timeline, into: &buf)
+        FfiConverterOptionString.write(value.description, into: &buf)
+        FfiConverterOptionString.write(value.cover, into: &buf)
+        FfiConverterUInt32.write(value.trackCount, into: &buf)
+        FfiConverterUInt32.write(value.availableCount, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeUnreleasedEra_lift(_ buf: RustBuffer) throws -> UnreleasedEra {
+    return try FfiConverterTypeUnreleasedEra.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeUnreleasedEra_lower(_ value: UnreleasedEra) -> RustBuffer {
+    return FfiConverterTypeUnreleasedEra.lower(value)
+}
+
+
+public struct UnreleasedProject: Equatable, Hashable {
+    public var artist: UnreleasedArtist
+    public var era: UnreleasedEra
+    public var tracks: [Track]
+    public var others: [UnreleasedEra]
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(artist: UnreleasedArtist, era: UnreleasedEra, tracks: [Track], others: [UnreleasedEra]) {
+        self.artist = artist
+        self.era = era
+        self.tracks = tracks
+        self.others = others
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension UnreleasedProject: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeUnreleasedProject: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> UnreleasedProject {
+        return
+            try UnreleasedProject(
+                artist: FfiConverterTypeUnreleasedArtist.read(from: &buf), 
+                era: FfiConverterTypeUnreleasedEra.read(from: &buf), 
+                tracks: FfiConverterSequenceTypeTrack.read(from: &buf), 
+                others: FfiConverterSequenceTypeUnreleasedEra.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: UnreleasedProject, into buf: inout [UInt8]) {
+        FfiConverterTypeUnreleasedArtist.write(value.artist, into: &buf)
+        FfiConverterTypeUnreleasedEra.write(value.era, into: &buf)
+        FfiConverterSequenceTypeTrack.write(value.tracks, into: &buf)
+        FfiConverterSequenceTypeUnreleasedEra.write(value.others, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeUnreleasedProject_lift(_ buf: RustBuffer) throws -> UnreleasedProject {
+    return try FfiConverterTypeUnreleasedProject.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeUnreleasedProject_lower(_ value: UnreleasedProject) -> RustBuffer {
+    return FfiConverterTypeUnreleasedProject.lower(value)
+}
+
+
+public struct UnreleasedRef: Equatable, Hashable {
+    public var sheetId: String
+    public var era: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(sheetId: String, era: String) {
+        self.sheetId = sheetId
+        self.era = era
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension UnreleasedRef: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeUnreleasedRef: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> UnreleasedRef {
+        return
+            try UnreleasedRef(
+                sheetId: FfiConverterString.read(from: &buf), 
+                era: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: UnreleasedRef, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.sheetId, into: &buf)
+        FfiConverterString.write(value.era, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeUnreleasedRef_lift(_ buf: RustBuffer) throws -> UnreleasedRef {
+    return try FfiConverterTypeUnreleasedRef.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeUnreleasedRef_lower(_ value: UnreleasedRef) -> RustBuffer {
+    return FfiConverterTypeUnreleasedRef.lower(value)
+}
+
+
 public struct UserFolder: Equatable, Hashable {
     public var id: String
     public var name: String
@@ -13950,16 +18696,20 @@ public struct UserFolder: Equatable, Hashable {
     public var cover: String?
     public var createdAt: Int64
     public var updatedAt: Int64
+    public var kind: String?
+    public var albums: [String]
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
-    public init(id: String, name: String, playlists: [String] = [], cover: String? = nil, createdAt: Int64 = Int64(0), updatedAt: Int64 = Int64(0)) {
+    public init(id: String, name: String, playlists: [String] = [], cover: String? = nil, createdAt: Int64 = Int64(0), updatedAt: Int64 = Int64(0), kind: String? = nil, albums: [String] = []) {
         self.id = id
         self.name = name
         self.playlists = playlists
         self.cover = cover
         self.createdAt = createdAt
         self.updatedAt = updatedAt
+        self.kind = kind
+        self.albums = albums
     }
 
     
@@ -13983,7 +18733,9 @@ public struct FfiConverterTypeUserFolder: FfiConverterRustBuffer {
                 playlists: FfiConverterSequenceString.read(from: &buf), 
                 cover: FfiConverterOptionString.read(from: &buf), 
                 createdAt: FfiConverterInt64.read(from: &buf), 
-                updatedAt: FfiConverterInt64.read(from: &buf)
+                updatedAt: FfiConverterInt64.read(from: &buf), 
+                kind: FfiConverterOptionString.read(from: &buf), 
+                albums: FfiConverterSequenceString.read(from: &buf)
         )
     }
 
@@ -13994,6 +18746,8 @@ public struct FfiConverterTypeUserFolder: FfiConverterRustBuffer {
         FfiConverterOptionString.write(value.cover, into: &buf)
         FfiConverterInt64.write(value.createdAt, into: &buf)
         FfiConverterInt64.write(value.updatedAt, into: &buf)
+        FfiConverterOptionString.write(value.kind, into: &buf)
+        FfiConverterSequenceString.write(value.albums, into: &buf)
     }
 }
 
@@ -14013,6 +18767,118 @@ public func FfiConverterTypeUserFolder_lift(_ buf: RustBuffer) throws -> UserFol
 }
 
 
+public struct UserFont: Equatable, Hashable {
+    public var name: String
+    public var faces: [UserFontFace]
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(name: String, faces: [UserFontFace]) {
+        self.name = name
+        self.faces = faces
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension UserFont: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeUserFont: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> UserFont {
+        return
+            try UserFont(
+                name: FfiConverterString.read(from: &buf), 
+                faces: FfiConverterSequenceTypeUserFontFace.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: UserFont, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterSequenceTypeUserFontFace.write(value.faces, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeUserFont_lift(_ buf: RustBuffer) throws -> UserFont {
+    return try FfiConverterTypeUserFont.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeUserFont_lower(_ value: UserFont) -> RustBuffer {
+    return FfiConverterTypeUserFont.lower(value)
+}
+
+
+public struct UserFontFace: Equatable, Hashable {
+    public var path: String
+    public var weight: UInt32
+    public var variable: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(path: String, weight: UInt32, variable: Bool) {
+        self.path = path
+        self.weight = weight
+        self.variable = variable
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension UserFontFace: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeUserFontFace: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> UserFontFace {
+        return
+            try UserFontFace(
+                path: FfiConverterString.read(from: &buf), 
+                weight: FfiConverterUInt32.read(from: &buf), 
+                variable: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: UserFontFace, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.path, into: &buf)
+        FfiConverterUInt32.write(value.weight, into: &buf)
+        FfiConverterBool.write(value.variable, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeUserFontFace_lift(_ buf: RustBuffer) throws -> UserFontFace {
+    return try FfiConverterTypeUserFontFace.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeUserFontFace_lower(_ value: UserFontFace) -> RustBuffer {
+    return FfiConverterTypeUserFontFace.lower(value)
+}
+
+
 public struct UserPlaylist: Equatable, Hashable {
     public var id: String
     public var name: String
@@ -14022,10 +18888,13 @@ public struct UserPlaylist: Equatable, Hashable {
     public var createdAt: Int64
     public var updatedAt: Int64
     public var isPublic: Bool
+    public var smart: SmartRules?
+    public var shared: SharedInfo?
+    public var link: PlaylistLink?
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
-    public init(id: String, name: String, tracks: [SavedTrack] = [], cover: String? = nil, description: String = "", createdAt: Int64 = Int64(0), updatedAt: Int64 = Int64(0), isPublic: Bool = false) {
+    public init(id: String, name: String, tracks: [SavedTrack] = [], cover: String? = nil, description: String = "", createdAt: Int64 = Int64(0), updatedAt: Int64 = Int64(0), isPublic: Bool = false, smart: SmartRules? = nil, shared: SharedInfo? = nil, link: PlaylistLink? = nil) {
         self.id = id
         self.name = name
         self.tracks = tracks
@@ -14034,6 +18903,9 @@ public struct UserPlaylist: Equatable, Hashable {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.isPublic = isPublic
+        self.smart = smart
+        self.shared = shared
+        self.link = link
     }
 
     
@@ -14059,7 +18931,10 @@ public struct FfiConverterTypeUserPlaylist: FfiConverterRustBuffer {
                 description: FfiConverterString.read(from: &buf), 
                 createdAt: FfiConverterInt64.read(from: &buf), 
                 updatedAt: FfiConverterInt64.read(from: &buf), 
-                isPublic: FfiConverterBool.read(from: &buf)
+                isPublic: FfiConverterBool.read(from: &buf), 
+                smart: FfiConverterOptionTypeSmartRules.read(from: &buf), 
+                shared: FfiConverterOptionTypeSharedInfo.read(from: &buf), 
+                link: FfiConverterOptionTypePlaylistLink.read(from: &buf)
         )
     }
 
@@ -14072,6 +18947,9 @@ public struct FfiConverterTypeUserPlaylist: FfiConverterRustBuffer {
         FfiConverterInt64.write(value.createdAt, into: &buf)
         FfiConverterInt64.write(value.updatedAt, into: &buf)
         FfiConverterBool.write(value.isPublic, into: &buf)
+        FfiConverterOptionTypeSmartRules.write(value.smart, into: &buf)
+        FfiConverterOptionTypeSharedInfo.write(value.shared, into: &buf)
+        FfiConverterOptionTypePlaylistLink.write(value.link, into: &buf)
     }
 }
 
@@ -14171,6 +19049,281 @@ public func FfiConverterTypeAuthEvent_lift(_ buf: RustBuffer) throws -> AuthEven
 #endif
 @Sendable public func FfiConverterTypeAuthEvent_lower(_ value: AuthEvent) -> RustBuffer {
     return FfiConverterTypeAuthEvent.lower(value)
+}
+
+
+
+
+public enum AutomixState: Equatable, Hashable {
+    
+    case loading
+    case armed
+    case engaging
+    case active
+    case handover
+    case handoff
+    case tail
+    case done
+    case failed
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension AutomixState: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeAutomixState: FfiConverterRustBuffer {
+    typealias SwiftType = AutomixState
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> AutomixState {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+        
+        case 1: return .loading
+        
+        case 2: return .armed
+        
+        case 3: return .engaging
+        
+        case 4: return .active
+        
+        case 5: return .handover
+        
+        case 6: return .handoff
+        
+        case 7: return .tail
+        
+        case 8: return .done
+        
+        case 9: return .failed
+        
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: AutomixState, into buf: inout [UInt8]) {
+        switch value {
+        
+        
+        case .loading:
+            writeInt(&buf, Int32(1))
+        
+        
+        case .armed:
+            writeInt(&buf, Int32(2))
+        
+        
+        case .engaging:
+            writeInt(&buf, Int32(3))
+        
+        
+        case .active:
+            writeInt(&buf, Int32(4))
+        
+        
+        case .handover:
+            writeInt(&buf, Int32(5))
+        
+        
+        case .handoff:
+            writeInt(&buf, Int32(6))
+        
+        
+        case .tail:
+            writeInt(&buf, Int32(7))
+        
+        
+        case .done:
+            writeInt(&buf, Int32(8))
+        
+        
+        case .failed:
+            writeInt(&buf, Int32(9))
+        
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeAutomixState_lift(_ buf: RustBuffer) throws -> AutomixState {
+    return try FfiConverterTypeAutomixState.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeAutomixState_lower(_ value: AutomixState) -> RustBuffer {
+    return FfiConverterTypeAutomixState.lower(value)
+}
+
+
+
+
+public enum AutomixStyle: Equatable, Hashable {
+    
+    case auto
+    case smooth
+    case quick
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension AutomixStyle: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeAutomixStyle: FfiConverterRustBuffer {
+    typealias SwiftType = AutomixStyle
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> AutomixStyle {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+        
+        case 1: return .auto
+        
+        case 2: return .smooth
+        
+        case 3: return .quick
+        
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: AutomixStyle, into buf: inout [UInt8]) {
+        switch value {
+        
+        
+        case .auto:
+            writeInt(&buf, Int32(1))
+        
+        
+        case .smooth:
+            writeInt(&buf, Int32(2))
+        
+        
+        case .quick:
+            writeInt(&buf, Int32(3))
+        
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeAutomixStyle_lift(_ buf: RustBuffer) throws -> AutomixStyle {
+    return try FfiConverterTypeAutomixStyle.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeAutomixStyle_lower(_ value: AutomixStyle) -> RustBuffer {
+    return FfiConverterTypeAutomixStyle.lower(value)
+}
+
+
+
+
+public enum CastEnd: Equatable, Hashable {
+    
+    case stopped
+    case closed
+    case lost
+    case unreachable
+    case failed
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension CastEnd: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeCastEnd: FfiConverterRustBuffer {
+    typealias SwiftType = CastEnd
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> CastEnd {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+        
+        case 1: return .stopped
+        
+        case 2: return .closed
+        
+        case 3: return .lost
+        
+        case 4: return .unreachable
+        
+        case 5: return .failed
+        
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: CastEnd, into buf: inout [UInt8]) {
+        switch value {
+        
+        
+        case .stopped:
+            writeInt(&buf, Int32(1))
+        
+        
+        case .closed:
+            writeInt(&buf, Int32(2))
+        
+        
+        case .lost:
+            writeInt(&buf, Int32(3))
+        
+        
+        case .unreachable:
+            writeInt(&buf, Int32(4))
+        
+        
+        case .failed:
+            writeInt(&buf, Int32(5))
+        
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeCastEnd_lift(_ buf: RustBuffer) throws -> CastEnd {
+    return try FfiConverterTypeCastEnd.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeCastEnd_lower(_ value: CastEnd) -> RustBuffer {
+    return FfiConverterTypeCastEnd.lower(value)
 }
 
 
@@ -14477,6 +19630,14 @@ public enum CoreMessage: Equatable, Hashable {
     case invalidTargetCurve
     case scrobbleAuthIncomplete
     case invalidListenBrainzToken
+    case sharedSignIn
+    case sharedOwnerOnly
+    case sharedOffline
+    case linkInvalid
+    case linkNotFound
+    case linkBusy
+    case linkFailed
+    case linkEmpty
 
 
 
@@ -14580,6 +19741,22 @@ public struct FfiConverterTypeCoreMessage: FfiConverterRustBuffer {
         case 36: return .scrobbleAuthIncomplete
         
         case 37: return .invalidListenBrainzToken
+        
+        case 38: return .sharedSignIn
+        
+        case 39: return .sharedOwnerOnly
+        
+        case 40: return .sharedOffline
+        
+        case 41: return .linkInvalid
+        
+        case 42: return .linkNotFound
+        
+        case 43: return .linkBusy
+        
+        case 44: return .linkFailed
+        
+        case 45: return .linkEmpty
         
         default: throw UniffiInternalError.unexpectedEnumCase
         }
@@ -14746,6 +19923,38 @@ public struct FfiConverterTypeCoreMessage: FfiConverterRustBuffer {
         case .invalidListenBrainzToken:
             writeInt(&buf, Int32(37))
         
+        
+        case .sharedSignIn:
+            writeInt(&buf, Int32(38))
+        
+        
+        case .sharedOwnerOnly:
+            writeInt(&buf, Int32(39))
+        
+        
+        case .sharedOffline:
+            writeInt(&buf, Int32(40))
+        
+        
+        case .linkInvalid:
+            writeInt(&buf, Int32(41))
+        
+        
+        case .linkNotFound:
+            writeInt(&buf, Int32(42))
+        
+        
+        case .linkBusy:
+            writeInt(&buf, Int32(43))
+        
+        
+        case .linkFailed:
+            writeInt(&buf, Int32(44))
+        
+        
+        case .linkEmpty:
+            writeInt(&buf, Int32(45))
+        
         }
     }
 }
@@ -14763,6 +19972,72 @@ public func FfiConverterTypeCoreMessage_lift(_ buf: RustBuffer) throws -> CoreMe
 #endif
 @Sendable public func FfiConverterTypeCoreMessage_lower(_ value: CoreMessage) -> RustBuffer {
     return FfiConverterTypeCoreMessage.lower(value)
+}
+
+
+
+
+public enum CoverKind: Equatable, Hashable {
+    
+    case album
+    case track
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension CoverKind: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeCoverKind: FfiConverterRustBuffer {
+    typealias SwiftType = CoverKind
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> CoverKind {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+        
+        case 1: return .album
+        
+        case 2: return .track
+        
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: CoverKind, into buf: inout [UInt8]) {
+        switch value {
+        
+        
+        case .album:
+            writeInt(&buf, Int32(1))
+        
+        
+        case .track:
+            writeInt(&buf, Int32(2))
+        
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeCoverKind_lift(_ buf: RustBuffer) throws -> CoverKind {
+    return try FfiConverterTypeCoverKind.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeCoverKind_lower(_ value: CoverKind) -> RustBuffer {
+    return FfiConverterTypeCoverKind.lower(value)
 }
 
 
@@ -14847,6 +20122,8 @@ public enum DownloadFormat: Equatable, Hashable {
     case alac
     case aac
     case opus
+    case opus192
+    case opus160
 
 
 
@@ -14876,6 +20153,10 @@ public struct FfiConverterTypeDownloadFormat: FfiConverterRustBuffer {
         
         case 4: return .opus
         
+        case 5: return .opus192
+        
+        case 6: return .opus160
+        
         default: throw UniffiInternalError.unexpectedEnumCase
         }
     }
@@ -14898,6 +20179,14 @@ public struct FfiConverterTypeDownloadFormat: FfiConverterRustBuffer {
         
         case .opus:
             writeInt(&buf, Int32(4))
+        
+        
+        case .opus192:
+            writeInt(&buf, Int32(5))
+        
+        
+        case .opus160:
+            writeInt(&buf, Int32(6))
         
         }
     }
@@ -15339,6 +20628,10 @@ public enum LinkTarget: Equatable, Hashable {
     )
     case user(name: String
     )
+    case join(code: String
+    )
+    case party(id: String
+    )
 
 
 
@@ -15379,6 +20672,12 @@ public struct FfiConverterTypeLinkTarget: FfiConverterRustBuffer {
         )
         
         case 7: return .user(name: try FfiConverterString.read(from: &buf)
+        )
+        
+        case 8: return .join(code: try FfiConverterString.read(from: &buf)
+        )
+        
+        case 9: return .party(id: try FfiConverterString.read(from: &buf)
         )
         
         default: throw UniffiInternalError.unexpectedEnumCase
@@ -15423,6 +20722,16 @@ public struct FfiConverterTypeLinkTarget: FfiConverterRustBuffer {
             writeInt(&buf, Int32(7))
             FfiConverterString.write(name, into: &buf)
             
+        
+        case let .join(code):
+            writeInt(&buf, Int32(8))
+            FfiConverterString.write(code, into: &buf)
+            
+        
+        case let .party(id):
+            writeInt(&buf, Int32(9))
+            FfiConverterString.write(id, into: &buf)
+            
         }
     }
 }
@@ -15447,6 +20756,7 @@ public func FfiConverterTypeLinkTarget_lift(_ buf: RustBuffer) throws -> LinkTar
 
 public enum LyricsFormat: Equatable, Hashable {
     
+    case ttml
     case lrc
     case plain
 
@@ -15470,9 +20780,11 @@ public struct FfiConverterTypeLyricsFormat: FfiConverterRustBuffer {
         let variant: Int32 = try readInt(&buf)
         switch variant {
         
-        case 1: return .lrc
+        case 1: return .ttml
         
-        case 2: return .plain
+        case 2: return .lrc
+        
+        case 3: return .plain
         
         default: throw UniffiInternalError.unexpectedEnumCase
         }
@@ -15482,12 +20794,16 @@ public struct FfiConverterTypeLyricsFormat: FfiConverterRustBuffer {
         switch value {
         
         
-        case .lrc:
+        case .ttml:
             writeInt(&buf, Int32(1))
         
         
-        case .plain:
+        case .lrc:
             writeInt(&buf, Int32(2))
+        
+        
+        case .plain:
+            writeInt(&buf, Int32(3))
         
         }
     }
@@ -15506,6 +20822,325 @@ public func FfiConverterTypeLyricsFormat_lift(_ buf: RustBuffer) throws -> Lyric
 #endif
 @Sendable public func FfiConverterTypeLyricsFormat_lower(_ value: LyricsFormat) -> RustBuffer {
     return FfiConverterTypeLyricsFormat.lower(value)
+}
+
+
+
+
+public enum LyricsSync: Equatable, Hashable {
+    
+    case word
+    case line
+    case plain
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension LyricsSync: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeLyricsSync: FfiConverterRustBuffer {
+    typealias SwiftType = LyricsSync
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> LyricsSync {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+        
+        case 1: return .word
+        
+        case 2: return .line
+        
+        case 3: return .plain
+        
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: LyricsSync, into buf: inout [UInt8]) {
+        switch value {
+        
+        
+        case .word:
+            writeInt(&buf, Int32(1))
+        
+        
+        case .line:
+            writeInt(&buf, Int32(2))
+        
+        
+        case .plain:
+            writeInt(&buf, Int32(3))
+        
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeLyricsSync_lift(_ buf: RustBuffer) throws -> LyricsSync {
+    return try FfiConverterTypeLyricsSync.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeLyricsSync_lower(_ value: LyricsSync) -> RustBuffer {
+    return FfiConverterTypeLyricsSync.lower(value)
+}
+
+
+
+
+public enum PartyAction: Equatable, Hashable {
+    
+    case load(track: Track, position: Double, play: Bool
+    )
+    case pause
+    case resume
+    case seek(position: Double
+    )
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension PartyAction: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePartyAction: FfiConverterRustBuffer {
+    typealias SwiftType = PartyAction
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> PartyAction {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+        
+        case 1: return .load(track: try FfiConverterTypeTrack.read(from: &buf), position: try FfiConverterDouble.read(from: &buf), play: try FfiConverterBool.read(from: &buf)
+        )
+        
+        case 2: return .pause
+        
+        case 3: return .resume
+        
+        case 4: return .seek(position: try FfiConverterDouble.read(from: &buf)
+        )
+        
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: PartyAction, into buf: inout [UInt8]) {
+        switch value {
+        
+        
+        case let .load(track,position,play):
+            writeInt(&buf, Int32(1))
+            FfiConverterTypeTrack.write(track, into: &buf)
+            FfiConverterDouble.write(position, into: &buf)
+            FfiConverterBool.write(play, into: &buf)
+            
+        
+        case .pause:
+            writeInt(&buf, Int32(2))
+        
+        
+        case .resume:
+            writeInt(&buf, Int32(3))
+        
+        
+        case let .seek(position):
+            writeInt(&buf, Int32(4))
+            FfiConverterDouble.write(position, into: &buf)
+            
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePartyAction_lift(_ buf: RustBuffer) throws -> PartyAction {
+    return try FfiConverterTypePartyAction.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePartyAction_lower(_ value: PartyAction) -> RustBuffer {
+    return FfiConverterTypePartyAction.lower(value)
+}
+
+
+
+
+public enum PartyChatPart: Equatable, Hashable {
+    
+    case text(text: String
+    )
+    case link(url: String
+    )
+    case image(url: String
+    )
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension PartyChatPart: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePartyChatPart: FfiConverterRustBuffer {
+    typealias SwiftType = PartyChatPart
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> PartyChatPart {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+        
+        case 1: return .text(text: try FfiConverterString.read(from: &buf)
+        )
+        
+        case 2: return .link(url: try FfiConverterString.read(from: &buf)
+        )
+        
+        case 3: return .image(url: try FfiConverterString.read(from: &buf)
+        )
+        
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: PartyChatPart, into buf: inout [UInt8]) {
+        switch value {
+        
+        
+        case let .text(text):
+            writeInt(&buf, Int32(1))
+            FfiConverterString.write(text, into: &buf)
+            
+        
+        case let .link(url):
+            writeInt(&buf, Int32(2))
+            FfiConverterString.write(url, into: &buf)
+            
+        
+        case let .image(url):
+            writeInt(&buf, Int32(3))
+            FfiConverterString.write(url, into: &buf)
+            
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePartyChatPart_lift(_ buf: RustBuffer) throws -> PartyChatPart {
+    return try FfiConverterTypePartyChatPart.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePartyChatPart_lower(_ value: PartyChatPart) -> RustBuffer {
+    return FfiConverterTypePartyChatPart.lower(value)
+}
+
+
+
+
+public enum PartyPrompt: Equatable, Hashable {
+    
+    case none
+    case confirm
+    case nickname(suggested: String
+    )
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension PartyPrompt: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePartyPrompt: FfiConverterRustBuffer {
+    typealias SwiftType = PartyPrompt
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> PartyPrompt {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+        
+        case 1: return .none
+        
+        case 2: return .confirm
+        
+        case 3: return .nickname(suggested: try FfiConverterString.read(from: &buf)
+        )
+        
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: PartyPrompt, into buf: inout [UInt8]) {
+        switch value {
+        
+        
+        case .none:
+            writeInt(&buf, Int32(1))
+        
+        
+        case .confirm:
+            writeInt(&buf, Int32(2))
+        
+        
+        case let .nickname(suggested):
+            writeInt(&buf, Int32(3))
+            FfiConverterString.write(suggested, into: &buf)
+            
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePartyPrompt_lift(_ buf: RustBuffer) throws -> PartyPrompt {
+    return try FfiConverterTypePartyPrompt.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePartyPrompt_lower(_ value: PartyPrompt) -> RustBuffer {
+    return FfiConverterTypePartyPrompt.lower(value)
 }
 
 
@@ -15692,6 +21327,86 @@ public func FfiConverterTypeScrobbleService_lift(_ buf: RustBuffer) throws -> Sc
 
 
 
+public enum SourceChoice: Equatable, Hashable {
+    
+    case automatic
+    case source1
+    case source2
+    case source3
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension SourceChoice: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeSourceChoice: FfiConverterRustBuffer {
+    typealias SwiftType = SourceChoice
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SourceChoice {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+        
+        case 1: return .automatic
+        
+        case 2: return .source1
+        
+        case 3: return .source2
+        
+        case 4: return .source3
+        
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: SourceChoice, into buf: inout [UInt8]) {
+        switch value {
+        
+        
+        case .automatic:
+            writeInt(&buf, Int32(1))
+        
+        
+        case .source1:
+            writeInt(&buf, Int32(2))
+        
+        
+        case .source2:
+            writeInt(&buf, Int32(3))
+        
+        
+        case .source3:
+            writeInt(&buf, Int32(4))
+        
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeSourceChoice_lift(_ buf: RustBuffer) throws -> SourceChoice {
+    return try FfiConverterTypeSourceChoice.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeSourceChoice_lower(_ value: SourceChoice) -> RustBuffer {
+    return FfiConverterTypeSourceChoice.lower(value)
+}
+
+
+
+
 public enum StreamQuality: Equatable, Hashable {
     
     case lossless
@@ -15848,6 +21563,30 @@ public func FfiConverterTypeTopResult_lift(_ buf: RustBuffer) throws -> TopResul
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionUInt32: FfiConverterRustBuffer {
+    typealias SwiftType = UInt32?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterUInt32.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterUInt32.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterOptionInt32: FfiConverterRustBuffer {
     typealias SwiftType = Int32?
 
@@ -15944,6 +21683,30 @@ fileprivate struct FfiConverterOptionDouble: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionBool: FfiConverterRustBuffer {
+    typealias SwiftType = Bool?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterBool.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterBool.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterOptionString: FfiConverterRustBuffer {
     typealias SwiftType = String?
 
@@ -15960,6 +21723,78 @@ fileprivate struct FfiConverterOptionString: FfiConverterRustBuffer {
         switch try readInt(&buf) as Int8 {
         case 0: return nil
         case 1: return try FfiConverterString.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterOptionData: FfiConverterRustBuffer {
+    typealias SwiftType = Data?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterData.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterData.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterOptionTypeAutomixSession: FfiConverterRustBuffer {
+    typealias SwiftType = AutomixSession?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeAutomixSession.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeAutomixSession.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterOptionTypeCastListener: FfiConverterRustBuffer {
+    typealias SwiftType = CastListener?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeCastListener.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeCastListener.read(from: &buf)
         default: throw UniffiInternalError.unexpectedOptionalTag
         }
     }
@@ -16064,6 +21899,30 @@ fileprivate struct FfiConverterOptionTypeAlbumPage: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionTypeAutomixPlan: FfiConverterRustBuffer {
+    typealias SwiftType = AutomixPlan?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeAutomixPlan.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeAutomixPlan.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterOptionTypeConnectPlayback: FfiConverterRustBuffer {
     typealias SwiftType = ConnectPlayback?
 
@@ -16136,6 +21995,30 @@ fileprivate struct FfiConverterOptionTypeHeadphoneEntry: FfiConverterRustBuffer 
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionTypeInvitePreview: FfiConverterRustBuffer {
+    typealias SwiftType = InvitePreview?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeInvitePreview.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeInvitePreview.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterOptionTypeLyrics: FfiConverterRustBuffer {
     typealias SwiftType = Lyrics?
 
@@ -16176,6 +22059,54 @@ fileprivate struct FfiConverterOptionTypeLyricsExport: FfiConverterRustBuffer {
         switch try readInt(&buf) as Int8 {
         case 0: return nil
         case 1: return try FfiConverterTypeLyricsExport.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterOptionTypePartyState: FfiConverterRustBuffer {
+    typealias SwiftType = PartyState?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypePartyState.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypePartyState.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterOptionTypePlaylistLink: FfiConverterRustBuffer {
+    typealias SwiftType = PlaylistLink?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypePlaylistLink.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypePlaylistLink.read(from: &buf)
         default: throw UniffiInternalError.unexpectedOptionalTag
         }
     }
@@ -16280,6 +22211,54 @@ fileprivate struct FfiConverterOptionTypeReplayGainInfo: FfiConverterRustBuffer 
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionTypeSharedInfo: FfiConverterRustBuffer {
+    typealias SwiftType = SharedInfo?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeSharedInfo.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeSharedInfo.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterOptionTypeSmartRules: FfiConverterRustBuffer {
+    typealias SwiftType = SmartRules?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeSmartRules.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeSmartRules.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterOptionTypeStreamInfo: FfiConverterRustBuffer {
     typealias SwiftType = StreamInfo?
 
@@ -16368,6 +22347,54 @@ fileprivate struct FfiConverterOptionTypeTrack: FfiConverterRustBuffer {
         switch try readInt(&buf) as Int8 {
         case 0: return nil
         case 1: return try FfiConverterTypeTrack.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterOptionTypeUnreleasedArtist: FfiConverterRustBuffer {
+    typealias SwiftType = UnreleasedArtist?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeUnreleasedArtist.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeUnreleasedArtist.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterOptionTypeUnreleasedRef: FfiConverterRustBuffer {
+    typealias SwiftType = UnreleasedRef?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeUnreleasedRef.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeUnreleasedRef.read(from: &buf)
         default: throw UniffiInternalError.unexpectedOptionalTag
         }
     }
@@ -16488,6 +22515,30 @@ fileprivate struct FfiConverterOptionTypeScrobbleService: FfiConverterRustBuffer
         switch try readInt(&buf) as Int8 {
         case 0: return nil
         case 1: return try FfiConverterTypeScrobbleService.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterOptionTypeSourceChoice: FfiConverterRustBuffer {
+    typealias SwiftType = SourceChoice?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeSourceChoice.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeSourceChoice.read(from: &buf)
         default: throw UniffiInternalError.unexpectedOptionalTag
         }
     }
@@ -17168,6 +23219,31 @@ fileprivate struct FfiConverterSequenceTypeImportEntry: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeImportedPlaylist: FfiConverterRustBuffer {
+    typealias SwiftType = [ImportedPlaylist]
+
+    public static func write(_ value: [ImportedPlaylist], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeImportedPlaylist.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [ImportedPlaylist] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [ImportedPlaylist]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeImportedPlaylist.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeItemRef: FfiConverterRustBuffer {
     typealias SwiftType = [ItemRef]
 
@@ -17268,6 +23344,131 @@ fileprivate struct FfiConverterSequenceTypeLyricWord: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeLyricsProvider: FfiConverterRustBuffer {
+    typealias SwiftType = [LyricsProvider]
+
+    public static func write(_ value: [LyricsProvider], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeLyricsProvider.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [LyricsProvider] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [LyricsProvider]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeLyricsProvider.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeLyricsSource: FfiConverterRustBuffer {
+    typealias SwiftType = [LyricsSource]
+
+    public static func write(_ value: [LyricsSource], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeLyricsSource.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [LyricsSource] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [LyricsSource]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeLyricsSource.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypePartyMember: FfiConverterRustBuffer {
+    typealias SwiftType = [PartyMember]
+
+    public static func write(_ value: [PartyMember], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypePartyMember.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [PartyMember] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [PartyMember]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypePartyMember.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypePartyMessage: FfiConverterRustBuffer {
+    typealias SwiftType = [PartyMessage]
+
+    public static func write(_ value: [PartyMessage], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypePartyMessage.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [PartyMessage] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [PartyMessage]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypePartyMessage.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypePartyRequest: FfiConverterRustBuffer {
+    typealias SwiftType = [PartyRequest]
+
+    public static func write(_ value: [PartyRequest], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypePartyRequest.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [PartyRequest] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [PartyRequest]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypePartyRequest.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypePinnedItem: FfiConverterRustBuffer {
     typealias SwiftType = [PinnedItem]
 
@@ -17285,6 +23486,31 @@ fileprivate struct FfiConverterSequenceTypePinnedItem: FfiConverterRustBuffer {
         seq.reserveCapacity(Int(len))
         for _ in 0 ..< len {
             seq.append(try FfiConverterTypePinnedItem.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypePlaylistMember: FfiConverterRustBuffer {
+    typealias SwiftType = [PlaylistMember]
+
+    public static func write(_ value: [PlaylistMember], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypePlaylistMember.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [PlaylistMember] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [PlaylistMember]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypePlaylistMember.read(from: &buf))
         }
         return seq
     }
@@ -17518,6 +23744,31 @@ fileprivate struct FfiConverterSequenceTypeScrobbleAccount: FfiConverterRustBuff
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeSmartRule: FfiConverterRustBuffer {
+    typealias SwiftType = [SmartRule]
+
+    public static func write(_ value: [SmartRule], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeSmartRule.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [SmartRule] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [SmartRule]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeSmartRule.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeSocialLink: FfiConverterRustBuffer {
     typealias SwiftType = [SocialLink]
 
@@ -17535,6 +23786,31 @@ fileprivate struct FfiConverterSequenceTypeSocialLink: FfiConverterRustBuffer {
         seq.reserveCapacity(Int(len))
         for _ in 0 ..< len {
             seq.append(try FfiConverterTypeSocialLink.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeSourceOption: FfiConverterRustBuffer {
+    typealias SwiftType = [SourceOption]
+
+    public static func write(_ value: [SourceOption], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeSourceOption.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [SourceOption] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [SourceOption]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeSourceOption.read(from: &buf))
         }
         return seq
     }
@@ -17618,6 +23894,56 @@ fileprivate struct FfiConverterSequenceTypeTrack: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeUnreleasedArtist: FfiConverterRustBuffer {
+    typealias SwiftType = [UnreleasedArtist]
+
+    public static func write(_ value: [UnreleasedArtist], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeUnreleasedArtist.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [UnreleasedArtist] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [UnreleasedArtist]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeUnreleasedArtist.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeUnreleasedEra: FfiConverterRustBuffer {
+    typealias SwiftType = [UnreleasedEra]
+
+    public static func write(_ value: [UnreleasedEra], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeUnreleasedEra.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [UnreleasedEra] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [UnreleasedEra]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeUnreleasedEra.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeUserFolder: FfiConverterRustBuffer {
     typealias SwiftType = [UserFolder]
 
@@ -17635,6 +23961,56 @@ fileprivate struct FfiConverterSequenceTypeUserFolder: FfiConverterRustBuffer {
         seq.reserveCapacity(Int(len))
         for _ in 0 ..< len {
             seq.append(try FfiConverterTypeUserFolder.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeUserFont: FfiConverterRustBuffer {
+    typealias SwiftType = [UserFont]
+
+    public static func write(_ value: [UserFont], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeUserFont.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [UserFont] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [UserFont]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeUserFont.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeUserFontFace: FfiConverterRustBuffer {
+    typealias SwiftType = [UserFontFace]
+
+    public static func write(_ value: [UserFontFace], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeUserFontFace.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [UserFontFace] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [UserFontFace]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeUserFontFace.read(from: &buf))
         }
         return seq
     }
@@ -17685,6 +24061,56 @@ fileprivate struct FfiConverterSequenceTypeDownloadFormat: FfiConverterRustBuffe
         seq.reserveCapacity(Int(len))
         for _ in 0 ..< len {
             seq.append(try FfiConverterTypeDownloadFormat.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypePartyAction: FfiConverterRustBuffer {
+    typealias SwiftType = [PartyAction]
+
+    public static func write(_ value: [PartyAction], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypePartyAction.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [PartyAction] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [PartyAction]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypePartyAction.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypePartyChatPart: FfiConverterRustBuffer {
+    typealias SwiftType = [PartyChatPart]
+
+    public static func write(_ value: [PartyChatPart], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypePartyChatPart.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [PartyChatPart] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [PartyChatPart]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypePartyChatPart.read(from: &buf))
         }
         return seq
     }
@@ -17853,6 +24279,53 @@ public func replayGainScale(info: ReplayGainInfo?, mode: String, preampDb: Doubl
     )
 })
 }
+public func automixFitsBudget(seconds: Double, sampleRate: UInt32, channels: UInt32) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_automix_fits_budget(
+        FfiConverterDouble.lower(seconds),
+        FfiConverterUInt32.lower(sampleRate),
+        FfiConverterUInt32.lower(channels),uniffiCallStatus
+    )
+})
+}
+public func automixPlan(a: Data, b: Data, options: AutomixOptions, sampleRate: UInt32) -> AutomixPlan?  {
+    return try!  FfiConverterOptionTypeAutomixPlan.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_automix_plan(
+        FfiConverterData.lower(a),
+        FfiConverterData.lower(b),
+        FfiConverterTypeAutomixOptions_lower(options),
+        FfiConverterUInt32.lower(sampleRate),uniffiCallStatus
+    )
+})
+}
+public func automixSession(plan: Data, sampleRate: UInt32, channels: UInt32) -> AutomixSession?  {
+    return try!  FfiConverterOptionTypeAutomixSession.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_automix_session(
+        FfiConverterData.lower(plan),
+        FfiConverterUInt32.lower(sampleRate),
+        FfiConverterUInt32.lower(channels),uniffiCallStatus
+    )
+})
+}
+public func automixShouldPrepare(now: AutomixMoment) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_automix_should_prepare(
+        FfiConverterTypeAutomixMoment_lower(now),uniffiCallStatus
+    )
+})
+}
+public func coverKey(url: String) -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_cover_key(
+        FfiConverterString.lower(url),uniffiCallStatus
+    )
+})
+}
 public func dspEngine(dataDir: String) -> Dsp  {
     return try!  FfiConverterTypeDsp_lift(try! rustCall() {
         uniffiCallStatus in
@@ -17977,6 +24450,14 @@ public func trackArtistLine(track: Track) -> String  {
     )
 })
 }
+public func partyCode(input: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_party_code(
+        FfiConverterString.lower(input),uniffiCallStatus
+    )
+})
+}
 public func detectImportFormat(fileName: String) -> ImportFormat?  {
     return try!  FfiConverterOptionTypeImportFormat.lift(try! rustCall() {
         uniffiCallStatus in
@@ -18044,6 +24525,14 @@ public func playlistTrackOrder(tracks: [SavedTrack], sort: PlaylistSort, query: 
         FfiConverterSequenceTypeSavedTrack.lower(tracks),
         FfiConverterTypePlaylistSort_lower(sort),
         FfiConverterString.lower(query),uniffiCallStatus
+    )
+})
+}
+public func linkServiceName(service: String) -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_link_service_name(
+        FfiConverterString.lower(service),uniffiCallStatus
     )
 })
 }
@@ -18127,12 +24616,59 @@ public func scrobbleCallbackService(url: String) -> ScrobbleService?  {
     )
 })
 }
-public func probeDetails(probe: StreamProbe, excluded: Int32) -> [ProbeDetail]  {
+public func smartFields() -> [String]  {
+    return try!  FfiConverterSequenceString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_smart_fields(uniffiCallStatus
+    )
+})
+}
+public func smartNewRule(field: String) -> SmartRule  {
+    return try!  FfiConverterTypeSmartRule_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_smart_new_rule(
+        FfiConverterString.lower(field),uniffiCallStatus
+    )
+})
+}
+public func smartOps(field: String) -> [String]  {
+    return try!  FfiConverterSequenceString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_smart_ops(
+        FfiConverterString.lower(field),uniffiCallStatus
+    )
+})
+}
+public func smartSorts() -> [String]  {
+    return try!  FfiConverterSequenceString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_smart_sorts(uniffiCallStatus
+    )
+})
+}
+public func smartSupported(rules: SmartRules) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_smart_supported(
+        FfiConverterTypeSmartRules_lower(rules),uniffiCallStatus
+    )
+})
+}
+public func probeDetails(probe: StreamProbe, excluded: Int32, choice: SourceChoice? = nil) -> [ProbeDetail]  {
     return try!  FfiConverterSequenceTypeProbeDetail.lift(try! rustCall() {
         uniffiCallStatus in
     uniffi_mono_core_fn_func_probe_details(
         FfiConverterTypeStreamProbe_lower(probe),
-        FfiConverterInt32.lower(excluded),uniffiCallStatus
+        FfiConverterInt32.lower(excluded),
+        FfiConverterOptionTypeSourceChoice.lower(choice),uniffiCallStatus
+    )
+})
+}
+public func probeFile(path: String) -> StreamProbe?  {
+    return try!  FfiConverterOptionTypeStreamProbe.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_probe_file(
+        FfiConverterString.lower(path),uniffiCallStatus
     )
 })
 }
@@ -18206,6 +24742,47 @@ public func themeValidate(spec: ThemeSpec) -> ThemeSpec  {
     )
 })
 }
+public func isUnreleasedTrack(id: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_is_unreleased_track(
+        FfiConverterString.lower(id),uniffiCallStatus
+    )
+})
+}
+public func unreleasedRef(albumId: String) -> UnreleasedRef?  {
+    return try!  FfiConverterOptionTypeUnreleasedRef.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_unreleased_ref(
+        FfiConverterString.lower(albumId),uniffiCallStatus
+    )
+})
+}
+public func userFontAdd(dir: String, data: Data) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_user_font_add(
+        FfiConverterString.lower(dir),
+        FfiConverterData.lower(data),uniffiCallStatus
+    )
+})
+}
+public func userFontRemove(dir: String, name: String)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_user_font_remove(
+        FfiConverterString.lower(dir),
+        FfiConverterString.lower(name),uniffiCallStatus
+    )
+}
+}
+public func userFonts(dir: String) -> [UserFont]  {
+    return try!  FfiConverterSequenceTypeUserFont.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_mono_core_fn_func_user_fonts(
+        FfiConverterString.lower(dir),uniffiCallStatus
+    )
+})
+}
 
 private enum InitializationResult {
     case ok
@@ -18244,6 +24821,21 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_func_replay_gain_scale() != 5494) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_automix_fits_budget() != 13232) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_automix_plan() != 8904) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_automix_session() != 65215) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_automix_should_prepare() != 45042) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_cover_key() != 29334) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_func_dsp_engine() != 16215) {
@@ -18291,6 +24883,9 @@ private let initializationResult: InitializationResult = {
     if (uniffi_mono_core_checksum_func_track_artist_line() != 25111) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_mono_core_checksum_func_party_code() != 57153) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_mono_core_checksum_func_detect_import_format() != 32740) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -18313,6 +24908,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_func_playlist_track_order() != 7732) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_link_service_name() != 12375) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_func_playlist_images() != 3031) {
@@ -18345,7 +24943,25 @@ private let initializationResult: InitializationResult = {
     if (uniffi_mono_core_checksum_func_scrobble_callback_service() != 12543) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_mono_core_checksum_func_probe_details() != 44880) {
+    if (uniffi_mono_core_checksum_func_smart_fields() != 30812) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_smart_new_rule() != 28352) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_smart_ops() != 6964) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_smart_sorts() != 17789) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_smart_supported() != 45244) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_probe_details() != 3122) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_probe_file() != 15096) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_func_probe_label() != 35647) {
@@ -18375,16 +24991,37 @@ private let initializationResult: InitializationResult = {
     if (uniffi_mono_core_checksum_func_theme_validate() != 19921) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_mono_core_checksum_func_is_unreleased_track() != 39970) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_unreleased_ref() != 31369) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_user_font_add() != 64470) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_user_font_remove() != 53447) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_func_user_fonts() != 4205) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_mono_core_checksum_method_monocore_account() != 54209) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_monocore_api_root() != 14173) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_mono_core_checksum_method_monocore_cast() != 25254) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_mono_core_checksum_method_monocore_catalog() != 43002) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_monocore_connect() != 55285) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_monocore_custom_covers() != 57470) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_monocore_downloads() != 13725) {
@@ -18411,6 +25048,9 @@ private let initializationResult: InitializationResult = {
     if (uniffi_mono_core_checksum_method_monocore_needs_legacy_import() != 17566) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_mono_core_checksum_method_monocore_party() != 34900) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_mono_core_checksum_method_monocore_playlists() != 48367) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -18426,6 +25066,12 @@ private let initializationResult: InitializationResult = {
     if (uniffi_mono_core_checksum_method_monocore_set_api_root() != 61717) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_mono_core_checksum_method_monocore_shared() != 37435) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_monocore_smart() != 44238) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_mono_core_checksum_method_monocore_streams() != 11174) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -18435,10 +25081,19 @@ private let initializationResult: InitializationResult = {
     if (uniffi_mono_core_checksum_method_monocore_theme_fonts() != 19542) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_mono_core_checksum_method_monocore_unreleased() != 31298) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_mono_core_checksum_method_monocore_blocking() != 18590) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_mono_core_checksum_method_monocore_convert_downloads() != 20978) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_mono_core_checksum_method_monocore_data_settings() != 60398) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_monocore_downloads_to_convert() != 53077) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_monocore_export_library_json() != 53143) {
@@ -18456,13 +25111,28 @@ private let initializationResult: InitializationResult = {
     if (uniffi_mono_core_checksum_method_monocore_reset_local_data() != 39453) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_mono_core_checksum_method_monocore_set_convert_downloads() != 64490) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_mono_core_checksum_method_monocore_set_cover_size() != 55140) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_monocore_set_download_format() != 58715) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_mono_core_checksum_method_monocore_export_plan() != 8458) {
+    if (uniffi_mono_core_checksum_method_monocore_set_filename_template() != 14643) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_monocore_set_folder_template() != 50512) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_monocore_export_example() != 54375) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_monocore_export_plan() != 57766) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_monocore_tag_converted() != 9714) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_monocore_tag_export() != 37620) {
@@ -18534,6 +25204,18 @@ private let initializationResult: InitializationResult = {
     if (uniffi_mono_core_checksum_method_monocore_set_playlist_sort() != 5386) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_mono_core_checksum_method_monocore_check_playlist_link() != 59231) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_monocore_create_linked_playlist() != 61890) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_monocore_import_playlist_link() != 58166) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_monocore_stop_playlist_link() != 13938) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_mono_core_checksum_method_monocore_lastfm_stats() != 29086) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -18600,6 +25282,63 @@ private let initializationResult: InitializationResult = {
     if (uniffi_mono_core_checksum_method_account_save_profile() != 38062) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_mono_core_checksum_method_automixanalyzer_finish() != 14191) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_automixanalyzer_push() != 25148) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_automixsession_arm() != 9636) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_automixsession_bridge() != 64984) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_automixsession_cancel() != 915) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_automixsession_handover() != 22059) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_automixsession_handover_due() != 29333) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_automixsession_idle() != 14875) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_automixsession_live_position() != 39852) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_automixsession_process() != 10944) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_automixsession_push_live() != 10303) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_automixsession_queued() != 55739) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_automixsession_reserve() != 7975) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_automixsession_set_gains() != 45552) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_automixsession_state() != 15605) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_automixsession_wants_live() != 18087) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_automixsession_write() != 58501) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_automixcache_get() != 47894) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_automixcache_put() != 15209) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_mono_core_checksum_method_blocking_block_album() != 12119) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -18631,6 +25370,39 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_blocking_unblock_track() != 14240) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_cast_active() != 22839) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_cast_command() != 12129) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_cast_enqueue() != 34736) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_cast_load() != 41379) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_cast_move_item() != 27622) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_cast_refresh() != 58653) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_cast_set_listener() != 31847) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_cast_start() != 47340) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_cast_stop() != 6975) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_castlistener_on_status() != 19617) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_castlistener_on_end() != 2795) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_catalog_album() != 20406) {
@@ -18687,6 +25459,18 @@ private let initializationResult: InitializationResult = {
     if (uniffi_mono_core_checksum_method_connectlistener_on_command() != 35356) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_mono_core_checksum_method_customcovers_reset() != 36897) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_customcovers_set() != 57640) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_customcovers_state() != 4979) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_downloads_artwork_path() != 47040) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_mono_core_checksum_method_downloads_cancel() != 53732) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -18709,6 +25493,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_downloads_remove_all() != 48577) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_downloads_replace_file() != 11800) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_downloads_retry_failed() != 32898) {
@@ -18897,6 +25684,12 @@ private let initializationResult: InitializationResult = {
     if (uniffi_mono_core_checksum_method_corelistener_on_download_progress() != 26952) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_mono_core_checksum_method_corelistener_on_custom_covers() != 52696) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_corelistener_on_source_unavailable() != 39894) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_mono_core_checksum_method_securestorage_read() != 65250) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -18915,13 +25708,76 @@ private let initializationResult: InitializationResult = {
     if (uniffi_mono_core_checksum_method_lyricsapi_peek() != 53304) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_mono_core_checksum_method_lyricsapi_providers() != 31495) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_mono_core_checksum_method_lyricsapi_romanize() != 15252) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_lyricsapi_set_offset() != 52662) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_mono_core_checksum_method_lyricsapi_set_providers() != 54326) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_lyricsapi_sources() != 1841) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_mono_core_checksum_method_lyricsapi_translate() != 6355) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_lyricsapi_use_source() != 8249) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_party_accept() != 31579) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_party_available() != 56775) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_party_chat() != 58555) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_party_create() != 5607) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_party_join() != 34370) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_party_leave() != 60742) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_party_owner_name() != 57017) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_party_prompt() != 46890) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_party_reconnect() != 6250) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_party_request() != 45633) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_party_returnable() != 36874) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_party_set_listener() != 64725) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_party_step() != 17546) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_party_typing() != 26777) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_partylistener_on_party() != 60622) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_partylistener_on_party_ended() != 4982) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_partylistener_on_party_sync() != 7757) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_pins_is_pinned() != 46831) {
@@ -18948,7 +25804,13 @@ private let initializationResult: InitializationResult = {
     if (uniffi_mono_core_checksum_method_playlists_create() != 58956) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_mono_core_checksum_method_playlists_create_album_folder() != 51748) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_mono_core_checksum_method_playlists_create_folder() != 14893) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_playlists_create_many() != 14927) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_playlists_delete() != 190) {
@@ -18960,10 +25822,13 @@ private let initializationResult: InitializationResult = {
     if (uniffi_mono_core_checksum_method_playlists_move_to_folder() != 20241) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_mono_core_checksum_method_playlists_remove_at() != 55577) {
+    if (uniffi_mono_core_checksum_method_playlists_remove_track() != 56459) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_playlists_revision() != 49617) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_playlists_set_folder_albums() != 50308) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_method_playlists_set_order() != 38759) {
@@ -19089,6 +25954,48 @@ private let initializationResult: InitializationResult = {
     if (uniffi_mono_core_checksum_method_session_retry() != 21527) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_mono_core_checksum_method_sharedplaylists_create() != 34040) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_sharedplaylists_join() != 43243) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_sharedplaylists_needs_name() != 22772) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_sharedplaylists_preview() != 53343) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_sharedplaylists_remove_member() != 43444) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_sharedplaylists_set_active() != 46572) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_sharedplaylists_set_invite() != 60368) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_smartplaylists_count() != 16481) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_smartplaylists_create() != 51587) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_smartplaylists_edit() != 12203) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_smartplaylists_ended() != 4840) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_smartplaylists_playback() != 27624) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_smartplaylists_refresh() != 34018) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_streams_can_choose_source() != 22990) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_mono_core_checksum_method_streams_clear_cache() != 64914) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -19119,6 +26026,15 @@ private let initializationResult: InitializationResult = {
     if (uniffi_mono_core_checksum_method_streams_saved() != 1194) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_mono_core_checksum_method_streams_set_source_choice() != 12737) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_streams_source_choice() != 18386) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_streams_source_options() != 32320) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_mono_core_checksum_method_cloudsync_clear_cloud() != 20304) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -19137,17 +26053,43 @@ private let initializationResult: InitializationResult = {
     if (uniffi_mono_core_checksum_method_themefontsloader_font_file() != 17732) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_mono_core_checksum_method_unreleased_artist() != 2514) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_unreleased_artists() != 8006) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_unreleased_find_artist() != 53665) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_unreleased_project() != 25830) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_unreleased_search() != 39727) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_method_unreleased_shuffle() != 13592) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_mono_core_checksum_constructor_monocore_new() != 43088) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_constructor_automixanalyzer_new() != 45402) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_mono_core_checksum_constructor_automixcache_new() != 24056) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_mono_core_checksum_constructor_scrobbler_new() != 27576) {
         return InitializationResult.apiChecksumMismatch
     }
 
+    uniffiCallbackInitCastListener()
     uniffiCallbackInitChallengeHandler()
     uniffiCallbackInitConnectListener()
     uniffiCallbackInitCoreListener()
     uniffiCallbackInitImportProgressListener()
+    uniffiCallbackInitPartyListener()
     uniffiCallbackInitSecureStorage()
     uniffiCallbackInitTrackBatchListener()
     return InitializationResult.ok

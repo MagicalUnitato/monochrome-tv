@@ -1,7 +1,11 @@
 package st.monochrome.app.ui.settings
 
-import st.monochrome.app.ui.components.TitleBar
+import st.monochrome.app.ui.components.Quiet
+import st.monochrome.app.ui.components.GlassItem
+import st.monochrome.app.ui.components.GlassMenu
 import android.content.Context
+import st.monochrome.app.ui.components.GlassPage
+import st.monochrome.app.ui.components.GlassTop
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -18,8 +22,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.UnfoldMore
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -63,6 +65,11 @@ import androidx.annotation.StringRes
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.text.input.ImeAction
+import st.monochrome.app.ui.components.MonoTextField
 import st.monochrome.app.R
 
 private val coverSizes = listOf(80, 160, 320, 640, 1280)
@@ -73,6 +80,8 @@ private val DownloadFormat.label: String
         DownloadFormat.ALAC -> "Apple Lossless"
         DownloadFormat.AAC -> "AAC 256kbps"
         DownloadFormat.OPUS -> "Opus 256kbps"
+        DownloadFormat.OPUS192 -> "Opus 192kbps"
+        DownloadFormat.OPUS160 -> "Opus 160kbps"
     }
 
 private val DownloadFormat.detail: Int
@@ -80,16 +89,51 @@ private val DownloadFormat.detail: Int
         DownloadFormat.ORIGINAL -> R.string.data_settings_format_original_detail
         DownloadFormat.ALAC -> R.string.data_settings_format_alac_detail
         DownloadFormat.AAC -> R.string.data_settings_format_aac_detail
-        DownloadFormat.OPUS -> R.string.data_settings_format_opus_detail
+        DownloadFormat.OPUS, DownloadFormat.OPUS192, DownloadFormat.OPUS160 -> R.string.data_settings_format_opus_detail
     }
 
 private enum class Backup { Library, Settings }
+
+private enum class Naming { Folder, File }
+
+@Composable
+private fun TemplateDialog(title: String, tokens: String, value: String, onSave: (String) -> Unit, onDismiss: () -> Unit) {
+    var text by remember { mutableStateOf(value) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = Mono.Raised,
+        titleContentColor = Mono.Text,
+        textContentColor = Mono.Muted,
+        title = { Text(title) },
+        text = {
+            Column {
+                Text(tokens, style = MaterialTheme.typography.bodyMedium)
+                Spacer(Modifier.height(14.dp))
+                MonoTextField(
+                    value = text,
+                    onValueChange = { text = it.take(200) },
+                    label = title,
+                    keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Done),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        },
+        confirmButton = { TextButton(onClick = { onSave(text) }) { Text(stringResource(R.string.action_save), color = Mono.Text) } },
+        dismissButton = {
+            Row {
+                TextButton(onClick = { onSave("") }) { Text(stringResource(R.string.action_reset), color = Mono.Muted) }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel), color = Mono.Muted) }
+            }
+        },
+    )
+}
 
 @Composable
 fun DataSettingsScreen(contentPadding: PaddingValues) {
     val mono = LocalMono.current
     val context = LocalContext.current
     val core = mono.container.core
+    val mover = mono.container.downloadFolder
     val scope = rememberCoroutineScope()
     val downloads by mono.downloads.state.collectAsStateWithLifecycle()
     val done = remember(downloads.items) { downloads.items.filter { it.done }.map { it.track.id } }
@@ -99,6 +143,7 @@ fun DataSettingsScreen(contentPadding: PaddingValues) {
     var resetting by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     var pickingCover by remember { mutableStateOf(false) }
+    var naming by remember { mutableStateOf<Naming?>(null) }
     var exporting by remember { mutableStateOf<Backup?>(null) }
     var importing by remember { mutableStateOf<Backup?>(null) }
 
@@ -133,6 +178,7 @@ fun DataSettingsScreen(contentPadding: PaddingValues) {
                 mono.toast(mono.str(if (ok) R.string.data_settings_toast_library_imported else R.string.data_settings_toast_library_import_failed))
             } else {
                 settings = core.dataSettings()
+                mover.formatChanged()
                 mono.toast(mono.str(if (ok) R.string.data_settings_toast_settings_imported else R.string.data_settings_toast_settings_import_failed))
             }
         }
@@ -149,79 +195,114 @@ fun DataSettingsScreen(contentPadding: PaddingValues) {
         open.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
     }
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState(), enabled = !busy).padding(contentPadding)) {
-        TitleBar(stringResource(R.string.data_settings_title))
-        DataGroup(stringResource(R.string.data_settings_group_backups))
-        DataRow(stringResource(R.string.data_settings_library_backup_title), stringResource(R.string.data_settings_library_backup_detail)) {
-            SmallButton(stringResource(R.string.data_settings_export)) { backup(Backup.Library) }
-            SmallButton(stringResource(R.string.data_settings_import)) { restore(Backup.Library) }
-        }
-        DataRow(stringResource(R.string.data_settings_settings_backup_title), stringResource(R.string.data_settings_settings_backup_detail)) {
-            SmallButton(stringResource(R.string.data_settings_export)) { backup(Backup.Settings) }
-            SmallButton(stringResource(R.string.data_settings_import)) { restore(Backup.Settings) }
-        }
-        DataDivider()
-        DataGroup(stringResource(R.string.data_settings_group_exported_files))
-        formats.forEach { f ->
-            val pick = {
-                core.setDownloadFormat(f)
-                settings = core.dataSettings()
+    GlassPage(stringResource(R.string.data_settings_title)) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState(), enabled = !busy).padding(contentPadding)) {
+            GlassTop()
+            DataGroup(stringResource(R.string.data_settings_group_backups))
+            DataRow(stringResource(R.string.data_settings_library_backup_title), stringResource(R.string.data_settings_library_backup_detail)) {
+                SmallButton(stringResource(R.string.data_settings_export)) { backup(Backup.Library) }
+                SmallButton(stringResource(R.string.data_settings_import)) { restore(Backup.Library) }
             }
-            DataRow(f.label, stringResource(f.detail), onClick = pick) {
-                RadioButton(
-                    selected = settings.format == f,
-                    onClick = pick,
-                    colors = RadioButtonDefaults.colors(selectedColor = Mono.Text, unselectedColor = Mono.Faint),
-                )
+            DataRow(stringResource(R.string.data_settings_settings_backup_title), stringResource(R.string.data_settings_settings_backup_detail)) {
+                SmallButton(stringResource(R.string.data_settings_export)) { backup(Backup.Settings) }
+                SmallButton(stringResource(R.string.data_settings_import)) { restore(Backup.Settings) }
             }
-        }
-        Text(
-            stringResource(R.string.data_settings_formats_note),
-            style = MaterialTheme.typography.bodySmall,
-            color = Mono.Faint,
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
-        )
-        DataRow(stringResource(R.string.data_settings_cover_size_title), stringResource(R.string.data_settings_cover_size_detail, settings.coverSize), onClick = { pickingCover = true }) {
-            Box {
-                IconButton(onClick = { pickingCover = true }) { Icon(Icons.Rounded.UnfoldMore, stringResource(R.string.data_settings_cover_size_title), tint = Mono.Muted) }
-                DropdownMenu(pickingCover, onDismissRequest = { pickingCover = false }, containerColor = Mono.Raised) {
-                    coverSizes.forEach { s ->
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.data_settings_cover_size_value, s), color = if (s == settings.coverSize) Mono.Text else Mono.Muted) },
-                            onClick = {
-                                pickingCover = false
-                                core.setCoverSize(s)
-                                settings = core.dataSettings()
-                            },
-                        )
+            DataDivider()
+            DataGroup(stringResource(R.string.data_settings_group_exported_files))
+            formats.forEach { f ->
+                val pick = {
+                    core.setDownloadFormat(f)
+                    settings = core.dataSettings()
+                    mover.formatChanged()
+                }
+                DataRow(f.label, stringResource(f.detail), onClick = pick) {
+                    RadioButton(
+                        selected = settings.format == f,
+                        onClick = pick,
+                        colors = RadioButtonDefaults.colors(selectedColor = Mono.Text, unselectedColor = Mono.Faint),
+                    )
+                }
+            }
+            val convert by mover.convert.collectAsStateWithLifecycle()
+            val canConvert = settings.format != DownloadFormat.ORIGINAL && settings.format in formats
+            DataRow(
+                stringResource(R.string.data_settings_convert_title),
+                stringResource(if (canConvert) R.string.data_settings_convert_detail else R.string.data_settings_convert_pick),
+                onClick = if (canConvert) ({ mover.setConvert(!convert) }) else null,
+            ) {
+                Switch(convert && canConvert, mover::setConvert, enabled = canConvert, colors = monoSwitchColors())
+            }
+            Text(
+                stringResource(R.string.data_settings_formats_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = Mono.Faint,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
+            )
+            DataRow(stringResource(R.string.data_settings_cover_size_title), stringResource(R.string.data_settings_cover_size_detail, settings.coverSize), onClick = { pickingCover = true }) {
+                Box {
+                    Quiet { IconButton(onClick = { pickingCover = true }) { Icon(Icons.Rounded.UnfoldMore, stringResource(R.string.data_settings_cover_size_title), tint = Mono.Muted) } }
+                    GlassMenu(pickingCover, onDismissRequest = { pickingCover = false }) {
+                        coverSizes.forEach { s ->
+                            GlassItem(
+                                text = { Text(stringResource(R.string.data_settings_cover_size_value, s), color = if (s == settings.coverSize) Mono.Text else Mono.Muted) },
+                                onClick = {
+                                    pickingCover = false
+                                    core.setCoverSize(s)
+                                    settings = core.dataSettings()
+                                },
+                            )
+                        }
                     }
                 }
             }
-        }
-        DataRow(
-            stringResource(R.string.data_settings_export_all_title),
-            if (done.isEmpty()) stringResource(R.string.data_settings_export_all_empty) else pluralStringResource(R.plurals.data_settings_export_all_detail, done.size, done.size),
-        ) {
-            if (done.isNotEmpty()) SmallButton(stringResource(R.string.data_settings_export)) { mono.container.exporter.request(done, true) }
-        }
-        DataDivider()
-        DataGroup(stringResource(R.string.settings_group_storage))
-        DataRow(stringResource(R.string.data_settings_cache_title), stringResource(R.string.data_settings_cache_detail, if (cacheBytes < 0) stringResource(R.string.settings_audio_cache_calculating) else formatBytes(cacheBytes))) {
-            SmallButton(stringResource(R.string.data_settings_clear_cache)) {
-                scope.launch {
-                    clearCaches(context, mono.container)
-                    cacheBytes = cacheSize(context, mono.container)
-                    mono.toast(mono.str(R.string.settings_toast_cache_cleared))
+            DataRow(stringResource(R.string.data_settings_folder_template), settings.folderTemplate, onClick = { naming = Naming.Folder })
+            DataRow(stringResource(R.string.data_settings_filename_template), settings.filenameTemplate, onClick = { naming = Naming.File })
+            Text(
+                stringResource(R.string.data_settings_template_note, remember(settings) { core.exportExample() }),
+                style = MaterialTheme.typography.bodySmall,
+                color = Mono.Faint,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
+            )
+            DataRow(
+                stringResource(R.string.data_settings_export_all_title),
+                if (done.isEmpty()) stringResource(R.string.data_settings_export_all_empty) else pluralStringResource(R.plurals.data_settings_export_all_detail, done.size, done.size),
+            ) {
+                if (done.isNotEmpty()) SmallButton(stringResource(R.string.data_settings_export)) { mono.container.exporter.request(done, true) }
+            }
+            DataDivider()
+            DataGroup(stringResource(R.string.settings_group_storage))
+            DataRow(stringResource(R.string.data_settings_cache_title), stringResource(R.string.data_settings_cache_detail, if (cacheBytes < 0) stringResource(R.string.settings_audio_cache_calculating) else formatBytes(cacheBytes))) {
+                SmallButton(stringResource(R.string.data_settings_clear_cache)) {
+                    scope.launch {
+                        clearCaches(context, mono.container)
+                        cacheBytes = cacheSize(context, mono.container)
+                        mono.toast(mono.str(R.string.settings_toast_cache_cleared))
+                    }
                 }
             }
+            DataRow(
+                stringResource(R.string.data_settings_reset_title),
+                stringResource(R.string.data_settings_reset_detail),
+                danger = true,
+                onClick = { resetting = true },
+            )
+            Spacer(Modifier.height(24.dp))
         }
-        DataRow(
-            stringResource(R.string.data_settings_reset_title),
-            stringResource(R.string.data_settings_reset_detail),
-            danger = true,
-            onClick = { resetting = true },
+    }
+
+    naming?.let { kind ->
+        val folder = kind == Naming.Folder
+        TemplateDialog(
+            stringResource(if (folder) R.string.data_settings_folder_template else R.string.data_settings_filename_template),
+            stringResource(if (folder) R.string.data_settings_folder_template_tokens else R.string.data_settings_filename_template_tokens),
+            if (folder) settings.folderTemplate else settings.filenameTemplate,
+            onSave = {
+                naming = null
+                if (folder) core.setFolderTemplate(it) else core.setFilenameTemplate(it)
+                settings = core.dataSettings()
+            },
+            onDismiss = { naming = null },
         )
-        Spacer(Modifier.height(24.dp))
     }
 
     if (resetting) ConfirmDialog(
@@ -239,6 +320,7 @@ fun DataSettingsScreen(contentPadding: PaddingValues) {
                 mono.container.offline.setMode(false)
                 clearCaches(context, mono.container)
                 settings = core.dataSettings()
+                mover.formatChanged()
                 cacheBytes = cacheSize(context, mono.container)
                 busy = false
                 mono.toast(mono.str(R.string.data_settings_toast_reset))
@@ -290,6 +372,8 @@ fun DownloadLocationRow() {
     val selected = stringResource(R.string.data_settings_selected_folder)
     val name = remember(folder, selected) { folder?.let { mover.label(it) ?: selected } }
     val inFolder = state.items.count { it.uri != null }
+    val failed by mover.failed.collectAsStateWithLifecycle()
+    val example = remember { mono.container.core.exportExample() }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree ->
         if (tree != null) {
             mover.choose(tree)
@@ -299,7 +383,7 @@ fun DownloadLocationRow() {
     val choose = { runCatching { pick.launch(null) }; Unit }
     DataRow(
         stringResource(R.string.data_settings_location_title),
-        if (name == null) stringResource(R.string.data_settings_location_in_app) else stringResource(R.string.data_settings_location_folder, name),
+        if (name == null) stringResource(R.string.data_settings_location_in_app) else "$name/$example",
         onClick = choose,
     ) {
         if (folder != null) SmallButton(stringResource(R.string.data_settings_location_reset)) {
@@ -308,6 +392,12 @@ fun DownloadLocationRow() {
         }
         SmallButton(stringResource(if (folder == null) R.string.data_settings_location_choose else R.string.data_settings_location_change), onClick = choose)
     }
+    if (folder != null && failed > 0) Text(
+        pluralStringResource(R.plurals.data_settings_location_failed, failed, failed),
+        style = MaterialTheme.typography.bodySmall,
+        color = Mono.Muted,
+        modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
+    )
     if (folder != null || inFolder > 0) Text(
         if (folder != null) stringResource(R.string.data_settings_location_note)
         else pluralStringResource(R.plurals.data_settings_location_left_behind, inFolder, inFolder),

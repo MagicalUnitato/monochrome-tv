@@ -9,6 +9,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
 
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <uses-feature android:name="android.software.leanback" android:required="false" />
@@ -56,6 +57,8 @@
                 <data android:pathPrefix="/userplaylist/" />
                 <data android:pathPrefix="/mix/" />
                 <data android:pathPrefix="/user/" />
+                <data android:pathPrefix="/join/" />
+                <data android:pathPrefix="/party/" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -69,6 +72,8 @@
                 <data android:host="userplaylist" />
                 <data android:host="mix" />
                 <data android:host="user" />
+                <data android:host="join" />
+                <data android:host="party" />
                 <data android:host="scrobble-callback" />
             </intent-filter>
         </activity>
@@ -87,6 +92,17 @@
             android:name=".playback.DownloadService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
+        <service
+            android:name=".playback.CastService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+        <receiver
+            android:name=".playback.ResumeReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+        </receiver>
         <receiver
             android:name=".data.UpdateReceiver"
             android:exported="false" />

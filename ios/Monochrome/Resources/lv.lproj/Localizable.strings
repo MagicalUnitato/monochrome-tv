@@ -1590,9 +1590,6 @@
 /* Description of the Public toggle. Used in PlaylistImport. */
 "Anyone with the link can view it." = "Ikviens ar saiti var to skatīt.";
 
-/* Section heading. Used in PlaylistImport. */
-"Import tracks from a file" = "Importēt dziesmas no faila";
-
 /* Toggle title. Used in PlaylistImport. */
 "Strict album matching" = "Stingra albumu atbilstība";
 
@@ -2538,3 +2535,267 @@
 /* Crossfeed strength option. Short. */
 "crossfeed.high" = "Augsta";
 
+/* Title of the unreleased music screen and its entry points (noun). Short. Used in UnreleasedScreens. */
+"Unreleased Music" = "Neizdotā mūzika";
+
+/* Credit shown on the unreleased music screen. ArtistGrid is a brand name. Used in UnreleasedScreens. */
+"Unreleased songs and info provided by ArtistGrid. Consider donating to them." = "Neizdotās dziesmas un informāciju nodrošina ArtistGrid. Apsver iespēju viņus atbalstīt ar ziedojumu.";
+
+/* Placeholder in the artist search field on the unreleased music screen. Used in UnreleasedScreens. */
+"Search artists" = "Meklēt izpildītājus";
+
+/* Placeholder in the song search field on an unreleased artist screen. Used in UnreleasedScreens. */
+"Search all unreleased songs" = "Meklēt visās neizdotajās dziesmās";
+
+/* Shown when unreleased music could not be loaded. Used in UnreleasedScreens. */
+"Could not load unreleased music" = "Neizdevās ielādēt neizdoto mūziku";
+
+/* Shown when an unreleased artist search returned nothing. Used in UnreleasedScreens. */
+"No artists found matching your search." = "Meklēšanai neatbilst neviens izpildītājs.";
+
+/* Shown when an unreleased song search returned nothing. Used in UnreleasedScreens. */
+"No songs found." = "Dziesmas netika atrastas.";
+
+/* Shown when an unreleased project has no songs. Used in UnreleasedScreens. */
+"No tracks in this project." = "Šajā projektā nav dziesmu.";
+
+/* Section title: unreleased projects of an artist. Used in UnreleasedScreens. */
+"Projects" = "Projekti";
+
+/* Section title: other unreleased projects of the artist. The placeholder is the artist name. Used in UnreleasedScreens. */
+"More unreleased from %@" = "Vēl neizdotā mūzika: %@";
+
+/* Label above the link and file format chips. */
+"Import from a link or file" = "Importēt no saites vai faila";
+
+/* Chip next to CSV, XML etc.: import from a pasted link (noun). Short. */
+"Link" = "Saite";
+
+/* Label of the text field for the playlist link. */
+"Paste a playlist link" = "Ielīmē atskaņošanas saraksta saiti";
+
+/* Hint below the playlist link field. */
+"Works with public playlists on Spotify, Apple Music, YouTube Music, Deezer and Tidal. Tidal only shows us the first 50 songs." = "Darbojas ar publiskiem sarakstiem no Spotify, Apple Music, YouTube Music, Deezer un Tidal. Tidal mums rāda tikai pirmās 50 dziesmas.";
+
+/* Second hint below the playlist link field. */
+"New songs are added whenever you open the playlist. Nothing is ever removed." = "Jaunas dziesmas tiek pievienotas katru reizi, kad atver sarakstu. Nekas netiek noņemts.";
+
+/* Shown while the linked playlist is being loaded. */
+"Reading the playlist..." = "Nolasa sarakstu…";
+
+/* Toast after importing part of a playlist. First placeholder: number of songs, second: service name. */
+"Only the first %@ songs could be read from %@." = "No %2$@ izdevās nolasīt tikai pirmās %1$@ dziesmas.";
+
+/* Button on a playlist made from a link. */
+"Check for new songs" = "Meklēt jaunas dziesmas";
+
+/* Playlist subtitle: the service the playlist was imported from. The placeholder is the service name. */
+"From %@" = "No %@";
+
+/* Toast after new songs were added. The placeholder is the number of songs. */
+"New songs added: %@" = "Pievienotas jaunas dziesmas: %@";
+
+/* Toast when the linked playlist has nothing new. */
+"No new songs" = "Jaunu dziesmu nav";
+
+/* Toast when checking the linked playlist failed. */
+"Could not check for new songs" = "Neizdevās meklēt jaunas dziesmas";
+
+/* Menu item: stop adding songs from the linked playlist. */
+"Stop adding new songs" = "Vairs nepievienot jaunas dziesmas";
+
+/* Toast after choosing to stop adding new songs. */
+"New songs won't be added anymore" = "Jaunas dziesmas vairs netiks pievienotas";
+
+/* Error when the pasted text is not a supported playlist link. */
+"That isn't a playlist link we can read." = "Šī nav saraksta saite, ko varam nolasīt.";
+
+/* Error when the linked playlist is missing or private. */
+"That playlist wasn't found. Make sure it's public." = "Saraksts nav atrasts. Pārliecinies, ka tas ir publisks.";
+
+/* Error when too many links were read in a short time. */
+"Too many links in a short time. Try again in a few minutes." = "Pārāk daudz saišu īsā laikā. Mēģini vēlreiz pēc dažām minūtēm.";
+
+/* Error when the linked playlist could not be loaded. */
+"Couldn't read that playlist right now. Try again later." = "Šobrīd sarakstu nevar nolasīt. Mēģini vēlāk.";
+
+/* Error when the linked playlist has no songs. */
+"That playlist has no songs in it." = "Šajā sarakstā nav dziesmu.";
+
+/* The typeface the app uses. Title in AppearanceScreen. */
+"Font" = "Fonts";
+
+/* Subtitle under Font in AppearanceScreen. */
+"Use your own TTF or OTF files for the whole app" = "Izmanto savus TTF vai OTF failus visā lietotnē";
+
+/* Button that opens the file picker. Short. AppearanceScreen. */
+"Add Font" = "Pievienot fontu";
+
+/* Error when the chosen font file cannot be used. AppearanceScreen. */
+"Couldn't add that font. Choose a TTF or OTF file." = "Neizdevās pievienot šo fontu. Izvēlies TTF vai OTF failu.";
+
+/* Title of the listening party page. PartyScreen. */
+"Listening Parties" = "Klausīšanās ballītes";
+
+/* Short name of the listening parties page. Library button. PartyScreen. */
+"Parties" = "Ballītes";
+
+/* Intro on the listening party page. PartyScreen. */
+"Listen to music together with your friends in real time. Host controls the music, everyone enjoys it." = "Klausies mūziku kopā ar draugiem reāllaikā. Rīkotājs izvēlas mūziku, visi bauda.";
+
+/* Title when the party server is down. PartyScreen. */
+"Temporarily unavailable" = "Īslaicīgi nav pieejams";
+
+/* Body when the party server is down. PartyScreen. */
+"Listening parties could not connect to the realtime server. Try again in a moment." = "Klausīšanās ballītēm neizdevās izveidot savienojumu ar reāllaika serveri. Pēc brīža mēģini vēlreiz.";
+
+/* Hint for signed-out people who start a party. PartyScreen. */
+"Hosting as a guest works. Sign in to use your profile name and avatar in chat." = "Rīkot var arī kā viesis. Pieraksties, lai tērzēšanā izmantotu sava profila vārdu un avatāru.";
+
+/* Button that opens sign in. PartyScreen. */
+"Sign In" = "Pierakstīties";
+
+/* Shown when the user can go back to a party. PartyScreen. */
+"You are already in a listening party." = "Tu jau esi klausīšanās ballītē.";
+
+/* Button that goes back to the current party. PartyScreen. */
+"Return to Party" = "Atgriezties ballītē";
+
+/* Text field label. PartyScreen. */
+"Party name" = "Ballītes nosaukums";
+
+/* Button that starts a party. PartyScreen. */
+"Create Listening Party" = "Izveidot klausīšanās ballīti";
+
+/* Error toast. PartyScreen. */
+"Could not create party" = "Neizdevās izveidot ballīti";
+
+/* Sheet title and button: join a party. PartyScreen. */
+"Join Party" = "Pievienoties ballītei";
+
+/* Sheet text before joining a party. PartyScreen. */
+"You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?" = "Tu gatavojies pievienoties klausīšanās ballītei. Visi ballītes dalībnieki redzēs tavu profilu. Sāksim klausīties kopā?";
+
+/* Button: join with a nickname. PartyScreen. */
+"Join as Guest" = "Pievienoties kā viesis";
+
+/* Sheet text above the nickname field. PartyScreen. */
+"Enter a nickname to join the party!" = "Ievadi segvārdu, lai pievienotos ballītei!";
+
+/* Text field label. PartyScreen. */
+"Your nickname" = "Tavs segvārds";
+
+/* Error when joining fails. PartyScreen. */
+"Failed to join the party. It may have ended." = "Neizdevās pievienoties ballītei. Iespējams, tā ir beigusies.";
+
+/* Title when the party is over. PartyScreen. */
+"Party ended" = "Ballīte beigusies";
+
+/* Body when the host ended the party. PartyScreen. */
+"The host has ended the listening party." = "Rīkotājs ir beidzis klausīšanās ballīti.";
+
+/* Heading above the people in the party. PartyScreen. */
+"Listeners" = "Klausītāji";
+
+/* Tag next to the party's host. PartyScreen. */
+"Host" = "Rīkotājs";
+
+/* Tag next to the user in the list. PartyScreen. */
+"You" = "Tu";
+
+/* Shown when the party has no song yet. PartyScreen. */
+"Nothing playing" = "Nekas neskan";
+
+/* Hint for the host when nothing plays. PartyScreen. */
+"Play something to start the party" = "Atskaņo kaut ko, lai sāktu ballīti";
+
+/* Hint for guests when nothing plays. PartyScreen. */
+"Waiting for the host to play something" = "Gaida, kad rīkotājs kaut ko atskaņos";
+
+/* Label above the party's song. PartyScreen. */
+"Now playing" = "Tagad skan";
+
+/* Label above the party's song while paused. PartyScreen. */
+"Paused" = "Pauzēts";
+
+/* Button: leave the party. PartyScreen. */
+"Leave" = "Pamest";
+
+/* Dialog title when the host leaves. PartyScreen. */
+"End Party?" = "Beigt ballīti?";
+
+/* Dialog body when the host leaves. PartyScreen. */
+"Leaving will end the party for everyone. Are you sure?" = "Ja aiziesi, ballīte beigsies visiem. Vai tiešām?";
+
+/* Dialog button: end the party for everyone. PartyScreen. */
+"End Party" = "Beigt ballīti";
+
+/* Heading above songs people asked for. PartyScreen. */
+"Requests" = "Pieprasījumi";
+
+/* Button: add the requested song to the queue. Short. PartyScreen. */
+"Queue" = "Ierindot";
+
+/* Toast; the song's title. PartyScreen. */
+"Added \"%@\" to queue" = "Pievienota rindai: „%@”";
+
+/* Heading of the party chat. PartyScreen. */
+"Chat" = "Tērzēšana";
+
+/* Shown when nobody has written yet. PartyScreen. */
+"No messages yet. Say hi!" = "Vēl nav ziņu. Pasveicini!";
+
+/* Placeholder of the chat field. Short. PartyScreen. */
+"Message" = "Ziņa";
+
+/* Button: send the chat message. PartyScreen. */
+"Send" = "Sūtīt";
+
+/* One person is typing. PartyScreen. */
+"%@ is typing…" = "%@ raksta…";
+
+/* Two people are typing. PartyScreen. */
+"%@ and %@ are typing…" = "%1$@ un %2$@ raksta…";
+
+/* Song menu item: ask the party's host to play this song. PartyScreen. */
+"Request in party" = "Pieprasīt ballītē";
+
+/* Default party name; the user's name. PartyScreen. */
+"%@'s Party" = "Ballīte: %@";
+
+/* Default party name without a user name. PartyScreen. */
+"Listening Party" = "Klausīšanās ballīte";
+
+/* Section title: join with a party code. PartyScreen. */
+"Join with a code" = "Pievienoties ar kodu";
+
+/* Text field label. PartyScreen. */
+"Party code or link" = "Ballītes kods vai saite";
+
+/* Error under the code field. PartyScreen. */
+"That isn't a party code or link" = "Tas nav ballītes kods vai saite";
+
+/* The party's code, to tell someone else. PartyScreen. */
+"Party code: %@" = "Ballītes kods: %@";
+
+/* Shown when nobody asked for a song; the song menu item's name. PartyScreen. */
+"No requests yet. Open a song's menu and choose “%@”." = "Vēl nav pieprasījumu. Atver dziesmas izvēlni un izvēlies „%@”.";
+
+/* Shown while the party connection is being restored. PartyScreen. */
+"Reconnecting…" = "Atjauno savienojumu…";
+
+/* Toast when a guest tries to change the music. PartyScreen. */
+"The host controls the music. You can request songs instead." = "Mūziku vada rīkotājs. Tu vari pieprasīt dziesmas.";
+
+/* Toast when a guest presses play while the host is paused. PartyScreen. */
+"The host paused the music" = "Rīkotājs apturēja mūziku";
+
+/* Shown to a guest who paused the party's music. PartyScreen. */
+"You paused. Press play to catch up with the party." = "Tu apturēji atskaņošanu. Nospied atskaņot, lai atkal pievienotos ballītei.";
+
+/* Toast after asking for a song. PartyScreen. */
+"Sent to the party" = "Nosūtīts ballītei";
+
+/* Under the party name; the host's name. PartyScreen. */
+"Hosted by %@" = "Rīko %@";
+"Show image" = "Rādīt attēlu";

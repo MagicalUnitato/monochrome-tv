@@ -1,6 +1,8 @@
+use crate::export::{FILENAME_TEMPLATE, FOLDER_TEMPLATE};
 use crate::error::{CoreError, Result};
 use crate::messages::CoreMessage;
-use crate::json::{double_of, obj_of, str_of, Obj};
+use crate::downloads::DownloadItem;
+use crate::json::{bool_of, double_of, obj_of, str_of, Obj};
 use crate::library::{saved_subtitle, ItemRef, LibraryState, SavedAlbum, SavedArtist, SavedTrack};
 use crate::models::*;
 use crate::playlists::{UserFolder, UserPlaylist};
@@ -23,6 +25,8 @@ pub enum DownloadFormat {
     Alac,
     Aac,
     Opus,
+    Opus192,
+    Opus160,
 }
 
 impl DownloadFormat {
@@ -32,6 +36,8 @@ impl DownloadFormat {
             DownloadFormat::Alac => "alac",
             DownloadFormat::Aac => "aac",
             DownloadFormat::Opus => "opus",
+            DownloadFormat::Opus192 => "opus192",
+            DownloadFormat::Opus160 => "opus160",
         }
     }
 
@@ -41,6 +47,8 @@ impl DownloadFormat {
             "alac" => Some(DownloadFormat::Alac),
             "aac" => Some(DownloadFormat::Aac),
             "opus" => Some(DownloadFormat::Opus),
+            "opus192" => Some(DownloadFormat::Opus192),
+            "opus160" => Some(DownloadFormat::Opus160),
             _ => None,
         }
     }
@@ -50,6 +58,8 @@ impl DownloadFormat {
 pub struct DataSettings {
     pub format: DownloadFormat,
     pub cover_size: i32,
+    pub folder_template: String,
+    pub filename_template: String,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, uniffi::Record)]
@@ -70,11 +80,24 @@ pub(crate) struct DataPrefs {
     pub format: DownloadFormat,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cover_size: Option<i32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub convert_since: Option<i64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub folder_template: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub filename_template: Option<String>,
     #[serde(default, skip_serializing_if = "Obj::is_empty")]
     pub web: Obj,
 }
 
 impl DataPrefs {
+    fn set_format(&mut self, format: DownloadFormat) {
+        if self.format == DownloadFormat::Original && format != self.format {
+            self.convert_since = self.convert_since.map(|_| now_ms());
+        }
+        self.format = format;
+    }
+
     pub(crate) fn load(dir: &Path) -> Self {
         read_json(&dir.join("data.json"))
     }
@@ -85,10 +108,23 @@ impl DataPrefs {
         }
     }
 
+    pub(crate) fn folder_template(&self) -> &str {
+        self.folder_template.as_deref().unwrap_or(FOLDER_TEMPLATE)
+    }
+
+    pub(crate) fn filename_template(&self) -> &str {
+        self.filename_template.as_deref().unwrap_or(FILENAME_TEMPLATE)
+    }
+
     pub(crate) fn cover(&self) -> i32 {
         let want = self.cover_size.unwrap_or(1280);
         COVER_SIZES.iter().copied().find(|s| *s >= want).unwrap_or(1280)
     }
+}
+
+fn custom_template(v: &str, default: &str) -> Option<String> {
+    let v: String = v.trim().chars().filter(|c| !c.is_control()).take(200).collect();
+    (!v.is_empty() && v != default).then_some(v)
 }
 
 static TIDAL_IMAGE: LazyLock<Regex> =
@@ -222,7 +258,10 @@ pub(crate) fn parse_library(json: &str) -> Result<ParsedLibrary> {
     let playlists = get("user_playlists")
         .iter()
         .filter_map(|o| {
-            let id = str_of(o, "id")?;
+            let mut id = str_of(o, "id")?;
+            if bool_of(o, "shared") || obj_of(o, "shared").is_some() {
+                id = format!("copy-{id}");
+            }
             let mut p = parse_playlist(o, &id);
             if p.created_at == 0 {
                 p.created_at = now;
@@ -235,6 +274,14 @@ pub(crate) fn parse_library(json: &str) -> Result<ParsedLibrary> {
         .collect();
     let folders = get("user_folders").iter().filter_map(|o| str_of(o, "id").map(|id| parse_folder(o, &id))).collect();
     Ok(ParsedLibrary { liked, albums, artists, saved, history, playlists, folders })
+}
+
+fn backup_playlist(p: &UserPlaylist) -> Value {
+    let mut o = build_playlist(p, None, |t| min_track(&t.track, t.at));
+    if p.shared.is_some() {
+        o.insert("shared".into(), Value::Bool(true));
+    }
+    Value::Object(o)
 }
 
 pub(crate) fn library_json(lib: &LibraryState, playlists: &[UserPlaylist], folders: &[UserFolder]) -> Value {
@@ -254,7 +301,7 @@ pub(crate) fn library_json(lib: &LibraryState, playlists: &[UserPlaylist], folde
         "favorites_playlists": lib.saved.iter().filter(|r| r.kind != "mix").map(|r| Value::Object(min_saved(r))).collect::<Vec<_>>(),
         "favorites_mixes": lib.saved.iter().filter(|r| r.kind == "mix").map(|r| Value::Object(min_saved(r))).collect::<Vec<_>>(),
         "history_tracks": history,
-        "user_playlists": playlists.iter().map(|p| Value::Object(build_playlist(p, None, |t| min_track(&t.track, t.at)))).collect::<Vec<_>>(),
+        "user_playlists": playlists.iter().map(backup_playlist).collect::<Vec<_>>(),
         "user_folders": folders.iter().map(|f| Value::Object(build_folder(f, None))).collect::<Vec<_>>(),
     })
 }
@@ -282,6 +329,8 @@ const K_DL_QUALITY: &str = "monochrome-download-quality";
 const K_DL_LIKED: &str = "monochrome-download-liked";
 const K_FORMAT: &str = "monochrome-download-format";
 const K_COVER: &str = "monochrome-cover-art-size";
+const K_FOLDER_TEMPLATE: &str = "monochrome-folder-template";
+const K_FILENAME_TEMPLATE: &str = "monochrome-filename-template";
 const K_API: &str = "monochrome-api-root";
 
 fn as_bool(v: &Value) -> Option<bool> {
@@ -296,13 +345,50 @@ fn as_bool(v: &Value) -> Option<bool> {
 impl MonoCore {
     pub fn data_settings(&self) -> DataSettings {
         let p = DataPrefs::load(&self.ctx.data_dir);
-        DataSettings { format: p.format, cover_size: p.cover() }
+        DataSettings {
+            format: p.format,
+            cover_size: p.cover(),
+            folder_template: p.folder_template().into(),
+            filename_template: p.filename_template().into(),
+        }
+    }
+
+    pub fn set_folder_template(&self, template: String) {
+        let mut p = DataPrefs::load(&self.ctx.data_dir);
+        p.folder_template = custom_template(&template, FOLDER_TEMPLATE);
+        p.save(&self.ctx.data_dir);
+    }
+
+    pub fn set_filename_template(&self, template: String) {
+        let mut p = DataPrefs::load(&self.ctx.data_dir);
+        p.filename_template = custom_template(&template, FILENAME_TEMPLATE);
+        p.save(&self.ctx.data_dir);
     }
 
     pub fn set_download_format(&self, format: DownloadFormat) {
         let mut p = DataPrefs::load(&self.ctx.data_dir);
-        p.format = format;
+        p.set_format(format);
         p.save(&self.ctx.data_dir);
+    }
+
+    pub fn convert_downloads(&self) -> bool {
+        DataPrefs::load(&self.ctx.data_dir).convert_since.is_some()
+    }
+
+    pub fn set_convert_downloads(&self, on: bool) {
+        let mut p = DataPrefs::load(&self.ctx.data_dir);
+        if p.convert_since.is_some() != on {
+            p.convert_since = on.then(now_ms);
+            p.save(&self.ctx.data_dir);
+        }
+    }
+
+    pub fn downloads_to_convert(&self) -> Vec<DownloadItem> {
+        let p = DataPrefs::load(&self.ctx.data_dir);
+        match p.convert_since {
+            Some(since) if p.format != DownloadFormat::Original => self.downloads.convertible(since),
+            _ => vec![],
+        }
     }
 
     pub fn set_cover_size(&self, size: i32) {
@@ -348,7 +434,7 @@ impl MonoCore {
                 let mut map: IndexMap<String, UserPlaylist> = s.playlists.iter().map(|p| (p.id.clone(), p.clone())).collect();
                 for p in playlists {
                     match map.get(&p.id) {
-                        Some(cur) if cur.updated_at > p.updated_at => {}
+                        Some(cur) if cur.shared.is_some() || cur.updated_at > p.updated_at => {}
                         _ => {
                             map.insert(p.id.clone(), p);
                         }
@@ -358,7 +444,7 @@ impl MonoCore {
                 let mut fmap: IndexMap<String, UserFolder> = s.folders.iter().map(|f| (f.id.clone(), f.clone())).collect();
                 for f in folders {
                     match fmap.get(&f.id) {
-                        Some(cur) if cur.updated_at > f.updated_at => {}
+                        Some(cur) if cur.updated_at > f.updated_at || (cur.kind.is_some() && f.kind.is_none()) => {}
                         _ => {
                             fmap.insert(f.id.clone(), f);
                         }
@@ -386,6 +472,8 @@ impl MonoCore {
         m.insert(K_DL_LIKED.into(), json!(dl.liked));
         m.insert(K_FORMAT.into(), json!(prefs.format.key()));
         m.insert(K_COVER.into(), json!(prefs.cover().to_string()));
+        m.insert(K_FOLDER_TEMPLATE.into(), json!(prefs.folder_template()));
+        m.insert(K_FILENAME_TEMPLATE.into(), json!(prefs.filename_template()));
         if !self.ctx.is_default_root() {
             m.insert(K_API.into(), json!(self.ctx.root()));
         }
@@ -418,7 +506,7 @@ impl MonoCore {
                 }
                 K_FORMAT => {
                     if let Some(f) = v.as_str().and_then(DownloadFormat::from_key) {
-                        prefs.format = f;
+                        prefs.set_format(f);
                     }
                 }
                 K_COVER => {
@@ -431,6 +519,8 @@ impl MonoCore {
                         prefs.cover_size = Some(n as i32);
                     }
                 }
+                K_FOLDER_TEMPLATE => prefs.folder_template = v.as_str().and_then(|s| custom_template(s, FOLDER_TEMPLATE)),
+                K_FILENAME_TEMPLATE => prefs.filename_template = v.as_str().and_then(|s| custom_template(s, FILENAME_TEMPLATE)),
                 K_API => self.set_api_root(v.as_str().and_then(crate::http::normalize_root)),
                 _ => {
                     prefs.web.insert(k.clone(), v.clone());
@@ -452,10 +542,13 @@ impl MonoCore {
             self.sync.forget().await;
             self.library.edit(|s| if *s == LibraryState::default() { None } else { Some(LibraryState::default()) });
             self.playlists.clear();
+            self.smart.clear();
             self.downloads.remove_all();
             self.downloads.set_quality(None);
             self.downloads.clone().set_download_liked(false);
             self.streams.clear();
+            self.streams.clear_choices();
+            self.custom_covers.clear();
             self.set_api_root(None);
             let _ = std::fs::remove_file(self.ctx.data_dir.join("data.json"));
             let _ = std::fs::remove_file(self.ctx.data_dir.join("stream_probes.json"));
@@ -482,6 +575,7 @@ mod tests {
             disc_number: None,
             playable: true,
             isrc: None,
+            release_date: None,
         }
     }
 
@@ -493,7 +587,7 @@ mod tests {
             saved: vec![ItemRef { kind: "mix".into(), id: "m".into(), title: "Mix".into(), subtitle: "Sub".into(), artwork: None, at: 3, count: 0, owner: None }],
             ..Default::default()
         };
-        let pl = UserPlaylist { id: "p".into(), name: "P".into(), tracks: vec![SavedTrack { track: track("3"), at: 1 }], cover: None, description: String::new(), created_at: 1, updated_at: 2, is_public: false };
+        let pl = UserPlaylist { id: "p".into(), name: "P".into(), tracks: vec![SavedTrack { track: track("3"), at: 1 }], cover: None, description: String::new(), created_at: 1, updated_at: 2, is_public: false, smart: None, shared: None, link: None };
         let v = library_json(&lib, &[pl], &[]);
         assert_eq!(v["history_tracks"][0]["timestamp"], json!(7));
         assert_eq!(v["favorites_tracks"][0]["duration"], json!(200));
@@ -535,6 +629,19 @@ mod tests {
         t.title = "New".into();
         let out = merge(&a, vec![SavedTrack { track: t, at: 9 }], |t| t.track.id.clone(), |t| t.at);
         assert_eq!(out.iter().map(|t| t.track.title.as_str()).collect::<Vec<_>>(), ["New", "T2"]);
+    }
+
+    #[test]
+    fn picking_a_format_again_skips_what_finished_before() {
+        let mut p = DataPrefs { convert_since: Some(5), format: DownloadFormat::Aac, ..Default::default() };
+        p.set_format(DownloadFormat::Opus);
+        assert_eq!(p.convert_since, Some(5));
+        p.set_format(DownloadFormat::Original);
+        p.set_format(DownloadFormat::Aac);
+        assert!(p.convert_since.unwrap() > 5);
+        let mut off = DataPrefs::default();
+        off.set_format(DownloadFormat::Aac);
+        assert_eq!(off.convert_since, None);
     }
 
     #[test]

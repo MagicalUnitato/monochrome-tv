@@ -389,6 +389,10 @@
     <string name="settings_group_display">Display</string>
     <!-- Settings section header (shown uppercased). -->
     <string name="settings_group_streaming_quality">Streaming quality</string>
+    <!-- Settings section header (shown uppercased): streaming quality used on mobile data. -->
+    <string name="settings_group_mobile_quality">Mobile data quality</string>
+    <!-- Mobile data quality option: use the same quality as on Wi-Fi. -->
+    <string name="settings_mobile_quality_same">Same as Wi-Fi</string>
     <!-- Settings section header (shown uppercased). Short. -->
     <string name="settings_group_playback">Playback</string>
     <!-- Settings section header (shown uppercased). Short. -->
@@ -557,6 +561,31 @@
     <string name="playback_settings_crossfade_duration_title">Crossfade Duration</string>
     <!-- Playback settings option subtitle. -->
     <string name="playback_settings_crossfade_duration_detail">How long tracks overlap</string>
+    <!-- Playback settings toggle title: mixes the end of one track into the next like a DJ. Feature name, keep as is. -->
+    <string name="playback_settings_automix_title">AutoMix</string>
+    <!-- Playback settings toggle subtitle. -->
+    <string name="playback_settings_automix_detail">Blend tracks with beat-matched DJ transitions. Falls back to crossfade when a mix isn\'t possible</string>
+    <!-- Playback settings option title. -->
+    <string name="playback_settings_automix_style_title">AutoMix Style</string>
+    <!-- Playback settings option subtitle. -->
+    <string name="playback_settings_automix_style_detail">How long and how adventurous transitions are</string>
+    <!-- AutoMix style option. -->
+    <string name="playback_settings_automix_style_auto">Balanced</string>
+    <!-- AutoMix style option. -->
+    <string name="playback_settings_automix_style_smooth">Long blends</string>
+    <!-- AutoMix style option. -->
+    <string name="playback_settings_automix_style_quick">Quick mixes</string>
+    <!-- Playback settings toggle title. -->
+    <string name="playback_settings_automix_tempo_title">AutoMix Tempo Matching</string>
+    <!-- Playback settings toggle subtitle. The percent signs are literal. -->
+    <string name="playback_settings_automix_tempo_detail" formatted="false">Nudge tempo by up to 8% to beatmatch; when off, changes are limited to 2%</string>
+    <string name="playback_settings_preload_mobile_title">Load next song early on mobile data</string>
+    <string name="playback_settings_preload_title">Load next song early</string>
+    <string name="playback_settings_preload_detail">Loads the whole next song ahead of time, so a weak signal is less likely to cause gaps. Uses more data if you skip.</string>
+    <string name="playback_settings_preload_start">Right away</string>
+    <string name="playback_settings_preload_half">Halfway</string>
+    <string name="playback_settings_preload_off">Off</string>
+    <string name="playback_settings_preload_mobile_detail">When this is off, songs only load early on Wi-Fi.</string>
     <!-- Crossfade duration option. %1$d is a number of seconds. -->
     <plurals name="playback_settings_seconds">
         <item quantity="one">%1$d second</item>
@@ -586,6 +615,10 @@
     <string name="playback_settings_sync_title">Sync Across Devices</string>
     <!-- Playback settings toggle subtitle. -->
     <string name="playback_settings_sync_detail">See and control playback on your other signed-in devices</string>
+    <!-- Playback settings toggle title: other signed-in devices appear in the media notification. -->
+    <string name="playback_settings_others_title">Show Other Devices in Notifications</string>
+    <!-- Playback settings toggle subtitle. -->
+    <string name="playback_settings_others_detail">Control what\'s playing on your other devices from this phone\'s notifications</string>
     <!-- Text field label: the name this device shows to the user's other devices. -->
     <string name="playback_settings_device_name">Device Name</string>
 
@@ -598,11 +631,27 @@
     <!-- Appearance settings section header (shown uppercased): settings for the full-screen player. Short. -->
     <string name="appearance_group_player">Player</string>
     <!-- Appearance toggle title: tint the UI with colors from album artwork. -->
+    <!-- Settings section heading (shown uppercase). Short. -->
+    <string name="appearance_group_effects">Effects</string>
+    <!-- Switch in Appearance. Short. Liquid Glass is a design style name. -->
+    <string name="appearance_glass_title">Liquid Glass</string>
+    <!-- Subtitle of the Liquid Glass switch. -->
+    <string name="appearance_glass_detail">See-through bars, buttons and menus. Turn off for solid ones.</string>
+    <!-- Subtitle of the Liquid Glass switch when the chosen theme has turned the effect off. -->
+    <string name="appearance_glass_detail_theme">The theme you\'re using turns this off</string>
     <string name="appearance_dynamic_colors_title">Dynamic colors</string>
     <!-- Appearance toggle subtitle. -->
     <string name="appearance_dynamic_colors_detail">Tint screens with colors from the album art</string>
     <!-- Appearance setting title: text size. -->
     <string name="appearance_font_size">Font size</string>
+    <!-- Appearance setting title: the typeface the app uses. -->
+    <string name="appearance_font_title">Font</string>
+    <!-- Appearance setting subtitle. -->
+    <string name="appearance_font_detail">Use your own TTF or OTF files for the whole app</string>
+    <!-- Button that opens the file picker. Short. -->
+    <string name="appearance_font_add">Add Font</string>
+    <!-- Error when the chosen font file cannot be used. -->
+    <string name="appearance_font_failed">Couldn\'t add that font. Choose a TTF or OTF file.</string>
     <!-- Appearance toggle title. -->
     <string name="appearance_square_cover_title">Square album cover</string>
     <!-- Appearance toggle subtitle. -->
@@ -811,6 +860,8 @@
     <string name="theme_effects">Effects</string>
     <!-- Switch: blurred artwork behind album and playlist headers. Short. -->
     <string name="theme_blur">Blurred backgrounds</string>
+    <!-- Switch: see-through glass look for bars, buttons and menus. Short. Liquid Glass is a design style name. -->
+    <string name="theme_glass">Liquid Glass</string>
     <!-- Switch: drop shadows under artwork. Short. -->
     <string name="theme_shadows">Shadows</string>
     <!-- Switch: divider lines between items. Short. -->
@@ -858,6 +909,15 @@
     <string name="data_settings_group_exported_files">Exported files</string>
     <!-- Note under the export format list. -->
     <string name="data_settings_formats_note">Lossless downloads are converted when you export them. Other downloads keep their format.</string>
+    <string name="data_settings_convert_title">Convert new downloads</string>
+    <string name="data_settings_convert_detail">Lossless songs you download from now on are swapped for the format above to save space. The lossless file is not kept. Songs you already have stay as they are.</string>
+    <string name="data_settings_convert_pick">Pick a format other than FLAC above to turn this on.</string>
+    <string name="notification_converting">Converting downloads</string>
+    <string name="data_settings_folder_template">Folder Template</string>
+    <string name="data_settings_filename_template">Filename Template</string>
+    <string name="data_settings_folder_template_tokens">Tokens: {albumTitle}, {albumArtist}, {year}. Use / for subfolders.</string>
+    <string name="data_settings_filename_template_tokens">Tokens: {discNumber}, {trackNumber}, {artist}, {title}, {album}.</string>
+    <string name="data_settings_template_note">Songs are saved as %1$s. Files you already saved keep their names.</string>
     <!-- Row title, also content description of its picker button. -->
     <string name="data_settings_cover_size_title">Cover Art Size</string>
     <!-- Row subtitle. %1$d is the image size in pixels (e.g. 640x640). -->
@@ -916,12 +976,15 @@
     <string name="data_settings_location_title">Download location</string>
     <!-- Row subtitle when downloads are stored privately inside the app. -->
     <string name="data_settings_location_in_app">Inside the app · only Monochrome can see these files</string>
-    <!-- Row subtitle when downloads go to a user folder. %1$s is the folder name. "Artist/Album/Track" describes the folder layout. -->
-    <string name="data_settings_location_folder">%1$s · Artist/Album/Track, visible to other apps</string>
     <!-- Button: store downloads inside the app again. Short. -->
     <string name="data_settings_location_reset">In app</string>
     <!-- Toast after switching downloads back to app storage. -->
     <string name="data_settings_toast_location_in_app">New downloads stay inside the app</string>
+    <!-- Note when songs could not be saved to the chosen folder. %1$d = number of songs. "Change" is the button next to it. -->
+    <plurals name="data_settings_location_failed">
+        <item quantity="one">%1$d song couldn\'t be saved there and stayed in the app. Tap Change and pick the folder again.</item>
+        <item quantity="other">%1$d songs couldn\'t be saved there and stayed in the app. Tap Change and pick the folder again.</item>
+    </plurals>
     <!-- Button: pick a download folder. Short. -->
     <string name="data_settings_location_choose">Choose</string>
     <!-- Button: pick a different download folder. Short. -->
@@ -1341,6 +1404,32 @@
     <string name="devices_empty_hint">Open Monochrome on another device signed in to the same account to play there.</string>
     <!-- Button: moves playback from the other device to this phone. Short. -->
     <string name="devices_play_here">Play here</string>
+    <!-- Status under a TV or speaker while the app is connecting to it. Short. -->
+    <string name="cast_connecting">Connecting…</string>
+    <!-- Device list entry for the phone being held, shown while music plays on a TV or speaker. Short. -->
+    <string name="cast_this_phone">This phone</string>
+    <!-- Row in the device list: asks for permission to look for Chromecast devices. Short. -->
+    <string name="cast_find">Find TVs and speakers</string>
+    <!-- Text under "Find TVs and speakers". -->
+    <string name="cast_find_hint">Play on a Chromecast on your Wi-Fi. Android will ask for permission first.</string>
+    <!-- Text under "Find TVs and speakers" after the permission was denied. -->
+    <string name="cast_find_denied">Allow nearby devices for Monochrome in Android settings to find them.</string>
+    <!-- Hint shown when no Chromecast and no other devices were found. -->
+    <string name="cast_empty_hint">Looking for Chromecasts on your Wi-Fi. You can also open Monochrome on another device signed in to the same account.</string>
+    <!-- Content description of the volume slider for the TV or speaker. Short. -->
+    <string name="cast_volume">Volume</string>
+    <!-- Notification button: stops playing on the TV or speaker. Short. -->
+    <string name="cast_stop">Stop</string>
+    <!-- Toast: the TV or speaker did not answer. %1$s is its name. -->
+    <string name="cast_unreachable">Couldn\'t connect to %1$s</string>
+    <!-- Toast: the connection to the TV or speaker was lost. %1$s is its name. -->
+    <string name="cast_lost">Lost the connection to %1$s</string>
+    <!-- Toast: the TV or speaker could not play the songs. %1$s is its name. -->
+    <string name="cast_failed">%1$s couldn\'t play this</string>
+    <!-- Toast: the user picked a TV or speaker but no song is loaded. -->
+    <string name="cast_nothing_playing">Play a song first, then pick a device</string>
+    <!-- Name of the Android notification channel for playing on a TV or speaker. Short. -->
+    <string name="notification_channel_casting">Playing on another device</string>
 
     <!-- Queue section header for songs the user added to the queue. -->
     <string name="queue_next_in_queue">Next in queue</string>
@@ -1392,6 +1481,17 @@
     <string name="lyrics_translate_english">Translate to English</string>
     <!-- Content description for the lyrics options menu button. -->
     <string name="lyrics_options">Lyrics options</string>
+    <string name="lyrics_switch">Switch provider</string>
+    <string name="lyrics_switch_empty">No other lyrics found for this song.</string>
+    <string name="lyrics_sync_word">Word-synced</string>
+    <string name="lyrics_sync_line">Line-synced</string>
+    <string name="lyrics_sync_plain">Plain text</string>
+    <string name="lyrics_providers">Lyrics providers</string>
+    <string name="lyrics_providers_detail">Choose and order where lyrics come from</string>
+    <string name="lyrics_providers_hint">Word-synced lyrics are used first, then line-synced, then plain. Your order decides between equals.</string>
+    <string name="lyrics_providers_reset">Reset</string>
+    <string name="lyrics_move_up">Move up</string>
+    <string name="lyrics_move_down">Move down</string>
     <!-- Header in the lyrics menu. %1$s is a signed number of seconds such as "+0.5"; the trailing "s" means seconds. -->
     <string name="lyrics_sync_offset">Sync offset %1$ss</string>
     <!-- Menu item: shows the lyrics half a second earlier. -->
@@ -1402,6 +1502,8 @@
     <string name="lyrics_reset_offset">Reset offset</string>
     <!-- Menu toggle: shows Japanese lyrics in Latin letters (romaji). -->
     <string name="lyrics_romaji">Romaji lyrics</string>
+    <string name="lyrics_share_ttml">Share TTML</string>
+    <string name="lyrics_save_ttml">Save TTML file</string>
     <!-- Menu item: shares the synced lyrics in LRC format. LRC is a file format; do not translate. -->
     <string name="lyrics_share_lrc">Share LRC</string>
     <!-- Menu item: saves the synced lyrics as an .lrc file. LRC is a file format; do not translate. -->
@@ -1452,6 +1554,7 @@
     <string name="playback_error_load_track">Couldn\'t load this track</string>
     <!-- Player error: any other playback failure. -->
     <string name="playback_error_generic">Playback error</string>
+    <string name="playback_skipped">Couldn\'t play “%1$s”, so it was skipped</string>
 
     <!-- ReplayGain mode option: disabled. Short. -->
     <string name="replaygain_mode_off">Off</string>
@@ -1555,6 +1658,103 @@
     <string name="library_artists_empty_body">Follow artists to find them here.</string>
     <!-- Pill button: create a new playlist. Short. -->
     <string name="library_new_playlist">New playlist</string>
+    <!-- Pill button and dialog title: create a playlist that fills itself from rules. -->
+    <string name="smart_new">New smart playlist</string>
+    <!-- Dialog title. -->
+    <string name="smart_edit">Edit smart playlist</string>
+    <!-- Menu item: change the rules of a smart playlist. -->
+    <string name="smart_edit_rules">Edit rules</string>
+    <!-- Explains what a smart playlist does. -->
+    <string name="smart_description">Fills itself with songs from your likes, playlists and history.</string>
+    <!-- Label of a rule\'s number of days. -->
+    <string name="smart_days">Days</string>
+    <!-- Label of the text or number a rule compares with. -->
+    <string name="smart_value">Value</string>
+    <!-- Value of the Liked rule. -->
+    <string name="smart_yes">Yes</string>
+    <!-- Value of the Liked rule. -->
+    <string name="smart_no">No</string>
+    <!-- How several rules combine. -->
+    <string name="smart_match_all">Match all rules</string>
+    <!-- How several rules combine. -->
+    <string name="smart_match_any">Match any rule</string>
+    <!-- Button. -->
+    <string name="smart_add_rule">Add rule</string>
+    <!-- Content description. -->
+    <string name="smart_remove_rule">Remove rule</string>
+    <!-- Label above the sort order. -->
+    <string name="smart_sort_by">Sort by</string>
+    <!-- Label: maximum number of songs. -->
+    <string name="smart_limit">Song limit</string>
+    <!-- Shown when the song limit is empty. -->
+    <string name="smart_no_limit">No limit</string>
+    <!-- Note under the rules. -->
+    <string name="smart_device_note">Plays and skips are counted separately on each device.</string>
+    <!-- Empty state title of a smart playlist. -->
+    <string name="smart_empty_title">No songs match yet</string>
+    <!-- Empty state hint of a smart playlist. -->
+    <string name="smart_empty_body">Songs from your library show up here once they fit the rules.</string>
+    <!-- Rule field. -->
+    <string name="smart_field_liked">Liked</string>
+    <!-- Rule field. -->
+    <string name="smart_field_artist">Artist</string>
+    <!-- Rule field. -->
+    <string name="smart_field_album">Album</string>
+    <!-- Rule field. -->
+    <string name="smart_field_title">Title</string>
+    <!-- Rule field. -->
+    <string name="smart_field_year">Year</string>
+    <!-- Rule field. -->
+    <string name="smart_field_play_count">Play count</string>
+    <!-- Rule field. -->
+    <string name="smart_field_skip_count">Skip count</string>
+    <!-- Rule field. -->
+    <string name="smart_field_liked_at">Date liked</string>
+    <!-- Rule field. -->
+    <string name="smart_field_last_played">Last played</string>
+    <!-- Rule field. -->
+    <string name="smart_field_last_skipped">Last skipped</string>
+    <!-- Rule condition, follows the field name. -->
+    <string name="smart_op_is">is</string>
+    <!-- Rule condition, follows the field name. -->
+    <string name="smart_op_is_not">is not</string>
+    <!-- Rule condition, follows the field name. -->
+    <string name="smart_op_contains">contains</string>
+    <!-- Rule condition, follows the field name. -->
+    <string name="smart_op_not_contains">does not contain</string>
+    <!-- Rule condition, follows the field name. -->
+    <string name="smart_op_at_least">is at least</string>
+    <!-- Rule condition, follows the field name. -->
+    <string name="smart_op_at_most">is at most</string>
+    <!-- Rule condition, follows the field name. -->
+    <string name="smart_op_in_last">in the last (days)</string>
+    <!-- Rule condition, follows the field name. -->
+    <string name="smart_op_not_in_last">not in the last (days)</string>
+    <!-- Sort order. -->
+    <string name="smart_sort_recently_liked">Recently liked</string>
+    <!-- Sort order. -->
+    <string name="smart_sort_most_played">Most played</string>
+    <!-- Sort order. -->
+    <string name="smart_sort_least_played">Least played</string>
+    <!-- Sort order. -->
+    <string name="smart_sort_recently_played">Recently played</string>
+    <!-- Sort order. -->
+    <string name="smart_sort_least_recently_played">Least recently played</string>
+    <!-- Sort order. -->
+    <string name="smart_sort_newest">Newest release</string>
+    <!-- Sort order. -->
+    <string name="smart_sort_oldest">Oldest release</string>
+    <!-- Sort order. -->
+    <string name="smart_sort_title">Title</string>
+    <!-- Sort order. -->
+    <string name="smart_sort_artist">Artist</string>
+    <!-- Sort order. -->
+    <string name="smart_sort_random">Random, changes daily</string>
+    <!-- How many songs fit the rules right now. -->
+    <plurals name="smart_matching">
+        <item quantity="one">%1$d song matches.</item>
+        <item quantity="other">%1$d songs match.</item>
+    </plurals>
     <!-- Pill button: create a new playlist folder. Short. -->
     <string name="library_new_folder">New folder</string>
     <!-- Empty state title on the playlists tab. -->
@@ -1824,8 +2024,6 @@
     <string name="playlist_import_progress_title">Importing Tracks from %1$s</string>
     <!-- Body text while importing. -->
     <string name="playlist_import_progress_body">This can take a while depending on your playlist size. Please be patient.</string>
-    <!-- Label above the file format chips. -->
-    <string name="playlist_import_from_file">Import tracks from a file</string>
     <!-- Toggle title: only match songs from the same album during CSV import. -->
     <string name="playlist_import_strict_title">Strict album matching</string>
     <!-- Description of the strict album matching toggle. -->
@@ -2272,6 +2470,12 @@
     <string name="core_scrobble_auth_incomplete">Authorization was not completed</string>
     <!-- Scrobbling error when the entered ListenBrainz token is rejected. Keep "ListenBrainz". -->
     <string name="core_invalid_listenbrainz_token">Invalid ListenBrainz token</string>
+    <!-- Error when changing a shared playlist without being signed in. -->
+    <string name="core_shared_sign_in">Sign in to use shared playlists</string>
+    <!-- Error when a member tries something only the playlist owner may do. -->
+    <string name="core_shared_owner_only">Only the owner can do that</string>
+    <!-- Error when a shared playlist can\'t be changed without internet. -->
+    <string name="core_shared_offline">You need to be online to change a shared playlist</string>
 
     <!-- Title of an auto-generated mix based on a song or artist. %1$s is the song title or artist name. -->
     <string name="mix_title_seeded">%1$s Mix</string>
@@ -2394,4 +2598,296 @@
     <string name="action_move_down">Move down</string>
     <string name="connect_queue_read_only">Playing on another device. Switch playback to this device to edit the queue.</string>
     <string name="lyrics_follow">Follow playback</string>
+    <string name="cover_change">Change cover</string>
+    <string name="cover_reset">Reset cover</string>
+    <string name="cover_changed">Cover changed on this device</string>
+    <string name="cover_restored">Original cover restored</string>
+    <string name="cover_failed">Couldn\'t use that image</string>
+    <string name="source_title">Source</string>
+    <string name="source_menu">Source: %1$s</string>
+    <string name="source_automatic">Automatic</string>
+    <string name="source_automatic_detail">Picks the best one available</string>
+    <string name="source_1">Source 1</string>
+    <string name="source_2">Source 2</string>
+    <string name="source_3">Source 3</string>
+    <string name="source_unavailable">Not available for this song</string>
+    <string name="source_downloaded_note">This song plays from your download. To use another source for it, remove the download and download it again.</string>
+    <string name="source_fell_back">%1$s isn\'t available for “%2$s”. Using Automatic.</string>
+    <!-- Title of the unreleased music screen and its entry points (noun). Short. -->
+    <string name="unreleased_title">Unreleased Music</string>
+    <!-- Credit shown on the unreleased music screen. ArtistGrid is a brand name. -->
+    <string name="unreleased_credit">Unreleased songs and info provided by ArtistGrid. Consider donating to them.</string>
+    <!-- Placeholder in the artist search field on the unreleased music screen. -->
+    <string name="unreleased_search_artists">Search artists</string>
+    <!-- Placeholder in the song search field on an unreleased artist screen. -->
+    <string name="unreleased_search_songs">Search all unreleased songs</string>
+    <!-- Shown when unreleased music could not be loaded. -->
+    <string name="unreleased_load_failed">Could not load unreleased music</string>
+    <!-- Shown when an unreleased artist search returned nothing. -->
+    <string name="unreleased_no_artists">No artists found matching your search.</string>
+    <!-- Shown when an unreleased song search returned nothing. -->
+    <string name="unreleased_no_songs">No songs found.</string>
+    <!-- Shown when an unreleased project has no songs. -->
+    <string name="unreleased_no_tracks">No tracks in this project.</string>
+    <!-- Section title: unreleased projects of an artist. -->
+    <string name="unreleased_projects">Projects</string>
+    <!-- Section title: other unreleased projects of the artist. The placeholder is the artist name. -->
+    <string name="unreleased_more_from">More unreleased from %1$s</string>
+    <!-- Number of unreleased projects of an artist. -->
+    <plurals name="unreleased_project_count">
+        <item quantity="one">%1$d unreleased project</item>
+        <item quantity="other">%1$d unreleased projects</item>
+    </plurals>
+    <!-- Number of songs that can be played in an unreleased project. Short. -->
+    <plurals name="unreleased_available_count">
+        <item quantity="one">%1$d available</item>
+        <item quantity="other">%1$d available</item>
+    </plurals>
+    <!-- Menu item on your own playlist: turn it into a playlist other people can edit too. Short verb. -->
+    <string name="collab_action">Collaborate</string>
+    <!-- Menu item for the owner of a shared playlist: opens the member list and invite link. -->
+    <string name="collab_people_and_link">People and invite link</string>
+    <!-- Menu item for members of a shared playlist: opens the member list. -->
+    <string name="collab_people_only">People</string>
+    <!-- Playlist subtitle: a playlist several people edit together. -->
+    <string name="collab_label">Shared playlist</string>
+    <!-- Number of people in a shared playlist, e.g. "3 people". -->
+    <plurals name="collab_people">
+        <item quantity="one">%1$d person</item>
+        <item quantity="other">%1$d people</item>
+    </plurals>
+    <!-- Sheet title. %1$s is the playlist name. -->
+    <string name="collab_title">Collaborate on %1$s</string>
+    <!-- Sheet intro above the invite button. -->
+    <string name="collab_intro">Turn this into a shared playlist and invite people with a link.</string>
+    <!-- Sheet point: what people who join can do. -->
+    <string name="collab_point_edit">Everyone who joins can add, remove and reorder songs. You keep control of the name, cover and who\'s in it.</string>
+    <!-- Sheet point: what people in the playlist see about each other. -->
+    <string name="collab_point_seen">People in the playlist see each other\'s display name and who added each song. Emails stay private.</string>
+    <!-- Sheet point: edits need an internet connection. -->
+    <string name="collab_point_online">Changes show up for everyone right away. You need to be online to make them.</string>
+    <!-- Button: turns the playlist into a shared one and makes its invite link. -->
+    <string name="collab_start">Create invite link</string>
+    <!-- Sheet text when signed out. Keep "Monochrome" untranslated. -->
+    <string name="collab_sign_in">You need a Monochrome account to share playlists.</string>
+    <!-- Hint under the invite link. -->
+    <string name="collab_link_hint">Anyone with this link can join until you reset it or turn it off.</string>
+    <!-- Shown when the owner turned the invite link off. -->
+    <string name="collab_link_off">The invite link is off. Nobody new can join.</string>
+    <!-- Button: send the invite link with the system share menu. Short. -->
+    <string name="collab_send_link">Send link</string>
+    <!-- Button: copy the invite link. Short. -->
+    <string name="collab_copy_link">Copy</string>
+    <!-- Button: replace the invite link with a new one. Short. -->
+    <string name="collab_reset_link">Reset link</string>
+    <!-- Button: stop the invite link from working. Short. -->
+    <string name="collab_turn_off">Turn off</string>
+    <!-- Button: make an invite link again. -->
+    <string name="collab_turn_on">Turn on invite link</string>
+    <!-- Toast after replacing the invite link. -->
+    <string name="collab_link_reset">The old link no longer works</string>
+    <!-- Tag next to the playlist owner. -->
+    <string name="collab_owner">Owner</string>
+    <!-- Tag next to yourself in the member list. -->
+    <string name="collab_you">You</string>
+    <!-- Stands in for a member without a display name. -->
+    <string name="collab_unnamed">Someone</string>
+    <!-- Text field label: the display name others will see. -->
+    <string name="collab_your_name">Your name</string>
+    <!-- Hint under the "Your name" field. -->
+    <string name="collab_your_name_hint">Others in the playlist see this. It also becomes the display name on your profile.</string>
+    <!-- Confirmation dialog title. %1$s is a person\'s name. -->
+    <string name="collab_remove_title">Remove %1$s?</string>
+    <!-- Confirmation dialog body for removing a person from a shared playlist. -->
+    <string name="collab_remove_body">They lose the playlist, and the invite link changes so they can\'t use the old one. Songs they added stay.</string>
+    <!-- Menu item and button: leave someone else\'s shared playlist. -->
+    <string name="collab_leave">Leave playlist</string>
+    <!-- Confirmation dialog title for leaving a shared playlist. -->
+    <string name="collab_leave_title">Leave playlist?</string>
+    <!-- Confirmation dialog body. %1$s is the playlist name. -->
+    <string name="collab_leave_body">"\"%1$s\" disappears from your library. Songs you added stay for the others."</string>
+    <!-- Confirmation dialog button. Short. -->
+    <string name="collab_leave_confirm">Leave</string>
+    <!-- Toast after leaving a shared playlist. -->
+    <string name="collab_left">You left the playlist</string>
+    <!-- Confirmation dialog body when the owner deletes a shared playlist. %1$s is the playlist name. -->
+    <string name="collab_delete_body">"\"%1$s\" will be deleted for everyone in it."</string>
+    <!-- Screen reader label for the small picture next to a song. %1$s is a person\'s name. -->
+    <string name="collab_added_by">Added by %1$s</string>
+    <!-- Invite: who sent it. %1$s is a person\'s name. -->
+    <string name="collab_invited_by">%1$s invited you to a shared playlist</string>
+    <!-- Invite when the owner has no name. -->
+    <string name="collab_invited">You\'re invited to a shared playlist</string>
+    <!-- Invite: what joining does. -->
+    <string name="collab_join_hint">Once you join, you can add, remove and reorder songs. Others in it see your display name.</string>
+    <!-- Button: accept the invite. -->
+    <string name="collab_join">Join playlist</string>
+    <!-- Button on an invite when signed out. -->
+    <string name="collab_join_sign_in">Sign in to join</string>
+    <!-- Title when an invite link is no longer valid. -->
+    <string name="collab_invalid_title">This invite link doesn\'t work</string>
+    <!-- Body when an invite link is no longer valid. -->
+    <string name="collab_invalid_body">It may have been reset or turned off. Ask for a new one.</string>
+
+    <!-- Label above the link and file format chips. -->
+    <string name="playlist_import_link_or_file">Import from a link or file</string>
+    <!-- Chip next to CSV, XML etc.: import from a pasted link (noun). Short. -->
+    <string name="playlist_import_link">Link</string>
+    <!-- Label of the text field for the playlist link. -->
+    <string name="playlist_import_link_label">Paste a playlist link</string>
+    <!-- Hint below the playlist link field. -->
+    <string name="playlist_import_link_hint">Works with public playlists on Spotify, Apple Music, YouTube Music, Deezer and Tidal. Tidal only shows us the first 50 songs.</string>
+    <!-- Second hint below the playlist link field. -->
+    <string name="playlist_import_link_follow">New songs are added whenever you open the playlist. Nothing is ever removed.</string>
+    <!-- Shown while the linked playlist is being loaded. -->
+    <string name="playlist_import_link_reading">Reading the playlist…</string>
+    <!-- Toast after importing part of a playlist. First placeholder: number of songs, second: service name. -->
+    <string name="playlist_import_link_partial">Only the first %1$s songs could be read from %2$s.</string>
+    <!-- Button on a playlist made from a link. -->
+    <string name="playlist_link_check">Check for new songs</string>
+    <!-- Playlist subtitle: the service the playlist was imported from. The placeholder is the service name. -->
+    <string name="playlist_link_from">From %1$s</string>
+    <!-- Toast after new songs were added. The placeholder is the number of songs. -->
+    <string name="playlist_link_added">New songs added: %1$s</string>
+    <!-- Toast when the linked playlist has nothing new. -->
+    <string name="playlist_link_up_to_date">No new songs</string>
+    <!-- Toast when checking the linked playlist failed. -->
+    <string name="playlist_link_failed">Could not check for new songs</string>
+    <!-- Menu item: stop adding songs from the linked playlist. -->
+    <string name="playlist_link_stop">Stop adding new songs</string>
+    <!-- Toast after choosing to stop adding new songs. -->
+    <string name="playlist_link_stopped">New songs won\'t be added anymore</string>
+    <!-- Error when the pasted text is not a supported playlist link. -->
+    <string name="core_link_invalid">That isn\'t a playlist link we can read.</string>
+    <!-- Error when the linked playlist is missing or private. -->
+    <string name="core_link_not_found">That playlist wasn\'t found. Make sure it\'s public.</string>
+    <!-- Error when too many links were read in a short time. -->
+    <string name="core_link_busy">Too many links in a short time. Try again in a few minutes.</string>
+    <!-- Error when the linked playlist could not be loaded. -->
+    <string name="core_link_failed">Couldn\'t read that playlist right now. Try again later.</string>
+    <!-- Error when the linked playlist has no songs. -->
+    <string name="core_link_empty">That playlist has no songs in it.</string>
+    <!-- Title of the listening party page. -->
+    <string name="party_title">Listening Parties</string>
+    <!-- Short name of the listening parties page. Library button. -->
+    <string name="party_nav">Parties</string>
+    <!-- Intro on the listening party page. -->
+    <string name="party_lede">Listen to music together with your friends in real time. Host controls the music, everyone enjoys it.</string>
+    <!-- Title when the party server is down. -->
+    <string name="party_unavailable_title">Temporarily unavailable</string>
+    <!-- Body when the party server is down. -->
+    <string name="party_unavailable">Listening parties could not connect to the realtime server. Try again in a moment.</string>
+    <!-- Hint for signed-out people who start a party. -->
+    <string name="party_guest_hint">Hosting as a guest works. Sign in to use your profile name and avatar in chat.</string>
+    <!-- Button that opens sign in. -->
+    <string name="party_sign_in">Sign In</string>
+    <!-- Shown when the user can go back to a party. -->
+    <string name="party_already_in">You are already in a listening party.</string>
+    <!-- Button that goes back to the current party. -->
+    <string name="party_return">Return to Party</string>
+    <!-- Text field label. -->
+    <string name="party_name_label">Party name</string>
+    <!-- Button that starts a party. -->
+    <string name="party_create">Create Listening Party</string>
+    <!-- Error toast. -->
+    <string name="party_create_failed">Could not create party</string>
+    <!-- Sheet title and button: join a party. -->
+    <string name="party_join_title">Join Party</string>
+    <!-- Sheet text before joining a party. -->
+    <string name="party_join_confirm">You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?</string>
+    <!-- Button: join with a nickname. -->
+    <string name="party_join_guest">Join as Guest</string>
+    <!-- Sheet text above the nickname field. -->
+    <string name="party_join_nickname_hint">Enter a nickname to join the party!</string>
+    <!-- Text field label. -->
+    <string name="party_nickname">Your nickname</string>
+    <!-- Error when joining fails. -->
+    <string name="party_join_failed">Failed to join the party. It may have ended.</string>
+    <!-- Title when the party is over. -->
+    <string name="party_ended_title">Party ended</string>
+    <!-- Body when the host ended the party. -->
+    <string name="party_ended_body">The host has ended the listening party.</string>
+    <!-- Heading above the people in the party. -->
+    <string name="party_listeners">Listeners</string>
+    <!-- Tag next to the party's host. -->
+    <string name="party_host">Host</string>
+    <!-- Tag next to the user in the list. -->
+    <string name="party_you">You</string>
+    <!-- Shown when the party has no song yet. -->
+    <string name="party_nothing">Nothing playing</string>
+    <!-- Hint for the host when nothing plays. -->
+    <string name="party_host_hint">Play something to start the party</string>
+    <!-- Hint for guests when nothing plays. -->
+    <string name="party_guest_wait">Waiting for the host to play something</string>
+    <!-- Label above the party's song. -->
+    <string name="party_now_playing">Now playing</string>
+    <!-- Label above the party's song while paused. -->
+    <string name="party_paused">Paused</string>
+    <!-- Button: leave the party. -->
+    <string name="party_leave">Leave</string>
+    <!-- Host name when it is not known. -->
+    <string name="party_unknown_host">Unknown</string>
+    <!-- Dialog title when the host leaves. -->
+    <string name="party_end_title">End Party?</string>
+    <!-- Dialog body when the host leaves. -->
+    <string name="party_end_body">Leaving will end the party for everyone. Are you sure?</string>
+    <!-- Dialog button: end the party for everyone. -->
+    <string name="party_end_confirm">End Party</string>
+    <!-- Heading above songs people asked for. -->
+    <string name="party_requests">Requests</string>
+    <!-- Button: add the requested song to the queue. Short. -->
+    <string name="party_accept">Queue</string>
+    <!-- Toast; the song's title. -->
+    <string name="party_added">Added \"%1$s\" to queue</string>
+    <!-- Heading of the party chat. -->
+    <string name="party_chat">Chat</string>
+    <!-- Shown when nobody has written yet. -->
+    <string name="party_chat_empty">No messages yet. Say hi!</string>
+    <!-- Placeholder of the chat field. Short. -->
+    <string name="party_chat_field">Message</string>
+    <!-- Button: send the chat message. -->
+    <string name="party_chat_send">Send</string>
+    <string name="party_chat_show_image">Show image</string>
+    <!-- One person is typing. -->
+    <string name="party_typing_one">%1$s is typing…</string>
+    <!-- Two people are typing. -->
+    <string name="party_typing_two">%1$s and %2$s are typing…</string>
+    <!-- Song menu item: ask the party's host to play this song. -->
+    <string name="party_request">Request in party</string>
+    <!-- Default party name; the user's name. -->
+    <string name="party_default_name">%1$s\'s Party</string>
+    <!-- Default party name without a user name. -->
+    <string name="party_default_name_guest">Listening Party</string>
+    <!-- Section title: join with a party code. -->
+    <string name="party_code_title">Join with a code</string>
+    <!-- Text field label. -->
+    <string name="party_code_field">Party code or link</string>
+    <!-- Error under the code field. -->
+    <string name="party_code_invalid">That isn\'t a party code or link</string>
+    <!-- The party's code, to tell someone else. -->
+    <string name="party_code">Party code: %1$s</string>
+    <!-- Shown when nobody asked for a song; the song menu item's name. -->
+    <string name="party_requests_empty">No requests yet. Open a song\'s menu and choose “%1$s”.</string>
+    <!-- Shown while the party connection is being restored. -->
+    <string name="party_reconnecting">Reconnecting…</string>
+    <!-- Toast when a guest tries to change the music. -->
+    <string name="party_host_controls">The host controls the music. You can request songs instead.</string>
+    <!-- Toast when a guest presses play while the host is paused. -->
+    <string name="party_host_paused">The host paused the music</string>
+    <!-- Shown to a guest who paused the party's music. -->
+    <string name="party_held">You paused. Press play to catch up with the party.</string>
+    <!-- Toast after asking for a song. -->
+    <string name="party_requested">Sent to the party</string>
+    <!-- Under the party name; the host's name. -->
+    <string name="party_hosted_by">Hosted by %1$s</string>
+    <!-- How many people are in the party. -->
+    <plurals name="party_listening">
+        <item quantity="one">%1$d listening</item>
+        <item quantity="other">%1$d listening</item>
+    </plurals>
+    <!-- Several people are typing; a name and how many others. -->
+    <plurals name="party_typing_many">
+        <item quantity="one">%1$s and %2$d other are typing…</item>
+        <item quantity="other">%1$s and %2$d others are typing…</item>
+    </plurals>
 </resources>

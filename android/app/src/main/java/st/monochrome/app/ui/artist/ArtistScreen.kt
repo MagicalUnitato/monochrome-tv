@@ -1,5 +1,7 @@
 package st.monochrome.app.ui.artist
 
+import androidx.compose.foundation.layout.Column
+import st.monochrome.app.ui.components.EntityMenuButton
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.CompositingStrategy
@@ -11,7 +13,6 @@ import st.monochrome.app.ui.components.DetailActions
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,6 +23,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Album
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -30,6 +32,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -50,14 +53,17 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import st.monochrome.app.R
 import st.monochrome.app.data.ArtistPage
 import st.monochrome.app.data.CatalogApi
+import st.monochrome.app.data.UnreleasedArtist
 import st.monochrome.app.data.artistIds
 import st.monochrome.app.i18n.UiText
 import st.monochrome.app.ui.LocalTv
 import st.monochrome.app.ui.LocalMono
+import st.monochrome.app.ui.UnreleasedArtistRoute
 import st.monochrome.app.ui.components.AlbumRow
 import st.monochrome.app.ui.components.DetailScaffold
 import st.monochrome.app.ui.components.EntityTarget
@@ -81,6 +87,11 @@ class ArtistViewModel(private val api: CatalogApi, private val id: String) : Vie
         _state.value = Loadable.Loading
         viewModelScope.launch {
             _state.value = runCatching { Loadable.Ready(api.artist(id)) }.getOrElse { Loadable.Failed(UiText.Res(R.string.artist_load_failed)) }
+            repeat(3) {
+                if ((_state.value as? Loadable.Ready)?.value?.partial != true) return@launch
+                delay(4_000)
+                runCatching { api.artist(id) }.onSuccess { _state.value = Loadable.Ready(it) }
+            }
         }
     }
 }
@@ -114,6 +125,7 @@ private fun ArtistContent(page: ArtistPage, contentPadding: PaddingValues) {
     val extras = rememberArtistExtras(artist)
     val popular = rememberPopular(page)
     val similar = rememberSimilarArtists(artist)
+    val unreleased by produceState<UnreleasedArtist?>(null, artist.id) { value = runCatching { mono.container.unreleased.find(artist.name) }.getOrNull() }
     var libraryOpen by rememberSaveable { mutableStateOf(false) }
     var showBio by remember { mutableStateOf(false) }
     var showDiscography by remember { mutableStateOf(false) }
@@ -142,7 +154,7 @@ private fun ArtistContent(page: ArtistPage, contentPadding: PaddingValues) {
     }
 
     CompositionLocalProvider(LocalAccent provides accent) {
-        DetailScaffold(artist.name, listState, accent, threshold = 520, menu = EntityTarget.OfArtist(artist)) {
+        DetailScaffold(artist.name, listState, threshold = 520, actions = { EntityMenuButton(EntityTarget.OfArtist(artist)) }) {
             LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = contentPadding) {
                 if (tv) item { TvHero(artist.name, hero, actions) } else {
                     item {
@@ -190,6 +202,11 @@ private fun ArtistContent(page: ArtistPage, contentPadding: PaddingValues) {
                 if (page.compilations.isNotEmpty()) {
                     item { SectionHeader(stringResource(R.string.artist_compilations)) }
                     item { AlbumRow(page.compilations, { mono.open(it) }, showArtist = false) }
+                }
+                unreleased?.let { u ->
+                    item(key = "unreleased") {
+                        PillButton(stringResource(R.string.unreleased_title), Modifier.padding(start = 20.dp, end = 20.dp, top = 28.dp), icon = Icons.Rounded.Album) { mono.navigate(UnreleasedArtistRoute(u.sheetId)) }
+                    }
                 }
                 similarArtists(similar, mono)
                 if (page.albums.isNotEmpty() || page.singles.isNotEmpty()) discographyButton { showDiscography = true }

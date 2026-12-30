@@ -6,6 +6,34 @@ import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Podcasts
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.runtime.key
+import st.monochrome.app.ui.party.PartyScreen
+import st.monochrome.app.ui.party.JoinPartySheet
+import st.monochrome.app.ui.components.rememberGlassSource
+import st.monochrome.app.ui.components.LocalGlassStage
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.automirrored.rounded.QueueMusic
+import androidx.compose.ui.semantics.Role
+import st.monochrome.app.ui.components.LocalGlassSource
+import st.monochrome.app.ui.components.glass
+import st.monochrome.app.ui.components.glassSource
+import st.monochrome.app.ui.components.GlassTabs
+import st.monochrome.app.ui.components.glassTouch
+import st.monochrome.app.ui.components.rememberGlassTouch
+import st.monochrome.app.ui.components.swell
+import st.monochrome.app.ui.theme.MonoStyle
+import st.monochrome.app.ui.theme.PlayerStyle
 import android.Manifest
 import android.app.Activity
 import android.content.pm.PackageManager
@@ -14,14 +42,16 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContentScope
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.EnterTransition
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.VisibilityThreshold
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -29,7 +59,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -43,9 +72,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.LibraryMusic
 import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
@@ -55,9 +82,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -91,7 +115,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import st.monochrome.app.AppContainer
 import st.monochrome.app.R
 import st.monochrome.app.data.Track
+import st.monochrome.app.data.cover
 import st.monochrome.app.data.isPodcastShowId
+import st.monochrome.app.data.unreleasedAlbum
+import st.monochrome.app.ui.unreleased.UnreleasedArtistScreen
+import st.monochrome.app.ui.unreleased.UnreleasedProjectScreen
+import st.monochrome.app.ui.unreleased.UnreleasedScreen
 import st.monochrome.app.playback.PlayerConnection
 import st.monochrome.app.ui.account.AccountScreen
 import st.monochrome.app.ui.account.ProfileScreen
@@ -108,7 +137,10 @@ import st.monochrome.app.ui.library.LibraryScreen
 import st.monochrome.app.ui.mix.MixScreen
 import st.monochrome.app.ui.player.FullPlayer
 import st.monochrome.app.ui.player.MiniPlayer
+import st.monochrome.app.ui.player.rememberPlayerMorph
+import androidx.compose.ui.draw.drawBehind
 import st.monochrome.app.ui.playlist.AddToPlaylistSheet
+import st.monochrome.app.ui.playlist.JoinSheet
 import st.monochrome.app.ui.playlist.PlaylistScreen
 import st.monochrome.app.ui.podcast.PodcastShowScreen
 import st.monochrome.app.ui.podcast.PodcastsScreen
@@ -130,7 +162,7 @@ import st.monochrome.core.LinkTarget
 private enum class Tab(@StringRes val label: Int, val icon: ImageVector, val selectedIcon: ImageVector) {
     Home(R.string.tab_home, Icons.Outlined.Home, Icons.Rounded.Home),
     Search(R.string.tab_search, Icons.Rounded.Search, Icons.Rounded.Search),
-    Library(R.string.tab_library, Icons.Outlined.LibraryMusic, Icons.Rounded.LibraryMusic),
+    Library(R.string.tab_library, Icons.AutoMirrored.Rounded.QueueMusic, Icons.AutoMirrored.Rounded.QueueMusic),
 }
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -143,7 +175,7 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
     var menuTrack by remember { mutableStateOf<Track?>(null) }
     var addTracks by remember { mutableStateOf<List<Track>?>(null) }
     var toast by remember { mutableStateOf<Pair<String, Long>?>(null) }
-    val accent by rememberAccent(playerState.current?.artwork)
+    val accent by rememberAccent(playerState.current?.cover)
     val requestedOpen by openPlayer.collectAsStateWithLifecycle()
 
     LaunchedEffect(requestedOpen) {
@@ -218,7 +250,7 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
             resources = resources,
             container = container,
             player = player,
-            openAlbum = { expanded = false; nav.navigate(if (isPodcastShowId(it)) PodcastShowRoute(it) else AlbumRoute(it)) },
+            openAlbum = { expanded = false; nav.navigate(if (isPodcastShowId(it)) PodcastShowRoute(it) else unreleasedAlbum(it)?.let { r -> UnreleasedProjectRoute(r.sheetId, r.era) } ?: AlbumRoute(it)) },
             openArtist = { expanded = false; nav.navigate(ArtistRoute(it)) },
             openCollection = { nav.navigate(CollectionRoute(it)) },
             openSearch = { q -> if (q == null) selectTab(Tab.Search) else nav.navigate(SearchRoute(q)) },
@@ -248,6 +280,7 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
             openPlaybackSettings = { nav.navigate(PlaybackSettingsRoute) { launchSingleTop = true } },
             navigate = { nav.navigate(it) },
             openData = { nav.navigate(DataRoute) { launchSingleTop = true } },
+            openParty = { expanded = false; nav.navigate(PartyRoute) { launchSingleTop = true } },
         )
     }
 
@@ -258,6 +291,8 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
             container.openPlaylist.value = null
         }
     }
+    var invite by rememberSaveable { mutableStateOf<String?>(null) }
+    var inviteWaiting by rememberSaveable { mutableStateOf(false) }
     val link by container.menu.links.collectAsStateWithLifecycle()
     LaunchedEffect(link) {
         when (val l = link) {
@@ -269,22 +304,37 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
             is LinkTarget.UserPlaylist -> actions.openPlaylist(l.id)
             is LinkTarget.Mix -> actions.openMix(l.id)
             is LinkTarget.User -> actions.openProfile(l.name)
+            is LinkTarget.Join -> {
+                invite = l.code
+                inviteWaiting = false
+            }
+            is LinkTarget.Party -> container.party.pending.value = l.id
         }
         container.menu.links.value = null
     }
     LaunchedEffect(container.account) {
         container.account.messages.collect { actions.toast(actions.core(it)) }
     }
+    LaunchedEffect(container.resolver) {
+        container.resolver.messages.collect { actions.toast(actions.text(it)) }
+    }
     LaunchedEffect(container.connect) {
         container.connect.messages.collect { actions.toast(actions.text(it)) }
     }
+    LaunchedEffect(container.party) {
+        container.party.messages.collect { actions.toast(actions.text(it)) }
+    }
+    val partyInvite by container.party.pending.collectAsStateWithLifecycle()
     LaunchedEffect(container.account) {
         container.account.events.collect { e ->
             val here = nav.currentDestination
             when (e) {
-                is AuthEvent.SignedIn -> if (!e.restored && here?.hasRoute<LoginRoute>() == true) {
-                    actions.toast(actions.str(R.string.root_signed_in))
-                    nav.popBackStack()
+                is AuthEvent.SignedIn -> {
+                    inviteWaiting = false
+                    if (!e.restored && here?.hasRoute<LoginRoute>() == true) {
+                        actions.toast(actions.str(R.string.root_signed_in))
+                        nav.popBackStack()
+                    }
                 }
                 is AuthEvent.SignedOut -> {
                     if (e.expired) actions.toast(actions.str(R.string.root_session_expired))
@@ -296,29 +346,41 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
     }
 
     val navInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val floating = MonoStyle.player == PlayerStyle.Floating
     val rail = if (tv) TvRailWidth else 0.dp
-    val bottomPad = navInset + (if (tv) 0.dp else 64.dp) + if (playerState.active) 76.dp else 24.dp
-    val contentPadding = PaddingValues(bottom = if (tv) 27.dp else bottomPad)
     var dockHeight by remember { mutableStateOf(0) }
     val dockPadding = with(LocalDensity.current) { dockHeight.toDp() }
+    val bottomPad = navInset + when {
+        floating -> 8.dp + 62.dp + (if (playerState.active) 58.dp else 0.dp) + 16.dp
+        playerState.active -> 140.dp
+        else -> 88.dp
+    }
+    val backdrop = rememberGlassSource()
+    val playing = rememberGlassSource(idle = true)
+    val playerOpen = expanded && playerState.active
+    val morph = rememberPlayerMorph(playerOpen)
+    LaunchedEffect(playerOpen) { morph.sync(playerOpen) }
+    val contentPadding = PaddingValues(bottom = if (tv) 27.dp else bottomPad)
 
-    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val side = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
     TvTheme(tv) { CompositionLocalProvider(
         LocalMono provides actions,
         LocalAccent provides accent,
         LocalTvReturn provides returns,
+        LocalGlassSource provides backdrop,
+        LocalGlassStage provides if (playerOpen) playing else backdrop,
     ) {
         Box(Modifier.fillMaxSize().background(Mono.Black)) {
             NavHost(
                 nav,
                 startDestination = HomeRoute,
-                modifier = Modifier.padding(start = rail, bottom = if (tv) dockPadding else 0.dp),
-                enterTransition = { fadeIn(tween(220)) },
-                exitTransition = { fadeOut(tween(180)) },
-                popEnterTransition = { fadeIn(tween(220)) },
-                popExitTransition = { fadeOut(tween(180)) },
-                predictivePopEnterTransition = { EnterTransition.None },
-                predictivePopExitTransition = { slideOutHorizontally { if (rtl) -it else it } },
+                modifier = Modifier.padding(start = rail, bottom = if (tv) dockPadding else 0.dp).fillMaxSize().glassSource(backdrop),
+                enterTransition = { if (tv || betweenTabs()) fadeIn(tween(200, 60)) + scaleIn(tween(260, 60), 0.985f) else slideInHorizontally(slide) { it * side } },
+                exitTransition = { if (tv || betweenTabs()) fadeOut(tween(110)) else slideOutHorizontally(slide) { -it * side * 3 / 10 } + fadeOut(tween(320), 0.45f) },
+                popEnterTransition = { if (tv || betweenTabs()) fadeIn(tween(200, 60)) + scaleIn(tween(260, 60), 0.985f) else slideInHorizontally(slide) { -it * side * 3 / 10 } + fadeIn(tween(320), 0.45f) },
+                popExitTransition = { if (tv || betweenTabs()) fadeOut(tween(110)) else slideOutHorizontally(slide) { it * side } },
+                predictivePopEnterTransition = { if (tv || betweenTabs()) fadeIn() else slideInHorizontally { -it * side * 3 / 10 } + fadeIn(initialAlpha = 0.45f) },
+                predictivePopExitTransition = { if (tv || betweenTabs()) fadeOut() else slideOutHorizontally { it * side } },
             ) {
                 page<HomeRoute> { HomeScreen(contentPadding) }
                 page<SearchRoute> { TrackSelectable("search") { SearchScreen(it.toRoute<SearchRoute>().query, contentPadding) } }
@@ -339,8 +401,12 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
                 page<HomeSettingsRoute> { HomePageSettingsScreen(contentPadding) }
                 page<ProfileRoute> { ProfileScreen(it.toRoute<ProfileRoute>().username, contentPadding) }
                 page<AppearanceRoute> { AppearanceScreen(contentPadding) }
+                page<PartyRoute> { PartyScreen(contentPadding) }
                 page<PodcastsRoute> { PodcastsScreen(contentPadding) }
                 page<PodcastShowRoute> { PodcastShowScreen(it.toRoute<PodcastShowRoute>().id, contentPadding) }
+                page<UnreleasedRoute> { UnreleasedScreen(contentPadding) }
+                page<UnreleasedArtistRoute> { it.toRoute<UnreleasedArtistRoute>().let { r -> TrackSelectable("unreleased:${r.sheetId}") { UnreleasedArtistScreen(r.sheetId, contentPadding) } } }
+                page<UnreleasedProjectRoute> { it.toRoute<UnreleasedProjectRoute>().let { r -> TrackSelectable("unreleased:${r.sheetId}/${r.era}") { UnreleasedProjectScreen(r.sheetId, r.era, contentPadding) } } }
             }
 
             Column(
@@ -348,16 +414,24 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
                     .then(if (tv) Modifier.onSizeChanged { dockHeight = it.height } else Modifier),
             ) {
                 SelectionBar()
+                CoverHost()
                 UpdateHost(Modifier.padding(bottom = 10.dp))
                 ExportHost(Modifier.align(Alignment.CenterHorizontally).padding(bottom = 10.dp))
                 OfflineBanner(Modifier.align(Alignment.CenterHorizontally).padding(bottom = 10.dp))
-                if (!tv) Column(Modifier.fillMaxWidth()) {
+                if (tv) Unit else if (floating) Column(
+                    Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Transparent, Mono.Black.copy(alpha = 0.7f))))
+                        .navigationBarsPadding().padding(bottom = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    if (playerState.active) MiniPlayer(morph, onExpand = { expanded = true })
+                    FloatingBar(tab, ::selectTab)
+                } else Column(Modifier.fillMaxWidth()) {
                     Box(
                         Modifier.fillMaxWidth().background(
                             Brush.verticalGradient(listOf(Color.Transparent, Mono.Black.copy(alpha = 0.85f))),
                         ),
                     ) {
-                        if (playerState.active) CompositionLocalProvider(LocalContentColor provides Color.White) { MiniPlayer(onExpand = { expanded = true }, modifier = Modifier.padding(top = 8.dp)) }
+                        if (playerState.active) CompositionLocalProvider(LocalContentColor provides Color.White) { MiniPlayer(morph, onExpand = { expanded = true }, modifier = Modifier.padding(top = 8.dp)) }
                         else Spacer(Modifier.fillMaxWidth().height(24.dp))
                     }
                     Box(Modifier.fillMaxWidth().background(Mono.Black).navigationBarsPadding()) {
@@ -395,14 +469,15 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
                 }
             }
 
-            AnimatedVisibility(
+            if (tv) AnimatedVisibility(
                 visible = expanded && playerState.active,
                 enter = slideInVertically(tween(320)) { it } + fadeIn(tween(200)),
                 exit = slideOutVertically(tween(280)) { it } + fadeOut(tween(280)),
             ) {
-                CompositionLocalProvider(LocalContentColor provides Color.White) {
-                    if (tv) TvPlayer(expanded, onCollapse = { expanded = false }) else FullPlayer(onCollapse = { expanded = false })
-                }
+                CompositionLocalProvider(LocalContentColor provides Color.White) { TvPlayer(expanded, onCollapse = { expanded = false }) }
+            } else if (playerState.active && (playerOpen || morph.shown || morph.warm)) {
+                Box(Modifier.fillMaxSize().drawBehind { drawRect(Color.Black, alpha = 0.5f * morph.value) })
+                CompositionLocalProvider(LocalContentColor provides Color.White, LocalGlassStage provides playing) { Box(Modifier.fillMaxSize().glassSource(playing)) { FullPlayer(morph, onCollapse = { expanded = false }) } }
             }
 
             ChallengeHost(
@@ -414,46 +489,75 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
 
             menuTrack?.let { TrackMenuSheet(it) { menuTrack = null } }
             addTracks?.let { AddToPlaylistSheet(it) { addTracks = null } }
+            partyInvite?.let { id ->
+                key(id) {
+                    JoinPartySheet(id, onJoined = { container.party.pending.value = null; actions.openParty() }, onDismiss = { container.party.pending.value = null })
+                }
+            }
+            invite?.takeIf { !inviteWaiting }?.let {
+                JoinSheet(it, onSignIn = { inviteWaiting = true; actions.openLogin() }, onDismiss = { invite = null })
+            }
         }
     } }
+}
+
+private val slide = spring(1f, 340f, IntOffset.VisibilityThreshold)
+
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.betweenTabs() = listOf(initialState, targetState).all { e ->
+    e.destination.run { hasRoute<HomeRoute>() || hasRoute<LibraryRoute>() || hasRoute<SearchRoute>() }
+}
+
+@Composable
+private fun FloatingBar(current: Tab, onSelect: (Tab) -> Unit) {
+    val lit = Mono.Text.copy(alpha = 0.14f)
+    Row(Modifier.fillMaxWidth().height(62.dp).padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        val tabs = listOf(Tab.Home, Tab.Library)
+        GlassTabs(tabs.size, tabs.indexOf(current), { onSelect(tabs[it]) }, Modifier.weight(1f).fillMaxHeight()) { i ->
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(tabs[i].selectedIcon, null, tint = Mono.Text, modifier = Modifier.size(26.dp))
+                Text(stringResource(tabs[i].label), style = MaterialTheme.typography.labelSmall, color = Mono.Text, maxLines = 1)
+            }
+        }
+        val touch = rememberGlassTouch()
+        val on by animateColorAsState(if (current == Tab.Search) lit else lit.copy(alpha = 0f), tween(220), label = "search")
+        Box(
+            Modifier.size(62.dp).swell(touch).glassTouch(touch).glass(CircleShape, touch).padding(4.dp).clip(CircleShape).background(on)
+                .selectable(current == Tab.Search, remember { MutableInteractionSource() }, null, role = Role.Tab) { onSelect(Tab.Search) },
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(Tab.Search.selectedIcon, stringResource(Tab.Search.label), tint = Mono.Text, modifier = Modifier.size(28.dp))
+        }
+    }
 }
 
 @Composable
 private fun BottomBar(current: Tab, onSelect: (Tab) -> Unit) {
     Row(Modifier.fillMaxWidth().height(64.dp), verticalAlignment = Alignment.CenterVertically) {
         Tab.entries.forEach { t ->
-            TabItem(
-                t,
-                t == current,
+            val selected = t == current
+            Column(
                 Modifier.weight(1f).fillMaxSize().clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
                 ) { onSelect(t) },
-            )
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) {
+                val label = stringResource(t.label)
+                Icon(
+                    if (selected) t.selectedIcon else t.icon,
+                    label,
+                    tint = if (selected) Mono.Text else Mono.Muted,
+                    modifier = Modifier.size(26.dp),
+                )
+                Text(
+                    label,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = if (selected) Mono.Text else Mono.Muted,
+                    modifier = Modifier.padding(top = 3.dp),
+                )
+            }
         }
-    }
-}
-
-@Composable
-private fun TabItem(t: Tab, selected: Boolean, modifier: Modifier) {
-    Column(
-        modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
-    ) {
-        val label = stringResource(t.label)
-        Icon(
-            if (selected) t.selectedIcon else t.icon,
-            label,
-            tint = if (selected) Mono.Text else Mono.Muted,
-            modifier = Modifier.size(26.dp),
-        )
-        Text(
-            label,
-            style = MaterialTheme.typography.labelMedium,
-            color = if (selected) Mono.Text else Mono.Muted,
-            modifier = Modifier.padding(top = 3.dp),
-        )
     }
 }
 

@@ -64,7 +64,7 @@ struct PlaybackSettingsScreen: View {
                 OptionRow(title: "Playback Speed", subtitle: String(localized: "Currently \(s.speedLabel)")) {
                     if s.speed != 1 {
                         Button("Reset") { s.speed = 1 }
-                            .font(.system(size: 14, weight: .semibold))
+                            .font(ThemeLook.fixed(size: 14, weight: .semibold))
                             .foregroundStyle(Mono.text)
                     }
                 }
@@ -112,7 +112,7 @@ struct PlaybackSettingsScreen: View {
                     HStack(spacing: 2) {
                         IconButton(icon: "minus", size: 14, frame: 34) { s.preamp = max(-15, s.preamp - 0.5) }
                         Text(String(format: "%+.1f dB", s.preamp))
-                            .font(.system(size: 14, weight: .semibold).monospacedDigit())
+                            .font(ThemeLook.fixed(size: 14, weight: .semibold).monospacedDigit())
                             .foregroundStyle(Mono.text)
                             .frame(minWidth: 64)
                         IconButton(icon: "plus", size: 14, frame: 34) { s.preamp = min(15, s.preamp + 0.5) }

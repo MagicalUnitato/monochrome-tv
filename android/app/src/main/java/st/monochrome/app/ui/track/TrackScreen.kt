@@ -1,12 +1,17 @@
 package st.monochrome.app.ui.track
 
+import androidx.compose.material3.ExperimentalMaterial3Api
 import st.monochrome.app.ui.components.TrackListLayout
 import st.monochrome.app.ui.components.DetailActions
 import st.monochrome.app.ui.components.HeaderBackdrop
 import st.monochrome.app.ui.components.BackButton
 import st.monochrome.app.ui.components.MonoSheet
+import st.monochrome.app.ui.components.GlassSheet
+import st.monochrome.app.data.cover
 import st.monochrome.app.ui.theme.monoShadow
 import st.monochrome.app.ui.theme.MonoStyle
+import android.os.Build
+import st.monochrome.app.ui.components.GlassPage
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -26,6 +31,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
@@ -45,6 +51,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -97,18 +106,16 @@ fun TrackScreen(id: String, contentPadding: PaddingValues) {
 }
 
 @Composable
-private fun Pending(content: @Composable () -> Unit) {
-    Box(Modifier.fillMaxSize().background(Mono.Black).statusBarsPadding(), contentAlignment = Alignment.Center) {
-        content()
-        Box(Modifier.align(Alignment.TopStart).padding(4.dp)) { BackButton() }
-    }
+private fun Pending(content: @Composable () -> Unit) = GlassPage {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { content() }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun TrackContent(track: Track, album: AlbumPage?, contentPadding: PaddingValues) {
     val mono = LocalMono.current
     val context = LocalContext.current
-    val accent by rememberAccent(track.artwork)
+    val accent by rememberAccent(track.cover)
     val lib by mono.library.state.collectAsStateWithLifecycle()
     val player by mono.player.state.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
@@ -125,16 +132,16 @@ private fun TrackContent(track: Track, album: AlbumPage?, contentPadding: Paddin
     }
 
     CompositionLocalProvider(LocalAccent provides accent) {
-        DetailScaffold(track.title, listState, accent, threshold = 600) {
+        DetailScaffold(track.title, listState, threshold = 600) {
             TrackListLayout(listState, contentPadding, header = {
                 Box(Modifier.fillMaxWidth()) {
-                    HeaderBackdrop(track.artwork, accent, Color.Black)
+                    HeaderBackdrop(track.cover, accent)
                     Column(
                         Modifier.fillMaxWidth().statusBarsPadding().padding(top = if (LocalTv.current) 8.dp else 64.dp, start = 24.dp, end = 24.dp, bottom = 8.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         Artwork(
-                            track.artwork,
+                            track.cover,
                             (if (LocalTv.current) Modifier.fillMaxWidth(0.62f) else Modifier.fillMaxWidth(0.68f)).aspectRatio(1f).monoShadow(24.dp, MonoStyle.artShape(8.dp), accent),
                             radius = 8.dp,
                         )
@@ -210,8 +217,10 @@ private fun TrackContent(track: Track, album: AlbumPage?, contentPadding: Paddin
     }
 
     if (lyrics) {
-        MonoSheet({ lyrics = false }, handle = true, tvWidth = 620.dp) {
+        if (LocalTv.current) MonoSheet({ lyrics = false }, handle = true, tvWidth = 620.dp) {
             Box(Modifier.fillMaxWidth().fillMaxHeight(0.85f)) { LyricsPanel(track) }
+        } else GlassSheet(onDismissRequest = { lyrics = false }, base = Color(0xFF1C1C1E), contentColor = Color.White, deep = true) {
+            Box(Modifier.fillMaxWidth().fillMaxHeight(0.85f).padding(top = 16.dp)) { LyricsPanel(track) }
         }
     }
 }

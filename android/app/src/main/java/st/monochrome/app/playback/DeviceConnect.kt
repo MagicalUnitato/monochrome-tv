@@ -4,13 +4,27 @@ import android.content.Context
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import java.util.UUID
 import st.monochrome.app.R
+import st.monochrome.app.data.ScrobbleHook
+import st.monochrome.app.data.Track
 import st.monochrome.app.i18n.UiText
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import st.monochrome.core.Cast
+import st.monochrome.core.CastDevice
+import st.monochrome.core.CastEnd
+import st.monochrome.core.CastListener
+import st.monochrome.core.CastStatus
 import st.monochrome.core.Connect
 import st.monochrome.core.ConnectListener
 import st.monochrome.core.ConnectPlayback
@@ -23,7 +37,9 @@ interface ConnectReceiver {
     fun onCommand(action: String, value: Double?)
 }
 
-class DeviceConnect(context: Context, private val connect: Connect) {
+data class Elsewhere(val device: String, val playback: ConnectPlayback, val atMs: Long, val waiting: Boolean, val cast: Boolean)
+
+class DeviceConnect(private val context: Context, private val connect: Connect, private val cast: Cast, private val quality: () -> String) {
     private val prefs = context.getSharedPreferences("connect", Context.MODE_PRIVATE)
     private val main = Handler(Looper.getMainLooper())
 
@@ -36,8 +52,21 @@ class DeviceConnect(context: Context, private val connect: Connect) {
     val enabled: StateFlow<Boolean> = _enabled.asStateFlow()
     private val _name = MutableStateFlow(prefs.getString("name", null) ?: Build.MODEL)
     val name: StateFlow<String> = _name.asStateFlow()
+    private var account = EMPTY
+    private val _casting = MutableStateFlow<CastStatus?>(null)
+    val casting: StateFlow<CastStatus?> = _casting.asStateFlow()
+    val finder = CastFinder(context)
+    private var resume = false
+    private var wasPlaying = false
+    private var handed: String? = null
     private val _status = MutableStateFlow(EMPTY)
     val status: StateFlow<ConnectStatus> = _status.asStateFlow()
+    private val _elsewhere = MutableStateFlow<Elsewhere?>(null)
+    val elsewhere: StateFlow<Elsewhere?> = _elsewhere.asStateFlow()
+    private val _showOthers = MutableStateFlow(prefs.getBoolean("show_others", true))
+    val showOthers: StateFlow<Boolean> = _showOthers.asStateFlow()
+    private var hidden = false
+    private var visible = false
     val messages = MutableSharedFlow<UiText>(extraBufferCapacity = 4)
 
     var receiver: ConnectReceiver? = null
@@ -45,25 +74,190 @@ class DeviceConnect(context: Context, private val connect: Connect) {
     init {
         connect.setListener(object : ConnectListener {
             override fun onStatus(status: ConnectStatus) {
-                main.post { if (_enabled.value) _status.value = status }
+                main.post {
+                    if (_enabled.value) {
+                        account = status
+                        refresh()
+                    }
+                }
             }
 
             override fun onTakeover(playback: ConnectPlayback, play: Boolean) {
-                main.post { receiver?.onTakeover(playback, play) }
+                main.post {
+                    leaveCast()
+                    receiver?.onTakeover(playback, play)
+                }
             }
 
             override fun onRelease(byName: String?) {
                 main.post {
+                    leaveCast()
                     receiver?.onRelease()
                     messages.tryEmit(if (byName.isNullOrBlank()) UiText.Res(R.string.connect_playing_on_other_device) else UiText.Res(R.string.connect_playing_on_device, byName))
                 }
             }
 
             override fun onCommand(action: String, value: Double?) {
-                main.post { receiver?.onCommand(action, value) }
+                main.post { if (_casting.value != null) cast.command(action, value) else receiver?.onCommand(action, value) }
+            }
+        })
+        cast.setListener(object : CastListener {
+            override fun onStatus(status: CastStatus) {
+                main.post { if (_casting.value != null) onCast(status) }
+            }
+
+            override fun onEnd(status: CastStatus, reason: CastEnd) {
+                main.post { if (_casting.value != null) onCastEnd(status, reason) }
             }
         })
         if (_enabled.value) start()
+        CoroutineScope(SupervisorJob() + Dispatchers.Main).launch {
+            SleepTimer.state.collectLatest { s ->
+                val end = s.endsAt ?: return@collectLatest
+                delay((end - SystemClock.elapsedRealtime() - 150).coerceAtLeast(0))
+                if (_casting.value != null) {
+                    cast.command("pause", null)
+                    SleepTimer.cancel()
+                }
+            }
+        }
+    }
+
+    private fun refresh() {
+        val c = _casting.value
+        _status.value = if (c == null) account else account.copy(
+            devices = account.devices.map { it.copy(active = false) },
+            active = c.device.id,
+            activeName = c.device.name,
+            remote = c.playback,
+            remoteAtMs = c.atMs,
+        )
+        updateElsewhere()
+    }
+
+    private fun updateElsewhere() {
+        val c = _casting.value
+        val remote = account.remote?.takeIf { it.track != null }
+        _elsewhere.value = when {
+            c != null -> Elsewhere(c.device.name, c.playback, c.atMs, c.connecting || c.buffering, true)
+            remote != null && _showOthers.value && !hidden -> Elsewhere(account.activeName.orEmpty(), remote, account.remoteAtMs, false, false)
+            else -> null
+        }
+        if (c == null && visible && _elsewhere.value?.playback?.playing == true) CastService.start(context)
+    }
+
+    val returnWait: Long get() = when {
+        !_enabled.value || !_showOthers.value || hidden || account.active == deviceId -> 0
+        account.connected -> 15_000
+        else -> 90_000
+    }
+
+    fun setVisible(on: Boolean) {
+        visible = on
+        if (on) {
+            hidden = false
+            updateElsewhere()
+        }
+    }
+
+    fun hideOthers() {
+        hidden = true
+        updateElsewhere()
+    }
+
+    fun setShowOthers(on: Boolean) {
+        _showOthers.value = on
+        prefs.edit().putBoolean("show_others", on).apply()
+        updateElsewhere()
+    }
+
+    private fun onCast(status: CastStatus) {
+        val before = _casting.value?.session.orEmpty()
+        if (before.isNotEmpty() && before != status.session && SleepTimer.consumeTrackEnd()) cast.command("pause", null)
+        _casting.value = status
+        refresh()
+        ScrobbleHook.playback(status.playback.track, status.session, status.playback.playing && !status.buffering && !status.connecting)
+        report(status.playback, false)
+    }
+
+    private fun onCastEnd(status: CastStatus, reason: CastEnd) {
+        val play = resume || (reason == CastEnd.UNREACHABLE && wasPlaying)
+        clearCast()
+        receiver?.onTakeover(status.playback, play)
+        val text = when (reason) {
+            CastEnd.UNREACHABLE -> R.string.cast_unreachable
+            CastEnd.LOST -> R.string.cast_lost
+            CastEnd.FAILED -> R.string.cast_failed
+            else -> return
+        }
+        messages.tryEmit(UiText.Res(text, status.device.name))
+    }
+
+    private fun clearCast() {
+        _casting.value = null
+        resume = false
+        handed = null
+        refresh()
+    }
+
+    private fun leaveCast() {
+        if (_casting.value == null) return
+        clearCast()
+        cast.stop()
+    }
+
+    fun castTo(device: CastDevice) {
+        val now = _casting.value
+        if (now?.device?.id == device.id) return
+        val local = receiver?.snapshot()
+        val playback = when {
+            now != null -> now.playback.at(now.atMs, now.buffering || now.connecting)
+            account.remote?.track != null -> account.remote!!.at(account.remoteAtMs, false)
+            else -> local
+        }
+        if (playback?.track == null) {
+            messages.tryEmit(UiText.Res(R.string.cast_nothing_playing))
+            return
+        }
+        wasPlaying = now == null && local?.playing == true
+        resume = false
+        handed = null
+        receiver?.onRelease()
+        _casting.value = CastStatus(device, true, true, playback, "", System.currentTimeMillis())
+        refresh()
+        cast.start(device, playback, quality())
+        report(playback, !active)
+        CastService.start(context)
+    }
+
+    private fun ConnectPlayback.at(ms: Long, frozen: Boolean): ConnectPlayback {
+        if (!playing || frozen) return this
+        val now = position + (System.currentTimeMillis() - ms).coerceAtLeast(0) / 1000.0
+        return copy(position = if (duration > 0) now.coerceAtMost(duration) else now)
+    }
+
+    fun stopCast(playHere: Boolean = false) {
+        resume = playHere
+        cast.stop()
+    }
+
+    fun playLocal(playback: ConnectPlayback, item: String) {
+        if (item == handed) return cast.command("play", null)
+        handed = item
+        cast.load(playback, quality())
+    }
+
+    fun reloadCast() {
+        val c = _casting.value ?: return
+        cast.load(c.playback.at(c.atMs, c.buffering || c.connecting), quality())
+    }
+
+    fun enqueue(tracks: List<Track>, next: Boolean) = cast.enqueue(tracks, next)
+
+    fun moveItem(from: Int, to: Int) = cast.moveItem(from.toUInt(), to.toUInt())
+
+    fun resumeCast() {
+        if (_casting.value != null) cast.refresh()
     }
 
     private fun start() = connect.start(deviceId, _name.value, kind)
@@ -74,7 +268,8 @@ class DeviceConnect(context: Context, private val connect: Connect) {
         prefs.edit().putBoolean("enabled", on).apply()
         if (on) start() else {
             connect.stop()
-            _status.value = EMPTY
+            account = EMPTY
+            refresh()
         }
     }
 
@@ -96,9 +291,16 @@ class DeviceConnect(context: Context, private val connect: Connect) {
         if (_enabled.value) connect.report(playback, claim)
     }
 
-    fun command(action: String, value: Double? = null) = connect.command(action, value)
+    fun command(action: String, value: Double? = null) = if (_casting.value != null) cast.command(action, value) else connect.command(action, value)
 
-    fun transfer(to: String) = connect.transfer(to, receiver?.snapshot())
+    fun transfer(to: String) {
+        val c = _casting.value ?: return connect.transfer(to, receiver?.snapshot())
+        if (to == deviceId) return stopCast(playHere = true)
+        val playback = c.playback.at(c.atMs, c.buffering || c.connecting)
+        report(playback, false)
+        connect.transfer(to, playback)
+        leaveCast()
+    }
 
     companion object {
         private val EMPTY = ConnectStatus(false, emptyList(), null, null, null, 0L)

@@ -1,5 +1,6 @@
 package st.monochrome.app.ui
 
+import st.monochrome.app.data.cover
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -89,7 +90,7 @@ internal fun TvRail(items: List<RailItem>, settings: RailItem, onPlayer: () -> U
         player.current?.let { t ->
             RailRow(open, false, t.title, onPlayer, Modifier.height(56.dp), {
                 Box(contentAlignment = Alignment.Center) {
-                    Artwork(t.artwork, Modifier.size(40.dp), radius = 6.dp)
+                    Artwork(t.cover, Modifier.size(40.dp), radius = 6.dp)
                     Box(Modifier.size(40.dp).clip(MonoStyle.artShape(6.dp)).background(Color.Black.copy(alpha = 0.45f)))
                     EqualizerBars(player.isPlaying, Color.White)
                 }

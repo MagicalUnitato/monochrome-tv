@@ -3,6 +3,7 @@ import SwiftUI
 struct PlaylistTracks: View {
     let playlist: UserPlaylist
     let editable: Bool
+    var exportable = false
     @Environment(AppModel.self) private var model
     @Environment(LibraryStore.self) private var library
     @Environment(PlayerEngine.self) private var player
@@ -25,6 +26,7 @@ struct PlaylistTracks: View {
                 HStack(spacing: 0) {
                     TrackRow(track: saved[i].track) { player.play(tracks, start: pos, from: playlist.name) }
                     .environment(\.playlistSlot, editable ? PlaylistSlot(id: playlist.id, index: i) : nil)
+                    AddedBy(playlist: playlist, trackId: saved[i].track.id)
                     IconButton(icon: "minus.circle", size: 18, color: Mono.muted, frame: 40) { remove(i) }
                         .accessibilityLabel("Remove from playlist")
                         .padding(.trailing, 6)
@@ -51,7 +53,7 @@ struct PlaylistTracks: View {
                     HStack(spacing: 8) {
                         Image(systemName: "magnifyingglass").font(.system(size: 14, weight: .semibold)).foregroundStyle(Mono.muted)
                         TextField("", text: $query, prompt: Text("Search in playlist").foregroundStyle(Mono.faint))
-                            .font(.system(size: 15))
+                            .font(ThemeLook.fixed(size: 15))
                             .foregroundStyle(Mono.text)
                             .tint(Mono.text)
                             .autocorrectionDisabled()
@@ -79,7 +81,7 @@ struct PlaylistTracks: View {
                             .glassCircleToggle(selected: sort != .custom)
                     }
                     .accessibilityLabel("Sort: \(sort.label)")
-                    if editable { PlaylistExportButton(playlist: playlist) }
+                    if exportable { PlaylistExportButton(playlist: playlist) }
                 }
                 .padding(.horizontal, 20)
                 .padding(.vertical, 8)
@@ -145,7 +147,7 @@ struct PlaylistTracks: View {
 
     private func remove(_ index: Int) {
         guard index < playlist.tracks.count else { return }
-        library.removeAt(playlist.id, index)
+        library.removeTrack(playlist.id, playlist.tracks[index].track.id, at: index)
         router.showToast(String(localized: "Removed from playlist"))
     }
 

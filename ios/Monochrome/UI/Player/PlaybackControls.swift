@@ -20,7 +20,7 @@ struct PlaybackQuickControls: View {
             } label: {
                 ZStack(alignment: .bottom) {
                     Text(settings.speedLabel)
-                        .font(.system(size: 15, weight: .semibold).monospacedDigit())
+                        .font(ThemeLook.fixed(size: 15, weight: .semibold).monospacedDigit())
                         .foregroundStyle(settings.speed != 1 ? .white : .white.opacity(0.55))
                         .frame(minWidth: 48, minHeight: 48)
                     Circle().fill(.white).frame(width: 4, height: 4).padding(.bottom, 2).opacity(settings.speed != 1 ? 1 : 0)
@@ -32,7 +32,7 @@ struct PlaybackQuickControls: View {
                     HStack(spacing: 5) {
                         Image(systemName: sleep.active ? "moon.zzz.fill" : "moon.zzz").font(.system(size: 19, weight: .medium))
                         if let label = sleep.label {
-                            Text(label).font(.system(size: 13, weight: .semibold).monospacedDigit())
+                            Text(label).font(ThemeLook.fixed(size: 13, weight: .semibold).monospacedDigit())
                         }
                     }
                     .foregroundStyle(sleep.active ? .white : .white.opacity(0.55))
@@ -80,7 +80,7 @@ struct SleepTimerSheet: View {
                     .mono(.bodyLarge)
                     .foregroundStyle(Mono.text)
                 Button("Set") { if let m = minutes { set(m) } }
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(ThemeLook.fixed(size: 14, weight: .semibold))
                     .foregroundStyle(minutes == nil ? Mono.faint : Mono.text)
                     .disabled(minutes == nil)
             }

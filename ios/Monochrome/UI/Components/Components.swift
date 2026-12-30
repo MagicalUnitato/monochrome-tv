@@ -21,16 +21,16 @@ struct IconButton: View {
     let action: () -> Void
 
     var body: some View {
-        if glass, ThemeLook.blur, #available(iOS 26, *) {
+        if glass, ThemeLook.glass, #available(iOS 26, *) {
             Button(action: action) {
                 Image(systemName: icon)
                     .font(.system(size: size * 0.9, weight: .semibold))
                     .foregroundStyle(color)
                     .frame(width: frame - 4, height: frame - 4)
-                    .glassEffect(.regular.interactive(), in: .circle)
+                    .glassEffect(.regular, in: .circle)
                     .frame(width: frame, height: frame)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PressStyle(scale: 0.88))
         } else {
             Button(action: action) {
                 Image(systemName: icon)
@@ -68,7 +68,7 @@ struct SectionHeader: View {
 struct ExplicitBadge: View {
     var body: some View {
         Text("E")
-            .font(.system(size: 9, weight: .bold))
+            .font(ThemeLook.fixed(size: 9, weight: .bold))
             .foregroundStyle(Mono.black)
             .frame(width: 15, height: 15)
             .background(Mono.muted.opacity(0.85), in: RoundedRectangle(cornerRadius: 3))
@@ -228,7 +228,7 @@ struct AlbumCard: View {
 
     var body: some View {
         Button { router.open(.album(album.id)) } label: {
-            MediaCard(artwork: album.artwork, title: album.title, subtitle: subtitle, width: width)
+            MediaCard(artwork: album.cover, title: album.title, subtitle: subtitle, width: width)
         }
         .buttonStyle(PressStyle())
     }
@@ -271,7 +271,7 @@ struct Toast: View {
     var body: some View {
         Text(text)
             .mono(.labelLarge)
-            .foregroundStyle(Mono.onText)
+            .multilineTextAlignment(.center)
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
             .modifier(ToastChrome())
@@ -280,10 +280,11 @@ struct Toast: View {
 
 private struct ToastChrome: ViewModifier {
     func body(content: Content) -> some View {
-        if #available(iOS 26, *), ThemeLook.blur {
+        if #available(iOS 26, *), ThemeLook.glass {
             content.foregroundStyle(Mono.text).glassEffect(.regular, in: .capsule)
         } else {
             content
+                .foregroundStyle(Mono.onText)
                 .background(Mono.text, in: RoundedRectangle(cornerRadius: ThemeLook.radius(10), style: .continuous))
                 .themedShadow(color: .black.opacity(0.3), radius: 10, y: 4)
         }

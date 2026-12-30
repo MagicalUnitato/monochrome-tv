@@ -1,6 +1,5 @@
 package st.monochrome.app.ui.podcast
 
-import st.monochrome.app.ui.components.TitleBar
 import st.monochrome.app.ui.components.FilterChip
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.key
@@ -11,6 +10,8 @@ import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.runtime.remember
+import st.monochrome.app.ui.components.GlassPage
+import st.monochrome.app.ui.components.GlassTop
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -66,6 +67,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import st.monochrome.app.R
+import st.monochrome.app.data.CoverArt
 import st.monochrome.app.data.PodcastGenre
 import st.monochrome.app.data.PodcastSearch
 import st.monochrome.app.data.PodcastShow
@@ -159,7 +161,7 @@ fun PodcastsScreen(contentPadding: PaddingValues) {
     val open = { s: PodcastShow -> focusManager.clearFocus(); mono.navigate(PodcastShowRoute(s.id)) }
 
     val header: @Composable () -> Unit = {
-        TitleBar(stringResource(R.string.podcasts_title))
+        GlassTop()
 
         Row(
             Modifier.padding(horizontal = 16.dp, vertical = 4.dp).fillMaxWidth().height(50.dp).clip(RoundedCornerShape(12.dp)).background(Mono.Elevated).tvFocusOutline(12.dp).padding(start = 14.dp, end = 4.dp),
@@ -186,7 +188,7 @@ fun PodcastsScreen(contentPadding: PaddingValues) {
         }
     }
     val tv = LocalTv.current
-    Column(Modifier.fillMaxSize()) {
+    GlassPage(stringResource(R.string.podcasts_title)) { Column(Modifier.fillMaxSize()) {
         if (tv) header()
         key(completed) {
             LazyColumn(
@@ -205,7 +207,7 @@ fun PodcastsScreen(contentPadding: PaddingValues) {
                 item(key = "end") { Spacer(Modifier.height(24.dp)) }
             }
         }
-    }
+    } }
 }
 
 private fun LazyListScope.browse(
@@ -237,7 +239,7 @@ private fun LazyListScope.browse(
             MessageState(stringResource(R.string.podcasts_empty), icon = Icons.Rounded.Podcasts)
         } else items(top.value.chunked(columns), key = { it.first().id }) { row ->
             Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(if (columns > 2) 20.dp else 14.dp)) {
-                row.forEach { s -> MediaCard(s.title, s.author, s.image, { open(s) }, Modifier.weight(1f), width = Dp.Unspecified) }
+                row.forEach { s -> MediaCard(s.title, s.author, CoverArt.of(s.image, album = s.id), { open(s) }, Modifier.weight(1f), width = Dp.Unspecified) }
                 repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
@@ -252,7 +254,7 @@ private fun LazyListScope.searchResults(r: PodcastSearch, query: String, open: (
     if (r.shows.isNotEmpty()) {
         item(key = "showsHeader") { SectionHeader(stringResource(R.string.podcasts_shows)) }
         items(r.shows, key = { "s" + it.id }) { s ->
-            ListRow(s.image, s.title, s.author ?: stringResource(R.string.podcast_kind), explicit = s.explicit) { open(s) }
+            ListRow(CoverArt.of(s.image, album = s.id), s.title, s.author ?: stringResource(R.string.podcast_kind), explicit = s.explicit) { open(s) }
         }
     }
     if (r.episodes.isNotEmpty()) {

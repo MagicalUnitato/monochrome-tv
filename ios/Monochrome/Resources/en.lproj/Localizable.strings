@@ -472,6 +472,30 @@
 /* Button: move playback from the remote device to this device. Short. Used in DevicesSheet. */
 "Play here" = "Play here";
 
+/* Status under a TV or speaker while the app is connecting to it. Short. Used in DevicesSheet. */
+"Connecting…" = "Connecting…";
+
+/* Device list entry for the phone being held, shown while music plays on a TV or speaker. Short. Used in DevicesSheet. */
+"This iPhone" = "This iPhone";
+
+/* Devices sheet hint when no Chromecast and no other devices were found. Used in DevicesSheet. */
+"Looking for Chromecasts on your Wi-Fi. You can also open Monochrome on another device signed in to the same account." = "Looking for Chromecasts on your Wi-Fi. You can also open Monochrome on another device signed in to the same account.";
+
+/* Devices sheet hint when the Local Network permission is off. "Local Network" is the name of the iOS setting. Used in DevicesSheet. */
+"Allow Local Network for Monochrome in the Settings app to find Chromecasts." = "Allow Local Network for Monochrome in the Settings app to find Chromecasts.";
+
+/* Toast: the TV or speaker did not answer; %@ is its name. Used in DeviceConnect. */
+"Couldn't connect to %@" = "Couldn't connect to %@";
+
+/* Toast: the connection to the TV or speaker was lost; %@ is its name. Used in DeviceConnect. */
+"Lost the connection to %@" = "Lost the connection to %@";
+
+/* Toast: the TV or speaker could not play the songs; %@ is its name. Used in DeviceConnect. */
+"%@ couldn't play this" = "%@ couldn't play this";
+
+/* Toast: the user picked a TV or speaker but no song is loaded. Used in DeviceConnect. */
+"Play a song first, then pick a device" = "Play a song first, then pick a device";
+
 /* Full player header label above the album/playlist name the music comes from. All caps in English. Short. Used in FullPlayer. */
 "PLAYING FROM" = "PLAYING FROM";
 
@@ -1587,9 +1611,6 @@
 
 /* Description of the Public toggle. Used in PlaylistImport. */
 "Anyone with the link can view it." = "Anyone with the link can view it.";
-
-/* Section heading. Used in PlaylistImport. */
-"Import tracks from a file" = "Import tracks from a file";
 
 /* Toggle title. Used in PlaylistImport. */
 "Strict album matching" = "Strict album matching";
@@ -2789,11 +2810,20 @@
 /* Section title. Short. Used in ThemeStudio. */
 "Effects" = "Effects";
 
-/* Toggle: translucent glass effects. Short. Used in ThemeStudio. */
-"Blur" = "Blur";
+/* Accessibility label of the back button in the top bar. Short. Used in Glass. */
+"Back" = "Back";
 
-/* Subtitle of the Blur toggle. Used in ThemeStudio. */
-"Translucent glass bars and controls" = "Translucent glass bars and controls";
+/* Toggle: Apple's see-through glass look. Short. Liquid Glass is Apple's name for it. Used in ThemeStudio and AppearanceScreen. */
+"Liquid Glass" = "Liquid Glass";
+
+/* Subtitle of the Liquid Glass toggle in the theme editor. Used in ThemeStudio. */
+"See-through bars, buttons and menus" = "See-through bars, buttons and menus";
+
+/* Subtitle of the Liquid Glass toggle. Used in AppearanceScreen. */
+"See-through bars, buttons and menus. Turn off for solid ones." = "See-through bars, buttons and menus. Turn off for solid ones.";
+
+/* Subtitle of the Liquid Glass toggle when the chosen theme has turned the effect off. Used in AppearanceScreen. */
+"The theme you're using turns this off" = "The theme you're using turns this off";
 
 /* Toggle. Short. Used in ThemeStudio. */
 "Shadows" = "Shadows";
@@ -2813,3 +2843,588 @@
 /* Button and toast: save the edited theme to the user's list. Used in ThemeStudio. */
 "Save to My themes" = "Save to My themes";
 
+/* Menu item: pick a photo to use as the cover. Used in CoverActions. */
+"Change cover" = "Change cover";
+
+/* Menu item: go back to the original cover. Used in CoverActions. */
+"Reset cover" = "Reset cover";
+
+/* Toast after picking a cover. Used in CoverActions. */
+"Cover changed on this device" = "Cover changed on this device";
+
+/* Toast after resetting a cover. Used in CoverActions. */
+"Original cover restored" = "Original cover restored";
+
+/* Toast when a picked photo can't be used as a cover. Used in CoverActions. */
+"Couldn't use that image" = "Couldn't use that image";
+
+/* Source picker option. Used in SourceSheet. */
+"Automatic" = "Automatic";
+
+/* Source picker option. Used in SourceSheet. */
+"Source 1" = "Source 1";
+
+/* Source picker option. Used in SourceSheet. */
+"Source 2" = "Source 2";
+
+/* Source picker option. Used in SourceSheet. */
+"Source 3" = "Source 3";
+
+/* Description of the Automatic source. Used in SourceSheet. */
+"Picks the best one available" = "Picks the best one available";
+
+/* Shown under a source that failed for this song. Used in SourceSheet. */
+"Not available for this song" = "Not available for this song";
+
+/* Note in the source picker for a downloaded song. Used in SourceSheet. */
+"This song plays from your download. To use another source for it, remove the download and download it again." = "This song plays from your download. To use another source for it, remove the download and download it again.";
+
+/* Toast when the chosen source fails; first %@ is the source, second is the song title. Used in AppModel. */
+"%@ isn't available for “%@”. Using Automatic." = "%@ isn't available for “%@”. Using Automatic.";
+
+/* Title of the unreleased music screen and its entry points (noun). Short. Used in UnreleasedScreens. */
+"Unreleased Music" = "Unreleased Music";
+
+/* Credit shown on the unreleased music screen. ArtistGrid is a brand name. Used in UnreleasedScreens. */
+"Unreleased songs and info provided by ArtistGrid. Consider donating to them." = "Unreleased songs and info provided by ArtistGrid. Consider donating to them.";
+
+/* Placeholder in the artist search field on the unreleased music screen. Used in UnreleasedScreens. */
+"Search artists" = "Search artists";
+
+/* Placeholder in the song search field on an unreleased artist screen. Used in UnreleasedScreens. */
+"Search all unreleased songs" = "Search all unreleased songs";
+
+/* Shown when unreleased music could not be loaded. Used in UnreleasedScreens. */
+"Could not load unreleased music" = "Could not load unreleased music";
+
+/* Shown when an unreleased artist search returned nothing. Used in UnreleasedScreens. */
+"No artists found matching your search." = "No artists found matching your search.";
+
+/* Shown when an unreleased song search returned nothing. Used in UnreleasedScreens. */
+"No songs found." = "No songs found.";
+
+/* Shown when an unreleased project has no songs. Used in UnreleasedScreens. */
+"No tracks in this project." = "No tracks in this project.";
+
+/* Section title: unreleased projects of an artist. Used in UnreleasedScreens. */
+"Projects" = "Projects";
+
+/* Section title: other unreleased projects of the artist. The placeholder is the artist name. Used in UnreleasedScreens. */
+"More unreleased from %@" = "More unreleased from %@";
+
+/* Button / sheet title: create a playlist that fills itself from rules. Used in SmartPlaylistEditor. */
+"New smart playlist" = "New smart playlist";
+
+/* Sheet title. Used in SmartPlaylistEditor. */
+"Edit smart playlist" = "Edit smart playlist";
+
+/* Button: change the rules of a smart playlist. Used in SmartPlaylistEditor. */
+"Edit rules" = "Edit rules";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Fills itself with songs from your likes, playlists and history." = "Fills itself with songs from your likes, playlists and history.";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Match" = "Match";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Match all rules" = "Match all rules";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Match any rule" = "Match any rule";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Add rule" = "Add rule";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Remove rule" = "Remove rule";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Field" = "Field";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Condition" = "Condition";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Value" = "Value";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Days" = "Days";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Sort by" = "Sort by";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Song limit" = "Song limit";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"No limit" = "No limit";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Plays and skips are counted separately on each device." = "Plays and skips are counted separately on each device.";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"No songs match yet" = "No songs match yet";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Songs from your library show up here once they fit the rules." = "Songs from your library show up here once they fit the rules.";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Liked" = "Liked";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Year" = "Year";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Play count" = "Play count";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Skip count" = "Skip count";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Date liked" = "Date liked";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Last played" = "Last played";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Last skipped" = "Last skipped";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"is" = "is";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"is not" = "is not";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"contains" = "contains";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"does not contain" = "does not contain";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"is at least" = "is at least";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"is at most" = "is at most";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"in the last (days)" = "in the last (days)";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"not in the last (days)" = "not in the last (days)";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Recently liked" = "Recently liked";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Most played" = "Most played";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Least played" = "Least played";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Least recently played" = "Least recently played";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Newest release" = "Newest release";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Oldest release" = "Oldest release";
+
+/* Smart playlist editor. Used in SmartPlaylistEditor. */
+"Random, changes daily" = "Random, changes daily";
+
+/* Stands in for a member without a display name. */
+"Someone" = "Someone";
+
+/* Screen reader label for the small picture next to a song. %@ is a person's name. */
+"Added by %@" = "Added by %@";
+
+/* Text field label: the display name others will see. */
+"Your name" = "Your name";
+
+/* Hint under the "Your name" field. */
+"Others in the playlist see this. It also becomes the display name on your profile." = "Others in the playlist see this. It also becomes the display name on your profile.";
+
+/* Sheet intro above the invite button. */
+"Turn this into a shared playlist and invite people with a link." = "Turn this into a shared playlist and invite people with a link.";
+
+/* Sheet point: what people who join can do. */
+"Everyone who joins can add, remove and reorder songs. You keep control of the name, cover and who's in it." = "Everyone who joins can add, remove and reorder songs. You keep control of the name, cover and who's in it.";
+
+/* Sheet point: what people in the playlist see about each other. */
+"People in the playlist see each other's display name and who added each song. Emails stay private." = "People in the playlist see each other's display name and who added each song. Emails stay private.";
+
+/* Sheet point: edits need an internet connection. */
+"Changes show up for everyone right away. You need to be online to make them." = "Changes show up for everyone right away. You need to be online to make them.";
+
+/* Sheet text when signed out. Keep "Monochrome" untranslated. */
+"You need a Monochrome account to share playlists." = "You need a Monochrome account to share playlists.";
+
+/* Button: turns the playlist into a shared one and makes its invite link. */
+"Create invite link" = "Create invite link";
+
+/* Menu item and button: leave someone else's shared playlist. */
+"Leave playlist" = "Leave playlist";
+
+/* Tag next to yourself in the member list. */
+"You" = "You";
+
+/* Tag next to the playlist owner. */
+"Owner" = "Owner";
+
+/* Button: copy the invite link. Short. */
+"Copy" = "Copy";
+
+/* Hint under the invite link. */
+"Anyone with this link can join until you reset it or turn it off." = "Anyone with this link can join until you reset it or turn it off.";
+
+/* Button: replace the invite link with a new one. Short. */
+"Reset link" = "Reset link";
+
+/* Shown after replacing the invite link. */
+"The old link no longer works" = "The old link no longer works";
+
+/* Shown when the owner turned the invite link off. */
+"The invite link is off. Nobody new can join." = "The invite link is off. Nobody new can join.";
+
+/* Button: make an invite link again. */
+"Turn on invite link" = "Turn on invite link";
+
+/* Title when an invite link is no longer valid. */
+"This invite link doesn't work" = "This invite link doesn't work";
+
+/* Body when an invite link is no longer valid. */
+"It may have been reset or turned off. Ask for a new one." = "It may have been reset or turned off. Ask for a new one.";
+
+/* Invite: who sent it. %@ is a person's name. */
+"%@ invited you to a shared playlist" = "%@ invited you to a shared playlist";
+
+/* Invite when the owner has no name. */
+"You're invited to a shared playlist" = "You're invited to a shared playlist";
+
+/* Invite: what joining does. */
+"Once you join, you can add, remove and reorder songs. Others in it see your display name." = "Once you join, you can add, remove and reorder songs. Others in it see your display name.";
+
+/* Button on an invite when signed out. */
+"Sign in to join" = "Sign in to join";
+
+/* Button: accept the invite. */
+"Join playlist" = "Join playlist";
+
+/* Confirmation dialog button. Short. */
+"Leave" = "Leave";
+
+/* Toast after leaving a shared playlist. */
+"You left the playlist" = "You left the playlist";
+
+/* Confirmation dialog title for leaving a shared playlist. */
+"Leave playlist?" = "Leave playlist?";
+
+/* Playlist subtitle: a playlist several people edit together. */
+"Shared playlist" = "Shared playlist";
+
+/* Button on your own playlist: turn it into a playlist other people can edit too. Short verb. */
+"Collaborate" = "Collaborate";
+
+/* Button on a shared playlist: opens the member list. */
+"People" = "People";
+
+/* Error when changing a shared playlist without being signed in. */
+"Sign in to use shared playlists" = "Sign in to use shared playlists";
+
+/* Error when a member tries something only the playlist owner may do. */
+"Only the owner can do that" = "Only the owner can do that";
+
+/* Error when a shared playlist can't be changed without internet. */
+"You need to be online to change a shared playlist" = "You need to be online to change a shared playlist";
+
+/* Sheet title. %@ is the playlist name. */
+"Collaborate on %@" = "Collaborate on %@";
+
+/* Shared playlists. Used in Collaborate. */
+"They lose the playlist, and the invite link changes so they can't use the old one. Songs they added stay." = "They lose the playlist, and the invite link changes so they can't use the old one. Songs they added stay.";
+
+/* Shared playlists. Used in Collaborate. */
+"\"%@\" disappears from your library. Songs you added stay for the others." = "\"%@\" disappears from your library. Songs you added stay for the others.";
+
+/* Button: share the invite link. Short. */
+"Send link" = "Send link";
+
+/* Shared playlists. Used in Collaborate. */
+"\"%@\" will be deleted for everyone in it." = "\"%@\" will be deleted for everyone in it.";
+
+/* Button on a playlist: change the order of its songs. Short verb. */
+"Reorder" = "Reorder";
+
+/* Settings section title: app updates. */
+"Updates" = "Updates";
+
+/* Settings row title: the installed app version. */
+"Current version" = "Current version";
+
+/* Settings row title: look for a new version now. */
+"Check for updates" = "Check for updates";
+
+/* Subtitle of "Check for updates" before any check has run. GitHub is a website name. */
+"Look for a newer version on GitHub" = "Look for a newer version on GitHub";
+
+/* Subtitle of "Check for updates" when no newer version exists. */
+"You're on the latest version" = "You're on the latest version";
+
+/* Error when the update check could not reach GitHub. */
+"Couldn't check for updates. Check your connection and try again." = "Couldn't check for updates. Check your connection and try again.";
+
+/* Subtitle of "Check for updates" when a newer version exists. %@ is the version number, e.g. 0.2.35. */
+"Version %@ is available" = "Version %@ is available";
+
+/* Settings toggle title. */
+"Automatically check for updates" = "Automatically check for updates";
+
+/* Settings toggle subtitle for automatic update checks. */
+"Check when the app opens, at most every 6 hours" = "Check when the app opens, at most every 6 hours";
+
+/* Title of the update banner. */
+"Update available" = "Update available";
+
+/* Line under the update banner title. First %@ is the new version, second %@ is the installed version. */
+"Version %@ · you have %@" = "Version %1$@ · you have %2$@";
+
+/* Button: update the app. Short. */
+"Update" = "Update";
+
+/* Button: hides the update banner for now. Short. */
+"Later" = "Later";
+
+/* Button: don't show the update banner again for this version. */
+"Skip this version" = "Skip this version";
+
+/* Label above the link and file format chips. */
+"Import from a link or file" = "Import from a link or file";
+
+/* Chip next to CSV, XML etc.: import from a pasted link (noun). Short. */
+"Link" = "Link";
+
+/* Label of the text field for the playlist link. */
+"Paste a playlist link" = "Paste a playlist link";
+
+/* Hint below the playlist link field. */
+"Works with public playlists on Spotify, Apple Music, YouTube Music, Deezer and Tidal. Tidal only shows us the first 50 songs." = "Works with public playlists on Spotify, Apple Music, YouTube Music, Deezer and Tidal. Tidal only shows us the first 50 songs.";
+
+/* Second hint below the playlist link field. */
+"New songs are added whenever you open the playlist. Nothing is ever removed." = "New songs are added whenever you open the playlist. Nothing is ever removed.";
+
+/* Shown while the linked playlist is being loaded. */
+"Reading the playlist..." = "Reading the playlist...";
+
+/* Toast after importing part of a playlist. First placeholder: number of songs, second: service name. */
+"Only the first %@ songs could be read from %@." = "Only the first %1$@ songs could be read from %2$@.";
+
+/* Button on a playlist made from a link. */
+"Check for new songs" = "Check for new songs";
+
+/* Playlist subtitle: the service the playlist was imported from. The placeholder is the service name. */
+"From %@" = "From %@";
+
+/* Toast after new songs were added. The placeholder is the number of songs. */
+"New songs added: %@" = "New songs added: %@";
+
+/* Toast when the linked playlist has nothing new. */
+"No new songs" = "No new songs";
+
+/* Toast when checking the linked playlist failed. */
+"Could not check for new songs" = "Could not check for new songs";
+
+/* Menu item: stop adding songs from the linked playlist. */
+"Stop adding new songs" = "Stop adding new songs";
+
+/* Toast after choosing to stop adding new songs. */
+"New songs won't be added anymore" = "New songs won't be added anymore";
+
+/* Error when the pasted text is not a supported playlist link. */
+"That isn't a playlist link we can read." = "That isn't a playlist link we can read.";
+
+/* Error when the linked playlist is missing or private. */
+"That playlist wasn't found. Make sure it's public." = "That playlist wasn't found. Make sure it's public.";
+
+/* Error when too many links were read in a short time. */
+"Too many links in a short time. Try again in a few minutes." = "Too many links in a short time. Try again in a few minutes.";
+
+/* Error when the linked playlist could not be loaded. */
+"Couldn't read that playlist right now. Try again later." = "Couldn't read that playlist right now. Try again later.";
+
+/* Error when the linked playlist has no songs. */
+"That playlist has no songs in it." = "That playlist has no songs in it.";
+
+/* The typeface the app uses. Title in AppearanceScreen. */
+"Font" = "Font";
+
+/* Subtitle under Font in AppearanceScreen. */
+"Use your own TTF or OTF files for the whole app" = "Use your own TTF or OTF files for the whole app";
+
+/* Button that opens the file picker. Short. AppearanceScreen. */
+"Add Font" = "Add Font";
+
+/* Error when the chosen font file cannot be used. AppearanceScreen. */
+"Couldn't add that font. Choose a TTF or OTF file." = "Couldn't add that font. Choose a TTF or OTF file.";
+
+/* Title of the listening party page. PartyScreen. */
+"Listening Parties" = "Listening Parties";
+
+/* Short name of the listening parties page. Library button. PartyScreen. */
+"Parties" = "Parties";
+
+/* Intro on the listening party page. PartyScreen. */
+"Listen to music together with your friends in real time. Host controls the music, everyone enjoys it." = "Listen to music together with your friends in real time. Host controls the music, everyone enjoys it.";
+
+/* Title when the party server is down. PartyScreen. */
+"Temporarily unavailable" = "Temporarily unavailable";
+
+/* Body when the party server is down. PartyScreen. */
+"Listening parties could not connect to the realtime server. Try again in a moment." = "Listening parties could not connect to the realtime server. Try again in a moment.";
+
+/* Hint for signed-out people who start a party. PartyScreen. */
+"Hosting as a guest works. Sign in to use your profile name and avatar in chat." = "Hosting as a guest works. Sign in to use your profile name and avatar in chat.";
+
+/* Button that opens sign in. PartyScreen. */
+"Sign In" = "Sign In";
+
+/* Shown when the user can go back to a party. PartyScreen. */
+"You are already in a listening party." = "You are already in a listening party.";
+
+/* Button that goes back to the current party. PartyScreen. */
+"Return to Party" = "Return to Party";
+
+/* Text field label. PartyScreen. */
+"Party name" = "Party name";
+
+/* Button that starts a party. PartyScreen. */
+"Create Listening Party" = "Create Listening Party";
+
+/* Error toast. PartyScreen. */
+"Could not create party" = "Could not create party";
+
+/* Sheet title and button: join a party. PartyScreen. */
+"Join Party" = "Join Party";
+
+/* Sheet text before joining a party. PartyScreen. */
+"You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?" = "You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?";
+
+/* Button: join with a nickname. PartyScreen. */
+"Join as Guest" = "Join as Guest";
+
+/* Sheet text above the nickname field. PartyScreen. */
+"Enter a nickname to join the party!" = "Enter a nickname to join the party!";
+
+/* Text field label. PartyScreen. */
+"Your nickname" = "Your nickname";
+
+/* Error when joining fails. PartyScreen. */
+"Failed to join the party. It may have ended." = "Failed to join the party. It may have ended.";
+
+/* Title when the party is over. PartyScreen. */
+"Party ended" = "Party ended";
+
+/* Body when the host ended the party. PartyScreen. */
+"The host has ended the listening party." = "The host has ended the listening party.";
+
+/* Heading above the people in the party. PartyScreen. */
+"Listeners" = "Listeners";
+
+/* Tag next to the party's host. PartyScreen. */
+"Host" = "Host";
+
+/* Shown when the party has no song yet. PartyScreen. */
+"Nothing playing" = "Nothing playing";
+
+/* Hint for the host when nothing plays. PartyScreen. */
+"Play something to start the party" = "Play something to start the party";
+
+/* Hint for guests when nothing plays. PartyScreen. */
+"Waiting for the host to play something" = "Waiting for the host to play something";
+
+/* Label above the party's song. PartyScreen. */
+"Now playing" = "Now playing";
+
+/* Label above the party's song while paused. PartyScreen. */
+"Paused" = "Paused";
+
+/* Dialog title when the host leaves. PartyScreen. */
+"End Party?" = "End Party?";
+
+/* Dialog body when the host leaves. PartyScreen. */
+"Leaving will end the party for everyone. Are you sure?" = "Leaving will end the party for everyone. Are you sure?";
+
+/* Dialog button: end the party for everyone. PartyScreen. */
+"End Party" = "End Party";
+
+/* Heading above songs people asked for. PartyScreen. */
+"Requests" = "Requests";
+
+/* Button: add the requested song to the queue. Short. PartyScreen. */
+"Queue" = "Queue";
+
+/* Toast; the song's title. PartyScreen. */
+"Added \"%@\" to queue" = "Added \"%@\" to queue";
+
+/* Heading of the party chat. PartyScreen. */
+"Chat" = "Chat";
+
+/* Shown when nobody has written yet. PartyScreen. */
+"No messages yet. Say hi!" = "No messages yet. Say hi!";
+
+/* Placeholder of the chat field. Short. PartyScreen. */
+"Message" = "Message";
+
+/* Button: send the chat message. PartyScreen. */
+"Send" = "Send";
+
+/* One person is typing. PartyScreen. */
+"%@ is typing…" = "%@ is typing…";
+
+/* Two people are typing. PartyScreen. */
+"%@ and %@ are typing…" = "%1$@ and %2$@ are typing…";
+
+/* Song menu item: ask the party's host to play this song. PartyScreen. */
+"Request in party" = "Request in party";
+
+/* Default party name; the user's name. PartyScreen. */
+"%@'s Party" = "%@'s Party";
+
+/* Default party name without a user name. PartyScreen. */
+"Listening Party" = "Listening Party";
+
+/* Section title: join with a party code. PartyScreen. */
+"Join with a code" = "Join with a code";
+
+/* Text field label. PartyScreen. */
+"Party code or link" = "Party code or link";
+
+/* Error under the code field. PartyScreen. */
+"That isn't a party code or link" = "That isn't a party code or link";
+
+/* The party's code, to tell someone else. PartyScreen. */
+"Party code: %@" = "Party code: %@";
+
+/* Shown when nobody asked for a song; the song menu item's name. PartyScreen. */
+"No requests yet. Open a song's menu and choose “%@”." = "No requests yet. Open a song's menu and choose “%@”.";
+
+/* Shown while the party connection is being restored. PartyScreen. */
+"Reconnecting…" = "Reconnecting…";
+
+/* Toast when a guest tries to change the music. PartyScreen. */
+"The host controls the music. You can request songs instead." = "The host controls the music. You can request songs instead.";
+
+/* Toast when a guest presses play while the host is paused. PartyScreen. */
+"The host paused the music" = "The host paused the music";
+
+/* Shown to a guest who paused the party's music. PartyScreen. */
+"You paused. Press play to catch up with the party." = "You paused. Press play to catch up with the party.";
+
+/* Toast after asking for a song. PartyScreen. */
+"Sent to the party" = "Sent to the party";
+
+/* Under the party name; the host's name. PartyScreen. */
+"Hosted by %@" = "Hosted by %@";
+"Show image" = "Show image";

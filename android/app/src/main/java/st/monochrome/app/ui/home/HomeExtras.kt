@@ -1,6 +1,7 @@
 package st.monochrome.app.ui.home
 
-import st.monochrome.app.ui.components.TitleBar
+import st.monochrome.app.ui.components.GlassPage
+import st.monochrome.app.ui.components.GlassTop
 import androidx.compose.ui.unit.Dp
 import st.monochrome.app.ui.components.MediaCard
 import st.monochrome.app.ui.LocalTv
@@ -132,25 +133,27 @@ fun GenreScreen(id: Int, name: String, contentPadding: PaddingValues) {
 
     LaunchedEffect(id) { feed.ensureExplore(id) }
 
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = contentPadding) {
-        item(key = "bar") {
-            TitleBar(name)
-        }
-        when {
-            failed -> item(key = "failed") {
-                MessageState(stringResource(R.string.home_genre_failed), action = stringResource(R.string.action_retry), onAction = { feed.ensureExplore(id, force = true) })
+    GlassPage(name) {
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = contentPadding) {
+            item(key = "bar") {
+                GlassTop()
             }
-            empty -> item(key = "empty") { MessageState(stringResource(R.string.home_genre_empty), icon = Icons.Rounded.MusicNote) }
-            tv -> exploreShelves(data) { feed.ensureExplore(id, force = true) }
-            else -> {
-                item(key = "newHeader") { ShelfHeader(stringResource(R.string.home_new_noteworthy)) }
-                item(key = "new") { AlbumsShelf(data.newAlbums, stringResource(R.string.home_new_empty), stringResource(R.string.home_new_failed)) }
-                item(key = "tracksHeader") { ShelfHeader(stringResource(R.string.home_trending_tracks)) }
-                item(key = "tracks") { SongsShelf(data.tracks, stringResource(R.string.home_trending_tracks_empty), stringResource(R.string.home_trending_tracks_failed), name) }
-                item(key = "topHeader") { ShelfHeader(stringResource(R.string.home_trending_albums)) }
-                item(key = "top") { AlbumsShelf(data.albums, stringResource(R.string.home_trending_albums_empty), stringResource(R.string.home_trending_albums_failed)) }
+            when {
+                failed -> item(key = "failed") {
+                    MessageState(stringResource(R.string.home_genre_failed), action = stringResource(R.string.action_retry), onAction = { feed.ensureExplore(id, force = true) })
+                }
+                empty -> item(key = "empty") { MessageState(stringResource(R.string.home_genre_empty), icon = Icons.Rounded.MusicNote) }
+                tv -> exploreShelves(data) { feed.ensureExplore(id, force = true) }
+                else -> {
+                    item(key = "newHeader") { ShelfHeader(stringResource(R.string.home_new_noteworthy)) }
+                    item(key = "new") { AlbumsShelf(data.newAlbums, stringResource(R.string.home_new_empty), stringResource(R.string.home_new_failed)) }
+                    item(key = "tracksHeader") { ShelfHeader(stringResource(R.string.home_trending_tracks)) }
+                    item(key = "tracks") { SongsShelf(data.tracks, stringResource(R.string.home_trending_tracks_empty), stringResource(R.string.home_trending_tracks_failed), name) }
+                    item(key = "topHeader") { ShelfHeader(stringResource(R.string.home_trending_albums)) }
+                    item(key = "top") { AlbumsShelf(data.albums, stringResource(R.string.home_trending_albums_empty), stringResource(R.string.home_trending_albums_failed)) }
+                }
             }
+            item(key = "end") { Spacer(Modifier.height(24.dp)) }
         }
-        item(key = "end") { Spacer(Modifier.height(24.dp)) }
     }
 }

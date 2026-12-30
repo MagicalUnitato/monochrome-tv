@@ -36,7 +36,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import st.monochrome.app.ui.components.formatDuration
-import st.monochrome.app.ui.theme.Mono
 
 @Composable
 fun SeekBar(position: Long, buffered: Long, duration: Long, onSeek: (Long) -> Unit, modifier: Modifier = Modifier, center: @Composable () -> Unit = {}) {
@@ -104,12 +103,12 @@ fun SeekBar(position: Long, buffered: Long, duration: Long, onSeek: (Long) -> Un
             Text(
                 formatDuration(if (dragging) (dragFraction * duration).toLong() else position),
                 style = MaterialTheme.typography.labelMedium,
-                color = Mono.Muted,
+                color = Color.White.copy(alpha = 0.6f),
             )
             Spacer(Modifier.weight(1f))
             center()
             Spacer(Modifier.weight(1f))
-            Text("-" + formatDuration((duration - if (dragging) (dragFraction * duration).toLong() else position).coerceAtLeast(0)), style = MaterialTheme.typography.labelMedium, color = Mono.Muted)
+            Text("-" + formatDuration((duration - if (dragging) (dragFraction * duration).toLong() else position).coerceAtLeast(0)), style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.6f))
         }
     }
 }

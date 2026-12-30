@@ -1,5 +1,14 @@
 package st.monochrome.app.ui.home
 
+import st.monochrome.app.data.CoverArt
+import st.monochrome.app.data.cover
+import st.monochrome.app.ui.components.GlassPage
+import st.monochrome.app.ui.components.GlassAction
+import st.monochrome.app.ui.components.GlassActions
+import st.monochrome.app.ui.UnreleasedRoute
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.itemsIndexed
 import st.monochrome.app.data.artistLine
 import st.monochrome.app.ui.components.PillButton
@@ -187,28 +196,37 @@ fun HomeScreen(contentPadding: PaddingValues) {
             },
         )
         recentAlbums.take(if (lib.liked.isNotEmpty()) 5 else 6).forEach { t ->
-            add(Shortcut(t.albumTitle ?: t.title, t.artwork, null, null) { mono.openAlbumOf(t) })
+            add(Shortcut(t.albumTitle ?: t.title, CoverArt.of(t.artwork, album = t.albumId), null, null) { mono.openAlbumOf(t) })
         }
     }
     val jump = rememberJumpItems()
 
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = contentPadding) {
+    val list = rememberLazyListState()
+    GlassPage(
+        greeting(),
+        onBack = null,
+        scrolled = { list.firstVisibleItemIndex > 0 || list.firstVisibleItemScrollOffset > 90 },
+        actions = {
+            GlassActions(
+                GlassAction(Icons.Rounded.History, stringResource(R.string.home_history)) { mono.openCollection("history") },
+                GlassAction(Icons.Rounded.Settings, stringResource(R.string.home_settings), mono.openSettings),
+            )
+        },
+    ) { LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = contentPadding) {
         item(key = "header") {
-            Row(
-                Modifier.statusBarsPadding().fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 16.dp, bottom = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(headingCase(greeting()), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.weight(1f))
-                IconButton(onClick = { mono.openCollection("history") }, modifier = Modifier.tvAnchor()) { Icon(Icons.Rounded.History, stringResource(R.string.home_history), tint = Mono.Text) }
-                IconButton(onClick = mono.openSettings, modifier = Modifier.tvAnchor()) { Icon(Icons.Rounded.Settings, stringResource(R.string.home_settings), tint = Mono.Text) }
-            }
+            Text(
+                headingCase(greeting()),
+                style = MaterialTheme.typography.headlineLarge,
+                modifier = Modifier.statusBarsPadding().fillMaxWidth().padding(start = 20.dp, end = 124.dp, top = 8.dp, bottom = 12.dp),
+            )
         }
         item(key = "tabs") {
-            Row(Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.horizontalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(stringResource(R.string.home_tab_home), tab == 0) { tab = 0 }
                 FilterChip(stringResource(R.string.home_tab_explore), tab == 1) { tab = 1 }
                 if (showPicks) FilterChip(stringResource(R.string.home_tab_editors_picks), tab == 2) { tab = 2 }
                 FilterChip(stringResource(R.string.podcasts_title), false) { mono.navigate(PodcastsRoute) }
+                FilterChip(stringResource(R.string.unreleased_title), false) { mono.navigate(UnreleasedRoute) }
             }
         }
 
@@ -273,7 +291,7 @@ fun HomeScreen(contentPadding: PaddingValues) {
             editorsPicks(picks)
         }
         item(key = "end") { Spacer(Modifier.height(24.dp)) }
-    }
+    } }
 }
 
 private fun LazyListScope.exploreContent(
@@ -359,7 +377,7 @@ internal fun SongsShelf(shelf: Shelf<Track>, empty: String, failed: String, from
         shelf.items.isEmpty() -> Placeholder(if (shelf.failed) failed else empty, onRefresh)
         else -> CardShelf {
             itemsIndexed(shelf.items, key = { _, t -> t.id }) { i, t ->
-                MediaCard(t.title, t.artistLine, t.artwork, { mono.player.play(shelf.items, i, from = from) }, onLongClick = { mono.showTrackMenu(t) })
+                MediaCard(t.title, t.artistLine, t.cover, { mono.player.play(shelf.items, i, from = from) }, onLongClick = { mono.showTrackMenu(t) })
             }
             refreshTile(onRefresh)
         }

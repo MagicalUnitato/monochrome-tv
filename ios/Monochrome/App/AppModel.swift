@@ -52,6 +52,10 @@ enum Route: Hashable {
     case appearance
     case podcasts
     case podcast(String)
+    case unreleased
+    case party
+    case unreleasedArtist(String)
+    case unreleasedProject(String, String)
 }
 
 enum PlayerPanel: Hashable { case art, lyrics, queue }
@@ -62,11 +66,17 @@ final class Router {
     var tab: Tab = .home
     var paths: [Tab: [Route]] = [.home: [], .search: [], .library: []]
     var playerExpanded = false
+    @ObservationIgnored let morph = PlayerMorph()
     var panel: PlayerPanel = .art
     var toast: String?
     var trackMenu: Track?
     var addToPlaylist: [Track]?
     var export: ExportRequest?
+    var invite: Invite?
+    var partyInvite: Invite?
+    var typing = false
+    @ObservationIgnored weak var parties: PartyStore?
+    @ObservationIgnored var waitingInvite: String?
     var searchFocusToken = 0
     @ObservationIgnored private var toastTask: Task<Void, Never>?
 
@@ -78,6 +88,10 @@ final class Router {
         playerExpanded = false
         if case .album(let id) = route, isPodcastShowId(id) {
             paths[tab, default: []].append(.podcast(id))
+            return
+        }
+        if case .album(let id) = route, let r = unreleasedAlbum(id) {
+            paths[tab, default: []].append(.unreleasedProject(r.sheetId, r.era))
             return
         }
         paths[tab, default: []].append(route)
@@ -100,7 +114,7 @@ final class Router {
         toastTask?.cancel()
         withAnimation(.easeOut(duration: 0.2)) { toast = text }
         toastTask = Task {
-            try? await Task.sleep(for: .milliseconds(1800))
+            try? await Task.sleep(for: .milliseconds(max(1800, text.count * 60)))
             guard !Task.isCancelled else { return }
             withAnimation(.easeIn(duration: 0.2)) { toast = nil }
         }
@@ -134,6 +148,7 @@ final class AppModel {
     let player: PlayerEngine
     let router = Router()
     let devices: DeviceConnect
+    let party: PartyStore
     var accent: Color = Mono.defaultAccent
 
     init(data: MonoData) {
@@ -144,8 +159,10 @@ final class AppModel {
         account = AccountStore(data: data)
         downloads = DownloadStore(data: data)
         player = PlayerEngine(data: data, library: library, downloads: downloads)
-        devices = DeviceConnect(data: data, player: player, router: router)
+        devices = DeviceConnect(data: data, library: library, player: player, router: router)
+        party = PartyStore(data: data, player: player, devices: devices, router: router)
         MenuStore.shared.attach(data)
+        CoverStore.shared.attach(data)
         data.connect { [weak self] in self?.handle($0) }
         library.load()
         home.load()
@@ -166,8 +183,20 @@ final class AppModel {
         case .challenge(let c): session.apply(c)
         case .downloads(let c): downloads.apply(c)
         case .downloadProgress(let p): downloads.apply(p)
+        case .customCovers(let m):
+            CoverStore.shared.apply(m)
+            player.updateNowPlaying()
+        case .sourceUnavailable(let title, let source):
+            router.showToast(String(localized: "\(source.label) isn't available for “\(title)”. Using Automatic.", comment: "Toast when the source chosen for a song fails. First %@ is Source 1, 2 or 3; second %@ is the song title."))
         case .auth(let e, let c):
             account.apply(e, c)
+            if case .signedIn = e, let code = router.waitingInvite {
+                router.waitingInvite = nil
+                Task {
+                    try? await Task.sleep(for: .milliseconds(700))
+                    router.invite = Invite(id: code)
+                }
+            }
             switch e {
             case .signedIn(restored: false): router.showToast((c.profile?.displayName ?? c.user?.name).map { String(localized: "Signed in as \($0)") } ?? String(localized: "Signed in"))
             case .signedOut(expired: false): router.showToast(String(localized: "Signed out"))

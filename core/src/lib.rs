@@ -2,12 +2,16 @@ uniffi::setup_scaffolding!();
 
 mod account;
 mod audio;
+mod automix;
 mod blocking;
+mod cast;
 mod appearance;
 mod catalog;
 mod community_themes;
 mod connect;
 mod data;
+mod covers;
+mod custom_covers;
 mod downloads;
 mod dsp;
 mod error;
@@ -25,7 +29,9 @@ mod mixes;
 mod models;
 mod pins;
 mod pages;
+mod party;
 mod playlist_io;
+mod playlist_link;
 mod playlists;
 mod podcasts;
 mod theme_spec;
@@ -35,17 +41,27 @@ mod recommendations;
 mod rt;
 mod scrobble;
 mod session;
+mod shared;
+mod smart;
 mod store;
 mod streams;
 mod sync;
 mod tags;
+mod unreleased;
+mod user_fonts;
 
 pub use account::*;
 pub use audio::{replay_gain_info, replay_gain_scale, ReplayGainInfo};
+pub use automix::{
+    automix_fits_budget, automix_plan, automix_session, automix_should_prepare, AutomixAnalyzer, AutomixCache, AutomixDeck, AutomixMoment,
+    AutomixOptions, AutomixPlan, AutomixSession, AutomixState, AutomixStyle,
+};
 pub use blocking::{BlockedArtist, BlockedContent, BlockedEntry, Blocking};
 pub use appearance::*;
+pub use cast::{Cast, CastDevice, CastEnd, CastListener, CastStatus};
 pub use catalog::*;
 pub use community_themes::{CommunitySort, CommunityTheme, CommunityThemePage};
+pub use custom_covers::{cover_key, CoverKind, CustomCovers, CustomCoversState};
 pub use downloads::{DownloadItem, DownloadProgress, DownloadSettings, DownloadState, DownloadSummary, Downloads, DownloadsState};
 pub use dsp::*;
 pub use error::*;
@@ -57,6 +73,7 @@ pub use lyrics::*;
 pub use messages::{core_message, CoreMessage};
 pub use mixes::{saved_mix_seed, Mix, MixPage};
 pub use models::*;
+pub use party::*;
 pub use pins::{PinnedItem, Pins};
 pub use playlist_io::*;
 pub use playlists::*;
@@ -66,8 +83,11 @@ pub use profile::*;
 pub use recommendations::*;
 pub use scrobble::*;
 pub use session::*;
+pub use shared::{InvitePreview, PlaylistMember, SharedInfo, SharedPlaylists};
+pub use smart::*;
 pub use streams::*;
 pub use sync::{is_url, CloudSync, SyncStatus};
+pub use unreleased::*;
 
 use crate::downloads::DownloadIndex;
 use crate::http::{Ctx, DEFAULT_API_ROOT};
@@ -116,6 +136,7 @@ pub struct MonoCore {
     listener: Arc<dyn CoreListener>,
     catalog: Arc<Catalog>,
     podcasts: Arc<Podcasts>,
+    unreleased: Arc<Unreleased>,
     theme_fonts: Arc<ThemeFontsLoader>,
     session: Arc<Session>,
     streams: Arc<Streams>,
@@ -128,6 +149,11 @@ pub struct MonoCore {
     home: Arc<Home>,
     downloads: Arc<Downloads>,
     connect: Arc<connect::Connect>,
+    cast: Arc<Cast>,
+    custom_covers: Arc<CustomCovers>,
+    smart: Arc<SmartPlaylists>,
+    shared: Arc<SharedPlaylists>,
+    party: Arc<Party>,
 }
 
 #[uniffi::export]
@@ -142,20 +168,32 @@ impl MonoCore {
         blocking::init(&ctx);
         let catalog = Arc::new(Catalog::new(ctx.clone()));
         let podcasts = Arc::new(Podcasts::new(ctx.clone()));
+        let unreleased = Arc::new(Unreleased::new(ctx.clone()));
         let theme_fonts = Arc::new(ThemeFontsLoader::new(ctx.clone()));
         let session = Arc::new(Session::new(ctx.clone(), challenge));
         let index = Arc::new(DownloadIndex::new(&ctx.data_dir));
-        let streams = Arc::new(Streams::new(ctx.clone(), session.clone(), index.clone()));
+        let streams = Arc::new(Streams::new(ctx.clone(), session.clone(), index.clone(), listener.clone()));
         let lyrics = LyricsApi::new(ctx.clone(), session.clone(), index.clone());
         let library = Arc::new(Library::new(ctx.file("library.json"), listener.clone()));
         let playlists = Arc::new(Playlists::new(ctx.file("playlists.json"), listener.clone()));
+        library.store.observe(Box::new(|_, b| {
+            unreleased::keep(b.liked.iter().map(|t| t.track.id.as_str()).chain(b.history.iter().map(|h| h.track.id.as_str())));
+        }));
+        playlists.store.observe(Box::new(|_, b| {
+            unreleased::keep(b.playlists.iter().flat_map(|p| p.tracks.iter()).map(|t| t.track.id.as_str()));
+        }));
         let recommendations = Arc::new(Recommendations::new(ctx.clone()));
         let account = Account::new(ctx.clone(), storage, listener.clone());
         let sync = CloudSync::new(&ctx, account.clone(), library.clone(), playlists.clone(), listener.clone());
+        let shared = SharedPlaylists::new(account.clone(), playlists.clone());
         let home = Arc::new(Home::new(recommendations.clone(), library.clone(), playlists.clone(), listener.clone()));
         let downloads = Downloads::new(ctx.clone(), session.clone(), streams.clone(), library.clone(), index, listener.clone());
         let connect = connect::Connect::new(account.clone());
-        Arc::new(MonoCore { ctx, settings, listener, catalog, podcasts, theme_fonts, session, streams, lyrics, library, playlists, recommendations, account, sync, home, downloads, connect })
+        let party = Party::new(ctx.file("party.json"), account.clone());
+        let custom_covers = Arc::new(CustomCovers::new(&ctx.data_dir, listener.clone()));
+        let smart = Arc::new(SmartPlaylists::new(ctx.file("listening.json"), library.clone(), playlists.clone()));
+        let cast = Cast::new(streams.clone(), library.clone(), recommendations.clone(), smart.clone());
+        Arc::new(MonoCore { ctx, settings, listener, catalog, podcasts, unreleased, theme_fonts, session, streams, lyrics, library, playlists, recommendations, account, sync, home, downloads, connect, cast, custom_covers, smart, shared, party })
     }
 
     pub fn catalog(&self) -> Arc<Catalog> {
@@ -164,6 +202,10 @@ impl MonoCore {
 
     pub fn podcasts(&self) -> Arc<Podcasts> {
         self.podcasts.clone()
+    }
+
+    pub fn unreleased(&self) -> Arc<Unreleased> {
+        self.unreleased.clone()
     }
 
     pub fn theme_fonts(&self) -> Arc<ThemeFontsLoader> {
@@ -190,6 +232,22 @@ impl MonoCore {
         self.playlists.clone()
     }
 
+    pub fn cast(&self) -> Arc<Cast> {
+        self.cast.clone()
+    }
+
+    pub fn smart(&self) -> Arc<SmartPlaylists> {
+        self.smart.clone()
+    }
+
+    pub fn shared(&self) -> Arc<SharedPlaylists> {
+        self.shared.clone()
+    }
+
+    pub fn party(&self) -> Arc<Party> {
+        self.party.clone()
+    }
+
     pub fn recommendations(&self) -> Arc<Recommendations> {
         self.recommendations.clone()
     }
@@ -212,6 +270,10 @@ impl MonoCore {
 
     pub fn connect(&self) -> Arc<connect::Connect> {
         self.connect.clone()
+    }
+
+    pub fn custom_covers(&self) -> Arc<CustomCovers> {
+        self.custom_covers.clone()
     }
 
     pub fn api_root(&self) -> String {

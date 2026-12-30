@@ -143,6 +143,12 @@ struct SettingsScreen: View {
                 SettingRow(title: String(localized: "Home page"), subtitle: String(localized: "Choose what shows on Home"), action: { router.open(.homeSettings) }) {
                     Image(systemName: "chevron.forward").font(.system(size: 13, weight: .semibold)).foregroundStyle(Mono.faint)
                 }
+                NavigationLink { LyricsProvidersScreen().bottomBarInset() } label: {
+                    SettingRow(title: String(localized: "Lyrics providers"), subtitle: String(localized: "Choose and order where lyrics come from")) {
+                        Image(systemName: "chevron.forward").font(.system(size: 13, weight: .semibold)).foregroundStyle(Mono.faint)
+                    }
+                }
+                .buttonStyle(RowPressStyle())
                 NavigationLink { AudioEffectsScreen().bottomBarInset() } label: { SettingRow(title: String(localized: "Audio effects"), subtitle: String(localized: "Equalizer, AutoEQ, mono and spatial audio")) }.buttonStyle(RowPressStyle())
                 SettingRow(title: String(localized: "Scrobbling"), subtitle: String(localized: "Last.fm, ListenBrainz, Libre.fm and more")) { scrobbling = true }
                 GroupDivider()
@@ -150,7 +156,7 @@ struct SettingsScreen: View {
                 SettingRow(title: String(localized: "Downloads"), subtitle: "\(formatBytes(downloads.content.usedBytes)) · \(songCount(downloads.done.count))") {
                     if !downloads.entries.isEmpty {
                         Button("Remove all") { removingDownloads = true }
-                            .font(.system(size: 14, weight: .semibold))
+                            .font(ThemeLook.fixed(size: 14, weight: .semibold))
                             .foregroundStyle(Mono.error)
                             .padding(8)
                     }
@@ -182,7 +188,7 @@ struct SettingsScreen: View {
                             router.showToast(String(localized: "Cache cleared"))
                         }
                     }
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(ThemeLook.fixed(size: 14, weight: .semibold))
                     .foregroundStyle(Mono.text)
                     .padding(8)
                 }
@@ -190,6 +196,8 @@ struct SettingsScreen: View {
                 GroupDivider()
                 GroupTitle(title: "Advanced")
                 SettingRow(title: String(localized: "API URL"), subtitle: library.apiRoot.map { $0.replacingOccurrences(of: "https://", with: "") } ?? String(localized: "Default")) { editingAPI = true }
+                GroupDivider()
+                UpdatesGroup()
                 GroupDivider()
                 GroupTitle(title: "About")
                 SettingRow(title: "Monochrome", subtitle: String(localized: "Version \(version) · monochrome.st")) { openURL(URL(string: "https://monochrome.st")!) }
@@ -218,6 +226,31 @@ struct SettingsScreen: View {
         let id = Bundle.main.preferredLocalizations.first ?? "en"
         let name = Locale.current.localizedString(forIdentifier: id) ?? id
         return name.prefix(1).uppercased(with: Locale.current) + name.dropFirst()
+    }
+}
+
+private struct UpdatesGroup: View {
+    @Bindable private var updater = Updater.shared
+
+    var body: some View {
+        GroupTitle(title: "Updates")
+        SettingRow(title: String(localized: "Current version"), subtitle: Updater.current)
+        SettingRow(title: String(localized: "Check for updates"), subtitle: status) { Task { await updater.check() } }
+            .disabled(updater.state == .checking)
+        SettingRow(title: String(localized: "Automatically check for updates"), subtitle: String(localized: "Check when the app opens, at most every 6 hours"), action: { updater.auto.toggle() }) {
+            Toggle("", isOn: $updater.auto)
+                .labelsHidden().toggleStyle(MonoToggleStyle())
+        }
+    }
+
+    private var status: String {
+        switch updater.state {
+        case .idle: String(localized: "Look for a newer version on GitHub")
+        case .checking: String(localized: "Checking…")
+        case .upToDate: String(localized: "You're on the latest version")
+        case .failed: String(localized: "Couldn't check for updates. Check your connection and try again.")
+        case .available(let r): String(localized: "Version \(r.version) is available")
+        }
     }
 }
 
@@ -257,7 +290,7 @@ private struct APIEditor: View {
                     router.showToast(String(localized: "Using default API"))
                     dismiss()
                 }
-                .font(.system(size: 15, weight: .medium))
+                .font(ThemeLook.fixed(size: 15, weight: .medium))
                 .foregroundStyle(Mono.muted)
                 .disabled(testing)
             }
@@ -354,15 +387,6 @@ struct LoginScreen: View {
                     }
                     .buttonStyle(PressStyle(scale: 0.97))
                     .disabled(busy)
-                    ForEach([("google", "Google"), ("github", "GitHub")], id: \.0) { provider in
-                        Button { run { try await account.signIn(provider: provider.0) } } label: {
-                            Text("Continue with \(provider.1)").mono(.titleSmall).foregroundStyle(Mono.text)
-                                .frame(maxWidth: .infinity).frame(height: 50)
-                                .background(Mono.elevated, in: Capsule())
-                        }
-                        .buttonStyle(PressStyle(scale: 0.97))
-                        .disabled(busy)
-                    }
                     HStack(spacing: 12) {
                         Rectangle().fill(Mono.line).frame(height: 1)
                         Text("or").mono(.labelMedium).foregroundStyle(Mono.faint)
@@ -412,7 +436,7 @@ struct LoginScreen: View {
                         Button("Already have an account? Sign in") { switchMode(.signIn) }.foregroundStyle(Mono.text)
                     }
                 }
-                .font(.system(size: 14, weight: .medium))
+                .font(ThemeLook.fixed(size: 14, weight: .medium))
                 .buttonStyle(.plain)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 6)
@@ -495,7 +519,7 @@ private struct LoginField: View {
                     TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(Mono.faint))
                 }
             }
-            .font(.system(size: 16))
+            .font(ThemeLook.fixed(size: 16))
             .foregroundStyle(Mono.text)
             .tint(Mono.text)
             .textInputAutocapitalization(.never)

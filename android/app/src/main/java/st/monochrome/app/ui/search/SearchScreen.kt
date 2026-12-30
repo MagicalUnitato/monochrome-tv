@@ -1,5 +1,15 @@
 package st.monochrome.app.ui.search
 
+import st.monochrome.app.data.cover
+import st.monochrome.app.ui.components.GlassShelf
+import st.monochrome.app.ui.components.glass
+import st.monochrome.app.ui.components.glassButton
+import st.monochrome.app.ui.components.glassTouch
+import st.monochrome.app.ui.components.rememberGlassTouch
+import st.monochrome.app.ui.components.swell
+import st.monochrome.app.ui.UnreleasedRoute
+import androidx.compose.material.icons.rounded.Album
+import androidx.compose.ui.graphics.vector.ImageVector
 import st.monochrome.app.ui.components.FilterChip
 import st.monochrome.app.ui.components.ArtistCard
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -253,8 +263,13 @@ fun SearchScreen(initialQuery: String?, contentPadding: PaddingValues) {
 
     val edit = { it: String -> if (it.length > query.length + 1 && mono.container.menu.open(it)) vm.query.value = "" else vm.query.value = it }
     val field: @Composable () -> Unit = {
+        val touch = rememberGlassTouch()
         Row(
-            Modifier.fillMaxWidth().height(50.dp).onGloballyPositioned { fieldRect = it.boundsInRoot() }.clip(RoundedCornerShape(12.dp)).background(Mono.Elevated).tvFocusOutline(12.dp).padding(start = 14.dp, end = 4.dp),
+            Modifier.fillMaxWidth().height(50.dp).onGloballyPositioned { fieldRect = it.boundsInRoot() }
+                .then(
+                    if (tv) Modifier.clip(RoundedCornerShape(12.dp)).background(Mono.Elevated).tvFocusOutline(12.dp).padding(start = 14.dp, end = 4.dp)
+                    else Modifier.swell(touch, 6.dp).glassTouch(touch).glass(CircleShape, touch).padding(start = 16.dp, end = 4.dp),
+                ),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(Icons.Rounded.Search, null, tint = Mono.Muted)
@@ -283,10 +298,20 @@ fun SearchScreen(initialQuery: String?, contentPadding: PaddingValues) {
             contentPadding = PaddingValues(if (tv) 20.dp else 0.dp, if (tv) 6.dp else 0.dp),
             horizontalArrangement = Arrangement.spacedBy(if (tv) 12.dp else 8.dp),
         ) {
-            items(Filter.entries) { f -> FilterChip(stringResource(f.label), f == filter) { vm.filter.value = f } }
+            items(Filter.entries) { f ->
+                val selected = f == filter
+                if (tv) FilterChip(stringResource(f.label), selected) { vm.filter.value = f }
+                else Text(
+                    stringResource(f.label),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = if (selected) Mono.Black else Mono.Text,
+                    modifier = Modifier.glassButton(scrolls = true, fill = if (selected) Mono.Text else null) { vm.filter.value = f }
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                )
+            }
         }
     }
-    val body: @Composable () -> Unit = {
+    val body: @Composable (PaddingValues) -> Unit = { inner ->
         Box(Modifier.fillMaxSize().focusRequester(resultFocus).focusGroup()) {
             when (val r = results) {
                 null -> if (tv) TvBrowse(lib.searches, contentPadding) {
@@ -294,20 +319,21 @@ fun SearchScreen(initialQuery: String?, contentPadding: PaddingValues) {
                     keys.requestFocus()
                     picked = it
                     vm.query.value = it
-                } else Column(Modifier.fillMaxSize()) {
-                    PodcastsEntry { focusManager.clearFocus(); mono.navigate(PodcastsRoute) }
+                } else Column(Modifier.fillMaxSize().padding(top = inner.calculateTopPadding())) {
+                    BrowseEntry(Icons.Rounded.Podcasts, stringResource(R.string.podcasts_title), stringResource(R.string.podcasts_entry_subtitle)) { focusManager.clearFocus(); mono.navigate(PodcastsRoute) }
+                    BrowseEntry(Icons.Rounded.Album, stringResource(R.string.unreleased_title), "ArtistGrid") { focusManager.clearFocus(); mono.navigate(UnreleasedRoute) }
                     Box(Modifier.weight(1f)) {
                         RecentSearches(lib.searches, contentPadding, onPick = { vm.query.value = it }, onRemove = mono.library::removeSearch, onClear = mono.library::clearSearches)
                     }
                 }
-                Loadable.Loading -> LoadingState()
+                Loadable.Loading -> LoadingState(Modifier.padding(inner))
                 is Loadable.Failed -> MessageState(stringResource(R.string.search_unavailable), stringResource(R.string.error_check_connection), action = stringResource(R.string.action_retry), onAction = vm::retry)
                 is Loadable.Ready -> if (r.value.isEmpty && playlists.isEmpty()) MessageState(
                     stringResource(R.string.search_no_results, query.trim()),
                     stringResource(R.string.search_no_results_hint),
                     icon = Icons.Rounded.SearchOff,
                 ) else key(completed, filter) {
-                    Results(r.value, playlists, filter, contentPadding, commit, filter !in exhausted, loadingMore) { vm.loadMore(filter) }
+                    Results(r.value, playlists, filter, inner, commit, filter !in exhausted, loadingMore) { vm.loadMore(filter) }
                 }
             }
         }
@@ -316,11 +342,11 @@ fun SearchScreen(initialQuery: String?, contentPadding: PaddingValues) {
     if (tv) return TvSearch(field, query, edit, keys) {
         Column {
             filters()
-            Box(Modifier.weight(1f)) { body() }
+            Box(Modifier.weight(1f)) { body(contentPadding) }
         }
     }
 
-    Column(
+    Box(
         Modifier.fillMaxSize()
             .onGloballyPositioned { rootOffset = it.positionInRoot() }
             .pointerInput(Unit) {
@@ -331,29 +357,34 @@ fun SearchScreen(initialQuery: String?, contentPadding: PaddingValues) {
                 }
             },
     ) {
-        Column(Modifier.statusBarsPadding().padding(start = 16.dp, end = 16.dp, top = 16.dp)) {
-            Text(headingCase(stringResource(R.string.search_title)), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.padding(start = 4.dp, bottom = 14.dp))
-            field()
-            filters()
-        }
-
-        Box(Modifier.weight(1f)) { body() }
+        GlassShelf(
+            reset = query to filter,
+            top = {
+                Text(headingCase(stringResource(R.string.search_title)), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.padding(start = 20.dp, top = 8.dp, bottom = 10.dp))
+            },
+            bar = {
+                Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+                    field()
+                    filters()
+                }
+            },
+        ) { room -> body(PaddingValues(top = room.calculateTopPadding(), bottom = contentPadding.calculateBottomPadding())) }
     }
 }
 
 @Composable
-private fun PodcastsEntry(onClick: () -> Unit) {
+private fun BrowseEntry(icon: ImageVector, title: String, subtitle: String, onClick: () -> Unit) {
     Row(
         Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp).fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Mono.Raised).clickable(onClick = onClick).padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(44.dp).clip(RoundedCornerShape(10.dp)).background(Mono.Elevated), contentAlignment = Alignment.Center) {
-            Icon(Icons.Rounded.Podcasts, null, tint = Mono.Text)
+            Icon(icon, null, tint = Mono.Text)
         }
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.podcasts_title), style = MaterialTheme.typography.titleMedium)
-            Text(stringResource(R.string.podcasts_entry_subtitle), style = MaterialTheme.typography.bodyMedium, color = Mono.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = Mono.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Mono.Muted)
     }
@@ -513,7 +544,7 @@ internal fun Results(
                 TrackRow(t, onClick = { commit(); mono.player.play(r.tracks, i, from = source) })
             }
             Filter.Albums -> items(r.albums, key = { it.id }) { a ->
-                ListRow(a.artwork, a.title, listOfNotNull(stringResource(a.typeLabelRes), a.artistLine, a.year).joinToString(" · "), explicit = a.explicit) {
+                ListRow(a.cover, a.title, listOfNotNull(stringResource(a.typeLabelRes), a.artistLine, a.year).joinToString(" · "), explicit = a.explicit) {
                     commit(); mono.open(a)
                 }
             }
@@ -565,8 +596,8 @@ private fun TopResultCard(top: TopResult, commit: () -> Unit) {
     val source = stringResource(R.string.search_play_source)
     val (art, title, sub, circle) = when (top) {
         is TopResult.OfArtist -> Quad(top.artist.avatar, top.artist.name, stringResource(R.string.home_kind_artist), true)
-        is TopResult.OfAlbum -> Quad(top.album.artwork, top.album.title, stringResource(R.string.search_top_album_subtitle, stringResource(top.album.typeLabelRes), top.album.artistLine), false)
-        is TopResult.OfTrack -> Quad(top.track.artwork, top.track.title, stringResource(R.string.profile_editor_song_by, top.track.artistLine), false)
+        is TopResult.OfAlbum -> Quad(top.album.cover, top.album.title, stringResource(R.string.search_top_album_subtitle, stringResource(top.album.typeLabelRes), top.album.artistLine), false)
+        is TopResult.OfTrack -> Quad(top.track.cover, top.track.title, stringResource(R.string.profile_editor_song_by, top.track.artistLine), false)
     }
     val onClick = {
         commit()

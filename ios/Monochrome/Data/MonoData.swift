@@ -1,4 +1,6 @@
 import Foundation
+import class MonochromeCore.SharedPlaylists
+import struct MonochromeCore.SmartRules
 
 struct Dated<Value: Codable & Hashable & Sendable>: Codable, Hashable, Sendable {
     var value: Value
@@ -121,6 +123,8 @@ enum CoreEvent: Sendable {
     case downloads(DownloadsContent)
     case downloadProgress(DownloadProgress)
     case auth(AuthEvent, AccountContent)
+    case customCovers(CustomCoverMap)
+    case sourceUnavailable(String, SourceChoice)
 }
 
 enum LibraryCommand: Sendable {
@@ -139,19 +143,27 @@ enum LibraryCommand: Sendable {
     case updatePlaylist(id: String, name: String, description: String, cover: String?, isPublic: Bool)
     case setPublic(String, Bool)
     case deletePlaylist(String)
-    case removeAt(String, Int)
+    case removeTrack(String, String, Int)
     case setOrder(String, [SavedTrack])
     case togglePin(String)
     case updateFolder(id: String, name: String, cover: String?)
     case deleteFolder(String)
     case moveToFolder(String, String?)
     case addToFolder(String, [String])
+    case setFolderAlbums(String, [String])
 }
 
 enum HomeCommand: Sendable {
     case ensure, refreshSongs, refreshAlbums, refreshArtists, ensureGenres
     case ensureExplore(String, force: Bool)
 }
+
+struct ImportedList: Sendable {
+    let name: String
+    let tracks: [Track]
+}
+
+enum LyricsFile: Sendable { case ttml, lrc, plain }
 
 protocol MonoData: AnyObject, Sendable {
     func connect(_ sink: @escaping @MainActor @Sendable (CoreEvent) -> Void)
@@ -160,8 +172,16 @@ protocol MonoData: AnyObject, Sendable {
     func playlists() -> (PlaylistsContent, UInt64)
     func perform(_ command: LibraryCommand)
     func createPlaylist(name: String, tracks: [Track], description: String, cover: String?, isPublic: Bool) -> UserPlaylist
-    func createFolder(name: String, cover: String?) -> UserFolder
+    func createPlaylists(_ lists: [ImportedList], description: String, isPublic: Bool) -> [UserPlaylist]
+    func createFolder(name: String, cover: String?, albums: Bool) -> UserFolder
     func addTracks(_ tracks: [Track], to playlistId: String) -> Int
+    var shared: SharedPlaylists { get }
+    func smartCount(_ rules: SmartRules) async -> Int?
+    func createSmart(name: String, rules: SmartRules) async -> UserPlaylist
+    func editSmart(_ id: String, name: String, rules: SmartRules) async
+    func refreshSmart(_ id: String) async
+    func playback(_ track: Track?, session: String, playing: Bool)
+    func playbackEnded()
 
     func search(_ query: String) async throws -> SearchResults
     func album(_ id: String) async throws -> AlbumPage
@@ -171,7 +191,11 @@ protocol MonoData: AnyObject, Sendable {
     func romanizedLyrics(for track: Track) async -> Lyrics
     func lyricsOffset(trackId: String) -> Int64
     func setLyricsOffset(_ ms: Int64, trackId: String)
-    func exportLyrics(for track: Track, lrc: Bool) -> (filename: String, content: String)?
+    func exportLyrics(for track: Track, as file: LyricsFile) -> (filename: String, content: String)?
+    func lyricsSources(for track: Track) async -> [LyricsChoice]
+    func useLyricsSource(_ index: UInt32, trackId: String) -> Lyrics?
+    func lyricsProviders() -> [LyricsSourcePref]
+    func setLyricsProviders(_ providers: [LyricsSourcePref])
     func similar(to seeds: [Track], excluding: Set<String>, limit: Int) async -> [Track]
     func radioBatch(seeds: [Track], queue: [String], limit: Int) async -> [Track]
     func radioSeeds(kind: ItemKind, id: String) async throws -> [Track]
@@ -181,6 +205,10 @@ protocol MonoData: AnyObject, Sendable {
     func resolveStream(trackId: String, quality: StreamQuality) async throws -> StreamInfo
     func probe(_ stream: StreamInfo, trackId: String) async -> AudioProbe?
     func reportStream(trackId: String, ok: Bool)
+    func canChooseSource(trackId: String) -> Bool
+    func sourceChoice(trackId: String) -> SourceChoice
+    func setSourceChoice(_ choice: SourceChoice, for track: Track)
+    func sourceOptions(trackId: String, quality: StreamQuality) -> [SourceOption]
 
     var challengeURL: URL { get }
     func challenge() -> ChallengeStatus

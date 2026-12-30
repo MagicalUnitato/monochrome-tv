@@ -153,10 +153,10 @@ private struct EqGraph: View {
             zero.addLine(to: CGPoint(x: size.width, y: y(0)))
             ctx.stroke(zero, with: .color(Mono.faint), lineWidth: 1)
             for (f, t) in [(100.0, "100"), (1000, "1k"), (10000, "10k")] {
-                ctx.draw(Text(t).font(.system(size: 9, weight: .medium)).foregroundStyle(Mono.faint), at: CGPoint(x: x(f) + 3, y: size.height - 6), anchor: .leading)
+                ctx.draw(Text(t).font(ThemeLook.fixed(size: 9, weight: .medium)).foregroundStyle(Mono.faint), at: CGPoint(x: x(f) + 3, y: size.height - 6), anchor: .leading)
             }
-            ctx.draw(Text(verbatim: "+\(Int(range))").font(.system(size: 9, weight: .medium)).foregroundStyle(Mono.faint), at: CGPoint(x: 4, y: 7), anchor: .leading)
-            ctx.draw(Text(verbatim: "-\(Int(range))").font(.system(size: 9, weight: .medium)).foregroundStyle(Mono.faint), at: CGPoint(x: 4, y: size.height - 18), anchor: .leading)
+            ctx.draw(Text(verbatim: "+\(Int(range))").font(ThemeLook.fixed(size: 9, weight: .medium)).foregroundStyle(Mono.faint), at: CGPoint(x: 4, y: 7), anchor: .leading)
+            ctx.draw(Text(verbatim: "-\(Int(range))").font(ThemeLook.fixed(size: 9, weight: .medium)).foregroundStyle(Mono.faint), at: CGPoint(x: 4, y: size.height - 18), anchor: .leading)
             func line(_ pts: [FreqPoint]) -> Path {
                 var p = Path()
                 for (i, pt) in pts.enumerated() {
@@ -216,10 +216,10 @@ private struct BandEditor: View {
                     }
                     HStack {
                         Button(band.enabled ? "Disable band" : "Enable band") { var b = band; b.enabled.toggle(); set(b) }
-                            .font(.system(size: 14, weight: .semibold)).foregroundStyle(Mono.text)
+                            .font(ThemeLook.fixed(size: 14, weight: .semibold)).foregroundStyle(Mono.text)
                         Spacer()
                         if let remove {
-                            Button("Remove", action: remove).font(.system(size: 14, weight: .semibold)).foregroundStyle(Mono.error)
+                            Button("Remove", action: remove).font(ThemeLook.fixed(size: 14, weight: .semibold)).foregroundStyle(Mono.error)
                         }
                     }
                 }
@@ -301,10 +301,10 @@ struct AudioEffectsScreen: View {
                         Button("Add band") {
                             fx.edit { $0.bands.append(EqBand(freq: 1000, gain: 0, q: 1, kind: .peaking, enabled: true)); $0.bands.sort { $0.freq < $1.freq }; $0.preset = nil }
                         }
-                        .font(.system(size: 14, weight: .semibold)).foregroundStyle(Mono.text)
+                        .font(ThemeLook.fixed(size: 14, weight: .semibold)).foregroundStyle(Mono.text)
                     }
                     Spacer()
-                    Button("Reset") { fx.perform { $0.reset() } }.font(.system(size: 14, weight: .semibold)).foregroundStyle(Mono.muted)
+                    Button("Reset") { fx.perform { $0.reset() } }.font(ThemeLook.fixed(size: 14, weight: .semibold)).foregroundStyle(Mono.muted)
                 }
                 .padding(.horizontal, 20)
                 .padding(.vertical, 10)
@@ -327,7 +327,7 @@ struct AudioEffectsScreen: View {
                     .padding(.vertical, 4)
                 }
                 Button("Save current as profile") { profileName = ""; naming = true }
-                    .font(.system(size: 14, weight: .semibold)).foregroundStyle(Mono.text)
+                    .font(ThemeLook.fixed(size: 14, weight: .semibold)).foregroundStyle(Mono.text)
                     .padding(.horizontal, 20).padding(.vertical, 8)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 FxDivider()
@@ -394,7 +394,7 @@ struct AudioEffectsScreen: View {
                     Text(status ?? (h.kind == "in-ear" ? String(localized: "In-ear") : String(localized: "Over-ear"))).mono(.bodySmall).foregroundStyle(Mono.muted)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                Button("Re-apply") { run(h) }.font(.system(size: 14, weight: .semibold)).foregroundStyle(Mono.text).disabled(busy)
+                Button("Re-apply") { run(h) }.font(ThemeLook.fixed(size: 14, weight: .semibold)).foregroundStyle(Mono.text).disabled(busy)
             }
             .padding(.horizontal, 20).padding(.bottom, 8)
         } else if let status {
@@ -411,7 +411,7 @@ struct AudioEffectsScreen: View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass").foregroundStyle(Mono.faint)
             TextField("", text: $query, prompt: Text("Search headphone model").foregroundStyle(Mono.faint))
-                .font(.system(size: 16)).foregroundStyle(Mono.text).tint(Mono.text)
+                .font(ThemeLook.fixed(size: 16)).foregroundStyle(Mono.text).tint(Mono.text)
                 .textInputAutocapitalization(.never).autocorrectionDisabled()
         }
         .padding(.horizontal, 14)

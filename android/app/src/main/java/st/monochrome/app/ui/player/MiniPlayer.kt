@@ -1,5 +1,38 @@
 package st.monochrome.app.ui.player
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.rounded.FastForward
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.toSize
+import androidx.compose.ui.unit.IntOffset
+import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.LaunchedEffect
+import st.monochrome.app.ui.components.PressButton
+import st.monochrome.app.ui.components.glass
+import st.monochrome.app.ui.components.glassTouch
+import st.monochrome.app.ui.components.rememberGlassTouch
+import st.monochrome.app.ui.components.swell
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -21,19 +54,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -48,8 +75,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlin.math.abs
 import st.monochrome.app.R
 import st.monochrome.app.data.artistLine
+import st.monochrome.app.data.cover
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.Artwork
+import st.monochrome.app.ui.components.ExplicitBadge
 import st.monochrome.app.ui.theme.LocalAccent
 import st.monochrome.app.ui.theme.Mono
 import st.monochrome.app.ui.theme.MonoStyle
@@ -58,84 +87,171 @@ import st.monochrome.app.ui.theme.monoGlow
 import androidx.compose.ui.graphics.RectangleShape
 import st.monochrome.app.ui.theme.darken
 
+private class Inner { var at: LayoutCoordinates? = null }
+
 @Composable
-fun MiniPlayer(onExpand: () -> Unit, modifier: Modifier = Modifier) {
+fun MiniPlayer(morph: PlayerMorph, onExpand: () -> Unit, modifier: Modifier = Modifier) {
     val mono = LocalMono.current
     val state by mono.player.state.collectAsStateWithLifecycle()
     val connect by mono.player.connect.status.collectAsStateWithLifecycle()
-    val position by mono.player.position.collectAsStateWithLifecycle(0L)
     val track = state.current ?: return
     val accent = LocalAccent.current
-    var dx by remember { mutableFloatStateOf(0f) }
-    var dy by remember { mutableFloatStateOf(0f) }
+    val scope = rememberCoroutineScope()
+    val drag = remember { Animatable(0f) }
+    val inner = remember { Inner() }
+    val density = LocalDensity.current
+    val layoutDirection = LocalLayoutDirection.current
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val style = MonoStyle.player
     val minimal = style == PlayerStyle.Minimal
-    val shape = if (style == PlayerStyle.Docked) RectangleShape else MonoStyle.shape(10.dp)
+    val glass = style == PlayerStyle.Floating
+    val shape = when (style) {
+        PlayerStyle.Docked -> RectangleShape
+        PlayerStyle.Minimal -> MonoStyle.shape(8.dp)
+        PlayerStyle.Floating -> CircleShape
+    }
+    val color = if (glass) Mono.Text else Color.White
+    val muted = if (glass) Mono.Muted else Color.White.copy(alpha = 0.7f)
+    val expand by rememberUpdatedState(onExpand)
+    val touch = rememberGlassTouch()
+    val side = when (style) {
+        PlayerStyle.Docked -> 0.dp
+        PlayerStyle.Minimal -> 16.dp
+        PlayerStyle.Floating -> 20.dp
+    }
 
     Box(
-        modifier.padding(horizontal = if (style == PlayerStyle.Docked) 0.dp else 8.dp).fillMaxWidth().height(if (minimal) 48.dp else 60.dp)
-            .monoGlow(shape, accent).clip(shape)
-            .background(accent.darken(0.78f))
+        modifier.padding(horizontal = side).fillMaxWidth().height(if (glass) 50.dp else if (minimal) 46.dp else 60.dp)
+            .onGloballyPositioned {
+                morph.pill = it.boundsInRoot()
+                morph.pillRadius = when (val o = shape.createOutline(it.size.toSize(), layoutDirection, density)) {
+                    is Outline.Rounded -> o.roundRect.topLeftCornerRadius.x
+                    else -> 0f
+                }
+            }
+            .pointerInput(morph) {
+                awaitEachGesture {
+                    awaitFirstDown(requireUnconsumed = false)
+                    morph.warm = true
+                    try {
+                        do { val e = awaitPointerEvent(PointerEventPass.Final) } while (e.changes.any { it.pressed })
+                    } finally {
+                        morph.warm = false
+                    }
+                }
+            }
             .pointerInput(rtl) {
+                var total = Offset.Zero
+                var vertical: Boolean? = null
+                val tracker = VelocityTracker()
+                fun settle() = scope.launch { drag.animateTo(0f, spring(dampingRatio = 0.8f, stiffness = 500f)) }
                 detectDragGestures(
-                    onDragStart = { dx = 0f; dy = 0f },
+                    onDragStart = {
+                        total = Offset.Zero
+                        vertical = null
+                        tracker.resetTracking()
+                    },
+                    onDragCancel = { if (vertical == true) morph.settle(false) else settle() },
                     onDragEnd = {
-                        when {
-                            dy < -60 && abs(dy) > abs(dx) -> onExpand()
-                            (if (rtl) -dx else dx) < -120 -> mono.player.next()
-                            (if (rtl) -dx else dx) > 120 -> mono.player.previous()
+                        if (vertical == true) {
+                            val v = tracker.calculateVelocity().y
+                            val open = v < 600f && (morph.lifted > 120.dp.toPx() || v < -600f)
+                            morph.settle(open, v)
+                            if (open) expand()
+                        } else {
+                            val dx = if (rtl) -total.x else total.x
+                            when {
+                                dx < -100.dp.toPx() -> mono.player.next()
+                                dx > 100.dp.toPx() -> mono.player.previous()
+                            }
+                            settle()
                         }
                     },
                 ) { change, amount ->
                     change.consume()
-                    dx += amount.x
-                    dy += amount.y
+                    tracker.addPosition(change.uptimeMillis, change.position)
+                    total += amount
+                    val up = vertical ?: (abs(total.y) > abs(total.x)).also {
+                        vertical = it
+                        if (it) morph.grab()
+                    }
+                    if (up) morph.drag(amount.y) else {
+                        val x = total.x
+                        scope.launch { drag.snapTo(x) }
+                    }
                 }
             }
-            .clickable(onClick = onExpand),
+            .clickable(remember { MutableInteractionSource() }, null, onClick = onExpand)
+            .offset { IntOffset((drag.value * 0.25f).roundToInt(), 0) }
+            .graphicsLayer {
+                translationY = if (morph.shown) morph.top(morph.pill.top) - morph.pill.top else 0f
+                alpha = 1f - ramp(morph.value, 0.05f, 0.06f)
+            }
+            .monoGlow(shape, accent)
+            .then(if (glass) Modifier.swell(touch).glassTouch(touch).glass(shape, touch) else Modifier.clip(shape).background(accent.darken(0.78f))),
     ) {
-        Row(Modifier.fillMaxSize().padding(start = 8.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Artwork(track.artwork, Modifier.size(if (minimal) 34.dp else 44.dp), radius = 5.dp)
-            Spacer(Modifier.width(if (minimal) 10.dp else 12.dp))
+        Row(Modifier.fillMaxSize().onPlaced { inner.at = it }.morphPill(morph).padding(start = if (glass) 10.dp else 8.dp, end = if (glass) 8.dp else 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            val corner = if (glass) 6.dp else 5.dp
+            val context = LocalContext.current
+            LaunchedEffect(track.cover) { track.cover?.let { coverBitmap(context, it) } }
+            SideEffect { morph.pillArtRadius = MonoStyle.artRadius(corner) }
+            Artwork(track.cover, Modifier.size(if (glass) 34.dp else if (minimal) 32.dp else 44.dp).onGloballyPositioned { art -> inner.at?.takeIf { it.isAttached }?.let { morph.pillArt = it.localBoundingBoxOf(art, clipBounds = false) } }.graphicsLayer { alpha = 1f - ramp(morph.value, 0f, 0.05f) }, radius = corner)
+            Spacer(Modifier.width(if (glass || minimal) 10.dp else 12.dp))
             AnimatedContent(
                 track,
-                transitionSpec = { (slideInHorizontally { it / 4 } + fadeIn()) togetherWith (slideOutHorizontally { -it / 4 } + fadeOut()) },
+                transitionSpec = {
+                    if (glass) fadeIn() togetherWith fadeOut()
+                    else (slideInHorizontally { it / 4 } + fadeIn()) togetherWith (slideOutHorizontally { -it / 4 } + fadeOut())
+                },
                 contentKey = { it.id },
                 modifier = Modifier.weight(1f),
                 label = "mini",
             ) { t ->
-                Column {
-                    Text(t.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Column(Modifier.fillMaxWidth()) {
+                    Text(t.title, style = MaterialTheme.typography.titleSmall, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     val on = connect.remote?.let { connect.activeName?.let { n -> stringResource(R.string.connect_playing_on_device, n) } ?: stringResource(R.string.connect_playing_on_other_device) }
                     val sub = state.error?.let { stringResource(it) } ?: on ?: t.artistLine.takeIf { !minimal }
-                    if (sub != null) Text(
-                        sub,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = if (state.error != null) MaterialTheme.colorScheme.error else Color.White.copy(alpha = if (on != null) 0.9f else 0.7f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                    if (sub != null) Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (t.explicit && state.error == null && on == null) ExplicitBadge()
+                        Text(
+                            sub,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = if (state.error != null) MaterialTheme.colorScheme.error else if (on != null) color.copy(alpha = 0.9f) else muted,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
             }
-            if (connect.remote != null || connect.devices.size > 1) DevicesButton()
-            Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-                if (state.buffering && state.playWhenReady) CircularProgressIndicator(
-                    color = Color.White.copy(alpha = 0.5f),
-                    strokeWidth = 2.dp,
-                    modifier = Modifier.size(36.dp),
-                )
-                IconButton(onClick = mono.player::toggle) {
-                    PlayPauseIcon(state.playWhenReady, Color.White, Modifier.size(26.dp))
+            val button = if (glass || minimal) 42.dp else 48.dp
+            if (connect.remote != null || connect.devices.size > 1) DevicesButton(color, button)
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Row {
+                    PressButton(onClick = mono.player::toggle, size = button) {
+                        if (state.buffering && state.playWhenReady) CircularProgressIndicator(
+                            color = color.copy(alpha = 0.5f),
+                            strokeWidth = 2.dp,
+                            modifier = Modifier.size(if (glass) 30.dp else 36.dp),
+                        )
+                        PlayPauseIcon(state.playWhenReady, color, Modifier.size(if (glass || minimal) 22.dp else 26.dp))
+                    }
+                    PressButton(onClick = mono.player::next, enabled = state.hasNext, size = button) {
+                        Icon(Icons.Rounded.FastForward, stringResource(R.string.player_next), tint = if (state.hasNext) color else Mono.Faint, modifier = Modifier.size(if (glass || minimal) 26.dp else 30.dp))
+                    }
                 }
             }
-            IconButton(onClick = mono.player::next, enabled = state.hasNext) {
-                Icon(Icons.Rounded.SkipNext, stringResource(R.string.player_next), tint = if (state.hasNext) Color.White else Mono.Faint, modifier = Modifier.size(28.dp))
-            }
         }
-        val fraction = if (state.durationMs > 0) (position.toFloat() / state.durationMs).coerceIn(0f, 1f) else 0f
-        Box(Modifier.align(Alignment.BottomStart).padding(horizontal = 10.dp).fillMaxWidth().height(2.dp).background(Color.White.copy(alpha = 0.15f))) {
-            Box(Modifier.fillMaxWidth(fraction).fillMaxHeight().background(Color.White))
-        }
+        if (!glass) MiniProgress(Modifier.align(Alignment.BottomStart))
+    }
+}
+
+@Composable
+private fun MiniProgress(modifier: Modifier) {
+    val mono = LocalMono.current
+    val state by mono.player.state.collectAsStateWithLifecycle()
+    val position by mono.player.position.collectAsStateWithLifecycle(0L)
+    val fraction = if (state.durationMs > 0) (position.toFloat() / state.durationMs).coerceIn(0f, 1f) else 0f
+    Box(modifier.padding(horizontal = 10.dp).fillMaxWidth().height(2.dp).background(Color.White.copy(alpha = 0.15f))) {
+        Box(Modifier.fillMaxWidth(fraction).fillMaxHeight().background(Color.White))
     }
 }

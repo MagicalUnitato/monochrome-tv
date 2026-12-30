@@ -150,6 +150,8 @@ extension Router {
         case .playlist(let id), .userPlaylist(let id): open(.playlist(id))
         case .mix(let id): open(.mix(id))
         case .user(let name): open(.profile(name))
+        case .join(let code): invite = Invite(id: code)
+        case .party(let id): parties?.open(id)
         }
         return true
     }

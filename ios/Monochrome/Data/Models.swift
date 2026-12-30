@@ -1,4 +1,6 @@
 import Foundation
+import struct MonochromeCore.SharedInfo
+import struct MonochromeCore.SmartRules
 
 struct ArtistRef: Codable, Hashable, Sendable {
     var id: String
@@ -18,6 +20,7 @@ struct Track: Codable, Hashable, Identifiable, Sendable {
     var discNumber: Int?
     var playable: Bool = true
     var isrc: String?
+    var releaseDate: String?
 
     var artistLine: String {
         artists.isEmpty ? String(localized: "Unknown artist") : artists.map(\.name).joined(separator: ", ")
@@ -70,6 +73,7 @@ struct ArtistPage: Sendable {
     var albums: [Album]
     var singles: [Album]
     var compilations: [Album]
+    var partial = false
 }
 
 enum TopResult: Sendable {
@@ -140,8 +144,20 @@ struct StreamInfo: Sendable {
     var bitrate: Int?
     var quality: StreamQuality
     var excluded: Int = 0
+    var choice: SourceChoice?
     var resolvedAt: Int64 = 0
     var isLocal: Bool { url.isFileURL }
+}
+
+enum SourceChoice: String, Sendable, CaseIterable {
+    case automatic, source1, source2, source3
+}
+
+struct SourceOption: Identifiable, Sendable {
+    var choice: SourceChoice
+    var detail: String?
+    var unavailable: Bool
+    var id: SourceChoice { choice }
 }
 
 struct AudioProbe: Sendable, Equatable {
@@ -184,7 +200,7 @@ struct SavedTrack: Codable, Hashable, Sendable {
     var addedAt: Date = .now
 }
 
-struct UserPlaylist: Codable, Hashable, Identifiable, Sendable {
+struct UserPlaylist: Hashable, Identifiable, Sendable {
     var id: String
     var name: String
     var tracks: [SavedTrack]
@@ -193,6 +209,9 @@ struct UserPlaylist: Codable, Hashable, Identifiable, Sendable {
     var createdAt: Date
     var updatedAt: Date
     var isPublic: Bool = false
+    var smart: SmartRules?
+    var shared: SharedInfo?
+    var link: PlaylistLink?
 
     var images: [String] {
         var seen = Set<String>()
@@ -208,6 +227,10 @@ struct UserFolder: Codable, Hashable, Identifiable, Sendable {
     var cover: String?
     var createdAt: Date
     var updatedAt: Date
+    var kind: String? = nil
+    var albums: [String] = []
+
+    var isAlbums: Bool { kind == "album" }
 }
 
 struct AccountUser: Codable, Hashable, Sendable {

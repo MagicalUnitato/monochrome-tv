@@ -5,7 +5,8 @@ extension UserPlaylist {
 }
 
 extension UserFolder {
-    var subtitle: String { [String(localized: "Folder"), playlistCount(playlists.count)].joined(separator: " · ") }
+    var subtitle: String { [String(localized: "Folder"), count].joined(separator: " · ") }
+    var count: String { isAlbums ? albumCount(albums.count) : playlistCount(playlists.count) }
 }
 
 func isImageURL(_ s: String) -> Bool {
@@ -45,6 +46,25 @@ struct FolderCover: View {
                 .fill(Mono.elevated)
                 .overlay(Image(systemName: "folder.fill").font(.system(size: 24)).foregroundStyle(Mono.muted))
         }
+    }
+}
+
+struct FolderCard: View {
+    let folder: UserFolder
+    let width: CGFloat
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 2) {
+                FolderCover(folder: folder).frame(width: width, height: width).padding(.bottom, 6)
+                Text(folder.name).mono(.titleSmall).foregroundStyle(Mono.text).lineLimit(1)
+                Text(folder.count).mono(.bodySmall).foregroundStyle(Mono.muted).lineLimit(1)
+            }
+            .frame(width: width, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressStyle())
     }
 }
 
@@ -169,6 +189,7 @@ struct TrackMenuSheet: View {
     @Environment(PlayerEngine.self) private var player
     @Environment(Router.self) private var router
     @Environment(DownloadStore.self) private var downloads
+    @Environment(PartyStore.self) private var party
     @Environment(\.dismiss) private var dismiss
     @State private var loadingAlbum = false
 
@@ -176,7 +197,7 @@ struct TrackMenuSheet: View {
         let liked = library.isLiked(track.id)
         let download = downloads.entry(track.id)
         VStack(spacing: 0) {
-            SheetHeader(artwork: AnyView(Artwork(url: track.artwork, radius: 4, pixels: 160).frame(width: 52, height: 52)), title: track.title, subtitle: track.artistLine)
+            SheetHeader(artwork: AnyView(Artwork(url: track.cover, radius: 4, pixels: 160).frame(width: 52, height: 52)), title: track.title, subtitle: track.artistLine)
                 .padding(.top, 8)
             Divider().overlay(Mono.line)
             Color.clear.frame(height: 6)
@@ -218,23 +239,30 @@ struct TrackMenuSheet: View {
                     }
                 }
             }
-            SheetAction(icon: "text.line.first.and.arrowtriangle.forward", label: String(localized: "Play next")) {
-                act { player.playNext(track); router.showToast(String(localized: "Playing next")) }
+            if !party.following {
+                SheetAction(icon: "text.line.first.and.arrowtriangle.forward", label: String(localized: "Play next")) {
+                    act { player.playNext(track); router.showToast(String(localized: "Playing next")) }
+                }
+                SheetAction(icon: "text.badge.plus", label: String(localized: "Add to queue")) {
+                    act { player.addToQueue(track); router.showToast(String(localized: "Added to queue")) }
+                }
             }
-            SheetAction(icon: "text.badge.plus", label: String(localized: "Add to queue")) {
-                act { player.addToQueue(track); router.showToast(String(localized: "Added to queue")) }
+            if party.state != nil, track.playable {
+                SheetAction(icon: "person.2", label: String(localized: "Request in party")) { act { party.request(track) } }
             }
-            if track.playable {
-                SheetAction(icon: "dot.radiowaves.left.and.right", label: String(localized: "Start radio")) { act { model.startRadio([track], title: track.title, type: "track") } }
+            if track.playable, !isUnreleasedTrackId(track.id) {
+                if !party.following {
+                    SheetAction(icon: "dot.radiowaves.left.and.right", label: String(localized: "Start radio")) { act { model.startRadio([track], title: track.title, type: "track") } }
+                }
                 SheetAction(icon: "square.stack.3d.down.right", label: String(localized: "Start mix")) { act { router.open(.mix(MixIds.track(track.id))) } }
             }
             if let albumId = track.albumId {
                 SheetAction(icon: "square.stack", label: String(localized: "Go to album")) { act { router.open(.album(albumId)) } }
             }
-            if let artist = track.artists.first(where: { !$0.id.isEmpty }) {
-                SheetAction(icon: "person", label: String(localized: "Go to artist")) { act { router.open(.artist(artist.id)) } }
+            ForEach(track.linkedArtists, id: \.id) { artist in
+                SheetAction(icon: "person", label: track.artistAction(String(localized: "Go to artist"), artist)) { act { router.open(.artist(artist.id)) } }
             }
-            ShareLink(item: "\(track.title) — \(track.artistLine)\nhttps://monochrome.st/track/\(track.id)") {
+            ShareLink(item: "\(track.title) — \(track.artistLine)\nhttps://monochrome.st/track/\(track.id.addingPercentEncoding(withAllowedCharacters: .alphanumerics.union(CharacterSet(charactersIn: "-_.~:"))) ?? track.id)") {
                 HStack(spacing: 18) {
                     Image(systemName: "square.and.arrow.up").font(.system(size: 19)).foregroundStyle(Mono.muted).frame(width: 24)
                     Text("Share").mono(.bodyLarge).foregroundStyle(Mono.text)
@@ -245,6 +273,8 @@ struct TrackMenuSheet: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(RowPressStyle())
+            SourceAction(track: track)
+            CoverActions(target: CoverTarget(kind: .track, id: track.id, original: track.artwork))
             TrackMenuExtras(track: track)
             Color.clear.frame(height: 8)
         }
@@ -346,7 +376,7 @@ struct AddToPlaylistSheet: View {
     private var ordered: [UserPlaylist] {
         let s = library.state
         let pins = s.pinned.compactMap { library.playlist($0) }
-        return pins + s.playlists.filter { !s.pinned.contains($0.id) }.sorted { $0.updatedAt > $1.updatedAt }
+        return (pins + s.playlists.filter { !s.pinned.contains($0.id) }.sorted { $0.updatedAt > $1.updatedAt }).filter { $0.smart == nil }
     }
 
     private func add(to p: UserPlaylist) {
@@ -369,7 +399,7 @@ struct EditorField: View {
             Text(label).mono(.labelMedium).foregroundStyle(error ? Mono.error : Mono.muted)
             TextField("", text: $text, axis: axis)
                 .accessibilityLabel(label)
-                .font(.system(size: 16))
+                .font(ThemeLook.fixed(size: 16))
                 .foregroundStyle(Mono.text)
                 .tint(Mono.text)
                 .keyboardType(keyboard)
@@ -409,9 +439,11 @@ struct EditorScaffold<Content: View>: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }.foregroundStyle(Mono.muted)
                 }
+                .solidWithoutGlass()
                 ToolbarItem(placement: .confirmationAction) {
                     Button(confirm, action: onSave).foregroundStyle(canSave ? Mono.text : Mono.faint).disabled(!canSave).fontWeight(.semibold)
                 }
+                .solidWithoutGlass()
             }
             .sheetBarBackground()
         }
@@ -532,7 +564,7 @@ struct PlaylistMenuSheet: View {
                 } else {
                     Text("Move to folder").mono(.labelLarge).foregroundStyle(Mono.muted).padding(.leading, 20).padding(.top, 14).padding(.bottom, 4)
                     SheetAction(icon: "folder.badge.plus", label: String(localized: "New folder")) { creating = true }
-                    ForEach(library.state.folders) { f in
+                    ForEach(library.state.folders.filter { !$0.isAlbums }) { f in
                         Button {
                             if f.id != current?.id {
                                 library.moveToFolder(playlist.id, f.id)
@@ -571,6 +603,72 @@ struct PlaylistMenuSheet: View {
     }
 }
 
+struct FolderAlbumsSheet: View {
+    let folder: UserFolder
+    @Environment(LibraryStore.self) private var library
+    @Environment(\.dismiss) private var dismiss
+    @State private var chosen: [String]
+
+    init(folder: UserFolder) {
+        self.folder = folder
+        _chosen = State(initialValue: folder.albums)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack {
+                Text("Add to \(folder.name)").mono(.titleMedium).foregroundStyle(Mono.text).lineLimit(1)
+                Spacer()
+                Button("Save") {
+                    library.setFolderAlbums(folder.id, chosen)
+                    dismiss()
+                }
+                .font(ThemeLook.fixed(size: 15, weight: .semibold))
+                .foregroundStyle(Mono.text)
+                .padding(.horizontal, 12)
+                .frame(height: 40)
+            }
+            .padding(.leading, 20)
+            .padding(.trailing, 8)
+            .padding(.vertical, 8)
+            .padding(.top, 12)
+            Divider().overlay(Mono.line)
+            if library.state.albums.isEmpty {
+                Text("No liked albums yet.").mono(.bodyMedium).foregroundStyle(Mono.muted).padding(20)
+            }
+            ScrollView {
+                LazyVStack(spacing: 0) {
+                    ForEach(library.state.albums.map(\.value)) { a in
+                        let on = chosen.contains(a.id)
+                        Button {
+                            if on { chosen.removeAll { $0 == a.id } } else { chosen.append(a.id) }
+                        } label: {
+                            HStack(spacing: 14) {
+                                Artwork(url: a.cover, radius: 4, pixels: 160).frame(width: 48, height: 48)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(a.title).mono(.titleMedium).foregroundStyle(Mono.text).lineLimit(1)
+                                    Text(a.artistLine).mono(.bodyMedium).foregroundStyle(Mono.muted).lineLimit(1)
+                                }
+                                Spacer()
+                                Circle().fill(on ? Mono.text : Mono.elevated).frame(width: 24, height: 24)
+                                    .overlay { if on { Image(systemName: "checkmark").font(.system(size: 12, weight: .bold)).foregroundStyle(Mono.onText) } }
+                            }
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 8)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(RowPressStyle())
+                        .accessibilityAddTraits(on ? .isSelected : [])
+                    }
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
+        .sheetChrome()
+    }
+}
+
 struct AddToFolderSheet: View {
     let folder: UserFolder
     @Environment(LibraryStore.self) private var library
@@ -587,7 +685,7 @@ struct AddToFolderSheet: View {
                     library.addToFolder(folder.id, chosen)
                     dismiss()
                 }
-                .font(.system(size: 15, weight: .semibold))
+                .font(ThemeLook.fixed(size: 15, weight: .semibold))
                 .foregroundStyle(chosen.isEmpty ? Mono.faint : Mono.text)
                 .disabled(chosen.isEmpty)
                 .padding(.horizontal, 12)

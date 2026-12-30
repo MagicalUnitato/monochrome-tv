@@ -81,7 +81,7 @@ private struct RowButton: View {
 
     var body: some View {
         Button(title, action: action)
-            .font(.system(size: 14, weight: .semibold))
+            .font(ThemeLook.fixed(size: 14, weight: .semibold))
             .foregroundStyle(danger ? Mono.error : Mono.text)
             .padding(8)
     }
@@ -276,7 +276,7 @@ private struct ScrobbleField: View {
                 }
             }
             .accessibilityLabel(label)
-            .font(.system(size: 16))
+            .font(ThemeLook.fixed(size: 16))
             .foregroundStyle(Mono.text)
             .tint(Mono.text)
             .textInputAutocapitalization(.never)
