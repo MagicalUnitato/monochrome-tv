@@ -347,12 +347,20 @@ class DspRenderersFactory(
     private val appContext: Context,
     private val wrap: (AudioSink) -> AudioSink = { it },
 ) : DefaultRenderersFactory(appContext) {
-    override fun buildAudioSink(context: Context, enableFloatOutput: Boolean, enableAudioTrackPlaybackParams: Boolean): AudioSink =
-        wrap(
-            DefaultAudioSink.Builder(context)
-                .setEnableFloatOutput(enableFloatOutput)
-                .setEnableAudioOutputPlaybackParameters(enableAudioTrackPlaybackParams)
-                .setAudioProcessors(arrayOf(DspAudioProcessor(AudioEffects.get(appContext))))
-                .build(),
-        )
+    override fun buildAudioSink(context: Context, enableFloatOutput: Boolean, enableAudioTrackPlaybackParams: Boolean): AudioSink {
+        val effects = AudioEffects.get(appContext)
+        val settings = PlaybackSettings.get(appContext)
+        val chain = DefaultAudioSink.DefaultAudioProcessorChain(DspAudioProcessor(effects))
+        return HiResSink(
+            wrap(
+                DefaultAudioSink.Builder(context)
+                    .setEnableFloatOutput(true)
+                    .setEnableAudioOutputPlaybackParameters(enableAudioTrackPlaybackParams)
+                    .setAudioProcessorChain(chain)
+                    .build(),
+            ),
+            effects,
+            chain,
+        ) { settings.state.value.automix }
+    }
 }
