@@ -37,6 +37,7 @@ import st.monochrome.app.R
 import st.monochrome.app.data.UnreleasedApi
 import st.monochrome.app.data.UnreleasedArtist
 import st.monochrome.app.ui.LocalMono
+import st.monochrome.app.ui.LocalTv
 import st.monochrome.app.ui.UnreleasedArtistRoute
 import st.monochrome.app.ui.components.Loadable
 import st.monochrome.app.ui.components.LoadingState
@@ -74,6 +75,7 @@ fun UnreleasedScreen(contentPadding: PaddingValues) {
     val query by vm.query.collectAsStateWithLifecycle()
     val focusManager = LocalFocusManager.current
     val links = LocalUriHandler.current
+    val columns = if (LocalTv.current) 5 else 2
     val shown = remember(state, query) {
         val q = query.trim()
         (state as? Loadable.Ready)?.value.orEmpty().filter { q.isEmpty() || it.name.contains(q, ignoreCase = true) }
@@ -100,12 +102,12 @@ fun UnreleasedScreen(contentPadding: PaddingValues) {
                 }
                 is Loadable.Ready -> if (shown.isEmpty()) item(key = "empty") {
                     MessageState(stringResource(R.string.unreleased_no_artists), icon = Icons.Rounded.SearchOff)
-                } else items(shown.chunked(2), key = { it.first().sheetId }) { pair ->
+                } else items(shown.chunked(columns), key = { it.first().sheetId }) { pair ->
                     Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                         pair.forEach { a ->
                             MediaCard(a.name, null, a.image, { focusManager.clearFocus(); mono.navigate(UnreleasedArtistRoute(a.sheetId)) }, Modifier.weight(1f), width = Dp.Unspecified, circle = true)
                         }
-                        if (pair.size == 1) Spacer(Modifier.weight(1f))
+                        repeat(columns - pair.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
             }

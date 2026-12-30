@@ -367,7 +367,9 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
         LocalMono provides actions,
         LocalAccent provides accent,
         LocalTvReturn provides returns,
-        LocalGlassSource provides backdrop,
+        // TV pages draw their Glass buttons inside the NavHost, which is this layer: blurring it there
+        // nests the layer in itself and overflows the render thread's stack.
+        LocalGlassSource provides if (tv) null else backdrop,
         LocalGlassStage provides if (playerOpen) playing else backdrop,
     ) {
         Box(Modifier.fillMaxSize().background(Mono.Black)) {

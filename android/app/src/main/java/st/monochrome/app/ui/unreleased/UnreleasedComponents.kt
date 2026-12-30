@@ -47,12 +47,13 @@ import st.monochrome.app.ui.components.LoadingState
 import st.monochrome.app.ui.components.MediaCard
 import st.monochrome.app.ui.components.MessageState
 import st.monochrome.app.ui.theme.Mono
+import st.monochrome.app.ui.tvFocusOutline
 
 @Composable
 internal fun SearchField(query: String, placeholder: String, onChange: (String) -> Unit) {
     val focusManager = LocalFocusManager.current
     Row(
-        Modifier.padding(horizontal = 16.dp, vertical = 4.dp).fillMaxWidth().height(50.dp).clip(RoundedCornerShape(12.dp)).background(Mono.Elevated).padding(start = 14.dp, end = 4.dp),
+        Modifier.padding(horizontal = 16.dp, vertical = 4.dp).fillMaxWidth().height(50.dp).clip(RoundedCornerShape(12.dp)).background(Mono.Elevated).tvFocusOutline(12.dp).padding(start = 14.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(Icons.Rounded.Search, null, tint = Mono.Muted)
@@ -89,8 +90,8 @@ internal fun PendingFailed(retry: () -> Unit) = Pending {
     MessageState(stringResource(R.string.unreleased_load_failed), stringResource(R.string.error_check_connection), action = stringResource(R.string.action_retry), onAction = retry)
 }
 
-internal fun LazyListScope.eraGrid(artist: UnreleasedArtist, eras: List<UnreleasedEra>, mono: MonoActions) {
-    items(eras.chunked(2), key = { "era-" + it.first().name }) { pair ->
+internal fun LazyListScope.eraGrid(artist: UnreleasedArtist, eras: List<UnreleasedEra>, mono: MonoActions, columns: Int) {
+    items(eras.chunked(columns), key = { "era-" + it.first().name }) { pair ->
         Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             pair.forEach { e ->
                 MediaCard(
@@ -103,7 +104,7 @@ internal fun LazyListScope.eraGrid(artist: UnreleasedArtist, eras: List<Unreleas
                     fallback = artist.image,
                 )
             }
-            if (pair.size == 1) Spacer(Modifier.weight(1f))
+            repeat(columns - pair.size) { Spacer(Modifier.weight(1f)) }
         }
     }
 }

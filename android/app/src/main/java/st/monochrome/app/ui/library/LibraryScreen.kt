@@ -195,6 +195,7 @@ private fun TvLibrary(contentPadding: PaddingValues, openFolder: (String) -> Uni
         LazyRow(Modifier.tvShelf(), contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             itemsIndexed(Tabs) { i, title -> FilterChip(stringResource(title), tab == i) { tab = i } }
             item { FilterChip(stringResource(R.string.collection_history_title), false) { mono.openCollection("history") } }
+            item { FilterChip(stringResource(R.string.party_nav), false, onClick = mono.openParty) }
         }
         Box(Modifier.weight(1f).padding(end = 20.dp)) { Page(tab, contentPadding, openFolder) }
     }

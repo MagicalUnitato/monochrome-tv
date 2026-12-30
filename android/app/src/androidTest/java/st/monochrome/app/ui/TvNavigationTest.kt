@@ -29,12 +29,15 @@ import st.monochrome.app.ui.album.AlbumContent
 import st.monochrome.app.ui.components.AlbumRow
 import st.monochrome.app.ui.components.TrackSelectable
 import st.monochrome.app.ui.components.TrackSelection
+import st.monochrome.app.ui.library.LibraryScreen
 import st.monochrome.app.ui.player.SyncedLyrics
 import st.monochrome.app.ui.player.TvQueueRow
 import st.monochrome.app.ui.playlist.PlaylistContent
+import st.monochrome.app.ui.podcast.ShowContent
 import st.monochrome.app.ui.search.Filter
 import st.monochrome.app.ui.search.LetterKeys
 import st.monochrome.app.ui.search.Results
+import st.monochrome.app.ui.search.TvBrowse
 import st.monochrome.app.ui.settings.SettingsScreen
 import st.monochrome.app.ui.theme.MonoTheme
 
@@ -46,7 +49,7 @@ class TvNavigationTest {
 
     private val tracks = List(100) { Track("test-$it", "Test track $it", emptyList()) }
 
-    private fun screen(content: @Composable () -> Unit) {
+    private fun screen(navigate: (Any) -> Unit = {}, openParty: () -> Unit = {}, content: @Composable () -> Unit) {
         val app = rule.activity.application as MonoApp
         rule.setContent {
             val actions = remember {
@@ -54,6 +57,7 @@ class TvNavigationTest {
                     app.resources, app.container, PlayerConnection(app, app.container.library),
                     openAlbum = {}, openArtist = {}, openCollection = {}, openSearch = {},
                     openSettings = {}, back = {}, showTrackMenu = {}, toast = {},
+                    navigate = navigate, openParty = openParty,
                 )
             }
             DisposableEffect(actions) { onDispose { actions.player.release() } }
@@ -256,5 +260,36 @@ class TvNavigationTest {
         rule.onAllNodesWithContentDescription(more).filterToOne(isFocused()).assertExists()
         press(Key.DirectionLeft)
         rule.onNodeWithText("Test track 1").assertIsFocused()
+    }
+
+    @Test fun libraryChipOpensParties() {
+        var opened = false
+        screen(openParty = { opened = true }) { TvPage { LibraryScreen(PaddingValues(0.dp)) } }
+        rule.onNodeWithText(rule.activity.getString(st.monochrome.app.R.string.collection_history_title)).requestFocus()
+        press(Key.DirectionRight)
+        rule.onNodeWithText(rule.activity.getString(st.monochrome.app.R.string.party_nav)).assertIsFocused()
+        press(Key.DirectionCenter)
+        rule.runOnIdle { check(opened) }
+    }
+
+    @Test fun searchBrowseOpensUnreleased() {
+        var opened: Any? = null
+        screen(navigate = { opened = it }) { TvPage { TvBrowse(listOf("recent"), PaddingValues(0.dp)) {} } }
+        rule.onNodeWithText("recent").requestFocus()
+        press(Key.DirectionDown)
+        rule.onNodeWithText(rule.activity.getString(st.monochrome.app.R.string.unreleased_title)).assertIsFocused()
+        press(Key.DirectionCenter)
+        rule.runOnIdle { check(opened == UnreleasedRoute) { "$opened" } }
+    }
+
+    @Test fun podcastMenuOpensWithRemote() {
+        val show = PodcastShow("test", "Local show", null, null, null, null, null, false, emptyList(), 0, null, false, false)
+        screen { TvPage { ShowContent(PodcastShowPage(show, emptyList(), 0, 0), false, false, PaddingValues(0.dp), {}, {}) } }
+        // Without episodes there is no play button: sort is the first control and the menu follows it.
+        press(Key.DirectionDown)
+        press(Key.DirectionRight)
+        rule.onNodeWithContentDescription(rule.activity.getString(st.monochrome.app.R.string.menu_more_options)).assertIsFocused()
+        press(Key.DirectionCenter)
+        rule.onNodeWithText(rule.activity.getString(st.monochrome.app.R.string.cover_change)).assertIsDisplayed()
     }
 }

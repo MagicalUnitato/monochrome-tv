@@ -49,6 +49,7 @@ import st.monochrome.app.data.Track
 import st.monochrome.app.data.UnreleasedApi
 import st.monochrome.app.data.UnreleasedArtistPage
 import st.monochrome.app.ui.LocalMono
+import st.monochrome.app.ui.LocalTv
 import st.monochrome.app.ui.components.Artwork
 import st.monochrome.app.ui.components.DetailScaffold
 import st.monochrome.app.ui.components.Loadable
@@ -130,6 +131,7 @@ private fun UnreleasedArtistContent(page: UnreleasedArtistPage, vm: UnreleasedAr
     val results by vm.results.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
+    val tv = LocalTv.current
 
     CompositionLocalProvider(LocalAccent provides accent) {
         DetailScaffold(artist.name, listState, threshold = 520) {
@@ -140,7 +142,7 @@ private fun UnreleasedArtistContent(page: UnreleasedArtistPage, vm: UnreleasedAr
                             Modifier.fillMaxWidth().statusBarsPadding().padding(top = 64.dp, start = 24.dp, end = 24.dp, bottom = 16.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
-                            Artwork(artist.image, Modifier.fillMaxWidth(0.5f).aspectRatio(1f), circle = true)
+                            Artwork(artist.image, Modifier.fillMaxWidth(if (tv) 0.2f else 0.5f).aspectRatio(1f), circle = true)
                             Spacer(Modifier.height(20.dp))
                             Text(artist.name, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
                             Spacer(Modifier.height(4.dp))
@@ -166,7 +168,7 @@ private fun UnreleasedArtistContent(page: UnreleasedArtistPage, vm: UnreleasedAr
                 when (val r = results) {
                     null -> {
                         item(key = "projects") { SectionHeader(stringResource(R.string.unreleased_projects)) }
-                        eraGrid(artist, page.eras, mono)
+                        eraGrid(artist, page.eras, mono, if (tv) 5 else 2)
                     }
                     Loadable.Loading -> item(key = "loading") { LoadingState(Modifier.padding(top = 48.dp)) }
                     is Loadable.Failed -> item(key = "failed") {
