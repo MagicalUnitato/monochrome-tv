@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.focusGroup
-import androidx.compose.foundation.background
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.core.tween
@@ -55,6 +54,8 @@ fun MonoSheet(onDismiss: () -> Unit, handle: Boolean = false, tvWidth: Dp = 380.
         GlassSheet(onDismiss, handle = handle, content = content)
         return
     }
+    // The panel has its own window, so it can blur the page or player behind it without sampling itself.
+    val source = stage()
     Dialog(onDismiss, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         val shown = remember { MutableTransitionState(false) }.apply { targetState = true }
         val panel = remember { FocusRequester() }
@@ -64,9 +65,9 @@ fun MonoSheet(onDismiss: () -> Unit, handle: Boolean = false, tvWidth: Dp = 380.
         }
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.CenterEnd) {
             AnimatedVisibility(shown, enter = slideInHorizontally(tween(260)) { it / 2 } + fadeIn(tween(200))) {
-                CompositionLocalProvider(LocalContentColor provides Mono.Text) {
+                CompositionLocalProvider(LocalContentColor provides Mono.Text, LocalGlassSource provides null) {
                     Column(
-                        Modifier.width(tvWidth).fillMaxHeight().background(Mono.Raised).padding(horizontal = 12.dp, vertical = 16.dp)
+                        Modifier.width(tvWidth).fillMaxHeight().glassPane(source, 0.dp, Mono.Raised, deep = true).padding(horizontal = 12.dp, vertical = 16.dp)
                             .focusRequester(panel).focusGroup(),
                         content = content,
                     )

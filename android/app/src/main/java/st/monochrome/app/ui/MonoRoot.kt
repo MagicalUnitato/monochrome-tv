@@ -355,7 +355,8 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
         playerState.active -> 140.dp
         else -> 88.dp
     }
-    val backdrop = rememberGlassSource()
+    // On TV only the rail, panels and menus read this layer, so it is recorded while one of them is up.
+    val backdrop = rememberGlassSource(idle = tv)
     val playing = rememberGlassSource(idle = true)
     val playerOpen = expanded && playerState.active
     val morph = rememberPlayerMorph(playerOpen)
@@ -476,7 +477,7 @@ fun MonoRoot(container: AppContainer, player: PlayerConnection, openPlayer: Muta
                 enter = slideInVertically(tween(320)) { it } + fadeIn(tween(200)),
                 exit = slideOutVertically(tween(280)) { it } + fadeOut(tween(280)),
             ) {
-                CompositionLocalProvider(LocalContentColor provides Color.White) { TvPlayer(expanded, onCollapse = { expanded = false }) }
+                CompositionLocalProvider(LocalContentColor provides Color.White) { Box(Modifier.glassSource(playing)) { TvPlayer(expanded, onCollapse = { expanded = false }) } }
             } else if (playerState.active && (playerOpen || morph.shown || morph.warm)) {
                 Box(Modifier.fillMaxSize().drawBehind { drawRect(Color.Black, alpha = 0.5f * morph.value) })
                 CompositionLocalProvider(LocalContentColor provides Color.White, LocalGlassStage provides playing) { Box(Modifier.fillMaxSize().glassSource(playing)) { FullPlayer(morph, onCollapse = { expanded = false }) } }

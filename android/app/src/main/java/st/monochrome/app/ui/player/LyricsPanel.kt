@@ -259,7 +259,7 @@ fun LyricsPanel(track: Track, modifier: Modifier = Modifier) {
                             }
                             Box(
                                 Modifier.size(34.dp).then(
-                                    if (LocalTv.current) Modifier.focusSurface(CircleShape, Color.White.copy(alpha = 0.12f)) { menu = true }
+                                    if (LocalTv.current) Modifier.focusSurface(CircleShape) { menu = true }.glass(CircleShape, clear = true)
                                     else Modifier.glass(CircleShape, clear = true).clickable(remember { MutableInteractionSource() }, null) { menu = true },
                                 ),
                                 contentAlignment = Alignment.Center,
@@ -330,7 +330,7 @@ private fun display(lines: List<LyricLine>, romaji: Boolean): List<LyricLine> {
 private fun Chip(title: String, on: Boolean, onClick: () -> Unit) {
     Box(
         Modifier.height(34.dp).then(
-            if (LocalTv.current) Modifier.focusSurface(CircleShape, if (on) Color.White else Color.White.copy(alpha = 0.12f), onClick = onClick)
+            if (LocalTv.current) Modifier.focusSurface(CircleShape, if (on) Color.White else Color.Transparent, onClick = onClick).then(if (on) Modifier else Modifier.glass(CircleShape, clear = true))
             else (if (on) Modifier.clip(CircleShape).background(Color.White) else Modifier.glass(CircleShape, clear = true)).clickable(remember { MutableInteractionSource() }, null, onClick = onClick),
         ).padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center,

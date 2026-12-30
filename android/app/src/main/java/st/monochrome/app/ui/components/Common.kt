@@ -199,6 +199,7 @@ fun MessageState(
 fun FilterChip(text: String, selected: Boolean, modifier: Modifier = Modifier, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
     Box(
         modifier.focusSurface(CircleShape, if (selected) Mono.Text else Mono.Elevated, onLongClick = onLongClick, onClick = onClick)
+            .then(if (selected || !LocalTv.current) Modifier else Modifier.glass(CircleShape))
             .padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
         Text(text, style = MaterialTheme.typography.labelLarge, color = if (selected) Mono.Black else Mono.Text, maxLines = 1)
@@ -218,6 +219,7 @@ fun PillButton(
     Row(
         modifier.then(if (filled) Modifier.monoGlow(MonoStyle.pill, bg) else Modifier)
             .focusSurface(MonoStyle.pill, if (filled) bg else Mono.Elevated, onClick = onClick)
+            .then(if (filled || !LocalTv.current) Modifier else Modifier.glass(MonoStyle.pill))
             .padding(horizontal = 18.dp, vertical = MonoStyle.space(9.dp)),
         verticalAlignment = Alignment.CenterVertically,
     ) {

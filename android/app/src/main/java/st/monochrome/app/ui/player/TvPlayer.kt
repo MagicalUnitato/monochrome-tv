@@ -30,9 +30,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.Lyrics
 import androidx.compose.material.icons.rounded.MoreHoriz
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -62,6 +64,11 @@ import st.monochrome.app.data.Track
 import st.monochrome.app.data.artistLine
 import st.monochrome.app.ui.LocalMono
 import st.monochrome.app.ui.components.Artwork
+import st.monochrome.app.ui.components.ClearButton
+import st.monochrome.app.ui.components.ClearGroup
+import st.monochrome.app.ui.components.LocalGlassSource
+import st.monochrome.app.ui.components.glassSource
+import st.monochrome.app.ui.components.rememberGlassSource
 import st.monochrome.app.ui.theme.LocalAccent
 import st.monochrome.app.data.PlaybackSession.Challenge
 
@@ -107,9 +114,13 @@ fun TvPlayer(open: Boolean, onCollapse: () -> Unit) {
             }
             .focusProperties { onExit = { if (open) cancelFocusChange() } }.focusGroup(),
     ) {
-        AnimatedBackdrop(track.cover, LocalAccent.current, state.isPlaying)
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.35f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.55f))))
-        Column(Modifier.fillMaxSize().padding(horizontal = 48.dp, vertical = 27.dp)) {
+        // The artwork is a layer of its own below the controls, so their glass never samples itself.
+        val art = rememberGlassSource()
+        Box(Modifier.fillMaxSize().glassSource(art)) {
+            AnimatedBackdrop(track.cover, LocalAccent.current, state.isPlaying)
+            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.35f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.55f))))
+        }
+        CompositionLocalProvider(LocalGlassSource provides art) { Column(Modifier.fillMaxSize().padding(horizontal = 48.dp, vertical = 27.dp)) {
             Row(
                 Modifier.fillMaxWidth().height(48.dp).graphicsLayer { alpha = chrome },
                 verticalAlignment = Alignment.CenterVertically,
@@ -138,10 +149,10 @@ fun TvPlayer(open: Boolean, onCollapse: () -> Unit) {
                 Row(Modifier.fillMaxWidth().padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                     Row(Modifier.weight(1f)) {
                         LikeButton(track)
-                        ToggleIcon(Icons.Rounded.MoreHoriz, stringResource(R.string.action_more), false) { mono.showTrackMenu(track) }
+                        ClearButton(onClick = { mono.showTrackMenu(track) }) { Icon(Icons.Rounded.MoreHoriz, stringResource(R.string.action_more), tint = Color.White) }
                     }
                     Column(Modifier.width(360.dp)) { Controls(play) }
-                    Row(Modifier.weight(1f), Arrangement.End, Alignment.CenterVertically) {
+                    Row(Modifier.weight(1f), Arrangement.End, Alignment.CenterVertically) { ClearGroup(room = 0.dp) {
                         PlaybackQuickControls()
                         DevicesButton()
                         ToggleIcon(Icons.Rounded.Lyrics, stringResource(R.string.player_lyrics), panel == Panel.Lyrics) {
@@ -150,10 +161,10 @@ fun TvPlayer(open: Boolean, onCollapse: () -> Unit) {
                         ToggleIcon(Icons.AutoMirrored.Rounded.QueueMusic, stringResource(R.string.player_queue), panel == Panel.Queue) {
                             panel = if (panel == Panel.Queue) Panel.Art else Panel.Queue
                         }
-                    }
+                    } }
                 }
             }
-        }
+        } }
     }
 }
 

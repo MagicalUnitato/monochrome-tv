@@ -95,7 +95,7 @@ import st.monochrome.app.ui.theme.Mono
 val LocalGlassStage = staticCompositionLocalOf<GlassSource?> { null }
 
 @Composable
-private fun stage(): GlassSource? {
+internal fun stage(): GlassSource? {
     val view = LocalView.current
     val stage = LocalGlassStage.current?.takeIf { glassSupported && it.view === view }
     if (stage != null) DisposableEffect(stage) {
@@ -303,7 +303,7 @@ fun GlassSheet(
     }
 }
 
-private fun Modifier.glassPane(source: GlassSource?, corner: Dp, base: Color, deep: Boolean): Modifier = composed {
+internal fun Modifier.glassPane(source: GlassSource?, corner: Dp, base: Color, deep: Boolean): Modifier = composed {
     val behind = rememberGraphicsLayer()
     var at by remember { mutableStateOf(Offset.Zero) }
     onGloballyPositioned { at = it.positionInWindow() }.clip(RoundedCornerShape(corner)).drawBehind {

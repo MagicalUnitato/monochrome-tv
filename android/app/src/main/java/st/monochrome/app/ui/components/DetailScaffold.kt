@@ -46,6 +46,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -79,15 +80,19 @@ fun DetailScaffold(
         val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
         val glow = if (Appearance.colors.light) tint.copy(alpha = 0.35f) else tint.darken(0.45f)
         val base = Mono.Black
-        Box(
-            Modifier.fillMaxSize().drawBehind {
-                // Reaches under the rail, which sits outside the page.
-                val rail = TvRailWidth.toPx()
-                val from = if (rtl) 0f else -rail
-                drawRect(Brush.radialGradient(listOf(glow, base), Offset(if (rtl) size.width + rail else from, 0f), size.width * 0.9f), Offset(from, 0f), Size(size.width + rail, size.height))
-            },
-            content = content,
-        )
+        // The glow is a layer of its own below the page, so the page's glass buttons never sample themselves.
+        val behind = rememberGlassSource()
+        Box(Modifier.fillMaxSize()) {
+            Box(
+                Modifier.matchParentSize().glassSource(behind).drawBehind {
+                    // Reaches under the rail, which sits outside the page.
+                    val rail = TvRailWidth.toPx()
+                    val from = if (rtl) 0f else -rail
+                    drawRect(Brush.radialGradient(listOf(glow, base), Offset(if (rtl) size.width + rail else from, 0f), size.width * 0.9f), Offset(from, 0f), Size(size.width + rail, size.height))
+                },
+            )
+            CompositionLocalProvider(LocalGlassSource provides behind) { content() }
+        }
         return
     }
     GlassPage(
