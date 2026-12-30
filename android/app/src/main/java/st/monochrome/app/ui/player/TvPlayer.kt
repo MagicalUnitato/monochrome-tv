@@ -33,6 +33,7 @@ import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -52,6 +53,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -95,6 +97,12 @@ fun TvPlayer(open: Boolean, onCollapse: () -> Unit) {
         resting = true
     }
     LaunchedEffect(track.id) { runCatching { mono.container.lyrics.get(track) } }
+    // Only a window flag holds off the TV screensaver; the playback wake mode does not. Dropped on pause so a still picture can sleep.
+    val view = LocalView.current
+    DisposableEffect(open && state.isPlaying) {
+        view.keepScreenOn = open && state.isPlaying
+        onDispose { view.keepScreenOn = false }
+    }
     BackHandler(!asking) { if (panel != Panel.Art) panel = Panel.Art else onCollapse() }
 
     Box(
