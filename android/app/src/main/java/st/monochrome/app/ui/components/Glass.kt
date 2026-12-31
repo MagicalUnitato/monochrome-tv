@@ -630,7 +630,7 @@ fun PressButton(
     val s = animateFloatAsState(if (down) 1f else 0f, spring(dampingRatio = 0.7f, stiffness = 600f), label = "press")
     Box(
         modifier.size(size).clip(CircleShape)
-            .clickable(press, null, enabled = enabled, role = Role.Button, onClick = onClick)
+            .tvFocusOutline(size / 2).clickable(press, null, enabled = enabled, role = Role.Button, onClick = onClick)
             .graphicsLayer {
                 val k = 1f - (1f - pressed) * s.value
                 scaleX = k
@@ -654,7 +654,7 @@ fun ClearButton(
     val touch = rememberGlassTouch()
     Box(
         modifier.size(size).swell(touch, 8.dp).then(if (enabled) Modifier.glassTouch(touch) else Modifier)
-            .clickable(remember { MutableInteractionSource() }, null, enabled = enabled, role = Role.Button, onClick = onClick)
+            .tvFocusOutline(size / 2).clickable(remember { MutableInteractionSource() }, null, enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(2.dp).glass(CircleShape, touch, clear = true),
         contentAlignment = Alignment.Center,
         content = content,

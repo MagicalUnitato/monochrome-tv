@@ -52,6 +52,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import st.monochrome.app.data.artistLine
 import st.monochrome.app.ui.components.Artwork
 import st.monochrome.app.ui.components.EqualizerBars
+import st.monochrome.app.ui.components.glassPane
+import st.monochrome.app.ui.components.glassSupported
+import st.monochrome.app.ui.components.stage
+import androidx.compose.ui.graphics.graphicsLayer
 import st.monochrome.app.ui.theme.Mono
 import st.monochrome.app.ui.theme.MonoStyle
 
@@ -71,13 +75,18 @@ internal fun TvRail(items: List<RailItem>, settings: RailItem, onPlayer: () -> U
     val selected = remember { FocusRequester() }
     val anySelected = settings.selected || items.any { it.selected }
 
+    // The rail sits beside the NavHost, not in it, so it can blur the page it opens over.
+    val glass = if (open || scrim.value > 0f) stage() else null
+
     Box(
         Modifier.fillMaxSize().drawBehind {
             if (scrim.value == 0f) return@drawBehind
+            if (glass != null) return@drawBehind drawRect(shade, alpha = 0.4f * scrim.value)
             val colors = listOf(shade.copy(alpha = 0.97f * scrim.value), shade.copy(alpha = 0.9f * scrim.value), shade.copy(alpha = 0.35f * scrim.value))
             drawRect(Brush.horizontalGradient(if (rtl) colors.reversed() else colors))
         },
     )
+    if (glass != null) Box(Modifier.width(width).fillMaxHeight().graphicsLayer { alpha = scrim.value }.glassPane(glass, 0.dp, Mono.Raised, deep = false))
     Column(
         Modifier.width(width).fillMaxHeight().onFocusChanged { open = it.hasFocus }
             .focusProperties { onEnter = { if (anySelected) selected.requestFocus() } }.focusGroup()
@@ -126,7 +135,7 @@ private fun RailRow(
     val color = if (focused) Mono.Black else if (selected) Mono.Text else Mono.Muted
     Row(
         modifier.fillMaxWidth().onFocusChanged { focused = it.isFocused }.clip(MonoStyle.shape(12.dp))
-            .background(if (focused) Mono.Text else if (selected) Mono.Elevated else Color.Transparent)
+            .background(if (focused) Mono.Text else if (!selected) Color.Transparent else if (glassSupported) Mono.Text.copy(alpha = 0.14f) else Mono.Elevated)
             .clickable(null, null, onClick = onClick)
             .semantics { contentDescription = description; this.selected = selected },
         verticalAlignment = Alignment.CenterVertically,

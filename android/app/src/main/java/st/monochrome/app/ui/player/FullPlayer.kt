@@ -20,6 +20,7 @@ import st.monochrome.app.ui.components.ClearGroup
 import st.monochrome.app.ui.components.GlassMenu
 import st.monochrome.app.ui.components.LocalGlassSource
 import st.monochrome.app.ui.components.PressButton
+import st.monochrome.app.ui.components.glass
 import st.monochrome.app.ui.components.glassSource
 import st.monochrome.app.ui.components.rememberGlassSource
 import st.monochrome.app.ui.theme.Mono
@@ -663,7 +664,7 @@ internal fun Controls(playButton: FocusRequester? = null) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         ToggleIcon(Icons.Rounded.Shuffle, stringResource(R.string.action_shuffle), state.shuffle, enabled = local, onClick = mono.player::toggleShuffle)
-        IconButton(onClick = mono.player::previous, modifier = Modifier.size(60.dp)) {
+        IconButton(onClick = mono.player::previous, modifier = Modifier.size(60.dp).glass(CircleShape, clear = true)) {
             Icon(Icons.Rounded.SkipPrevious, stringResource(R.string.player_previous), tint = Color.White, modifier = Modifier.size(40.dp))
         }
         val press = remember { MutableInteractionSource() }
@@ -689,7 +690,7 @@ internal fun Controls(playButton: FocusRequester? = null) {
             )
             PlayPauseIcon(state.playWhenReady, Color.Black, Modifier.size(38.dp))
         }
-        IconButton(onClick = mono.player::next, enabled = state.hasNext, modifier = Modifier.size(60.dp)) {
+        IconButton(onClick = mono.player::next, enabled = state.hasNext, modifier = Modifier.size(60.dp).glass(CircleShape, clear = true)) {
             Icon(Icons.Rounded.SkipNext, stringResource(R.string.player_next), tint = if (state.hasNext) Color.White else Color.White.copy(alpha = 0.3f), modifier = Modifier.size(40.dp))
         }
         ToggleIcon(
